@@ -135,7 +135,7 @@
       "macros": {
         "roll": [
           {
-            "source": "midi-qol",
+            "source": "midi-qol-content",
             "rules": "2024",
             "identifier": "magic"
           }

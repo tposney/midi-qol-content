@@ -194,7 +194,7 @@
       "macros": {
         "roll": [
           {
-            "source": "midi-qol",
+            "source": "midi-qol-content",
             "rules": "all",
             "identifier": "toggle-effect"
           }

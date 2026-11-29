@@ -239,8 +239,8 @@ async function ensurePackIds(packSrcDir, { documentType = "Item" } = {}) {
 }
 
 const NOTES_BLOCK = '<div class="cat-description">';
-// The notes macro is midi's (its code registers it with CAT)
-const AUTOMATION_NOTES_MACRO = { source: "midi-qol", rules: "all", identifier: "automation-notes" };
+// The notes macro is this module's (scripts/cat/automationNotes.mjs, registered with CAT by scripts/midi-qol-content.mjs)
+const AUTOMATION_NOTES_MACRO = { source: PACKAGE.name, rules: "all", identifier: "automation-notes" };
 
 /** The notes block (the description's final cat-description div) as plain text for CAT's medkit. */
 function notesText(description) {

@@ -702,14 +702,14 @@
       "macros": {
         "roll": [
           {
-            "source": "midi-qol",
+            "source": "midi-qol-content",
             "rules": "all",
             "identifier": "swallow"
           }
         ],
         "combat": [
           {
-            "source": "midi-qol",
+            "source": "midi-qol-content",
             "rules": "all",
             "identifier": "swallow"
           }

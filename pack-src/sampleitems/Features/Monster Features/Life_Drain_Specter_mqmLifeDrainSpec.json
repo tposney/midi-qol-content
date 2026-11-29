@@ -253,7 +253,7 @@
       "macros": {
         "roll": [
           {
-            "source": "midi-qol",
+            "source": "midi-qol-content",
             "rules": "all",
             "identifier": "max-hp-drain"
           }

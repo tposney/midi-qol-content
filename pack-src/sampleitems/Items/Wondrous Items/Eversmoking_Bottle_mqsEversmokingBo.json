@@ -475,7 +475,7 @@
       "macros": {
         "roll": [
           {
-            "source": "midi-qol",
+            "source": "midi-qol-content",
             "identifier": "light-source",
             "rules": "2024"
           }

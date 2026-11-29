@@ -398,14 +398,14 @@
           "macros": {
             "effect": [
               {
-                "source": "midi-qol",
+                "source": "midi-qol-content",
                 "rules": "2024",
                 "identifier": "infernal-wound"
               }
             ],
             "combat": [
               {
-                "source": "midi-qol",
+                "source": "midi-qol-content",
                 "rules": "2024",
                 "identifier": "infernal-wound"
               }
@@ -431,7 +431,7 @@
       "macros": {
         "roll": [
           {
-            "source": "midi-qol",
+            "source": "midi-qol-content",
             "rules": "2024",
             "identifier": "infernal-wound"
           }

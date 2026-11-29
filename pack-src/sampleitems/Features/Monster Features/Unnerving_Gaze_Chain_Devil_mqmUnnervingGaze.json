@@ -307,7 +307,7 @@
       "macros": {
         "combat": [
           {
-            "source": "midi-qol",
+            "source": "midi-qol-content",
             "rules": "all",
             "identifier": "aura-turn"
           }

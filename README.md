@@ -1,7 +1,7 @@
 # Midi QOL Content
 
 Sample items, overlays and sample effects for [midi-qol](https://github.com/tposney/midi-qol) 15 (Foundry 14,
-dnd5e 6.1). Compendiums only: midi-qol does the work.
+dnd5e 6.1). midi-qol does the work.
 
 - **MidiQOL Sample Items**: whole items. Those marked as automations are offered through CAT's medkit when CAT is
   installed.
@@ -10,6 +10,10 @@ dnd5e 6.1). Compendiums only: midi-qol does the work.
   settings. This module's priority is 100, below other modules (200), compendiums the GM marked (300) and the world's
   own overlay items (400).
 - **Midi Active Effects**: sample effects.
+
+The module also carries the CAT macros of its sample items (`scripts/cat/`), registered with CAT under the source
+`midi-qol-content` when CAT is active; they call midi-qol through its public API (`MidiQOL`). Without CAT nothing is
+registered.
 
 ## Building
 

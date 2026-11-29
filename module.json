@@ -39,6 +39,7 @@
       }
     ]
   },
+  "esmodules": ["scripts/midi-qol-content.mjs"],
   "packs": [
     {
       "name": "midiqol-sample-items",

@@ -515,7 +515,7 @@
       "macros": {
         "roll": [
           {
-            "source": "midi-qol",
+            "source": "midi-qol-content",
             "rules": "all",
             "identifier": "grapple-on-hit"
           }
