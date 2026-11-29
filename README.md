@@ -1,4 +1,4 @@
-# midi-qol Content
+# Midi QOL Content
 
 Sample items, overlays and sample effects for [midi-qol](https://github.com/tposney/midi-qol) 15 (Foundry 14,
 dnd5e 6.1). Compendiums only: midi-qol does the work.
