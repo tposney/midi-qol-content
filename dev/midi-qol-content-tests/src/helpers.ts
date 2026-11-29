@@ -469,10 +469,10 @@ export async function clearRollField(actor: any, field: RollFieldKind | RollFiel
   if (keys.length) await actor.update(Object.fromEntries(keys.map(key => [`system.${key}`, null])));
 }
 
-/** midi's bonus prompt, phased (BonusPromptApp) or classic: both are RollModifyDialogs. */
+/** midi's bonus prompt (a BonusPromptApp, or a provider's window built on it) */
 export function isBonusPrompt(app: any): boolean {
   for (let proto = Object.getPrototypeOf(app ?? {}); proto; proto = Object.getPrototypeOf(proto))
-    if (proto.constructor?.name === "RollModifyDialog") return true;
+    if (proto.constructor?.name === "BonusPromptApp") return true;
   return false;
 }
 
