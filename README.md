@@ -1,0 +1,24 @@
+# midi-qol Content
+
+Sample items, overlays and sample effects for [midi-qol](https://github.com/tposney/midi-qol) 15 (Foundry 14,
+dnd5e 6.1). Compendiums only: midi-qol does the work.
+
+- **MidiQOL Sample Items**: whole items. Those marked as automations are offered through CAT's medkit when CAT is
+  installed.
+- **MidiQOL Overlays**: automation added to the items they match (by identifier), without replacing the item. Turn
+  this module's overlays off, or change which source wins when several match an item, in midi-qol's Authoring
+  settings. This module's priority is 100, below other modules (200), compendiums the GM marked (300) and the world's
+  own overlay items (400).
+- **Midi Active Effects**: sample effects.
+
+## Building
+
+`pack-src/` is the source; `packs/` the compiled compendiums.
+
+    npm install
+    npm run compilePacks   # pack-src -> packs. Only with every world that uses the module shut down.
+    npm run extractPacks   # packs -> pack-src
+    npm test
+
+The version in `module.json` and `package.json` is also the version CAT compares automations by: a sample item that
+changed since the last release tag gets it when the packs are compiled.

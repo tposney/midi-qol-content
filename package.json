@@ -1,0 +1,15 @@
+{
+  "name": "midi-qol-content",
+  "version": "15.0.0",
+  "description": "Sample items, overlays and sample effects for midi-qol",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "compilePacks": "node tools/packs.mjs compile",
+    "extractPacks": "node tools/packs.mjs extract",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "@foundryvtt/foundryvtt-cli": "^1.0.3"
+  }
+}

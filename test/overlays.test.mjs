@@ -1,0 +1,29 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
+
+const ROOT = join(import.meta.dirname, "..", "pack-src");
+const jsonFiles = dir => readdirSync(dir).flatMap(name => {
+  const path = join(dir, name);
+  return statSync(path).isDirectory() ? jsonFiles(path) : name.endsWith(".json") ? [path] : [];
+});
+const overlayOf = file => JSON.parse(readFileSync(file, "utf8"))?.flags?.["midi-qol"]?.overlay;
+
+// An overlay's data part is replaced on the world's items only when its version changes, and a compiled pack has no
+// modified time to fall back on
+test("each shipped overlay has a version", () => {
+  const overlays = jsonFiles(join(ROOT, "overlays")).filter(file => overlayOf(file)?.identifier);
+  assert.ok(overlays.length > 0);
+  assert.deepEqual(overlays.filter(file => !overlayOf(file).version), []);
+});
+
+test("overlays are in the overlays pack, never the sample items, and say so in their name", () => {
+  assert.deepEqual(jsonFiles(join(ROOT, "sampleitems")).filter(file => overlayOf(file)?.identifier), []);
+  const unnamed = jsonFiles(join(ROOT, "overlays")).filter(file => overlayOf(file)?.identifier && !/\(overlay\)$/.test(JSON.parse(readFileSync(file, "utf8")).name ?? ""));
+  assert.deepEqual(unnamed, []);
+});
+
+test("nothing names midi's old compendiums", () => {
+  assert.deepEqual(jsonFiles(ROOT).filter(file => /Compendium\.midi-qol\.midiqol/.test(readFileSync(file, "utf8"))), []);
+});

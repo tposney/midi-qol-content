@@ -1,0 +1,76 @@
+{
+  "id": "midi-qol-content",
+  "title": "midi-qol Content",
+  "description": "Sample items, overlays and sample effects for midi-qol.",
+  "version": "15.0.0",
+  "authors": [
+    {
+      "name": "Tim Posney",
+      "url": "https://github.com/tposney",
+      "discord": "tposney#1462",
+      "github": "tposney",
+      "ko-fi": "tposney"
+    }
+  ],
+  "compatibility": {
+    "minimum": "14.369",
+    "verified": "14.370",
+    "maximum": "14.999"
+  },
+  "relationships": {
+    "systems": [
+      {
+        "id": "dnd5e",
+        "type": "system",
+        "compatibility": {
+          "minimum": "6.1.0",
+          "verified": "6.1.0",
+          "maximum": "6.1.999"
+        }
+      }
+    ],
+    "requires": [
+      {
+        "id": "midi-qol",
+        "type": "module",
+        "compatibility": {
+          "minimum": "15.0.0"
+        }
+      }
+    ]
+  },
+  "packs": [
+    {
+      "name": "midiqol-sample-items",
+      "label": "MidiQOL Sample Items",
+      "path": "./packs/sampleitems",
+      "type": "Item",
+      "system": "dnd5e"
+    },
+    {
+      "name": "midiqol-overlays",
+      "label": "MidiQOL Overlays",
+      "path": "./packs/overlays",
+      "type": "Item",
+      "system": "dnd5e",
+      "flags": { "midi-qol": { "overlays": { "priority": 100 } } }
+    },
+    {
+      "name": "midiqol-active-effects",
+      "label": "Midi Active Effects",
+      "path": "./packs/activeeffects",
+      "type": "ActiveEffect",
+      "system": "dnd5e"
+    }
+  ],
+  "packFolders": [
+    {
+      "name": "Midi Samples",
+      "packs": [
+        "midiqol-sample-items",
+        "midiqol-overlays",
+        "midiqol-active-effects"
+      ]
+    }
+  ]
+}
