@@ -43,7 +43,7 @@
         "changes": [
           {
             "key": "flags.midi-qol.OverTime",
-            "value": "turn=end,\nrollType=save,\nsaveAbility=wis,\nsaveDC=@activity.save.dc.value,\nsaveRemove=true,\ndamageRoll=5d10,\ndamageType=psychic,\nsaveDamage=nodamage,\nlabel=Weird (Frightened)",
+            "value": "turn=end,\nrollType=save,\nsaveAbility=wis,\nsaveDC=@activity.save.dc.value,\nsaveCount=1,\ndamageRoll=5d10,\ndamageType=psychic,\nsaveDamage=nodamage,\nlabel=Weird (Frightened)",
             "priority": 20,
             "type": "override"
           }

@@ -62,7 +62,7 @@
           },
           {
             "key": "flags.midi-qol.OverTime",
-            "value": "turn=end,\nsaveDC=@attributes.spell.dc,\nsaveAbility=wis,\nsaveRemove=true,\nrollAs=origin,\nlabel=Collect yourself (repeat Wisdom save)",
+            "value": "turn=end,\nsaveDC=@attributes.spell.dc,\nsaveAbility=wis,\nsaveCount=1,\nrollAs=origin,\nlabel=Collect yourself (repeat Wisdom save)",
             "priority": 20,
             "type": "override"
           }

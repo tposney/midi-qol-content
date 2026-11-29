@@ -14,7 +14,7 @@
         "changes": [
           {
             "key": "flags.midi-qol.OverTime",
-            "value": "turn=end,\nsaveDC=20,\nsaveAbility=con,\nsaveRemove=true,\nallowIncapacitated=true,\nlabel=Save to overcome Stun",
+            "value": "turn=end,\nsaveDC=20,\nsaveAbility=con,\nsaveCount=1,\nallowIncapacitated=true,\nlabel=Save to overcome Stun",
             "priority": 20,
             "type": "override"
           }
