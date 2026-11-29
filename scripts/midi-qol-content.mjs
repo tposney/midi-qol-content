@@ -1,3 +1,4 @@
+import './multiattack.mjs';
 import {addNotes} from './cat/automationNotes.mjs';
 import {infernalWoundConfig} from './cat/features/infernalWound.mjs';
 import {registerCATMacros} from './cat/macros.mjs';

@@ -1,0 +1,17 @@
+{
+  "id": "midi-qol-content-tests",
+  "title": "Midi QOL Content Tests",
+  "description": "Quench tests for Midi QOL Content's sample items and overlays. Development only: enable in the quench test world with \"test scene\" active.",
+  "version": "1.0.0",
+  "authors": [{ "name": "Tim Posney" }],
+  "compatibility": { "minimum": "14", "verified": "14", "maximum": "14" },
+  "esmodules": ["scripts/main.js"],
+  "relationships": {
+    "systems": [{ "id": "dnd5e", "type": "system", "compatibility": { "minimum": "6.1.0" } }],
+    "requires": [
+      { "id": "midi-qol", "type": "module" },
+      { "id": "midi-qol-content", "type": "module" },
+      { "id": "quench", "type": "module" }
+    ]
+  }
+}

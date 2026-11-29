@@ -1,0 +1,605 @@
+/**
+ * 98 - Sample Item Macro Tests (not selected by default: run on request)
+ *
+ * Sample items with macros that no other batch uses, each used as a player would and checked for its own result.
+ * A skipped test is written as the item should behave; its comment says what stops it. Layout as batch 77:
+ * actor1 (36,18), Orc2 (36,19), actor2 (36,20), Skeleton1 (37,19) in grid squares of 100 px; every test restores it.
+ */
+
+import { resetActors, getActor, getToken, completeActivityUse, workflowOptions, testMessage, waitFor, updateUserTargets, restoreActors, actor1Name, actor2Name, target2Name, target3Name, bonusOption } from '../helpers.js';
+
+const PACK = "Compendium.midi-qol-content.midiqol-sample-items.Item";
+const SCENE = "Ha0MAUFx9RWCQmui";
+const LAYOUT: Record<string, [number, number]> = { actor1: [3600, 1800], Orc2: [3600, 1900], actor2: [3600, 2000], actor3: [3600, 2300], Orc1: [3200, 1900], Orc3: [3600, 2500], Skeleton1: [3700, 1900], Orc4: [4000, 2400] };
+const DIALOGS = ["DialogApp", "ReactionDialog", "DialogV2", "ActivityUsageDialog", "MidiActivityUsageDialog", "MidiRollChoiceDialog", "CompendiumBrowser"];
+
+export function register98SampleItemMacroTests() {
+  globalThis.quench.registerBatch(
+    "quench.midi-qol-content.sampleItemMacros",
+    (context) => {
+      const { describe, it, before, beforeEach, afterEach } = context;
+      const assert: any = context.assert;
+      const midi = () => (globalThis as any).MidiQOL;
+      let a1: any, a2: any, orc: any, a1Token: any, a2Token: any, orcToken: any, skeletonToken: any;
+      const created: { actor: any, id: string }[] = [];
+      let combat: any;
+      let regionsBefore = new Set<string>();
+      let tokensBefore = new Map<string, any>();
+      let actorsBefore = new Set<string>();
+      let flagsBefore = new Set<string>();
+      let slots: any = {};
+
+      const scene = () => game.scenes!.get(SCENE) as any;
+      const sceneActors = () => [...new Map(scene().tokens.filter((t: any) => t.actor && t.object).map((t: any) => [t.actor.uuid, t.actor])).values()] as any[];
+      const hp = (actor: any) => actor.system.attributes.hp;
+      async function add(owner: any, id: string, changes: any = {}) {
+        const data = (await fromUuid(`${PACK}.${id}`) as any).toObject();
+        foundry.utils.mergeObject(data, changes);
+        return addData(owner, data);
+      }
+      async function addData(owner: any, data: any) {
+        const [item] = await owner.createEmbeddedDocuments("Item", [data]);
+        created.push({ actor: owner, id: item.id });
+        return item;
+      }
+      const activityNamed = (item: any, name?: string) => name ? item.system.activities.find((a: any) => a.name === name) : item.system.activities.contents[0];
+      function use(item: any, activity: string | undefined, targets: any[], usage: any = {}) {
+        return (async () => {
+          const fresh = await fromUuid(item.uuid) as any;
+          return completeActivityUse(activityNamed(fresh, activity),
+            { midiOptions: { targetUuids: targets.map(t => t.document.uuid), workflowOptions: { ...workflowOptions } }, consume: { spellSlot: false }, ...usage }, { configure: false }, {});
+        })();
+      }
+      const override = (key: string, value: string) => ({ key, type: "override", phase: "initial", value });
+      const zz = (actor: any, name: string, changes: any[] = [], statuses: string[] = []) =>
+        actor.createEmbeddedDocuments("ActiveEffect", [{ name: `zz ${name}`, statuses, system: { changes } }]);
+      // `failing` fail the ability's saves, every other creature on the scene succeeds.
+      async function saves(ability: string, failing: any[]) {
+        for (const actor of sceneActors()) {
+          const fails = failing.some(f => f.uuid === actor.uuid);
+          await zz(actor, `${ability} save`, [override(`system.abilities.${ability}.save.roll.${fails ? "max" : "min"}`, fails ? "1" : "40")]);
+        }
+      }
+      const hard = (actor: any) => zz(actor, "easy to hit", [override("system.attributes.ac.override", "1")]);
+      // Attack d20s: never a 1, or always a 20
+      const noFumble = (actor: any) => zz(actor, "no fumble", [override("system.rolls.attack.min", "2")]);
+      const natural20 = (actor: any) => zz(actor, "natural 20", [override("system.rolls.attack.min", "20")]);
+      function placeNext(at: (shape: any) => object) {
+        const regions: any = canvas!.regions;
+        regions.placeRegions = async (data: any[], options: any = {}) => {
+          delete regions.placeRegions;
+          const shape = { ...data[0].shapes[0], ...at(data[0].shapes[0]) };
+          options.preConfirm?.({ document: { toObject: () => ({ shapes: [shape], attachment: {} }) } });
+          return [];
+        };
+      }
+      const centre = (token: any) => ({ x: token.document.x + 50, y: token.document.y + 50 });
+      async function newCombat(...tokens: any[]) {
+        const Combat: any = getDocumentClass("Combat");
+        combat = await Combat.create({ scene: SCENE, active: true });
+        await combat.createEmbeddedDocuments("Combatant", tokens.map((t, i) => ({ tokenId: t.id, sceneId: SCENE, actorId: t.document.actorId, initiative: 30 - i })));
+        await combat.startCombat();
+        return combat;
+      }
+      const findApp = (test: (app: any) => boolean) => [...foundry.applications.instances.values()].find((app: any) => app.rendered && test(app)) as any;
+      async function waitApp(test: (app: any) => boolean, timeout = 10000) {
+        await waitFor(() => findApp(test), timeout);
+        return findApp(test);
+      }
+      async function react(name: string) {
+        const app = await waitApp(a => a.constructor.name === "ReactionDialog");
+        const option = bonusOption(app, name);
+        option?.choose();
+        return !!option;
+      }
+      const sword = () => a1.items.find((i: any) => i.name === "Longsword" && i.system.activities.some((a: any) => a.type === "attack"));
+      // A feature with one save activity (DC 12), for a creature to use on another
+      const saveFeat = (types: string[], ability = "con") => ({
+        name: "zz Save", type: "feat", system: { activities: { zzsaveactivity00: {
+          _id: "zzsaveactivity00", type: "save", activation: { type: "action" }, save: { ability: [ability], dc: { calculation: "", formula: "12" } },
+          damage: { onSave: "half", parts: types.length ? [{ number: 1, denomination: 4, types }] : [] },
+          target: { affects: { type: "creature", count: "1" } }, range: { units: "ft", value: "60" } } } }
+      }) as any;
+      const saveRoll = (workflow: any) => Object.values(workflow.tokenSaves ?? {})[0] as any;
+      const named = (actor: any, name: string) => actor.effects.find((e: any) => e.name === name);
+      const wounds = () => orc.effects.filter((e: any) => e.name === "Wounded");
+      // An enchant activity's card, and the weapon dropped on it
+      async function enchant(source: any, weapon: any) {
+        const seen = new Set(game.messages!.keys());
+        await use(source, undefined, []);
+        const card = () => game.messages!.contents.find((m: any) => !seen.has(m.id) && m.getFlag("dnd5e", "use.enchantmentProfile")) as any;
+        await waitFor(() => !!card(), 10000);
+        const activity = (await fromUuid(source.uuid) as any).system.activities.contents[0];
+        await activity.applyEnchantment(card().getFlag("dnd5e", "use.enchantmentProfile"), weapon, { chatMessage: card() });
+        await waitFor(() => a1.items.get(weapon.id).effects.some((e: any) => e.type === "enchantment"), 10000);
+        // The enchantment requires attunement
+        await a1.items.get(weapon.id).update({ "system.attuned": true, "system.equipped": true });
+        return a1.items.get(weapon.id);
+      }
+      async function blade() {
+        const data = sword().toObject(); delete data._id;
+        data.name = "zz Blade";
+        return addData(a1, data);
+      }
+      // midi's default for an activity with no other activity chosen (the test world has "none")
+      async function pairingOthers(run: () => Promise<void>) {
+        const settings = midi().configSettings();
+        const saved = settings.defaultOtherActivity;
+        settings.defaultOtherActivity = "auto";
+        try { await run(); } finally { settings.defaultOtherActivity = saved; }
+      }
+
+      describe("98. Sample Item Macro Tests", function () {
+        before(async function () {
+          await resetActors();
+          a1 = getActor(actor1Name); a2 = getActor(actor2Name);
+          a1Token = a1.getActiveTokens()[0]; a2Token = a2.getActiveTokens()[0];
+          orcToken = getToken(target2Name); orc = orcToken.actor;
+          skeletonToken = getToken(target3Name);
+        });
+        beforeEach(async function () {
+          this.timeout(30000);
+          (this.currentTest as any).__start = Date.now();
+          updateUserTargets([]);
+          regionsBefore = new Set(scene().regions.map((r: any) => r.id));
+          tokensBefore = new Map(scene().tokens.map((t: any) => [t.id, { hidden: t._source.hidden, light: foundry.utils.deepClone(t._source.light), sight: foundry.utils.deepClone(t._source.sight) }]));
+          actorsBefore = new Set(game.actors!.keys());
+          flagsBefore = new Set(Object.keys(a1._source.flags?.["midi-qol"] ?? {}));
+          slots = { a1: foundry.utils.deepClone(a1._source.system.spells), a2: foundry.utils.deepClone(a2._source.system.spells) };
+        });
+        afterEach(async function () {
+          this.timeout(60000);
+          updateUserTargets([]);
+          if (combat) { await combat.delete(); combat = undefined; }
+          for (const app of [...foundry.applications.instances.values()] as any[]) {
+            if (!app.rendered || !DIALOGS.includes(app.constructor.name)) continue;
+            // A compendium browser closed with a selection returns it: the transformation would start now
+            app.selected?.clear?.();
+            await app.close();
+          }
+          for (const actor of game.actors!.contents as any[]) if (actor.isPolymorphed) await actor.revertOriginalForm({ renderSheet: false });
+          await waitFor(() => scene().tokens.get(a1Token.id)?.actorId === a1.id, 5000);
+          const start = (this.currentTest as any)?.__start ?? Date.now();
+          const ZERO_HP = ["prone", "unconscious", "incapacitated", "stable", "dead"];
+          await restoreActors(sceneActors(), (e: any) => e.name.startsWith("zz ") || (!e.transfer && (e._stats?.createdTime ?? 0) > start)
+            || ZERO_HP.some(st => e.statuses.has(st)));
+          for (const { actor, id } of created.splice(0)) if (actor.items.has(id)) await actor.deleteEmbeddedDocuments("Item", [id]).catch(() => null);
+          await a1.update({ "system.spells": slots.a1 }); await a2.update({ "system.spells": slots.a2 });
+          for (const key of Object.keys(a1._source.flags?.["midi-qol"] ?? {})) if (!flagsBefore.has(key)) await a1.unsetFlag("midi-qol", key);
+          const newTokens = scene().tokens.filter((t: any) => !tokensBefore.has(t.id)).map((t: any) => t.id);
+          if (newTokens.length) await scene().deleteEmbeddedDocuments("Token", newTokens);
+          for (const actor of game.actors!.contents) if (!actorsBefore.has(actor.id!)) await actor.delete();
+          for (const [id, was] of tokensBefore) {
+            const t = scene().tokens.get(id);
+            if (!t) continue;
+            const update: any = {};
+            if (t._source.hidden !== was.hidden) update.hidden = was.hidden;
+            if (!foundry.utils.objectsEqual(t._source.light, was.light)) update.light = was.light;
+            if (!foundry.utils.objectsEqual(t._source.sight, was.sight)) update.sight = was.sight;
+            if (Object.keys(update).length) await t.update(update);
+            for (const key of ["gogglesSave", "lanternSave"]) if (t.getFlag("midi-qol", key) !== undefined) await t.unsetFlag("midi-qol", key);
+          }
+          for (const [name, [x, y]] of Object.entries(LAYOUT)) {
+            const t = scene().tokens.getName(name);
+            if (t && (t.x !== x || t.y !== y)) await t.update({ x, y }, { animate: false, isUndo: true } as any);
+          }
+          const newRegions = scene().regions.filter((r: any) => !regionsBefore.has(r.id)).map((r: any) => r.id);
+          if (newRegions.length) await scene().deleteEmbeddedDocuments("Region", newRegions);
+          delete (canvas!.regions as any).placeRegions;
+        });
+
+        describe("Consumables and Features", function () {
+          it("98.1 Antitoxin: a save against poison is made with advantage, another save is not", async function () {
+            await testMessage("98.1", "Antitoxin");
+            this.timeout(40000);
+            const vial = await add(a1, "bIVzHw94NXZwFAso");
+            await use(vial, undefined, []);
+            assert.isTrue(await waitFor(() => named(a1, "Antitoxin"), 10000), "actor1 has the Antitoxin effect");
+            const poison: any = await use(await addData(orc, saveFeat(["poison"])), undefined, [a1Token]);
+            assert.isTrue(saveRoll(poison)?.hasAdvantage, "the poison save has advantage");
+            const fire: any = await use(await addData(orc, saveFeat(["fire"])), undefined, [a1Token]);
+            assert.isFalse(saveRoll(fire)?.hasAdvantage, "a fire save has none");
+          });
+
+          it("98.2 Arcane Ward: Create Ward makes the ward, which absorbs damage before hit points", async function () {
+            await testMessage("98.2", "Arcane Ward");
+            this.timeout(40000);
+            const ward = await add(a2, "FB8kRtefHwdtxmRt");
+            const uses = () => a2.items.get(ward.id).system.activities.contents[0].uses;
+            await use(ward, "Create Ward", []);
+            assert.isTrue(await waitFor(() => named(a2, "Arcane Ward"), 10000), "actor2 has the Arcane Ward effect");
+            await waitFor(() => uses().value === uses().max, 5000);
+            assert.equal(uses().value, uses().max, "the ward starts at full strength");
+            const before = hp(a2).value;
+            await a2.update({ "system.attributes.hp.value": before - 3 });
+            await waitFor(() => uses().value === uses().max - 3, 5000);
+            assert.equal(uses().value, uses().max - 3, "the ward takes the 3 damage");
+            assert.equal(hp(a2).value, before, "actor2 loses no hit points");
+          });
+
+          it("98.4 Blessed Healer: a spell cast with a slot that heals another creature heals the caster 2 + the slot's level (2024); innate, none", async function () {
+            await testMessage("98.4", "Blessed Healer");
+            this.timeout(40000);
+            const healer = await add(a2, "3TQb0JMZ8uwZbt7k");
+            assert.notOk(healer.flags.dae?.macro, "no macro: an entry");
+            assert.equal(healer.getFlag("midi-qol", "entries")?.[0]?.on, "use.end");
+            // actor1's Cure Wounds is innate (no slot): a copy cast from a prepared spell slot
+            const data = a1.items.getName("Cure Wounds").toObject(); delete data._id;
+            const innate = await addData(a2, foundry.utils.deepClone(data));
+            data.system.method = "spell"; data.system.prepared = 1;
+            const cure = await addData(a2, data);
+            await a1.update({ "system.attributes.hp.value": hp(a1).max - 10 });
+            await a2.update({ "system.attributes.hp.value": hp(a2).max - 10 });
+            const before = hp(a2).value;
+            await use(cure, undefined, [a1Token]);
+            await waitFor(() => hp(a2).value !== before, 10000);
+            assert.equal(hp(a2).value, before + 3, "actor2 regains 2 + 1 for a level 1 Cure Wounds");
+            // Healing only itself gives nothing more
+            await a2.update({ "system.attributes.hp.value": hp(a2).max - 60 });
+            const workflow: any = await use(cure, undefined, [a2Token]);
+            await waitFor(() => hp(a2).value !== hp(a2).max - 60, 10000);
+            assert.equal(hp(a2).value, hp(a2).max - 60 + workflow.damageTotal, "healing itself adds no bonus");
+            // Innate: no spell slot, no bonus
+            await a1.update({ "system.attributes.hp.value": hp(a1).max - 10 });
+            const innateBefore = hp(a2).value;
+            await use(innate, undefined, [a1Token]);
+            await waitFor(() => hp(a1).value !== hp(a1).max - 10, 10000);
+            await new Promise(r => setTimeout(r, 1000));
+            assert.equal(hp(a2).value, innateBefore, "an innate spell (no slot): no bonus");
+          });
+
+          it("98.7 Emboldening Bond: a bonded creature gets the 1d4 bonus effect", async function () {
+            await testMessage("98.7", "Emboldening Bond");
+            this.timeout(40000);
+            const bond = await add(a1, "qJ9PCshiPMriQ7HE");
+            await use(bond, undefined, [a2Token]);
+            assert.isTrue(await waitFor(() => named(a2, "Emboldening Bond"), 10000), "actor2 is bonded");
+            assert.isTrue(await waitFor(() => named(a2, "Emboldening Bond Bonus"), 10000), "actor2 has the bonus effect");
+            assert.equal(a2.flags["midi-qol"]?.optional?.emboldeningBond?.attack?.all, "1d4", "an optional 1d4 on attacks");
+          });
+
+          it("98.8 Fey Ancestry (Elven): a save against an effect that charms is made with advantage", async function () {
+            await testMessage("98.8", "Fey Ancestry");
+            this.timeout(40000);
+            await add(a1, "j5XfwKQG9CkyrzxH");
+            const data = saveFeat([], "wis");
+            data.effects = [{ _id: "zzcharmedeffect0", name: "Charmed", statuses: ["charmed"], transfer: false }];
+            data.system.activities.zzsaveactivity00.effects = [{ _id: "zzcharmedeffect0" }];
+            const workflow: any = await use(await addData(orc, data), undefined, [a1Token]);
+            assert.isTrue(saveRoll(workflow)?.hasAdvantage, "the save has advantage");
+          });
+
+          it("98.10 GM Inspiration: advantage on the next roll, and the feature is used up", async function () {
+            await testMessage("98.10", "GM Inspiration");
+            this.timeout(40000);
+            const feat = await add(a1, "ZVAOMo2eJdE5se3V");
+            await use(feat, undefined, []);
+            assert.isTrue(await waitFor(() => named(a1, "GM Inspiration"), 10000), "actor1 has the GM Inspiration effect");
+            assert.isTrue(await waitFor(() => !a1.items.has(feat.id), 10000), "the feature is removed from actor1");
+            const workflow: any = await use(await addData(orc, saveFeat(["fire"])), undefined, [a1Token]);
+            assert.isTrue(saveRoll(workflow)?.hasAdvantage, "the next save has advantage");
+            assert.isTrue(await waitFor(() => !named(a1, "GM Inspiration"), 10000), "the effect ends with that roll");
+          });
+
+          it("98.19 Multiattack (the Multiattack Automation sample retired): the orc's Multiattack opens a plan read from its description; a Greataxe attack then costs no action", async function () {
+            await testMessage("98.19", "Multiattack run");
+            this.timeout(60000);
+            const MQ: any = (globalThis as any).MidiQOL;
+            const multiattack = await addData(orc, { name: "Multiattack", type: "feat", system: { description: { value: "<p>The orc makes two Greataxe attacks.</p>" },
+              activities: { zzmultiattack000: { _id: "zzmultiattack000", type: "utility", activation: { type: "action" } } } } });
+            await completeActivityUse(multiattack.system.activities.contents[0], { midiOptions: { workflowOptions } }, { configure: false }, {});
+            assert.ok(await waitFor(() => MQ.multiattack.open(orc)?.plan, 10000), "the run opened");
+            const run = MQ.multiattack.open(orc);
+            assert.equal(run.source, "parsed", "read from the description");
+            const greataxe = orc.items.find((i: any) => i.name === "Greataxe");
+            const attack = greataxe.system.activities.find((a: any) => a.type === "attack");
+            assert.deepEqual(run.plan.options[0].groups, [{ n: 2, refs: [`${greataxe.system.identifier || "greataxe"}.${attack.id}`] }], "two Greataxe attacks");
+            assert.equal(MQ.economy.cost(attack).action, 0, "a Greataxe attack costs no action");
+            assert.notOk(MQ.multiattack.sampleCopies().includes(orc), "no Multiattack Automation on the orc");
+          });
+
+          it("98.20 Retribution: the attacked creature's reaction damages its attacker", async function () {
+            await testMessage("98.20", "Retribution");
+            this.timeout(60000);
+            await add(orc, "gBR8DXR7RvuKN9Mi");
+            await hard(orc); await noFumble(a1);
+            const before = hp(a1).value;
+            const used = use(sword(), undefined, [orcToken]);
+            assert.isTrue(await react("Retribution"), "Orc2 is offered Retribution as a reaction");
+            await used;
+            await waitFor(() => hp(a1).value < before, 10000);
+            assert.isBelow(hp(a1).value, before, "actor1 takes the force damage");
+          });
+
+          it("98.22 Slayer's Prey: weapon hits on the marked creature add 1d6, others don't", async function () {
+            await testMessage("98.22", "Slayer's Prey");
+            this.timeout(60000);
+            const feat = await add(a1, "XafMyar7lvZ9SfPA");
+            await use(feat, undefined, [orcToken]);
+            assert.isTrue(await waitFor(() => named(orc, "Marked") && named(a1, "Slayer's Prey"), 10000), "Orc2 is Marked and actor1 has the Slayer's Prey effect");
+            await hard(orc); await hard(skeletonToken.actor); await noFumble(a1);
+            const prey = (workflow: any) => (workflow.bonusDamageRolls ?? []).find((roll: any) => roll.options.flavor === "Slayer's Prey");
+            const marked: any = await use(sword(), undefined, [orcToken]);
+            assert.isTrue(marked.hitTargets.has(orcToken), "the attack on Orc2 hits");
+            assert.match(prey(marked)?.formula ?? "", /d6/, "with the bonus damage");
+            const other: any = await use(sword(), undefined, [skeletonToken]);
+            assert.isTrue(other.hitTargets.has(skeletonToken), "the attack on Skeleton1 hits");
+            assert.isUndefined(prey(other), "with no bonus damage");
+          });
+        });
+
+        describe("Spells", function () {
+          it("98.3 Befuddlement: a creature that fails cannot cast spells, and can still attack", async function () {
+            await testMessage("98.3", "Befuddlement");
+            this.timeout(60000);
+            const spell = await add(a1, "Befuddlement0000");
+            await saves("int", [orc]);
+            const before = hp(orc).value;
+            const workflow: any = await use(spell, undefined, [orcToken]);
+            assert.isTrue(workflow.failedSaves.has(orcToken), "Orc2 fails the save");
+            assert.isTrue(await waitFor(() => named(orc, "Befuddled"), 10000), "Orc2 is Befuddled");
+            assert.isBelow(hp(orc).value, before, "and takes the psychic damage");
+            const cast: any = await use(orc.items.getName("Sacred Flame"), undefined, [a1Token]);
+            assert.isTrue(cast?.aborted ?? true, "its spell is refused");
+            const attack: any = await use(orc.items.getName("Greataxe"), undefined, [a1Token]);
+            assert.isFalse(!!attack?.aborted, "its weapon attack is not");
+            assert.ok(attack.attackRoll, "and rolls");
+          });
+
+          it("98.6 Delayed Blast Fireball: Trigger Explosion hits the creatures at the bead for 12d6 plus the turns waited", async function () {
+            await testMessage("98.6", "Delayed Blast Fireball");
+            this.timeout(60000);
+            const spell = await add(a1, "DelayBlstFrball0");
+            await newCombat(a1Token, orcToken);
+            placeNext(() => centre(orcToken));
+            await use(spell, "Place Bead", []);
+            assert.isTrue(await waitFor(() => named(a1, "Delayed Blast Fireball (Charging)"), 10000), "actor1 is charging the bead");
+            await combat.nextTurn();
+            assert.isTrue(await waitFor(() => a1.getFlag("midi-qol", "delayedBlastFireball") === 1, 10000), "actor1's turn end adds a die");
+            await saves("dex", [orc]);
+            const before = hp(orc).value;
+            const workflow: any = await use(spell, "Trigger Explosion", []);
+            assert.isTrue(workflow.targets.has(orcToken), "Orc2, at the bead, is a target");
+            assert.equal(workflow.damageRolls?.[0]?.dice?.[0]?.number, 13, "13d6");
+            await waitFor(() => hp(orc).value < before, 10000);
+            assert.equal(hp(orc).value, before - workflow.damageTotal, "Orc2 takes the damage");
+          });
+
+          it("98.9 Finger of Death: a humanoid it kills rises as a Zombie in its place", async function () {
+            await testMessage("98.9", "Finger of Death");
+            this.timeout(60000);
+            const spell = await add(a1, "FingerOfDeath000");
+            await saves("con", [orc]);
+            await orc.update({ "system.attributes.hp.value": 5 });
+            await use(spell, undefined, [orcToken]);
+            assert.equal(hp(orc).value, 0, "Orc2 is killed");
+            const zombie = () => scene().tokens.find((t: any) => !tokensBefore.has(t.id) && t.name === "Zombie");
+            assert.isTrue(await waitFor(() => !!zombie(), 20000), "a Zombie is summoned");
+            assert.deepEqual([zombie().x, zombie().y], [orcToken.document.x, orcToken.document.y], "where Orc2 stood");
+            assert.isTrue(await waitFor(() => orcToken.document.hidden, 5000), "Orc2's token is hidden");
+          });
+
+          it("98.18 Mass Heal: the pool heals each target chosen and ends Blinded, Deafened and Poisoned", async function () {
+            await testMessage("98.18", "Mass Heal");
+            this.timeout(60000);
+            const spell = await add(a1, "MassHeal00000000");
+            await a1.update({ "system.attributes.hp.value": hp(a1).max - 50 });
+            await a2.update({ "system.attributes.hp.value": hp(a2).max - 60 });
+            for (const status of ["blinded", "deafened", "poisoned"]) await midi().toggleStatus(a2, status, { active: true });
+            const used = use(spell, undefined, [a1Token, a2Token]);
+            const dialog = await waitApp(a => a.constructor.name === "DialogV2" && a.element?.textContent?.includes("Distribute"), 20000);
+            assert.ok(dialog, "the healing is apportioned in a dialog");
+            const amounts = [...dialog.element.querySelectorAll("input[type=number]")].map((input: any) => Number(input.value)).sort((a, b) => a - b);
+            assert.deepEqual(amounts.filter(n => n), [50, 60], "pre-filled with each target's missing hit points");
+            dialog.element.querySelector('button[data-action="heal"]')?.click();
+            await used;
+            await waitFor(() => hp(a1).value === hp(a1).max && hp(a2).value === hp(a2).max, 10000);
+            assert.deepEqual([hp(a1).value, hp(a2).value], [hp(a1).max, hp(a2).max], "both are healed in full");
+            await waitFor(() => !["blinded", "deafened", "poisoned"].some(status => a2.statuses.has(status)), 10000);
+            assert.deepEqual(["blinded", "deafened", "poisoned"].filter(status => a2.statuses.has(status)), [], "actor2's conditions end");
+          });
+
+          it("98.21 Shapechange: the new form gets temporary hit points and an at-will Shapechange", async function () {
+            await testMessage("98.21", "Shapechange");
+            this.timeout(90000);
+            const spell = await add(a1, "Shapechange00000");
+            const used = use(spell, undefined, []);
+            // The form is chosen in dnd5e's compendium browser
+            const browser = await waitApp(a => a.constructor.name === "CompendiumBrowser", 20000);
+            assert.ok(browser, "the form is asked for");
+            const box = () => browser.element.querySelector("[data-uuid] input[type=checkbox], [data-uuid] dnd5e-checkbox");
+            await waitFor(() => !!box(), 30000);
+            box()?.click();
+            // Select is enabled once the browser has drawn the selection
+            const select = () => [...browser.element.querySelectorAll("button")].find((b: any) => b.textContent.trim().startsWith("Select") && !b.disabled) as any;
+            assert.isTrue(await waitFor(() => !!select(), 10000), "a form can be selected");
+            select().click();
+            const form = () => scene().tokens.get(a1Token.id)?.actor;
+            assert.isTrue(await waitFor(() => form()?.isPolymorphed, 30000), "actor1 is transformed");
+            await used;
+            const atWill = () => form().items.find((i: any) => i.flags["midi-qol"]?.atWillTransform);
+            assert.isTrue(await waitFor(() => !!atWill(), 10000), "the new form has an at-will Shapechange");
+            assert.isFalse(atWill().system.activities.contents[0].consumption.spellSlot, "that spends no spell slot");
+            assert.isAbove(hp(form()).temp, 0, "and the form's hit points as temporary hit points");
+          });
+
+          it("98.23 Storm of Vengeance: the storm deafens, then rains acid at the start of the caster's next turn", async function () {
+            await testMessage("98.23", "Storm of Vengeance");
+            this.timeout(90000);
+            const spell = await add(a1, "StormVengeance00");
+            // The storm covers the scene: another creature in it (a player's character) must not stop the use with a reaction offer
+            const noReactions = Hooks.on("midi-qol.ReactionFilter" as any, (() => false) as any);
+            try {
+              await newCombat(a1Token, orcToken);
+              await saves("con", [orc]);
+              placeNext(() => centre(orcToken));
+              const workflow: any = await use(spell, "Create Storm", [orcToken]);
+              assert.isTrue(workflow.failedSaves.has(orcToken), "Orc2 fails the save");
+              assert.isTrue(await waitFor(() => orc.statuses.has("deafened"), 10000), "and is Deafened");
+              assert.isTrue(await waitFor(() => a1.getFlag("midi-qol", "stormOfVengeanceRound") === 1, 10000), "the storm is in its first round");
+              await waitFor(() => hp(orc).value < hp(orc).max, 5000);
+              const before = hp(orc).value;
+              await combat.nextTurn(); await combat.nextTurn();
+              assert.isTrue(await waitFor(() => a1.getFlag("midi-qol", "stormOfVengeanceRound") === 2, 10000), "actor1's next turn is round 2");
+              await waitFor(() => hp(orc).value < before, 15000);
+              assert.isBelow(hp(orc).value, before, "Orc2 takes the acid rain");
+            } finally { Hooks.off("midi-qol.ReactionFilter" as any, noReactions); }
+          });
+
+          it("98.24 True Resurrection: the dead creature has full hit points and no conditions", async function () {
+            await testMessage("98.24", "True Resurrection");
+            this.timeout(60000);
+            const spell = await add(a1, "TrueResurrect000");
+            await orc.update({ "system.attributes.hp.value": 0 });
+            assert.isTrue(await waitFor(() => orc.statuses.has("dead"), 10000), "Orc2 is dead");
+            await midi().toggleStatus(orc, "poisoned", { active: true });
+            await use(spell, undefined, [orcToken]);
+            await waitFor(() => hp(orc).value === hp(orc).max && !orc.statuses.has("dead") && !orc.statuses.has("poisoned"), 10000);
+            assert.equal(hp(orc).value, hp(orc).max, "Orc2 has all its hit points");
+            assert.deepEqual(["dead", "poisoned"].filter(status => orc.statuses.has(status)), [], "and is neither Dead nor Poisoned");
+          });
+        });
+
+        describe("Equipment", function () {
+          const sight = () => { const s = a1Token.document._source.sight; return { visionMode: s.visionMode, range: s.range }; };
+          const light = () => { const l = a1Token.document._source.light; return { bright: l.bright, dim: l.dim }; };
+
+          it("98.5 Cloak of Displacement: attacks on the wearer have disadvantage until it is damaged, and again from its next turn", async function () {
+            await testMessage("98.5", "Cloak of Displacement");
+            this.timeout(60000);
+            await add(a1, "CloakDisplace000", { system: { equipped: true, attuned: true } });
+            assert.isTrue(await waitFor(() => named(a1, "Displaced"), 10000), "actor1 is Displaced");
+            await hard(a1); await noFumble(orc);
+            const workflow: any = await use(orc.items.getName("Greataxe"), undefined, [a1Token]);
+            assert.equal(workflow.attackRoll.options.advantageMode, -1, "Orc2 attacks with disadvantage");
+            assert.isTrue(workflow.hitTargets.has(a1Token), "and hits");
+            assert.isTrue(await waitFor(() => !named(a1, "Displaced"), 10000), "the damage ends Displaced");
+            await newCombat(orcToken, a1Token);
+            await combat.nextTurn();
+            assert.isTrue(await waitFor(() => named(a1, "Displaced"), 10000), "actor1's turn start brings it back");
+          });
+
+          it("98.11 Goggles of Night (Item Macro Light Amplification): worn, the token sees by light amplification; taken off, as before", async function () {
+            await testMessage("98.11", "Goggles of Night (light amplification)");
+            this.timeout(40000);
+            const before = sight();
+            const goggles = await add(a1, "DklFQQNLObR1NoK9");
+            await goggles.update({ "system.equipped": true });
+            await waitFor(() => sight().visionMode === "lightAmplification", 10000);
+            assert.deepEqual(sight(), { visionMode: "lightAmplification", range: before.visionMode === "darkvision" ? before.range + 60 : 60 }, "light amplification to 60 feet");
+            await a1.items.get(goggles.id).update({ "system.equipped": false });
+            await waitFor(() => sight().visionMode === before.visionMode, 10000);
+            assert.deepEqual(sight(), before, "the token's own sight is back");
+          });
+
+          it("98.12 Goggles of Night (RAW): used, the token has darkvision to 60 feet; the effect's end restores its sight", async function () {
+            await testMessage("98.12", "Goggles of Night (RAW)");
+            this.timeout(40000);
+            const before = sight();
+            const goggles = await add(a1, "kdUeEN6KnmNDvuuf");
+            await use(goggles, undefined, []);
+            await waitFor(() => sight().visionMode === "darkvision", 10000);
+            assert.deepEqual(sight(), { visionMode: "darkvision", range: before.visionMode === "darkvision" ? before.range + 60 : 60 }, "darkvision to 60 feet");
+            await named(a1, "Goggles of Night").delete();
+            await waitFor(() => foundry.utils.objectsEqual(sight(), before), 10000);
+            assert.deepEqual(sight(), before, "the token's own sight is back");
+          });
+
+          it("98.13 Lantern: lit, the token sheds 30 feet of bright light and 60 of dim; the effect's end puts it out", async function () {
+            await testMessage("98.13", "Lantern");
+            this.timeout(40000);
+            const before = light();
+            const lantern = await add(a1, "3qB9QlbhnJrdW663");
+            await use(lantern, undefined, []);
+            assert.isTrue(await waitFor(() => named(a1, "Bullseye Lantern"), 10000), "actor1 has the lantern's effect");
+            await waitFor(() => light().bright === 30, 10000);
+            assert.deepEqual(light(), { bright: 30, dim: 60 }, "the token is lit");
+            await named(a1, "Bullseye Lantern").delete();
+            await waitFor(() => foundry.utils.objectsEqual(light(), before), 10000);
+            assert.deepEqual(light(), before, "the token's own light is back");
+          });
+        });
+
+        describe("Weapons", function () {
+          it("98.14 Life Stealer - Weapon: an enchanted weapon's natural 20 adds 3d6 necrotic, gained as temporary hit points", async function () {
+            await testMessage("98.14", "Life Stealer enchantment");
+            this.timeout(60000);
+            await pairingOthers(async () => {
+              const weapon = await enchant(await add(a1, "bun3sPWYh5CFpQex"), await blade());
+              assert.include(weapon.name, "of Life Stealing", "the weapon is enchanted");
+              await hard(orc); await natural20(a1);
+              const workflow: any = await use(weapon, undefined, [orcToken]);
+              assert.equal(workflow.otherDamageRolls?.[0]?.formula, "3d6", "3d6 necrotic is rolled");
+              await waitFor(() => hp(a1).temp === workflow.otherDamageTotal, 10000);
+              assert.equal(hp(a1).temp, workflow.otherDamageTotal, "actor1 gains it as temporary hit points");
+            });
+          });
+
+          it("98.15 Longsword of Life Stealing: a natural 20 adds 3d6 necrotic, gained as temporary hit points", async function () {
+            await testMessage("98.15", "Longsword of Life Stealing");
+            this.timeout(60000);
+            const weapon = await add(a1, "8hCyRx0oaTPrM2MM", { system: { equipped: true, attuned: true } });
+            await hard(orc); await natural20(a1);
+            const workflow: any = await use(weapon, undefined, [orcToken]);
+            assert.equal(workflow.otherDamageRolls?.[0]?.formula, "3d6", "3d6 necrotic is rolled");
+            await waitFor(() => hp(a1).temp === workflow.otherDamageTotal, 10000);
+            assert.equal(hp(a1).temp, workflow.otherDamageTotal, "actor1 gains it as temporary hit points");
+          });
+
+          it("98.16 Longsword of Sharpness: a natural 20 adds 4d6 slashing", async function () {
+            await testMessage("98.16", "Longsword of Sharpness");
+            this.timeout(60000);
+            const weapon = await add(a1, "BtuJVytzMV8jUJFs", { system: { equipped: true, attuned: true } });
+            await hard(orc); await natural20(a1);
+            const before = hp(orc).value;
+            const workflow: any = await use(weapon, undefined, [orcToken]);
+            assert.equal(workflow.otherDamageRolls?.[0]?.formula, "4d6", "4d6 is rolled");
+            await waitFor(() => hp(orc).value === before - workflow.damageTotal - workflow.otherDamageTotal, 10000);
+            assert.equal(hp(orc).value, before - workflow.damageTotal - workflow.otherDamageTotal, "Orc2 takes both");
+          });
+
+          it("98.17 Longsword of Wounding: a hit wounds once a turn; the wound deals 1d4 necrotic at the target's turn start", async function () {
+            await testMessage("98.17", "Longsword of Wounding");
+            this.timeout(90000);
+            const weapon = await add(a1, "1zySwsdhrnK1xOUy", { system: { equipped: true, attuned: true } });
+            await newCombat(a1Token, orcToken);
+            await saves("con", [orc]);
+            await noFumble(a1);
+            const workflow: any = await use(weapon, undefined, [orcToken]);
+            assert.isTrue(workflow.hitTargets.has(orcToken), "the attack hits");
+            assert.isTrue(await waitFor(() => wounds().length === 1, 10000), "Orc2 is Wounded");
+            await use(weapon, undefined, [orcToken]);
+            assert.deepEqual(wounds().map((e: any) => e.flags.dae?.stacks ?? 1), [1], "a second hit in the turn adds no wound");
+            const before = hp(orc).value;
+            await combat.nextTurn();
+            await waitFor(() => hp(orc).value < before, 15000);
+            assert.isBelow(hp(orc).value, before, "Orc2 takes the wound's damage at its turn start");
+            assert.lengthOf(wounds(), 1, "and, failing its save, stays Wounded");
+          });
+
+          it("98.25 Wounding Weapon: an enchanted weapon's hit wounds once a turn; the wound deals 1d4 necrotic at the target's turn start", async function () {
+            await testMessage("98.25", "Wounding Weapon enchantment");
+            this.timeout(90000);
+            await pairingOthers(async () => {
+              const weapon = await enchant(await add(a1, "edNz67q1wmIV1xWu"), await blade());
+              assert.include(weapon.name, "of Wounding", "the weapon is enchanted");
+              await newCombat(a1Token, orcToken);
+              await hard(orc); await saves("con", [orc]); await noFumble(a1);
+              const workflow: any = await use(weapon, undefined, [orcToken]);
+              assert.isTrue(workflow.hitTargets.has(orcToken), "the attack hits");
+              assert.isTrue(await waitFor(() => wounds().length === 1, 10000), "Orc2 is Wounded");
+              await use(weapon, undefined, [orcToken]);
+              assert.deepEqual(wounds().map((e: any) => e.flags.dae?.stacks ?? 1), [1], "a second hit in the turn adds no wound");
+              const before = hp(orc).value;
+              await combat.nextTurn();
+              await waitFor(() => hp(orc).value < before, 15000);
+              assert.isBelow(hp(orc).value, before, "Orc2 takes the wound's damage at its turn start");
+              assert.lengthOf(wounds(), 1, "and, failing its save, stays Wounded");
+            });
+          });
+        });
+      });
+    },
+    { displayName: "98. Sample Item Macro Tests", preSelected: false }
+  );
+}

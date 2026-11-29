@@ -7,6 +7,8 @@
   "scripts": {
     "compilePacks": "node tools/packs.mjs compile",
     "extractPacks": "node tools/packs.mjs extract",
+    "plans:multiattack": "node tools/multiattack-plans.mjs",
+    "build:tests": "tsc --noEmit -p . && node tools/build-tests.mjs",
     "test": "node --test"
   },
   "devDependencies": {
