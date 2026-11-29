@@ -1,0 +1,50 @@
+{
+  "name": "Bite (Wererat) (overlay)",
+  "type": "weapon",
+  "img": "icons/creatures/abilities/fangs-teeth-bite.webp",
+  "_id": "mqeOvBiteWererat",
+  "_key": "!items!mqeOvBiteWererat",
+  "folder": "NyYnxR6hqwFmVAf3",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p><em>Overlay (midi-qol):</em> a hit rolls the Bite's saving throw as part of the attack. It changes no item: midi applies it to the Wererat's Bite (identifier <code>bite</code>, 2024 rules, with these activities) that nothing else automates.</p>",
+      "chatFlavor": ""
+    },
+    "identifier": "bite-wererat-overlay",
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "overlay": {
+        "identifier": "bite",
+        "rules": "2024",
+        "version": "1",
+        "hasActivities": [
+          "xWlMeXFjELfSUWX9",
+          "HAz6jK7w7zFU77Wk"
+        ],
+        "changes": [
+          {
+            "key": "system.activities.xWlMeXFjELfSUWX9.otherActivityId",
+            "value": "HAz6jK7w7zFU77Wk",
+            "type": "override"
+          }
+        ]
+      }
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "coreVersion": "14.370",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.0"
+  }
+}

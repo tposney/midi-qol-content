@@ -9,7 +9,7 @@ import { register83SampleItems1466Tests } from './batches/83-sample-items-1466-t
 import { register86SampleItems1469Tests } from './batches/86-sample-items-1469-tests.js';
 import { register98SampleItemMacroTests } from './batches/98-sample-item-macro-tests.js';
 import { register148EntrySampleItemsTests } from './batches/148-entry-sample-items-tests.js';
-import { register159RegionTableSampleTests } from './batches/159-region-table-sample-tests.js';
+import { register199AttackRiderOverlayTests } from './batches/199-attack-rider-overlay-tests.js';
 
 const LOG = "midi-qol-content-tests |";
 let testsRegistered = false;
@@ -57,7 +57,7 @@ function registerAllTests() {
   register86SampleItems1469Tests();
   register98SampleItemMacroTests();
   register148EntrySampleItemsTests();
-  register159RegionTableSampleTests();
+  register199AttackRiderOverlayTests();
   console.log(LOG, "test batches registered");
 }
 

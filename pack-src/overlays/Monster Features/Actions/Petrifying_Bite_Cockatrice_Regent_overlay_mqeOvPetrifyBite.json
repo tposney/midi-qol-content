@@ -1,0 +1,50 @@
+{
+  "name": "Petrifying Bite (Cockatrice Regent) (overlay)",
+  "type": "weapon",
+  "img": "icons/magic/defensive/armor-stone-skin.webp",
+  "_id": "mqeOvPetrifyBite",
+  "_key": "!items!mqeOvPetrifyBite",
+  "folder": "NyYnxR6hqwFmVAf3",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p><em>Overlay (midi-qol):</em> a hit rolls the Petrifying Bite's saving throw as part of the attack. It changes no item: midi applies it to the Cockatrice Regent's Petrifying Bite (identifier <code>petrifying-bite</code>, 2024 rules, with these activities) that nothing else automates.</p>",
+      "chatFlavor": ""
+    },
+    "identifier": "petrifying-bite-cockatrice-regent-overlay",
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "overlay": {
+        "identifier": "petrifying-bite",
+        "rules": "2024",
+        "version": "1",
+        "hasActivities": [
+          "ShppIfYgKgtWRJwX",
+          "udF9lrpAQMvL0b9J"
+        ],
+        "changes": [
+          {
+            "key": "system.activities.ShppIfYgKgtWRJwX.otherActivityId",
+            "value": "udF9lrpAQMvL0b9J",
+            "type": "override"
+          }
+        ]
+      }
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "coreVersion": "14.370",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.0"
+  }
+}

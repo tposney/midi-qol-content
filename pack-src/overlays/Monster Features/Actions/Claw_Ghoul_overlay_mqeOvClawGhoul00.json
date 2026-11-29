@@ -1,0 +1,50 @@
+{
+  "name": "Claw (Ghoul) (overlay)",
+  "type": "weapon",
+  "img": "icons/skills/melee/blood-slash-foam-red.webp",
+  "_id": "mqeOvClawGhoul00",
+  "_key": "!items!mqeOvClawGhoul00",
+  "folder": "NyYnxR6hqwFmVAf3",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p><em>Overlay (midi-qol):</em> a hit rolls the Claw's saving throw as part of the attack. It changes no item: midi applies it to the Ghoul's Claw (identifier <code>claw</code>, 2024 rules, with these activities) that nothing else automates.</p>",
+      "chatFlavor": ""
+    },
+    "identifier": "claw-ghoul-overlay",
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "overlay": {
+        "identifier": "claw",
+        "rules": "2024",
+        "version": "1",
+        "hasActivities": [
+          "W1T7dZnG8GMMwyEP",
+          "u64Kjp19EAOJoLeo"
+        ],
+        "changes": [
+          {
+            "key": "system.activities.W1T7dZnG8GMMwyEP.otherActivityId",
+            "value": "u64Kjp19EAOJoLeo",
+            "type": "override"
+          }
+        ]
+      }
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "coreVersion": "14.370",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.0"
+  }
+}

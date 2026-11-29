@@ -1,0 +1,50 @@
+{
+  "name": "Injecting Claw (Red Slaad) (overlay)",
+  "type": "weapon",
+  "img": "icons/magic/unholy/hand-claw-fog-green.webp",
+  "_id": "mqeOvInjectClaw0",
+  "_key": "!items!mqeOvInjectClaw0",
+  "folder": "NyYnxR6hqwFmVAf3",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p><em>Overlay (midi-qol):</em> a hit rolls the Injecting Claw's saving throw as part of the attack. It changes no item: midi applies it to the Red Slaad's Injecting Claw (identifier <code>injecting-claw</code>, 2024 rules, with these activities) that nothing else automates.</p>",
+      "chatFlavor": ""
+    },
+    "identifier": "injecting-claw-red-slaad-overlay",
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "overlay": {
+        "identifier": "injecting-claw",
+        "rules": "2024",
+        "version": "1",
+        "hasActivities": [
+          "gdj1LaHqdDeqiEsL",
+          "C5wp4BSKfYlbMurm"
+        ],
+        "changes": [
+          {
+            "key": "system.activities.gdj1LaHqdDeqiEsL.otherActivityId",
+            "value": "C5wp4BSKfYlbMurm",
+            "type": "override"
+          }
+        ]
+      }
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "coreVersion": "14.370",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.0"
+  }
+}

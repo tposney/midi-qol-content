@@ -1,0 +1,50 @@
+{
+  "name": "Bite (Pit Fiend) (overlay)",
+  "type": "weapon",
+  "img": "icons/creatures/abilities/fangs-teeth-bite.webp",
+  "_id": "mqeOvBitePitFien",
+  "_key": "!items!mqeOvBitePitFien",
+  "folder": "NyYnxR6hqwFmVAf3",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p><em>Overlay (midi-qol):</em> a hit rolls the Bite's saving throw as part of the attack. It changes no item: midi applies it to the Pit Fiend's Bite (identifier <code>bite</code>, 2024 rules, with these activities) that nothing else automates.</p>",
+      "chatFlavor": ""
+    },
+    "identifier": "bite-pit-fiend-overlay",
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "overlay": {
+        "identifier": "bite",
+        "rules": "2024",
+        "version": "1",
+        "hasActivities": [
+          "xWlMeXFjELfSUWX9",
+          "fM7YmQ4hBtRXJkMe"
+        ],
+        "changes": [
+          {
+            "key": "system.activities.xWlMeXFjELfSUWX9.otherActivityId",
+            "value": "fM7YmQ4hBtRXJkMe",
+            "type": "override"
+          }
+        ]
+      }
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "coreVersion": "14.370",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.0"
+  }
+}

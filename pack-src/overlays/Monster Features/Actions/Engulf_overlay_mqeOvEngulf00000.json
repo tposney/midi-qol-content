@@ -383,6 +383,7 @@
           ],
           "default": "originTurnStart",
           "byCreature": {
+            "mmShamblingMound": "turnStart",
             "shambling-mound": "turnStart"
           }
         },
@@ -402,6 +403,7 @@
           ],
           "default": "check",
           "byCreature": {
+            "mmShamblingMound": "grapple",
             "shambling-mound": "grapple"
           }
         },
@@ -411,6 +413,7 @@
           "type": "checkbox",
           "default": false,
           "byCreature": {
+            "mmGelatinousCube": true,
             "gelatinous-cube": true
           }
         },
@@ -420,6 +423,7 @@
           "type": "checkbox",
           "default": false,
           "byCreature": {
+            "mmGelatinousCube": true,
             "gelatinous-cube": true
           }
         }

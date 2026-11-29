@@ -1,0 +1,50 @@
+{
+  "name": "Banishing Claw (Arcanaloth) (overlay)",
+  "type": "weapon",
+  "img": "icons/magic/unholy/hand-claw-fire-blue.webp",
+  "_id": "mqeOvBanishClaw0",
+  "_key": "!items!mqeOvBanishClaw0",
+  "folder": "NyYnxR6hqwFmVAf3",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p><em>Overlay (midi-qol):</em> a hit rolls the Banishing Claw's saving throw as part of the attack. It changes no item: midi applies it to the Arcanaloth's Banishing Claw (identifier <code>banishing-claw</code>, 2024 rules, with these activities) that nothing else automates.</p>",
+      "chatFlavor": ""
+    },
+    "identifier": "banishing-claw-arcanaloth-overlay",
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "overlay": {
+        "identifier": "banishing-claw",
+        "rules": "2024",
+        "version": "1",
+        "hasActivities": [
+          "Y8hptVa143pmdl5G",
+          "zTrsaQFwVagWU19h"
+        ],
+        "changes": [
+          {
+            "key": "system.activities.Y8hptVa143pmdl5G.otherActivityId",
+            "value": "zTrsaQFwVagWU19h",
+            "type": "override"
+          }
+        ]
+      }
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "coreVersion": "14.370",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.0"
+  }
+}

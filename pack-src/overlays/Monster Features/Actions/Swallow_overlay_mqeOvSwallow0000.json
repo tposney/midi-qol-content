@@ -197,8 +197,11 @@
           ],
           "default": "originTurnStart",
           "byCreature": {
+            "mmGiantFrog00000": "originTurnEnd",
             "giant-frog": "originTurnEnd",
+            "mmGiantToad00000": "originTurnEnd",
             "giant-toad": "originTurnEnd",
+            "mmKraken00000000": "turnStart",
             "kraken": "turnStart"
           }
         },
@@ -208,9 +211,13 @@
           "type": "number",
           "default": 30,
           "byCreature": {
+            "mmKraken00000000": 50,
             "kraken": 50,
+            "mmTarrasque00000": 60,
             "tarrasque": 60,
+            "mmGiantFrog00000": 0,
             "giant-frog": 0,
+            "mmGiantToad00000": 0,
             "giant-toad": 0
           }
         },
@@ -220,10 +227,15 @@
           "type": "number",
           "default": 20,
           "byCreature": {
+            "mmBehir000000000": 14,
             "behir": 14,
+            "mmKraken00000000": 25,
             "kraken": 25,
+            "mmPurpleWorm0000": 22,
             "purple-worm": 22,
+            "mmRemorhaz000000": 15,
             "remorhaz": 15,
+            "mmTarrasque00000": 20,
             "tarrasque": 20
           }
         },
@@ -233,6 +245,7 @@
           "type": "checkbox",
           "default": false,
           "byCreature": {
+            "mmGiantFrog00000": true,
             "giant-frog": true
           }
         }

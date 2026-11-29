@@ -1,0 +1,50 @@
+{
+  "name": "Paralyzing Tentacles (Grell) (overlay)",
+  "type": "weapon",
+  "img": "icons/creatures/tentacles/tentacles-thing-green.webp",
+  "_id": "mqeOvParalyzTent",
+  "_key": "!items!mqeOvParalyzTent",
+  "folder": "NyYnxR6hqwFmVAf3",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p><em>Overlay (midi-qol):</em> a hit rolls the Paralyzing Tentacles's saving throw as part of the attack. It changes no item: midi applies it to the Grell's Paralyzing Tentacles (identifier <code>paralyzing-tentacles</code>, 2024 rules, with these activities) that nothing else automates.</p>",
+      "chatFlavor": ""
+    },
+    "identifier": "paralyzing-tentacles-grell-overlay",
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "overlay": {
+        "identifier": "paralyzing-tentacles",
+        "rules": "2024",
+        "version": "1",
+        "hasActivities": [
+          "CJhwfRfVMm9BZJR2",
+          "MEc8vUTPipCkqjyq"
+        ],
+        "changes": [
+          {
+            "key": "system.activities.CJhwfRfVMm9BZJR2.otherActivityId",
+            "value": "MEc8vUTPipCkqjyq",
+            "type": "override"
+          }
+        ]
+      }
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "coreVersion": "14.370",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.0"
+  }
+}

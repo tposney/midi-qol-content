@@ -70,7 +70,7 @@
     },
     "chris-premades": {
       "info": {
-        "source": "midi-qol.midiqol-active-effects",
+        "source": "midi-qol-content.midiqol-active-effects",
         "version": "14.6.0"
       }
     }

@@ -1,0 +1,50 @@
+{
+  "name": "Gore (Wereboar) (overlay)",
+  "type": "weapon",
+  "img": "icons/skills/wounds/bone-broken-tooth-fang-red.webp",
+  "_id": "mqeOvGoreWereboa",
+  "_key": "!items!mqeOvGoreWereboa",
+  "folder": "NyYnxR6hqwFmVAf3",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p><em>Overlay (midi-qol):</em> a hit rolls the Gore's saving throw as part of the attack. It changes no item: midi applies it to the Wereboar's Gore (identifier <code>gore</code>, 2024 rules, with these activities) that nothing else automates.</p>",
+      "chatFlavor": ""
+    },
+    "identifier": "gore-wereboar-overlay",
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "overlay": {
+        "identifier": "gore",
+        "rules": "2024",
+        "version": "1",
+        "hasActivities": [
+          "OeVR19Hp2kvxSNZv",
+          "lS5miercc4WPdVfN"
+        ],
+        "changes": [
+          {
+            "key": "system.activities.OeVR19Hp2kvxSNZv.otherActivityId",
+            "value": "lS5miercc4WPdVfN",
+            "type": "override"
+          }
+        ]
+      }
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "coreVersion": "14.370",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.0"
+  }
+}

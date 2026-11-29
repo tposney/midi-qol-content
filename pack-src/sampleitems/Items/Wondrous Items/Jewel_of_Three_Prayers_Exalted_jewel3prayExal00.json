@@ -916,7 +916,7 @@
     },
     "chris-premades": {
       "info": {
-        "source": "midi-qol.midiqol-sample-items",
+        "source": "midi-qol-content.midiqol-sample-items",
         "version": "13.0.64"
       }
     },
