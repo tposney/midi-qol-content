@@ -10,7 +10,7 @@
   },
   "system": {
     "description": {
-      "value": "<p><em>Overlay (midi-qol):</em> a hit rolls the Injecting Claw's saving throw as part of the attack. It changes no item: midi applies it to the Red Slaad's Injecting Claw (identifier <code>injecting-claw</code>, 2024 rules, with these activities) that nothing else automates.</p>",
+      "value": "<p><em>Overlay (midi-qol):</em> a hit rolls the Injecting Claw's saving throw as part of the attack, for a Humanoid target. It changes no item: midi applies it to the Red Slaad's Injecting Claw (identifier <code>injecting-claw</code>, 2024 rules, with these activities) that nothing else automates.</p>",
       "chatFlavor": ""
     },
     "identifier": "injecting-claw-red-slaad-overlay",
@@ -25,7 +25,7 @@
       "overlay": {
         "identifier": "injecting-claw",
         "rules": "2024",
-        "version": "1",
+        "version": "2",
         "hasActivities": [
           "gdj1LaHqdDeqiEsL",
           "C5wp4BSKfYlbMurm"
@@ -34,6 +34,16 @@
           {
             "key": "system.activities.gdj1LaHqdDeqiEsL.otherActivityId",
             "value": "C5wp4BSKfYlbMurm",
+            "type": "override"
+          },
+          {
+            "key": "system.activities.C5wp4BSKfYlbMurm.useConditionText",
+            "value": "typeOrRace === \"humanoid\"",
+            "type": "override"
+          },
+          {
+            "key": "system.activities.C5wp4BSKfYlbMurm.effectConditionText",
+            "value": "typeOrRace === \"humanoid\"",
             "type": "override"
           }
         ]

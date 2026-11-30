@@ -10,7 +10,7 @@
   },
   "system": {
     "description": {
-      "value": "<p><em>Overlay (midi-qol):</em> a hit rolls the Bite's saving throw as part of the attack. It changes no item: midi applies it to the Weretiger's Bite (identifier <code>bite</code>, 2024 rules, with these activities) that nothing else automates.</p>",
+      "value": "<p><em>Overlay (midi-qol):</em> a hit rolls the Bite's saving throw as part of the attack, for a Humanoid target. It changes no item: midi applies it to the Weretiger's Bite (identifier <code>bite</code>, 2024 rules, with these activities) that nothing else automates.</p>",
       "chatFlavor": ""
     },
     "identifier": "bite-weretiger-overlay",
@@ -25,7 +25,7 @@
       "overlay": {
         "identifier": "bite",
         "rules": "2024",
-        "version": "1",
+        "version": "2",
         "hasActivities": [
           "xWlMeXFjELfSUWX9",
           "jgkWL5fxyqrDPr4D"
@@ -34,6 +34,16 @@
           {
             "key": "system.activities.xWlMeXFjELfSUWX9.otherActivityId",
             "value": "jgkWL5fxyqrDPr4D",
+            "type": "override"
+          },
+          {
+            "key": "system.activities.jgkWL5fxyqrDPr4D.useConditionText",
+            "value": "typeOrRace === \"humanoid\"",
+            "type": "override"
+          },
+          {
+            "key": "system.activities.jgkWL5fxyqrDPr4D.effectConditionText",
+            "value": "typeOrRace === \"humanoid\"",
             "type": "override"
           }
         ]

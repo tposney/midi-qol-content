@@ -10,7 +10,7 @@
   },
   "system": {
     "description": {
-      "value": "<p><em>Overlay (midi-qol):</em> a hit rolls the Bite's saving throw as part of the attack. It changes no item: midi applies it to the Werewolf's Bite (identifier <code>bite</code>, 2024 rules, with these activities) that nothing else automates.</p>",
+      "value": "<p><em>Overlay (midi-qol):</em> a hit rolls the Bite's saving throw as part of the attack, for a Humanoid target. It changes no item: midi applies it to the Werewolf's Bite (identifier <code>bite</code>, 2024 rules, with these activities) that nothing else automates.</p>",
       "chatFlavor": ""
     },
     "identifier": "bite-werewolf-overlay",
@@ -25,7 +25,7 @@
       "overlay": {
         "identifier": "bite",
         "rules": "2024",
-        "version": "1",
+        "version": "2",
         "hasActivities": [
           "xWlMeXFjELfSUWX9",
           "GBKhdBPogHNssDIa"
@@ -34,6 +34,16 @@
           {
             "key": "system.activities.xWlMeXFjELfSUWX9.otherActivityId",
             "value": "GBKhdBPogHNssDIa",
+            "type": "override"
+          },
+          {
+            "key": "system.activities.GBKhdBPogHNssDIa.useConditionText",
+            "value": "typeOrRace === \"humanoid\"",
+            "type": "override"
+          },
+          {
+            "key": "system.activities.GBKhdBPogHNssDIa.effectConditionText",
+            "value": "typeOrRace === \"humanoid\"",
             "type": "override"
           }
         ]

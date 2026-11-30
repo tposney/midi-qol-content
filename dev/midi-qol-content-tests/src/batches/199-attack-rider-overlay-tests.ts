@@ -48,7 +48,7 @@ export function register199AttackRiderOverlayTests() {
           for (const overlay of riders) {
             const flag = flagOf(overlay);
             assert.lengthOf(flag.hasActivities, 2, `${overlay.name}: two activities`);
-            assert.deepEqual(flag.changes, [{ key: `system.activities.${flag.hasActivities[0]}.otherActivityId`, value: flag.hasActivities[1], type: "override" }], `${overlay.name}: the attack's other activity is the save`);
+            assert.deepEqual(flag.changes[0], { key: `system.activities.${flag.hasActivities[0]}.otherActivityId`, value: flag.hasActivities[1], type: "override" }, `${overlay.name}: the attack's other activity is the save`);
           }
         });
 
@@ -93,6 +93,46 @@ export function register199AttackRiderOverlayTests() {
           assert.equal(workflow.hitTargets.size, 1, "a bite hit in eight tries");
           assert.equal(workflow.otherActivity?.id, "GBKhdBPogHNssDIa", "the use's other activity is the save");
           assert.equal(workflow.saves.size + workflow.failedSaves.size, 1, "the target rolled the save in the bite's use");
+        });
+
+        it("199.5 a lycanthrope's bite curses only a Humanoid: another creature rolls no save and gets no curse", async function () {
+          await testMessage("199.5", "Humanoid targets only");
+          this.timeout(90000);
+          const wolf = await imported("Werewolf");
+          const a1: any = getActor(actor1Name);
+          const [bite] = await a1.createEmbeddedDocuments("Item", [wolf.items.find((i: any) => i.system.identifier === "bite").toObject()], { keepId: true });
+          cleanup.push(async () => { if (a1.items.get(bite.id)) await bite.delete(); });
+          assert.isTrue(await waitFor(() => !!a1.items.get(bite.id).system.activities.get("GBKhdBPogHNssDIa")?.useCondition, 8000), "the overlay gives the save its condition");
+          const target: any = getToken(target2Name);
+          const orc: any = target.actor;
+          const typeWas = orc.system.details.type.value;
+          const cursed = () => orc.statuses.has("cursed");
+          // The bite's own effect: what depends on it goes with it
+          const uncurse = async () => {
+            const applied = orc.effects.filter((e: any) => String(e.origin ?? "").includes(bite.id)).map((e: any) => e.id);
+            if (applied.length) await orc.deleteEmbeddedDocuments("ActiveEffect", applied);
+            await waitFor(() => !cursed(), 3000);
+          };
+          cleanup.push(async () => { await orc.update({ "system.details.type.value": typeWas }); await uncurse(); });
+          const hit = async () => {
+            let workflow: any;
+            for (let i = 0; i < 8 && !workflow?.hitTargets?.size; i++) {
+              const fresh: any = await fromUuid(bite.uuid);
+              workflow = await midi().completeActivityUse(fresh.system.activities.get("xWlMeXFjELfSUWX9"),
+                { midiOptions: { targetUuids: [target.document.uuid], workflowOptions: { ...workflowOptions, autoRollAttack: true, autoRollDamage: "always", fastForwardDamage: true } } }, { configure: false }, {});
+            }
+            assert.equal(workflow.hitTargets.size, 1, "a bite hit in eight tries");
+            return workflow;
+          };
+          await orc.update({ "system.details.type.value": "humanoid" });
+          let workflow = await hit();
+          assert.equal(Object.keys(workflow.saveDisplayData ?? {}).length, 1, "a Humanoid rolls the save");
+          await uncurse();
+          await orc.update({ "system.details.type.value": "undead" });
+          workflow = await hit();
+          assert.equal(Object.keys(workflow.saveDisplayData ?? {}).length, 0, "an Undead rolls no save");
+          await new Promise(resolve => setTimeout(resolve, 800));
+          assert.isFalse(cursed(), "and is not cursed");
         });
       });
     },
