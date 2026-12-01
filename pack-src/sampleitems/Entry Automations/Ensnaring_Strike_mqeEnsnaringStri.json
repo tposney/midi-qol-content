@@ -141,7 +141,8 @@
             "on": "use.saves",
             "do": [
               {
-                "modifier": "advantage",
+                "type": "modifier",
+                "mode": "advantage",
                 "rolls": "save",
                 "for": "target",
                 "if": "tags.target.sizeRank >= 3",
@@ -261,8 +262,9 @@
               "on": "turnStart",
               "do": [
                 {
-                  "damage": "(@entry.origin.spellLevel)d6",
-                  "type": "piercing",
+                  "type": "damage",
+                  "formula": "(@entry.origin.spellLevel)d6",
+                  "damageType": "piercing",
                   "label": "Ensnaring Strike"
                 }
               ]
@@ -272,24 +274,26 @@
               "label": "Break free (Athletics)",
               "on": "action",
               "who": [
-                "self",
                 {
+                  "is": "self"
+                },
+                {
+                  "is": "near",
                   "within": "reach",
                   "of": "self"
                 }
               ],
               "do": [
                 {
-                  "check": {
-                    "ability": "str",
-                    "skill": [
-                      "ath"
-                    ],
-                    "dc": "@entry.origin.dc"
-                  },
+                  "type": "check",
+                  "ability": "str",
+                  "skill": [
+                    "ath"
+                  ],
+                  "dc": "@entry.origin.dc",
                   "then": [
                     {
-                      "end": true
+                      "type": "end"
                     }
                   ]
                 }

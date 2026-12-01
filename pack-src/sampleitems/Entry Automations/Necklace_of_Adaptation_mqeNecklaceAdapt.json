@@ -70,11 +70,14 @@
         {
           "id": "adaptation",
           "on": "roll.preRoll",
-          "who": "self",
+          "who": {
+            "is": "self"
+          },
           "if": "event.kind === 'save' && !!tags.use?.statuses?.has('poisoned')",
           "do": [
             {
-              "modifier": "advantage",
+              "type": "modifier",
+              "mode": "advantage",
               "rolls": "save",
               "label": "Necklace of Adaptation"
             }

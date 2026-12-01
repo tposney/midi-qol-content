@@ -48,7 +48,9 @@
         {
           "id": "transmuted",
           "label": "Transmuted Spell",
-          "who": "self",
+          "who": {
+            "is": "self"
+          },
           "offer": "casting",
           "group": "metamagic",
           "cost": {
@@ -76,18 +78,17 @@
           },
           "do": [
             {
-              "change": {
-                "damageType": {
-                  "from": [
-                    "acid",
-                    "cold",
-                    "fire",
-                    "lightning",
-                    "poison",
-                    "thunder"
-                  ],
-                  "to": "@choices.transmuted"
-                }
+              "type": "change",
+              "retype": {
+                "from": [
+                  "acid",
+                  "cold",
+                  "fire",
+                  "lightning",
+                  "poison",
+                  "thunder"
+                ],
+                "to": "@choices.transmuted"
               }
             }
           ]

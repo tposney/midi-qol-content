@@ -63,7 +63,8 @@
             "on": "use.effects",
             "do": [
               {
-                "effect": "remove",
+                "type": "effect",
+                "mode": "remove",
                 "what": {
                   "origin": "this item"
                 },
@@ -119,10 +120,9 @@
               "if": "['attack', 'check', 'save'].includes(event.kind) && nearby({ within: 30, filter: a => a.effects.some(e => e.name === 'Bonded' && e.origin === entry.origin.uuid) }).length > 0",
               "do": [
                 {
-                  "bonus": {
-                    "kind": "add",
-                    "formula": "1d4"
-                  }
+                  "type": "bonus",
+                  "kind": "add",
+                  "formula": "1d4"
                 }
               ]
             }

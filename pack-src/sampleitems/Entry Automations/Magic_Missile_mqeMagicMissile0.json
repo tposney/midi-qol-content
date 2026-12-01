@@ -144,10 +144,9 @@
             "on": "use.damageRoll",
             "do": [
               {
-                "damageChange": {
-                  "stage": "complete",
-                  "multiplier": "@choices.darts"
-                },
+                "type": "damageChange",
+                "stage": "complete",
+                "multiplier": "@choices.darts",
                 "label": "Darts"
               }
             ]

@@ -65,16 +65,16 @@
           "if": "!inside(event.creatureToken) && fitsInside(event.creatureToken, self.actor)",
           "do": [
             {
-              "save": "activity:5o0Bh8PQaojx5XMx",
+              "type": "save",
+              "activity": "5o0Bh8PQaojx5XMx",
               "item": "engulf",
               "rollModifier": "disadvantage",
               "rolls": "save",
               "then": [
                 {
-                  "move": {
-                    "place": "beside",
-                    "from": "bearer"
-                  }
+                  "type": "move",
+                  "place": "beside",
+                  "from": "bearer"
                 }
               ]
             }

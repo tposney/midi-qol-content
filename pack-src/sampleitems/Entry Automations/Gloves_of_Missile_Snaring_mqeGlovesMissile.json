@@ -146,10 +146,9 @@
           "if": "event.use?.activity?.actionType === 'rwak' || !!event.use?.item?.system?.properties?.has?.('thr')",
           "do": [
             {
-              "damageChange": {
-                "stage": "flatReduction",
-                "amount": "-(1d10 + @abilities.dex.mod)"
-              },
+              "type": "damageChange",
+              "stage": "flatReduction",
+              "amount": "-(1d10 + @abilities.dex.mod)",
               "label": "Gloves of Missile Snaring"
             }
           ]

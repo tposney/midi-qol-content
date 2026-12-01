@@ -48,7 +48,9 @@
         {
           "id": "heightened",
           "label": "Heightened Spell",
-          "who": "self",
+          "who": {
+            "is": "self"
+          },
           "offer": "casting",
           "group": "metamagic",
           "cost": {
@@ -69,7 +71,8 @@
           },
           "do": [
             {
-              "modifier": "disadvantage",
+              "type": "modifier",
+              "mode": "disadvantage",
               "rolls": "save",
               "for": "heightened"
             }

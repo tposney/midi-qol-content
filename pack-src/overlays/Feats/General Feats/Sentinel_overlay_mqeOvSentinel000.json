@@ -32,6 +32,7 @@
           "id": "guardian-hit",
           "on": "use.hit",
           "who": {
+            "is": "near",
             "within": 5,
             "of": "self",
             "filter": "event.creature?.uuid !== self.actor?.uuid"
@@ -40,7 +41,7 @@
           "if": "(use.workflow?.hitTargets?.documents ?? []).some(t => t.actor?.uuid !== self.actor?.uuid)",
           "do": [
             {
-              "opportunityAttack": true
+              "type": "opportunityAttack"
             }
           ]
         },
@@ -48,6 +49,7 @@
           "id": "guardian-disengage",
           "on": "gainsCondition",
           "who": {
+            "is": "near",
             "within": 5,
             "of": "self",
             "filter": "event.creature?.uuid !== self.actor?.uuid"
@@ -56,19 +58,22 @@
           "if": "event.status === 'disengaged'",
           "do": [
             {
-              "opportunityAttack": true
+              "type": "opportunityAttack"
             }
           ]
         },
         {
           "id": "halt",
           "on": "use.target.hit",
-          "who": "self",
+          "who": {
+            "is": "self"
+          },
           "label": "Sentinel: Halt",
           "if": "tags.use.reaction === 'isOpportunity'",
           "do": [
             {
-              "effect": "apply",
+              "type": "effect",
+              "mode": "apply",
               "what": "Halted",
               "to": "target"
             }

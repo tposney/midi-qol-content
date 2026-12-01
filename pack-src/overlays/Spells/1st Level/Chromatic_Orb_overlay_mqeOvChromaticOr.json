@@ -34,7 +34,8 @@
           "if": "dice.duplicates(use.workflow.damageRolls?.[0], 8)",
           "do": [
             {
-              "use": "activity:this",
+              "type": "use",
+              "activity": "this",
               "to": "near",
               "near": {
                 "within": 30,

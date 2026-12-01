@@ -40,7 +40,8 @@
               "on": "ended",
               "do": [
                 {
-                  "effect": "apply",
+                  "type": "effect",
+                  "mode": "apply",
                   "what": "Lethargy",
                   "to": "self"
                 }

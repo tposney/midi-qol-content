@@ -33,7 +33,8 @@
           "label": "Chain Lightning: bolts",
           "do": [
             {
-              "use": "activity:this",
+              "type": "use",
+              "activity": "this",
               "to": "near",
               "near": {
                 "within": 30,

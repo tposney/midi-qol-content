@@ -88,7 +88,8 @@
               "on": "cover",
               "do": [
                 {
-                  "cover": "half"
+                  "type": "cover",
+                  "level": "half"
                 }
               ]
             }

@@ -34,7 +34,8 @@
           "label": "Mass Heal: conditions ended",
           "do": [
             {
-              "effect": "remove",
+              "type": "effect",
+              "mode": "remove",
               "what": [
                 "blinded",
                 "deafened",

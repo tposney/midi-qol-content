@@ -72,7 +72,9 @@
         {
           "id": "extended",
           "label": "Extended Spell",
-          "who": "self",
+          "who": {
+            "is": "self"
+          },
           "offer": "casting",
           "group": "metamagic",
           "cost": {
@@ -91,30 +93,28 @@
           "if": "tags.use.kind === 'spell' && (['minute', 'hour', 'day'].includes(use.activity.duration.units) || (use.activity.duration.units === 'round' && use.activity.duration.value >= 10))",
           "do": [
             {
+              "type": "change",
+              "duration": "min(@value * 2, 14400)",
               "on": "use.configure",
-              "if": "use.activity.duration.units === 'round'",
-              "change": {
-                "duration": "min(@value * 2, 14400)"
-              }
+              "if": "use.activity.duration.units === 'round'"
             },
             {
+              "type": "change",
+              "duration": "min(@value * 2, 1440)",
               "on": "use.configure",
-              "if": "use.activity.duration.units === 'minute'",
-              "change": {
-                "duration": "min(@value * 2, 1440)"
-              }
+              "if": "use.activity.duration.units === 'minute'"
             },
             {
+              "type": "change",
+              "duration": "min(@value * 2, 24)",
               "on": "use.configure",
-              "if": "use.activity.duration.units === 'hour'",
-              "change": {
-                "duration": "min(@value * 2, 24)"
-              }
+              "if": "use.activity.duration.units === 'hour'"
             },
             {
+              "type": "effect",
+              "mode": "apply",
               "on": "use.end",
               "if": "use.item.system.properties.has('concentration')",
-              "effect": "apply",
               "what": "Extended Spell: Concentration",
               "to": "self",
               "dependsOn": "concentration"

@@ -145,9 +145,8 @@
             "if": "targets.some(t => t.attributes.hp.value < t.attributes.hp.max)",
             "do": [
               {
-                "change": {
-                  "damageDie": 12
-                }
+                "type": "change",
+                "damageDie": 12
               }
             ]
           }

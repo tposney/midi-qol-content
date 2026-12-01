@@ -35,7 +35,8 @@
           "label": "Break Enchantment",
           "do": [
             {
-              "effect": "remove",
+              "type": "effect",
+              "mode": "remove",
               "what": {
                 "statuses": [
                   "charmed",
@@ -60,7 +61,8 @@
           "label": "The spell ends",
           "do": [
             {
-              "effect": "remove",
+              "type": "effect",
+              "mode": "remove",
               "what": "concentrating",
               "to": "self"
             }

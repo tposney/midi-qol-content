@@ -30,12 +30,15 @@
         {
           "id": "second",
           "on": "use.completed",
-          "who": "self",
+          "who": {
+            "is": "self"
+          },
           "label": "Words of Creation",
           "if": "['power-word-heal', 'power-word-kill'].includes(use.item?.system?.identifier)",
           "do": [
             {
-              "use": "activity:this",
+              "type": "use",
+              "activity": "this",
               "to": "near",
               "near": {
                 "within": 10,

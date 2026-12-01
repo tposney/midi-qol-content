@@ -28,15 +28,16 @@
         {
           "id": "phantasmal",
           "on": "use.configure",
-          "who": "self",
+          "who": {
+            "is": "self"
+          },
           "offer": "ask",
           "label": "Cast as an illusion",
           "if": "['summon-beast', 'summon-fey'].includes(use.item?.system?.identifier)",
           "do": [
             {
-              "change": {
-                "school": "ill"
-              }
+              "type": "change",
+              "school": "ill"
             }
           ]
         }

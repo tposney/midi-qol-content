@@ -48,7 +48,9 @@
         {
           "id": "careful",
           "label": "Careful Spell",
-          "who": "self",
+          "who": {
+            "is": "self"
+          },
           "offer": "casting",
           "group": "metamagic",
           "cost": {
@@ -72,15 +74,15 @@
           },
           "do": [
             {
-              "modifier": "success",
+              "type": "modifier",
+              "mode": "success",
               "rolls": "save",
               "for": "careful"
             },
             {
-              "damageChange": {
-                "stage": "complete",
-                "multiplier": 0
-              },
+              "type": "damageChange",
+              "stage": "complete",
+              "multiplier": 0,
               "for": "careful",
               "if": "use.activity.damage?.onSave === 'half'"
             }

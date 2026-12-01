@@ -179,7 +179,9 @@
         {
           "id": "menacing",
           "on": "use.hit",
-          "who": "self",
+          "who": {
+            "is": "self"
+          },
           "offer": "ask",
           "group": "maneuver",
           "activity": "mqeMenaceDamage0",
@@ -187,11 +189,13 @@
           "label": "Menacing Attack",
           "do": [
             {
-              "damage": "activity",
+              "type": "damage",
+              "formula": "activity",
               "to": "target"
             },
             {
-              "save": "activity:mqeMenaceSave000"
+              "type": "save",
+              "activity": "mqeMenaceSave000"
             }
           ]
         }

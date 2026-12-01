@@ -263,13 +263,12 @@
             "if": "/evil/i.test(details.alignment ?? '')",
             "do": [
               {
-                "change": {
-                  "damageType": {
-                    "from": [
-                      "radiant"
-                    ],
-                    "to": "necrotic"
-                  }
+                "type": "change",
+                "retype": {
+                  "from": [
+                    "radiant"
+                  ],
+                  "to": "necrotic"
                 }
               }
             ]

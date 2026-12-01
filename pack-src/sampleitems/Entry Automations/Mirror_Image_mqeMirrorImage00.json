@@ -138,36 +138,35 @@
               "label": "Mirror Image",
               "do": [
                 {
-                  "table": {
-                    "id": "duplicates",
-                    "formula": "(3 - @entry.counts.destroyed)d6kh",
-                    "rows": [
-                      {
-                        "range": [
-                          3,
-                          6
-                        ],
-                        "label": "A duplicate is hit and destroyed",
-                        "do": [
-                          {
-                            "retarget": {
-                              "to": "none"
-                            },
-                            "label": "Mirror Image"
-                          },
-                          {
-                            "state": {
-                              "destroyed": "+1"
-                            }
-                          },
-                          {
-                            "end": true,
-                            "if": "(entry.counts.destroyed ?? 0) >= 3"
+                  "type": "table",
+                  "id": "duplicates",
+                  "formula": "(3 - @entry.counts.destroyed)d6kh",
+                  "rows": [
+                    {
+                      "range": [
+                        3,
+                        6
+                      ],
+                      "label": "A duplicate is hit and destroyed",
+                      "do": [
+                        {
+                          "type": "retarget",
+                          "to": "none",
+                          "label": "Mirror Image"
+                        },
+                        {
+                          "type": "state",
+                          "values": {
+                            "destroyed": "+1"
                           }
-                        ]
-                      }
-                    ]
-                  }
+                        },
+                        {
+                          "type": "end",
+                          "if": "(entry.counts.destroyed ?? 0) >= 3"
+                        }
+                      ]
+                    }
+                  ]
                 }
               ]
             }

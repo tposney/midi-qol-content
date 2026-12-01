@@ -266,10 +266,9 @@
             "label": "Cloud of Daggers: teleport the cube",
             "do": [
               {
-                "moveArea": {
-                  "within": 30,
-                  "teleport": true
-                }
+                "type": "moveArea",
+                "within": 30,
+                "teleport": true
               }
             ]
           }

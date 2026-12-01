@@ -296,7 +296,7 @@ export function register148EntrySampleItemsTests() {
           cleanup.push(async () => { for (const e of orc.effects.filter((e: any) => e.name.startsWith("Hexed"))) await e.delete(); });
           cleanup.push(async () => { const c = a1.effects.find((e: any) => e.statuses.has("concentrating")); if (c) await c.delete(); });
           await create(a1, { name: "Hex Crit Feat", type: "feat", img: "icons/svg/aura.svg",
-            flags: { "midi-qol": { entries: [{ id: "crit", on: "use.attack", who: "owner", do: [{ modifier: "critical", rolls: "attack" }] }] } } });
+            flags: { "midi-qol": { entries: [{ id: "crit", on: "use.attack", who: { is: "owner" }, do: [{ type: "modifier", mode: "critical", rolls: "attack" }] }] } } });
           const workflow = await attack();
           assert.ok(workflow.isCritical, "a critical hit");
           // Its own damage message (the entries' contributions), critical as the weapon's damage is
@@ -312,8 +312,8 @@ export function register148EntrySampleItemsTests() {
           await easyToHit();
           await restoreHp();
           await create(a1, { name: "No Crit Damage Feat", type: "feat", img: "icons/svg/aura.svg", flags: { "midi-qol": { entries: [
-            { id: "crit", on: "use.attack", who: "owner", do: [{ modifier: "critical", rolls: "attack" }] },
-            { id: "flat", on: "use.hit", who: "owner", do: [{ damage: "1d6", type: "fire", critical: false, label: "Never Critical" }] }] } } });
+            { id: "crit", on: "use.attack", who: { is: "owner" }, do: [{ type: "modifier", mode: "critical", rolls: "attack" }] },
+            { id: "flat", on: "use.hit", who: { is: "owner" }, do: [{ type: "damage", formula: "1d6", damageType: "fire", critical: false, label: "Never Critical" }] }] } } });
           const workflow = await attack();
           assert.ok(workflow.isCritical, "a critical hit");
           const roll = entryDamageRoll();

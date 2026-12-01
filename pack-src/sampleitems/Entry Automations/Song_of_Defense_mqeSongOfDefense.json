@@ -79,10 +79,9 @@
           "if": "self.actor.appliedEffects.some(e => e.name === 'Bladesong')",
           "do": [
             {
-              "damageChange": {
-                "stage": "flatReduction",
-                "amount": "-5"
-              },
+              "type": "damageChange",
+              "stage": "flatReduction",
+              "amount": "-5",
               "label": "Song of Defense"
             }
           ]

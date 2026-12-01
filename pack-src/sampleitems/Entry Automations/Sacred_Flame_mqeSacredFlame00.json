@@ -140,12 +140,11 @@
             "on": "cover",
             "do": [
               {
-                "cover": {
-                  "ignore": [
-                    "half",
-                    "threeQuarters"
-                  ]
-                }
+                "type": "cover",
+                "ignore": [
+                  "half",
+                  "threeQuarters"
+                ]
               }
             ]
           }

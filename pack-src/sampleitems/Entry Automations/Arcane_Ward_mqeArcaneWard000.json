@@ -41,9 +41,8 @@
           "label": "Arcane Ward",
           "do": [
             {
-              "transfer": {
-                "to": "pool"
-              },
+              "type": "transfer",
+              "to": "pool",
               "label": "Arcane Ward"
             }
           ]

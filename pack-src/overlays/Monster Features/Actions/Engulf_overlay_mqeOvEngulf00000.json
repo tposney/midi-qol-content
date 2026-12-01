@@ -124,7 +124,8 @@
               "label": "Swallowed: damage",
               "do": [
                 {
-                  "use": "activity:Engulfed: Damage"
+                  "type": "use",
+                  "activity": "Engulfed: Damage"
                 }
               ]
             },
@@ -135,7 +136,8 @@
               "label": "Swallowed: damage",
               "do": [
                 {
-                  "use": "activity:Engulfed: Damage"
+                  "type": "use",
+                  "activity": "Engulfed: Damage"
                 }
               ]
             },
@@ -146,7 +148,8 @@
               "label": "Swallowed: damage",
               "do": [
                 {
-                  "use": "activity:Engulfed: Damage"
+                  "type": "use",
+                  "activity": "Engulfed: Damage"
                 }
               ]
             },
@@ -154,20 +157,21 @@
               "id": "escape",
               "label": "Escape (Athletics)",
               "on": "action",
-              "who": "self",
+              "who": {
+                "is": "self"
+              },
               "if": "config.escape === 'check'",
               "do": [
                 {
-                  "check": {
-                    "ability": "str",
-                    "skill": [
-                      "ath"
-                    ],
-                    "dc": "@entry.origin.dc"
-                  },
+                  "type": "check",
+                  "ability": "str",
+                  "skill": [
+                    "ath"
+                  ],
+                  "dc": "@entry.origin.dc",
                   "then": [
                     {
-                      "end": true
+                      "type": "end"
                     }
                   ]
                 }
@@ -177,21 +181,22 @@
               "id": "escape-grapple",
               "label": "Escape the grapple (Athletics or Acrobatics)",
               "on": "action",
-              "who": "self",
+              "who": {
+                "is": "self"
+              },
               "if": "config.escape === 'grapple'",
               "do": [
                 {
-                  "check": {
-                    "ability": "str",
-                    "skill": [
-                      "ath",
-                      "acr"
-                    ],
-                    "dc": "@entry.origin.actor.system.skills.ath.passive"
-                  },
+                  "type": "check",
+                  "ability": "str",
+                  "skill": [
+                    "ath",
+                    "acr"
+                  ],
+                  "dc": "@entry.origin.actor.system.skills.ath.passive",
                   "then": [
                     {
-                      "end": true
+                      "type": "end"
                     }
                   ]
                 }
@@ -203,6 +208,7 @@
               "label": "Pull it out (Athletics)",
               "who": [
                 {
+                  "is": "near",
                   "within": 5,
                   "of": "origin"
                 }
@@ -210,21 +216,21 @@
               "if": "config.pullOut",
               "do": [
                 {
-                  "check": {
-                    "ability": "str",
-                    "skill": [
-                      "ath"
-                    ],
-                    "dc": 12
-                  },
+                  "type": "check",
+                  "ability": "str",
+                  "skill": [
+                    "ath"
+                  ],
+                  "dc": 12,
                   "then": [
                     {
-                      "end": true
+                      "type": "end"
                     }
                   ]
                 },
                 {
-                  "use": "activity:PMCvyqxfUYiPzNK8",
+                  "type": "use",
+                  "activity": "PMCvyqxfUYiPzNK8",
                   "item": "ooze-cube",
                   "to": "taker"
                 }
@@ -259,7 +265,8 @@
               "label": "Swallowed: damage",
               "do": [
                 {
-                  "use": "activity:Engulfed: Damage"
+                  "type": "use",
+                  "activity": "Engulfed: Damage"
                 }
               ]
             },
@@ -270,7 +277,8 @@
               "label": "Swallowed: damage",
               "do": [
                 {
-                  "use": "activity:Engulfed: Damage"
+                  "type": "use",
+                  "activity": "Engulfed: Damage"
                 }
               ]
             },
@@ -281,7 +289,8 @@
               "label": "Swallowed: damage",
               "do": [
                 {
-                  "use": "activity:Engulfed: Damage"
+                  "type": "use",
+                  "activity": "Engulfed: Damage"
                 }
               ]
             },
@@ -289,20 +298,21 @@
               "id": "escape",
               "label": "Escape (Athletics)",
               "on": "action",
-              "who": "self",
+              "who": {
+                "is": "self"
+              },
               "if": "config.escape === 'check'",
               "do": [
                 {
-                  "check": {
-                    "ability": "str",
-                    "skill": [
-                      "ath"
-                    ],
-                    "dc": "@entry.origin.dc"
-                  },
+                  "type": "check",
+                  "ability": "str",
+                  "skill": [
+                    "ath"
+                  ],
+                  "dc": "@entry.origin.dc",
                   "then": [
                     {
-                      "end": true
+                      "type": "end"
                     }
                   ]
                 }
@@ -312,21 +322,22 @@
               "id": "escape-grapple",
               "label": "Escape the grapple (Athletics or Acrobatics)",
               "on": "action",
-              "who": "self",
+              "who": {
+                "is": "self"
+              },
               "if": "config.escape === 'grapple'",
               "do": [
                 {
-                  "check": {
-                    "ability": "str",
-                    "skill": [
-                      "ath",
-                      "acr"
-                    ],
-                    "dc": "@entry.origin.actor.system.skills.ath.passive"
-                  },
+                  "type": "check",
+                  "ability": "str",
+                  "skill": [
+                    "ath",
+                    "acr"
+                  ],
+                  "dc": "@entry.origin.actor.system.skills.ath.passive",
                   "then": [
                     {
-                      "end": true
+                      "type": "end"
                     }
                   ]
                 }
@@ -438,13 +449,13 @@
           "if": "config.engulfByMoving && !inside(event.creatureToken) && fitsInside(event.creatureToken, self.actor)",
           "do": [
             {
-              "save": "activity:5o0Bh8PQaojx5XMx",
+              "type": "save",
+              "activity": "5o0Bh8PQaojx5XMx",
               "then": [
                 {
-                  "move": {
-                    "place": "beside",
-                    "from": "bearer"
-                  }
+                  "type": "move",
+                  "place": "beside",
+                  "from": "bearer"
                 }
               ]
             }

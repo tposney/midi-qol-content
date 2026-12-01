@@ -161,10 +161,9 @@
               },
               "do": [
                 {
-                  "change": {
-                    "damageType": {
-                      "to": "@choices.element"
-                    }
+                  "type": "change",
+                  "retype": {
+                    "to": "@choices.element"
                   }
                 }
               ]
@@ -186,35 +185,30 @@
               },
               "do": [
                 {
-                  "save": {
-                    "ability": "str",
-                    "dc": "@abilities.wis.dc"
-                  },
+                  "type": "save",
+                  "ability": "str",
+                  "dc": "@abilities.wis.dc",
                   "to": "target",
                   "label": "Elemental Strike",
                   "else": [
                     {
-                      "move": {
-                        "push": 5
-                      },
+                      "type": "move",
+                      "push": 5,
                       "if": "choices.move === 'Push 5 ft'"
                     },
                     {
-                      "move": {
-                        "push": 10
-                      },
+                      "type": "move",
+                      "push": 10,
                       "if": "choices.move === 'Push 10 ft'"
                     },
                     {
-                      "move": {
-                        "pull": 5
-                      },
+                      "type": "move",
+                      "pull": 5,
                       "if": "choices.move === 'Pull 5 ft'"
                     },
                     {
-                      "move": {
-                        "pull": 10
-                      },
+                      "type": "move",
+                      "pull": 10,
                       "if": "choices.move === 'Pull 10 ft'"
                     }
                   ]

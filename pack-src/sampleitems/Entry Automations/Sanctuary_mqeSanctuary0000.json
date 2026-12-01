@@ -224,18 +224,16 @@
               "if": "(!!tags.use.attack || (tags.use.kind === 'spell' && !!event.use?.activity?.hasDamage)) && !tags.use.area",
               "do": [
                 {
-                  "save": {
-                    "ability": "wis",
-                    "dc": "@entry.origin.dc"
-                  },
+                  "type": "save",
+                  "ability": "wis",
+                  "dc": "@entry.origin.dc",
                   "by": "source",
                   "label": "Sanctuary",
                   "else": [
                     {
-                      "retarget": {
-                        "to": "choose",
-                        "orLose": true
-                      },
+                      "type": "retarget",
+                      "to": "choose",
+                      "orLose": true,
                       "label": "Sanctuary"
                     }
                   ]
@@ -251,7 +249,7 @@
               ],
               "do": [
                 {
-                  "end": true
+                  "type": "end"
                 }
               ]
             }

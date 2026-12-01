@@ -123,10 +123,9 @@
           "if": "['attack', 'check', 'save'].includes(event.kind)",
           "do": [
             {
-              "bonus": {
-                "kind": "mode",
-                "mode": "advantage"
-              }
+              "type": "bonus",
+              "kind": "mode",
+              "mode": "advantage"
             }
           ]
         },
@@ -137,10 +136,9 @@
           "activity": "luckyDisadvanta0",
           "do": [
             {
-              "bonus": {
-                "kind": "mode",
-                "mode": "disadvantage"
-              },
+              "type": "bonus",
+              "kind": "mode",
+              "mode": "disadvantage",
               "rolls": "attack"
             }
           ]

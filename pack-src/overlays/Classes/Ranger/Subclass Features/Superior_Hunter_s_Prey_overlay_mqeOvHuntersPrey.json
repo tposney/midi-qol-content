@@ -30,7 +30,9 @@
         {
           "id": "prey",
           "on": "use.target.each",
-          "who": "self",
+          "who": {
+            "is": "self"
+          },
           "offer": "ask",
           "limit": {
             "per": "turn"
@@ -39,7 +41,8 @@
           "if": "(outcome?.damage?.hp ?? 0) + (outcome?.damage?.temp ?? 0) > 0 && tags.target.fromUser.has('hunters-mark')",
           "do": [
             {
-              "use": "activity:yqOAxbsX16RkOx06",
+              "type": "use",
+              "activity": "yqOAxbsX16RkOx06",
               "to": "near",
               "near": {
                 "within": 30,

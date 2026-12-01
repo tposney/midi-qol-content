@@ -91,38 +91,42 @@
               "if": "['attack', 'check'].includes(event.kind)",
               "do": [
                 {
-                  "bonus": {
-                    "kind": "add",
-                    "formula": "1d6"
-                  }
+                  "type": "bonus",
+                  "kind": "add",
+                  "formula": "1d6"
                 }
               ]
             },
             {
               "id": "help.spent",
               "on": "use.end",
-              "who": "self",
+              "who": {
+                "is": "self"
+              },
               "do": [
                 {
-                  "end": true
+                  "type": "end"
                 }
               ]
             },
             {
               "id": "help.damage",
               "on": "use.hit",
-              "who": "self",
+              "who": {
+                "is": "self"
+              },
               "offer": "ask",
               "label": "Inspiring Help (+1d6 damage)",
               "if": "!!tags.use.attack",
               "do": [
                 {
-                  "damage": "1d6",
+                  "type": "damage",
+                  "formula": "1d6",
                   "to": "target",
                   "label": "Inspiring Help"
                 },
                 {
-                  "end": true
+                  "type": "end"
                 }
               ]
             }

@@ -48,7 +48,9 @@
         {
           "id": "twinned",
           "label": "Twinned Spell",
-          "who": "self",
+          "who": {
+            "is": "self"
+          },
           "offer": "casting",
           "group": "metamagic",
           "cost": {
@@ -64,9 +66,8 @@
           "if": "tags.use.kind === 'spell' && tags.use.targetsScale",
           "do": [
             {
-              "change": {
-                "spellLevel": "+1"
-              }
+              "type": "change",
+              "spellLevel": "+1"
             }
           ]
         }

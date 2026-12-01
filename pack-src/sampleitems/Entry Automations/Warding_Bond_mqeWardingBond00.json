@@ -139,11 +139,10 @@
               "label": "Warding Bond",
               "do": [
                 {
-                  "transfer": {
-                    "to": "origin",
-                    "keep": true,
-                    "type": "none"
-                  },
+                  "type": "transfer",
+                  "to": "origin",
+                  "keep": true,
+                  "damageType": "none",
                   "label": "Warding Bond"
                 }
               ]

@@ -43,10 +43,9 @@
               "if": "nearby({ within: 5 }).some(a => a.uuid === origin?.actor?.uuid)",
               "do": [
                 {
-                  "bonus": {
-                    "kind": "mode",
-                    "mode": "disadvantage"
-                  },
+                  "type": "bonus",
+                  "kind": "mode",
+                  "mode": "disadvantage",
                   "rolls": "attack",
                   "label": "Protection"
                 }
@@ -69,6 +68,7 @@
           "id": "protect",
           "on": "attacked",
           "who": {
+            "is": "near",
             "within": 5,
             "of": "self",
             "filter": "event.creature?.uuid !== self.actor?.uuid"
@@ -79,15 +79,15 @@
           "if": "canSee(self.actor, use.token) && holding(self.actor, 'shield')",
           "do": [
             {
-              "bonus": {
-                "kind": "mode",
-                "mode": "disadvantage"
-              },
+              "type": "bonus",
+              "kind": "mode",
+              "mode": "disadvantage",
               "rolls": "attack",
               "label": "Protection"
             },
             {
-              "effect": "apply",
+              "type": "effect",
+              "mode": "apply",
               "what": "Protected",
               "to": "event.creature",
               "expiry": "sourceStart"

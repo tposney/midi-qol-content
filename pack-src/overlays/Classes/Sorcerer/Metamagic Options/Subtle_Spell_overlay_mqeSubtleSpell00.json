@@ -48,7 +48,9 @@
         {
           "id": "subtle",
           "label": "Subtle Spell",
-          "who": "self",
+          "who": {
+            "is": "self"
+          },
           "offer": "casting",
           "group": "metamagic",
           "cost": {
@@ -64,20 +66,18 @@
           "if": "tags.use.kind === 'spell' && (['vocal', 'somatic'].some(c => tags.use.properties.has(c)) || (tags.use.properties.has('material') && !tags.use.costlyMaterial))",
           "do": [
             {
-              "change": {
-                "components": [
-                  "vocal",
-                  "somatic"
-                ]
-              }
+              "type": "change",
+              "components": [
+                "vocal",
+                "somatic"
+              ]
             },
             {
-              "if": "!tags.use.costlyMaterial",
-              "change": {
-                "components": [
-                  "material"
-                ]
-              }
+              "type": "change",
+              "components": [
+                "material"
+              ],
+              "if": "!tags.use.costlyMaterial"
             }
           ]
         }

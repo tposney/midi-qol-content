@@ -48,7 +48,9 @@
         {
           "id": "quickened",
           "label": "Quickened Spell",
-          "who": "self",
+          "who": {
+            "is": "self"
+          },
           "offer": "casting",
           "group": "metamagic",
           "cost": {
@@ -64,9 +66,8 @@
           "if": "tags.use.kind === 'spell' && tags.use.activation === 'action'",
           "do": [
             {
-              "change": {
-                "activation": "bonus"
-              }
+              "type": "change",
+              "activation": "bonus"
             }
           ]
         }

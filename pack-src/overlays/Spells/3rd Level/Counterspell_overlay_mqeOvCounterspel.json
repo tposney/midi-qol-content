@@ -46,7 +46,8 @@
           "label": "Counterspell",
           "do": [
             {
-              "fails": "triggering"
+              "type": "fails",
+              "which": "triggering"
             }
           ]
         }

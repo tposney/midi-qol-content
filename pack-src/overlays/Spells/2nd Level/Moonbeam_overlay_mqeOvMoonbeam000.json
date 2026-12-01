@@ -278,9 +278,8 @@
             "label": "Moonbeam: move the beam",
             "do": [
               {
-                "moveArea": {
-                  "within": 60
-                }
+                "type": "moveArea",
+                "within": 60
               }
             ]
           }

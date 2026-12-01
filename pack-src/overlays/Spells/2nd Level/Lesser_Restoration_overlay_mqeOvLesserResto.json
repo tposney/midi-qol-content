@@ -45,7 +45,8 @@
           },
           "do": [
             {
-              "effect": "remove",
+              "type": "effect",
+              "mode": "remove",
               "what": "@choices.restore",
               "to": "target"
             }

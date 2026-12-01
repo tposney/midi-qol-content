@@ -48,7 +48,9 @@
         {
           "id": "seeking",
           "label": "Seeking Spell",
-          "who": "self",
+          "who": {
+            "is": "self"
+          },
           "offer": "ask",
           "group": "metamagic",
           "cost": {
@@ -64,10 +66,9 @@
           "if": "tags.use.kind === 'spell' && !!tags.use.attack",
           "do": [
             {
-              "bonus": {
-                "kind": "reroll",
-                "keep": "new"
-              },
+              "type": "bonus",
+              "kind": "reroll",
+              "keep": "new",
               "rolls": "attack"
             }
           ],

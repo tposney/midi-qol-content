@@ -28,7 +28,9 @@
         {
           "id": "surge",
           "on": "use.end",
-          "who": "self",
+          "who": {
+            "is": "self"
+          },
           "offer": "ask",
           "limit": {
             "per": "turn"
@@ -37,42 +39,40 @@
           "if": "tags.use.kind === 'spell' && !!tags.use.spellSlot && tags.use.class === 'sorcerer'",
           "do": [
             {
-              "table": {
-                "id": "surge.check",
-                "formula": "1d20",
-                "rows": [
-                  {
-                    "range": [
-                      20,
-                      20
-                    ],
-                    "label": "Wild Magic Surge!",
-                    "do": [
-                      {
-                        "table": {
-                          "find": {
-                            "name": "Wild Magic Surge",
-                            "uuids": [
-                              "Compendium.dnd-players-handbook.tables.RollTable.phbWildMagicSurg"
-                            ]
-                          },
-                          "formula": "1d100",
-                          "rows": [
-                            {
-                              "range": [
-                                1,
-                                100
-                              ],
-                              "label": "Roll on your Wild Magic Surge table (none was found: make a world table named Wild Magic Surge, or enable the Player's Handbook module).",
-                              "do": []
-                            }
-                          ]
+              "type": "table",
+              "id": "surge.check",
+              "formula": "1d20",
+              "rows": [
+                {
+                  "range": [
+                    20,
+                    20
+                  ],
+                  "label": "Wild Magic Surge!",
+                  "do": [
+                    {
+                      "type": "table",
+                      "find": {
+                        "name": "Wild Magic Surge",
+                        "uuids": [
+                          "Compendium.dnd-players-handbook.tables.RollTable.phbWildMagicSurg"
+                        ]
+                      },
+                      "formula": "1d100",
+                      "rows": [
+                        {
+                          "range": [
+                            1,
+                            100
+                          ],
+                          "label": "Roll on your Wild Magic Surge table (none was found: make a world table named Wild Magic Surge, or enable the Player's Handbook module).",
+                          "do": []
                         }
-                      }
-                    ]
-                  }
-                ]
-              }
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }

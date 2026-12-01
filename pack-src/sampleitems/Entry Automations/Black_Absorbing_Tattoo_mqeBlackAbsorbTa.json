@@ -108,17 +108,17 @@
           "if": "(event.damage?.applied?.necrotic ?? 0) > 0",
           "do": [
             {
-              "heal": "floor(@event.damage.applied.necrotic / 2)",
+              "type": "heal",
+              "formula": "floor(@event.damage.applied.necrotic / 2)",
               "label": "Black Absorbing Tattoo"
             },
             {
-              "damageChange": {
-                "stage": "complete",
-                "types": [
-                  "necrotic"
-                ],
-                "multiplier": 0
-              },
+              "type": "damageChange",
+              "stage": "complete",
+              "multiplier": 0,
+              "damageTypes": [
+                "necrotic"
+              ],
               "label": "Black Absorbing Tattoo"
             }
           ]

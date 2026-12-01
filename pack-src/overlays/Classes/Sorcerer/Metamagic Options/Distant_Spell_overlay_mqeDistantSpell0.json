@@ -48,7 +48,9 @@
         {
           "id": "distant",
           "label": "Distant Spell",
-          "who": "self",
+          "who": {
+            "is": "self"
+          },
           "offer": "casting",
           "group": "metamagic",
           "cost": {
@@ -64,19 +66,17 @@
           "if": "tags.use.kind === 'spell' && (use.activity.range.units === 'touch' || (use.activity.range.units === 'ft' && use.activity.range.value >= 5))",
           "do": [
             {
-              "if": "use.activity.range.units === 'touch'",
-              "change": {
-                "range": {
-                  "units": "ft",
-                  "value": 30
-                }
-              }
+              "type": "change",
+              "range": {
+                "units": "ft",
+                "value": 30
+              },
+              "if": "use.activity.range.units === 'touch'"
             },
             {
-              "if": "use.activity.range.units === 'ft'",
-              "change": {
-                "range": "@value * 2"
-              }
+              "type": "change",
+              "range": "@value * 2",
+              "if": "use.activity.range.units === 'ft'"
             }
           ]
         }

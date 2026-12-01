@@ -139,17 +139,18 @@
         {
           "id": "empoweredEvocation",
           "on": "use.damageRolled",
-          "who": "self",
+          "who": {
+            "is": "self"
+          },
           "limit": {
             "per": "use"
           },
           "if": "tags.use.school === 'evo' && tags.use.class === 'wizard'",
           "do": [
             {
-              "bonus": {
-                "kind": "add",
-                "formula": "@abilities.int.mod"
-              },
+              "type": "bonus",
+              "kind": "add",
+              "formula": "@abilities.int.mod",
               "label": "Empowered Evocation"
             }
           ]

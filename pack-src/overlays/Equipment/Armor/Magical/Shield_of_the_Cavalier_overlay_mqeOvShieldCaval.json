@@ -99,9 +99,8 @@
           "if": "use.activity.id === 'ABPaLpY5mrKpB4ou'",
           "do": [
             {
-              "move": {
-                "push": 10
-              }
+              "type": "move",
+              "push": 10
             }
           ]
         },
@@ -114,7 +113,8 @@
           "if": "use.activity.id === 'ABPaLpY5mrKpB4ou' && target.sizeRank <= actor.sizeRank",
           "do": [
             {
-              "effect": "apply",
+              "type": "effect",
+              "mode": "apply",
               "what": "Knocked Down",
               "to": "target"
             }
@@ -127,12 +127,12 @@
           "if": "use.activity.id === 'Zk2NWOrZcSWTaogR'",
           "do": [
             {
-              "move": {
-                "place": "outside"
-              }
+              "type": "move",
+              "place": "outside"
             },
             {
-              "fails": "triggering",
+              "type": "fails",
+              "which": "triggering",
               "for": [
                 "targets",
                 "self"

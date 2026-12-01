@@ -145,10 +145,9 @@
           "if": "['rwak', 'rsak'].includes(tags.use.attack)",
           "do": [
             {
-              "bonus": {
-                "kind": "add",
-                "formula": "2"
-              },
+              "type": "bonus",
+              "kind": "add",
+              "formula": "2",
               "rolls": "ac",
               "label": "Arrow-Catching Shield"
             }
@@ -158,6 +157,7 @@
           "id": "catch",
           "on": "attacked",
           "who": {
+            "is": "near",
             "within": 5,
             "of": "self",
             "filter": "event.creature?.uuid !== self.actor?.uuid"
@@ -168,9 +168,8 @@
           "if": "['rwak', 'rsak'].includes(tags.use.attack)",
           "do": [
             {
-              "retarget": {
-                "to": "self"
-              },
+              "type": "retarget",
+              "to": "self",
               "label": "Arrow-Catching Shield"
             }
           ]

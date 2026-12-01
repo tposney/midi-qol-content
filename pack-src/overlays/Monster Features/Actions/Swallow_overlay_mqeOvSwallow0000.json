@@ -44,7 +44,8 @@
               "label": "Swallowed: damage",
               "do": [
                 {
-                  "use": "activity:zrWNjO9mkbN28spL"
+                  "type": "use",
+                  "activity": "zrWNjO9mkbN28spL"
                 }
               ]
             },
@@ -55,7 +56,8 @@
               "label": "Swallowed: damage",
               "do": [
                 {
-                  "use": "activity:zrWNjO9mkbN28spL"
+                  "type": "use",
+                  "activity": "zrWNjO9mkbN28spL"
                 }
               ]
             },
@@ -66,7 +68,8 @@
               "label": "Swallowed: damage",
               "do": [
                 {
-                  "use": "activity:zrWNjO9mkbN28spL"
+                  "type": "use",
+                  "activity": "zrWNjO9mkbN28spL"
                 }
               ]
             },
@@ -77,12 +80,13 @@
               "label": "Disgorged",
               "do": [
                 {
-                  "effect": "apply",
+                  "type": "effect",
+                  "mode": "apply",
                   "what": "prone",
                   "to": "self"
                 },
                 {
-                  "end": true
+                  "type": "end"
                 }
               ]
             }
@@ -115,7 +119,8 @@
               "label": "Swallowed: damage",
               "do": [
                 {
-                  "use": "activity:zrWNjO9mkbN28spL"
+                  "type": "use",
+                  "activity": "zrWNjO9mkbN28spL"
                 }
               ]
             },
@@ -126,7 +131,8 @@
               "label": "Swallowed: damage",
               "do": [
                 {
-                  "use": "activity:zrWNjO9mkbN28spL"
+                  "type": "use",
+                  "activity": "zrWNjO9mkbN28spL"
                 }
               ]
             },
@@ -137,7 +143,8 @@
               "label": "Swallowed: damage",
               "do": [
                 {
-                  "use": "activity:zrWNjO9mkbN28spL"
+                  "type": "use",
+                  "activity": "zrWNjO9mkbN28spL"
                 }
               ]
             }
@@ -258,7 +265,8 @@
           "label": "No longer Grappled",
           "do": [
             {
-              "effect": "remove",
+              "type": "effect",
+              "mode": "remove",
               "what": "grappled",
               "to": "target",
               "whole": true
@@ -272,7 +280,8 @@
           "label": "No longer Grappled",
           "do": [
             {
-              "effect": "remove",
+              "type": "effect",
+              "mode": "remove",
               "what": "grappled",
               "to": "target",
               "whole": true
@@ -285,12 +294,14 @@
           "label": "Swallowed creatures released",
           "do": [
             {
-              "effect": "apply",
+              "type": "effect",
+              "mode": "apply",
               "what": "prone",
               "to": "inside"
             },
             {
-              "effect": "remove",
+              "type": "effect",
+              "mode": "remove",
               "what": {
                 "origin": "this item"
               },
@@ -305,25 +316,27 @@
           "label": "Regurgitation",
           "do": [
             {
-              "tally": "swallowedDamage",
+              "type": "tally",
+              "name": "swallowedDamage",
               "add": "@event.damage.totalDamage"
             },
             {
+              "type": "save",
+              "ability": "con",
+              "dc": "@config.regurgitateDC",
               "if": "(tallies.swallowedDamage ?? 0) >= config.regurgitate",
-              "save": {
-                "ability": "con",
-                "dc": "@config.regurgitateDC"
-              },
               "by": "self",
               "label": "Regurgitation",
               "else": [
                 {
-                  "effect": "apply",
+                  "type": "effect",
+                  "mode": "apply",
                   "what": "prone",
                   "to": "inside"
                 },
                 {
-                  "effect": "remove",
+                  "type": "effect",
+                  "mode": "remove",
                   "what": {
                     "origin": "this item"
                   },

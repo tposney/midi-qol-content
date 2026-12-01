@@ -32,6 +32,7 @@
           "id": "intercept",
           "on": "damaging",
           "who": {
+            "is": "near",
             "within": 5,
             "of": "self",
             "filter": "event.creature?.uuid !== self.actor?.uuid"
@@ -42,10 +43,9 @@
           "if": "!!tags.use.attack && canSee(self.actor, use.token) && holding(self.actor, 'shield', 'simple', 'martial')",
           "do": [
             {
-              "damageChange": {
-                "stage": "flatReduction",
-                "amount": "-(1d10 + @prof)"
-              },
+              "type": "damageChange",
+              "stage": "flatReduction",
+              "amount": "-(1d10 + @prof)",
               "label": "Interception"
             }
           ]

@@ -34,7 +34,8 @@
           "label": "Power Word Heal: conditions ended",
           "do": [
             {
-              "effect": "remove",
+              "type": "effect",
+              "mode": "remove",
               "what": [
                 "charmed",
                 "frightened",

@@ -340,15 +340,16 @@
               },
               "do": [
                 {
-                  "save": "activity:F1PtXI8qWCDVPDGz",
+                  "type": "save",
+                  "activity": "F1PtXI8qWCDVPDGz",
                   "then": [
                     {
-                      "end": true
+                      "type": "end"
                     }
                   ],
                   "else": [
                     {
-                      "end": true
+                      "type": "end"
                     }
                   ]
                 }
