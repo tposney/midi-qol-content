@@ -542,7 +542,8 @@ export function register148EntrySampleItemsTests() {
           await failsSaves();
           await restoreHp();
           const bite = await add("mqePetrifyingBit");
-          cleanup.push(async () => { for (const e of orc.effects.filter((e: any) => ["Restrained", "Petrified"].includes(e.name))) await e.delete(); });
+          // One may take the other with it (its dependents): each deleted only while it is still there
+          cleanup.push(async () => { for (const e of orc.effects.filter((e: any) => ["Restrained", "Petrified"].includes(e.name))) if (orc.effects.has(e.id)) await e.delete(); });
           await use(bite, "ShppIfYgKgtWRJwX");
           await until(() => orc.effects.some((e: any) => e.name === "Restrained"));
           assert.ok(orc.effects.some((e: any) => e.name === "Restrained"), "restrained after the first save");
