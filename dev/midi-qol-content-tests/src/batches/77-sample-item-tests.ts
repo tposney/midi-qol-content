@@ -324,7 +324,8 @@ export function register77SampleItemTests() {
             const claw = await addData(orc, { name: "zz Claw", type: "feat", system: { activities: { zzClawAttack0000: { _id: "zzClawAttack0000", type: "attack",
               activation: { type: "action" }, attack: { type: { value: "melee", classification: "weapon" } }, target: { affects: { type: "creature", count: "1" } }, range: { units: "any" },
               damage: { parts: [{ custom: { enabled: true, formula: "5" }, types: ["slashing"] }] }, midiProperties: { forceConsumeDialog: "never" } } } } });
-            const told = waitForHook("createChatMessage", (m: any) => m.content?.includes("Cannot attack this target"));
+            // CPR says so in a note on the save's card (MidiQOL.addCardNote: the words are the note message's system.html)
+            const told = waitForHook("createChatMessage", (m: any) => `${m.content ?? ""} ${m.system?.html ?? ""}`.includes("Cannot attack this target"));
             await use(claw, undefined, [a1Token]);
             assert.isTrue(await told, "the attacker can't bring itself to");
             assert.equal(hp(a1).value, hp(a1).max, "actor1 is unhurt");
