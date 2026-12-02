@@ -793,8 +793,8 @@ export function register148EntrySampleItemsTests() {
           return { item, workflow };
         }
 
-        it("148.32 a utility spell with a range of Self and no target (dnd5e's Mirror Image) targets its caster", async function () {
-          await testMessage("148.32", "range Self targets the caster");
+        it("148.41 a utility spell with a range of Self and no target (dnd5e's Mirror Image) targets its caster", async function () {
+          await testMessage("148.41", "range Self targets the caster");
           this.timeout(30000);
           const { item, workflow } = await castSrd("Mirror Image");
           assert.equal(item.system.target?.affects?.type || "", "", "dnd5e gives it no target");
