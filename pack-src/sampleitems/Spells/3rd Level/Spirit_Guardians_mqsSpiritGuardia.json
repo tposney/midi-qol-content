@@ -429,18 +429,7 @@
           "moveDirection": "away",
           "moveTiming": "start",
           "templateOrigin": "default",
-          "rules": [
-            {
-              "trigger": "entry",
-              "action": "useActivity",
-              "targetId": "spirit-guardians-save"
-            },
-            {
-              "trigger": "turnEnd",
-              "action": "useActivity",
-              "targetId": "spirit-guardians-save"
-            }
-          ]
+          "rules": []
         },
         "regionLight": {
           "enabled": false,
@@ -452,7 +441,29 @@
           "animationType": "",
           "animationSpeed": 5,
           "animationIntensity": 5
-        }
+        },
+        "midiEntries": [
+          {
+            "id": "area-1",
+            "on": "area.entered",
+            "do": [
+              {
+                "type": "use",
+                "activity": "spirit-guardians-save"
+              }
+            ]
+          },
+          {
+            "id": "area-2",
+            "on": "area.turnEnd",
+            "do": [
+              {
+                "type": "use",
+                "activity": "spirit-guardians-save"
+              }
+            ]
+          }
+        ]
       }
     },
     "identifier": "spirit-guardians",
