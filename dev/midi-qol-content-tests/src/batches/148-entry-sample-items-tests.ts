@@ -7,7 +7,7 @@
  * Twilight Shroud, Psychic Defenses, Inspiring Help, Phantasmal Creatures, Necklace of Adaptation, Gloves of Missile
  * Snaring, Shining Smite, Menacing Attack and Sacred Flame. actor1 uses them on Orc2 (5 ft away).
  */
-import { resetActors, getActor, getActorItem, getToken, updateUserTargets, testMessage, actor1Name, actor2Name, target2Name, workflowOptions, completeItemUseNoFumble, promptChoices, bonusOption, waitFor } from '../helpers.js';
+import { resetActors, getActor, getToken, updateUserTargets, testMessage, actor1Name, actor2Name, target2Name, workflowOptions, completeItemUseNoFumble, promptChoices, bonusOption, waitFor } from '../helpers.js';
 
 const PACK = "Compendium.midi-qol-content.midiqol-sample-items.Item";
 /** The Metamagic options are overlays (of dnd5e's features): midi's overlays pack */
@@ -21,7 +21,7 @@ export function register148EntrySampleItemsTests() {
     (context) => {
       const { describe, it, before, after, afterEach } = context;
       const assert: any = context.assert;
-      let a1: any, orc: any, orcToken: any, a1Token: any;
+      let a1: any, orc: any, orcToken: any, a1Token: any, swordId = "";
       const cleanup: (() => Promise<unknown>)[] = [];
       const wait = (ms: number) => new Promise(r => setTimeout(r, ms));
       const until = async (test: () => unknown, ms = 5000) => { for (let t = 0; t < ms && !test(); t += 100) await wait(100); };
@@ -59,7 +59,7 @@ export function register148EntrySampleItemsTests() {
       }
       const attack = () => {
         updateUserTargets([orcToken.id]);
-        return completeItemUseNoFumble(getActorItem(a1, "Longsword"), { midiOptions: { workflowOptions: { ...workflowOptions } } });
+        return completeItemUseNoFumble(a1.items.get(swordId), { midiOptions: { workflowOptions: { ...workflowOptions } } });
       };
       /** Orc2 hit by any attack: AC 0, and actor1 can't fumble (a natural 1 misses whatever the AC) */
       async function easyToHit() {
@@ -243,6 +243,10 @@ export function register148EntrySampleItemsTests() {
           a1Token = getToken(actor1Name);
           orcToken = getToken(target2Name);
           orc = orcToken.actor;
+          // The batch's own Longsword (dnd5e's 2024 one): never the world's, whose rules and damage parts anyone may have changed
+          const source = (await fromUuid("Compendium.dnd5e.equipment24.Item.phbwepLongsword0") as any).toObject();
+          const [sword] = await a1.createEmbeddedDocuments("Item", [{ ...source, name: "148 Longsword", system: { ...source.system, equipped: true, proficient: 1 } }]);
+          swordId = sword.id;
         });
         afterEach(async function () {
           this.timeout(30000);
@@ -251,6 +255,7 @@ export function register148EntrySampleItemsTests() {
         });
         after(async function () {
           this.timeout(30000);
+          if (a1.items.get(swordId)) await a1.deleteEmbeddedDocuments("Item", [swordId]);
           await resetActors();
         });
 
