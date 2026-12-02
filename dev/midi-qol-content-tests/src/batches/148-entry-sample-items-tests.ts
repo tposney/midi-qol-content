@@ -803,8 +803,8 @@ export function register148EntrySampleItemsTests() {
           assert.deepEqual(applied, ["Duplicate A", "Duplicate B", "Duplicate C"], "its effects are applied to the caster");
         });
 
-        it("148.33 a damage spell with a range of Self (dnd5e's Divine Smite) is not turned on its caster", async function () {
-          await testMessage("148.33", "range Self damage keeps no target");
+        it("148.38 a damage spell with a range of Self (dnd5e's Divine Smite) is not turned on its caster", async function () {
+          await testMessage("148.38", "range Self damage keeps no target");
           this.timeout(30000);
           const hp = a1.system.attributes.hp.value;
           const { workflow } = await castSrd("Divine Smite");
@@ -812,8 +812,8 @@ export function register148EntrySampleItemsTests() {
           assert.equal(a1.system.attributes.hp.value, hp, "the caster takes nothing");
         });
 
-        it("148.34 the sample Mirror Image applies its effect when cast", async function () {
-          await testMessage("148.34", "sample Mirror Image cast");
+        it("148.39 the sample Mirror Image applies its effect when cast", async function () {
+          await testMessage("148.39", "sample Mirror Image cast");
           this.timeout(30000);
           const item = await add("mqeMirrorImage00");
           cleanup.push(async () => {
@@ -894,8 +894,8 @@ export function register148EntrySampleItemsTests() {
           assert.include((await again).join("|"), "Careful Spell", "the next turn: offered again");
         });
 
-        it("148.37 Elemental Attunement: imbuing enchants the Unarmed Strike for 10 minutes (15 ft reach); a hit is the chosen element, the target fails its save and is pushed 10 ft; the monk incapacitated, the enchantment ends", async function () {
-          await testMessage("148.37", "Elemental Attunement");
+        it("148.40 Elemental Attunement: imbuing enchants the Unarmed Strike for 10 minutes (15 ft reach); a hit is the chosen element, the target fails its save and is pushed 10 ft; the monk incapacitated, the enchantment ends", async function () {
+          await testMessage("148.40", "Elemental Attunement");
           this.timeout(60000);
           await restoreHp();
           await easyToHit();
