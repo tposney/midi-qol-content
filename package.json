@@ -1,6 +1,6 @@
 {
   "name": "midi-qol-content",
-  "version": "15.0.0",
+  "version": "14.20.0",
   "description": "Sample items, overlays and sample effects for midi-qol",
   "type": "module",
   "private": true,
