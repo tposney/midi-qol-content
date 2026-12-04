@@ -1,0 +1,56 @@
+{
+  "name": "War Caster (overlay)",
+  "type": "feat",
+  "img": "icons/magic/fire/projectile-fireball-orange.webp",
+  "_id": "mqeOvWarCaster00",
+  "_key": "!items!mqeOvWarCaster00",
+  "folder": "aZEBUVjV9e0LhWKG",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p><em>Overlay (midi-qol):</em> Reactive Spell: when a creature provokes an Opportunity Attack from you by leaving your reach, the reaction prompt also offers your spells with a casting time of one action that target only one creature; the one you choose is cast at that creature with your Reaction (and its spell slot). Concentration is the item's own effect; Somatic Components is not automated. It changes no item: midi applies it to any item with the identifier <code>war-caster</code> (2024 rules) that nothing else automates.</p>",
+      "chatFlavor": ""
+    },
+    "identifier": "war-caster-overlay",
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "overlay": {
+        "identifier": "war-caster",
+        "rules": "2024",
+        "version": "1"
+      },
+      "entries": [
+        {
+          "id": "reactive-spell",
+          "on": "reactionOffers",
+          "who": {
+            "is": "self"
+          },
+          "label": "War Caster: Reactive Spell",
+          "if": "event.reaction === 'isOpportunity' && event.cause === 'leavesReach'",
+          "do": [
+            {
+              "type": "reactionOffers",
+              "add": "offered.item.type === 'spell' && offered.castingTime === 'action' && offered.singleTarget"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "coreVersion": "14.360",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.0"
+  }
+}

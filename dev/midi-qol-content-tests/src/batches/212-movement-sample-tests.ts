@@ -2,8 +2,8 @@
  * 212 - Movement Sample Tests
  *
  * The samples for the movement budget and opportunity attacks, each checked against what its rule says:
- * Dash and Disengage (sample items), dnd5e's Cunning Action, and the overlays for Flyby (dnd5e), Polearm Master and
- * Speedy (the Player's Handbook's items; skipped without that module).
+ * Dash and Disengage (sample items), dnd5e's Cunning Action, and the overlays for Flyby (dnd5e), Polearm Master, Speedy
+ * and War Caster (the Player's Handbook's items; skipped without that module).
  *
  * "test scene": actor1 at (3600, 1800); Orc2 at (3600, 1900), 5 ft south of it; actor2 at (3600, 2000), 10 ft south.
  */
@@ -235,6 +235,77 @@ export function register212MovementSampleTests() {
           await inCombat([mover, orc]);
           const without = await orcOpportunityAttack();
           assert.isFalse(without.attackRoll.hasDisadvantage, "without Speedy: no Disadvantage");
+        });
+
+        /** Answers dnd5e's usage and roll dialogs a reaction's use opens until the hook's workflow is seen */
+        async function answerDialogs(done: () => boolean) {
+          const end = Date.now() + 20000;
+          while (!done() && Date.now() < end) {
+            for (const app of [...foundry.applications.instances.values()] as any[]) {
+              if (!app.rendered) continue;
+              if (app.constructor.name === "ActivityUsageDialog") app.element.querySelector("button[type='submit'], button[data-action='use']")?.click();
+              if (app.constructor.name === "AttackRollConfigurationDialog") app.element.querySelector("button[data-action='normal']")?.click();
+            }
+            await settle(300);
+          }
+        }
+
+        it("212.7 War Caster (overlay): leaving its reach, the holder is also offered its single-target, one-action spells; the one chosen is cast at the mover with its reaction and a slot", async function () {
+          await testMessage("212.7", "War Caster overlay");
+          this.timeout(90000);
+          const caster = orc.actor;
+          const spellsBefore = foundry.utils.deepClone(caster._source.system.spells?.spell1 ?? {});
+          cleanup.push(() => caster.update({ "system.spells.spell1": spellsBefore }));
+          await caster.update({ "system.spells.spell1.override": 2, "system.spells.spell1.value": 2 });
+          const feat = await give(caster, PHB_FEATS, "War Caster");
+          if (!feat) return this.skip();
+          assert.deepEqual(MQ().rules.for(feat), { source: "midi-qol-content", identifier: "war-caster" }, "midi's overlay");
+          const prepared = { "system.method": "spell", "system.prepared": 1 };
+          for (const name of ["Fire Bolt", "Guiding Bolt", "Healing Word", "Burning Hands"]) assert.ok(await give(caster, "dnd5e.spells24", name, prepared), name);
+          await inCombat([mover, orc]);
+          await mover.move([{ ...east(3), action: "walk" }], { animate: false });
+          assert.ok(await waitFor(() => reactionDialogs().length, 10000), "the opportunity attack is offered");
+          const choices = promptChoices(reactionDialogs()[0]);
+          for (const name of ["Greataxe", "Fire Bolt", "Guiding Bolt"]) assert.ok(choices.some(c => c.includes(name)), `${name} offered: ${choices}`);
+          assert.isFalse(choices.some(c => c.includes("Healing Word")), "not a bonus action spell");
+          assert.isFalse(choices.some(c => c.includes("Burning Hands")), "not an area spell");
+          let cast: any;
+          const hook = Hooks.on("midi-qol.RollComplete" as any, (workflow: any) => { if (workflow.item?.name === "Guiding Bolt" && workflow.actor === caster) cast = workflow; });
+          cleanup.push(() => Hooks.off("midi-qol.RollComplete" as any, hook));
+          bonusOption(reactionDialogs()[0], "Guiding Bolt")!.choose();
+          await answerDialogs(() => !!cast);
+          assert.ok(cast, "Guiding Bolt is cast");
+          assert.deepEqual([...cast.targets].map((t: any) => (t.document ?? t).id), [mover.id], "at the creature that left");
+          assert.ok(await waitFor(() => MQ().hasUsedReaction(caster), 5000), "with its reaction");
+          assert.isFalse(!!MQ().economy.budget(caster, "action").exhausted, "not its action");
+          assert.equal(caster.system.spells.spell1.value, 1, "a 1st-level slot spent");
+        });
+
+        it("212.8 without War Caster an opportunity attack offers no spells", async function () {
+          await testMessage("212.8", "no War Caster");
+          this.timeout(60000);
+          assert.ok(await give(orc.actor, "dnd5e.spells24", "Fire Bolt", { "system.method": "spell", "system.prepared": 1 }));
+          await inCombat([mover, orc]);
+          await mover.move([{ ...east(3), action: "walk" }], { animate: false });
+          assert.ok(await waitFor(() => reactionDialogs().length, 10000), "the opportunity attack is offered");
+          const choices = promptChoices(reactionDialogs()[0]);
+          assert.ok(choices.some(c => c.includes("Greataxe")), `the Greataxe: ${choices}`);
+          assert.isFalse(choices.some(c => c.includes("Fire Bolt")), "no spell");
+        });
+
+        it("212.9 Polearm Master (overlay): Reactive Strike offers only the Spear, not the holder's other melee weapon", async function () {
+          await testMessage("212.9", "Polearm Master weapon");
+          this.timeout(60000);
+          const holder = ally.actor;
+          if (!await give(holder, PHB_FEATS, "Polearm Master")) return this.skip();
+          assert.ok(await give(holder, "dnd5e.equipment24", "Spear", { "system.equipped": true }), "a Spear");
+          assert.ok(await give(holder, "dnd5e.equipment24", "Shortsword", { "system.equipped": true }), "a Shortsword");
+          await inCombat([mover, ally]);
+          await mover.move([{ x: home.x - g(), y: home.y + g() }], { animate: false });
+          assert.ok(await waitFor(() => reactionDialogs().length, 10000), "Reactive Strike is offered");
+          const choices = promptChoices(reactionDialogs()[0]);
+          assert.ok(choices.some(c => c.includes("Spear")), `the Spear: ${choices}`);
+          assert.isFalse(choices.some(c => c.includes("Shortsword")), "not the Shortsword");
         });
       });
     },

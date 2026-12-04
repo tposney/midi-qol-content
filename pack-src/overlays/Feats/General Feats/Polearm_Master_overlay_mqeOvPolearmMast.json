@@ -10,7 +10,7 @@
   },
   "system": {
     "description": {
-      "value": "<p><em>Overlay (midi-qol):</em> Reactive Strike: while you hold a Quarterstaff, a Spear or a weapon with the Heavy and Reach properties, a creature that enters your reach by its own movement in combat is stopped there and you are offered a melee attack against it as your reaction. Pole Strike is the item's own bonus action attack. It changes no item: midi applies it to any item with the identifier <code>polearm-master</code> (2024 rules) that nothing else automates.</p>",
+      "value": "<p><em>Overlay (midi-qol):</em> Reactive Strike: while you hold a Quarterstaff, a Spear or a weapon with the Heavy and Reach properties, a creature that enters your reach by its own movement in combat is stopped there and you are offered a melee attack against it as your reaction, with only such a weapon. Pole Strike is the item's own bonus action attack. It changes no item: midi applies it to any item with the identifier <code>polearm-master</code> (2024 rules) that nothing else automates.</p>",
       "chatFlavor": ""
     },
     "identifier": "polearm-master-overlay",
@@ -25,7 +25,7 @@
       "overlay": {
         "identifier": "polearm-master",
         "rules": "2024",
-        "version": "1"
+        "version": "2"
       },
       "entries": [
         {
@@ -39,6 +39,21 @@
           "do": [
             {
               "type": "opportunityAttack"
+            }
+          ]
+        },
+        {
+          "id": "reactive-strike-weapon",
+          "on": "reactionOffers",
+          "who": {
+            "is": "self"
+          },
+          "label": "Polearm Master: Reactive Strike's weapon",
+          "if": "event.reaction === 'isOpportunity' && event.cause === 'entersReach'",
+          "do": [
+            {
+              "type": "reactionOffers",
+              "keep": "offered.item.type === 'weapon' && (['quarterstaff', 'spear'].includes(offered.item.system.type?.baseItem) || (offered.item.system.properties?.has('hvy') && offered.item.system.properties?.has('rch')))"
             }
           ]
         }
