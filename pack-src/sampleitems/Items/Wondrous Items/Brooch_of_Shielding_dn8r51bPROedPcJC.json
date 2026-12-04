@@ -133,10 +133,10 @@
             "type": "add"
           },
           {
-            "key": "flags.midi-qol.onUseMacroName",
-            "value": "ItemMacro, preTargetDamageApplication",
+            "key": "flags.midi-qol.entries",
+            "value": "[{\"id\": \"brooch-of-shielding\", \"on\": \"damaging\", \"who\": {\"is\": \"self\"}, \"label\": \"Brooch of Shielding\", \"if\": \"use.item?.system?.identifier === 'magic-missile' || !!use.item?.name?.includes('Magic Missile')\", \"do\": [{\"type\": \"damageChange\", \"stage\": \"complete\", \"multiplier\": 0, \"label\": \"Brooch of Shielding\"}]}]",
             "priority": 20,
-            "type": "custom"
+            "type": "add"
           }
         ]
       },
@@ -208,31 +208,6 @@
     "cat": {
       "automation": {
         "version": "14.6.5"
-      }
-    },
-    "dae": {
-      "macro": {
-        "name": "Broach of Shielding (10.0.44)",
-        "type": "script",
-        "img": "icons/svg/dice-target.svg",
-        "scope": "global",
-        "command": "// Immune to Magic Missile's damage (preTargetDamageApplication); the force resistance is the effect's.\nif (args[0].tag !== \"TargetOnUse\" || args[0].macroPass !== \"preTargetDamageApplication\") return;\nconst spell = workflow.item;\nif (spell?.system.identifier !== \"magic-missile\" && !spell?.name.includes(\"Magic Missile\")) return;\nconst di = workflow.damageItem;\nif (di?.totalDamage > 0) MidiQOL.modifyDamageBy({ damageItem: di, value: -di.totalDamage, reason: macroItem.name });\n",
-        "sort": 0,
-        "ownership": {
-          "default": 3
-        },
-        "flags": {},
-        "_stats": {
-          "systemId": null,
-          "systemVersion": null,
-          "coreVersion": null,
-          "createdTime": null,
-          "modifiedTime": null,
-          "lastModifiedBy": null
-        },
-        "author": "ffUVCzLexh57kZfU",
-        "_id": null,
-        "folder": null
       }
     }
   },

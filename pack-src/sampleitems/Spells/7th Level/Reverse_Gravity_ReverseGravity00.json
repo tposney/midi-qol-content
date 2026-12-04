@@ -26,13 +26,29 @@
       "ida": false
     },
     "midi-qol": {
-      "onUseMacroName": "[postActiveEffects]ItemMacro",
       "rollAttackPerTarget": "default",
       "itemCondition": "",
       "effectCondition": "",
       "reactionCondition": "",
       "otherCondition": "",
-      "removeAttackDamageButtons": "default"
+      "removeAttackDamageButtons": "default",
+      "entries": [
+        {
+          "id": "onUse.0",
+          "on": "point:use.postActiveEffects",
+          "who": {
+            "is": "this"
+          },
+          "do": [
+            {
+              "type": "macro",
+              "name": "ItemMacro",
+              "tag": "OnUse",
+              "pass": "postActiveEffects"
+            }
+          ]
+        }
+      ]
     },
     "itemacro": {
       "macro": {

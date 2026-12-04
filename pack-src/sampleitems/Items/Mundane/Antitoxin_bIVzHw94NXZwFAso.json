@@ -229,10 +229,10 @@
       "system": {
         "changes": [
           {
-            "key": "flags.midi-qol.onUseMacroName",
-            "value": "ItemMacro,preTargetSave",
+            "key": "flags.midi-qol.entries",
+            "value": "[{\"id\": \"antitoxin\", \"on\": \"roll.preRoll\", \"who\": {\"is\": \"self\"}, \"label\": \"Antitoxin\", \"if\": \"event.kind === 'save' && (!!tags.use?.statuses?.has('poisoned') || !!tags.use?.damageTypes?.has('poison'))\", \"do\": [{\"type\": \"modifier\", \"mode\": \"advantage\", \"rolls\": \"save\", \"label\": \"Antitoxin\"}]}]",
             "priority": 20,
-            "type": "custom"
+            "type": "add"
           }
         ]
       },
@@ -245,31 +245,6 @@
       "data": {
         "recovery": {
           "enabled": false
-        }
-      }
-    },
-    "itemacro": {
-      "macro": {
-        "name": "Antitoxin",
-        "type": "script",
-        "scope": "global",
-        "command": "// Original macro from @thatlonelybugbear\nconst { options: {token:defenderToken, actor:defenderActor }, actor:attackerActor, workflow: {item: attackingItem, saveDetails: saveDetails} } = args[0] ?? {};\nif (!attackerActor || !defenderToken || !defenderActor || !attackingItem || !saveDetails) return;\nif (attackingItem.system.formula.includes(\"poison\")\n    || attackingItem.effects.some(eff=>eff.label === \"Poisoned\") \n    || attackingItem.effects.some(eff=>eff.system.changes.some(c=>[\"Poisoned (CE)\", \"Poisoned\"].some(con=>c.value.includes(con)))))\n    saveDetails.advantage = true;",
-        "author": "oKTPW6AHSqX8CsNe",
-        "_id": null,
-        "img": "icons/svg/dice-target.svg",
-        "folder": null,
-        "sort": 0,
-        "ownership": {
-          "default": 0
-        },
-        "flags": {},
-        "_stats": {
-          "systemId": null,
-          "systemVersion": null,
-          "coreVersion": null,
-          "createdTime": null,
-          "modifiedTime": null,
-          "lastModifiedBy": null
         }
       }
     },
@@ -348,33 +323,6 @@
       "riders": {
         "activity": [],
         "effect": []
-      }
-    },
-    "dae": {
-      "macro": {
-        "name": "Antitoxin",
-        "img": "icons/consumables/potions/bottle-round-corked-pink.webp",
-        "type": "script",
-        "scope": "global",
-        "command": "// Original macro from @thatlonelybugbear\nconst { options: {token:defenderToken, actor:defenderActor }, actor:attackerActor, workflow: {activity, saveDetails: saveDetails} } = args[0] ?? {};\nif (!attackerActor || !defenderToken || !defenderActor || !activity || !saveDetails) return;\nconst otherActivity = activity.otherActivity;\nlet activityDoesPoison = activity.damage?.parts.some(p => p.types.has(\"poison\")) ||\n    otherActivity?.damage?.parts.some(p => p.types.has(\"poison\"))\nconst effects = [...(activity.effects ?? []), ...(otherActivity?.effects ?? [])];\nif (activityDoesPoison || effects.some(eff => eff.statuses.has(\"poisoned\")))\n    saveDetails.advantage = true;",
-        "author": "Zl1BOUaPLwDEujaL",
-        "ownership": {
-          "default": 3
-        },
-        "_id": null,
-        "folder": null,
-        "sort": 0,
-        "flags": {},
-        "_stats": {
-          "coreVersion": "12.331",
-          "systemId": "dnd5e",
-          "systemVersion": "4.0.4",
-          "createdTime": null,
-          "modifiedTime": null,
-          "lastModifiedBy": null,
-          "compendiumSource": null,
-          "duplicateSource": null
-        }
       }
     },
     "tidy5e-sheet": {

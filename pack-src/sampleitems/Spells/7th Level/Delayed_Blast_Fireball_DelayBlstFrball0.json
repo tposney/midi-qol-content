@@ -75,13 +75,44 @@
       "ida": false
     },
     "midi-qol": {
-      "onUseMacroName": "[preTargeting]ItemMacro,[postActiveEffects]ItemMacro",
       "rollAttackPerTarget": "default",
       "itemCondition": "",
       "effectCondition": "",
       "reactionCondition": "",
       "otherCondition": "",
-      "removeAttackDamageButtons": "default"
+      "removeAttackDamageButtons": "default",
+      "entries": [
+        {
+          "id": "onUse.0",
+          "on": "point:use.preTargeting",
+          "who": {
+            "is": "this"
+          },
+          "do": [
+            {
+              "type": "macro",
+              "name": "ItemMacro",
+              "tag": "OnUse",
+              "pass": "preTargeting"
+            }
+          ]
+        },
+        {
+          "id": "onUse.1",
+          "on": "point:use.postActiveEffects",
+          "who": {
+            "is": "this"
+          },
+          "do": [
+            {
+              "type": "macro",
+              "name": "ItemMacro",
+              "tag": "OnUse",
+              "pass": "postActiveEffects"
+            }
+          ]
+        }
+      ]
     },
     "dae": {
       "macro": {

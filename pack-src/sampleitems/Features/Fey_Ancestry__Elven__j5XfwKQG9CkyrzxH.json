@@ -63,10 +63,10 @@
             "type": "add"
           },
           {
-            "key": "flags.midi-qol.onUseMacroName",
-            "value": "ItemMacro, preTargetSave",
+            "key": "flags.midi-qol.entries",
+            "value": "[{\"id\": \"fey-ancestry\", \"on\": \"roll.preRoll\", \"who\": {\"is\": \"self\"}, \"label\": \"Fey Ancestry\", \"if\": \"event.kind === 'save' && !!tags.use?.statuses?.has('charmed')\", \"do\": [{\"type\": \"modifier\", \"mode\": \"advantage\", \"rolls\": \"save\", \"label\": \"Fey Ancestry\"}]}]",
             "priority": 20,
-            "type": "custom"
+            "type": "add"
           }
         ]
       },
@@ -137,28 +137,6 @@
     "cat": {
       "automation": {
         "version": "15.0.0"
-      }
-    },
-    "dae": {
-      "macro": {
-        "name": "Fey Ancestry (Elven)",
-        "type": "script",
-        "img": "icons/svg/dice-target.svg",
-        "scope": "global",
-        "command": "const saveDetails = workflow?.saveDetails;\nif (!rolledItem || !saveDetails) return;\nconst charms = effect => effect.statuses?.has(\"charmed\") || effect.name === \"Charmed\"\n  || effect.system?.changes?.some(change => typeof change.value === \"string\" && change.value.includes(\"Charmed\"));\nif (rolledItem.effects.some(charms)) saveDetails.advantage = true;",
-        "sort": 0,
-        "ownership": {
-          "default": 0
-        },
-        "flags": {},
-        "_stats": {
-          "systemId": null,
-          "systemVersion": null,
-          "coreVersion": null,
-          "createdTime": null,
-          "modifiedTime": null,
-          "lastModifiedBy": null
-        }
       }
     }
   },

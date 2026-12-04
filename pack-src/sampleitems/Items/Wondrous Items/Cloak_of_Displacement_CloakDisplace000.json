@@ -75,12 +75,7 @@
         }
       }
     },
-    "midi-qol": {
-      "onUseMacroName": "",
-      "onUseMacroParts": {
-        "items": []
-      }
-    },
+    "midi-qol": {},
     "midiProperties": {
       "confirmTargets": "default",
       "autoFailFriendly": false,

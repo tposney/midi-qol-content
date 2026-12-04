@@ -8,7 +8,6 @@
       "order": 128
     },
     "midi-qol": {
-      "onUseMacroName": "",
       "effectActivation": false,
       "rollAttackPerTarget": "default",
       "removeAttackDamageButtons": "default",

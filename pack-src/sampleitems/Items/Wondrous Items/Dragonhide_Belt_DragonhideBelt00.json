@@ -54,7 +54,23 @@
       "otherCondition": "",
       "effectCondition": "",
       "reactionCondition": "",
-      "onUseMacroName": "[postActiveEffects]ActivityMacro"
+      "entries": [
+        {
+          "id": "onUse.0",
+          "on": "point:use.postActiveEffects",
+          "who": {
+            "is": "this"
+          },
+          "do": [
+            {
+              "type": "macro",
+              "name": "ActivityMacro",
+              "tag": "OnUse",
+              "pass": "postActiveEffects"
+            }
+          ]
+        }
+      ]
     },
     "midiProperties": {
       "confirmTargets": "default",

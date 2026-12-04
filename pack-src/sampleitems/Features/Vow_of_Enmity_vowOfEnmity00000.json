@@ -355,7 +355,23 @@
       "AoETargetTypeIncludeSelf": true,
       "autoTarget": "default",
       "removeAttackDamageButtons": "default",
-      "onUseMacroName": "[postActiveEffects]ItemMacro"
+      "entries": [
+        {
+          "id": "onUse.0",
+          "on": "point:use.postActiveEffects",
+          "who": {
+            "is": "this"
+          },
+          "do": [
+            {
+              "type": "macro",
+              "name": "ItemMacro",
+              "tag": "OnUse",
+              "pass": "postActiveEffects"
+            }
+          ]
+        }
+      ]
     },
     "dnd5e": {
       "riders": {

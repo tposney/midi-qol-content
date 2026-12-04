@@ -127,7 +127,6 @@
       }
     },
     "midi-qol": {
-      "onUseMacroName": "[postActiveEffects]ItemMacro",
       "criticalThreshold": "20",
       "effectActivation": false,
       "fumbleThreshold": null,
@@ -139,7 +138,24 @@
       "reactionCondition": "",
       "AoETargetType": "any",
       "AoETargetTypeIncludeSelf": true,
-      "autoTarget": "default"
+      "autoTarget": "default",
+      "entries": [
+        {
+          "id": "onUse.0",
+          "on": "point:use.postActiveEffects",
+          "who": {
+            "is": "this"
+          },
+          "do": [
+            {
+              "type": "macro",
+              "name": "ItemMacro",
+              "tag": "OnUse",
+              "pass": "postActiveEffects"
+            }
+          ]
+        }
+      ]
     },
     "magicitems": {
       "enabled": false,

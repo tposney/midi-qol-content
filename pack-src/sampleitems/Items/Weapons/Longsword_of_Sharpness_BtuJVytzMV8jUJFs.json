@@ -137,7 +137,6 @@
   "flags": {
     "midi-qol": {
       "criticalThreshold": "20",
-      "onUseMacroName": "",
       "fumbleThreshold": null,
       "removeAttackDamageButtons": "default",
       "itemCondition": "",

@@ -591,6 +591,22 @@ export function register148EntrySampleItemsTests() {
           assert.equal(a1.items.get(lucky.id).system.uses.spent, 1, "a Luck Point spent");
         });
 
+        it("148.42 Lucky: its rule naming the activity by identifier spends a Luck Point the same", async function () {
+          await testMessage("148.42", "Lucky advantage, activity by identifier");
+          this.timeout(30000);
+          const lucky = await add("mqeLucky20240000");
+          const entries = foundry.utils.deepClone(lucky.getFlag("midi-qol", "entries"));
+          const rule = entries.find((e: any) => e.activity === "luckyAdvantage00");
+          assert.equal(lucky.system.activities.get("luckyAdvantage00").identifier, "advantage");
+          rule.activity = "advantage";
+          await lucky.setFlag("midi-qol", "entries", entries);
+          takeAllBonuses();
+          const rolls = await a1.rollSavingThrow({ ability: "dex" }, { configure: false }, { create: false });
+          const roll = Array.isArray(rolls) ? rolls[0] : rolls;
+          assert.equal(roll.dice[0].results.filter((r: any) => !r.rerolled).length, 2, JSON.stringify(roll.dice[0].results));
+          assert.equal(a1.items.get(lucky.id).system.uses.spent, 1, "a Luck Point spent");
+        });
+
         it("148.19 Lucky: Orc2 gives actor1's attack disadvantage", async function () {
           await testMessage("148.19", "Lucky disadvantage");
           this.timeout(40000);

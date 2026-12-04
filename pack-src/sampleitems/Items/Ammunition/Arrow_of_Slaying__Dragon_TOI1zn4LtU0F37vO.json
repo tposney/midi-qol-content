@@ -6,7 +6,6 @@
   "flags": {
     "midi-qol": {
       "criticalThreshold": "20",
-      "onUseMacroName": "",
       "effectActivation": false,
       "fumbleThreshold": null,
       "removeAttackDamageButtons": "default",

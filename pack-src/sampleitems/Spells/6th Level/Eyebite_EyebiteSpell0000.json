@@ -173,7 +173,6 @@
       "ida": false
     },
     "midi-qol": {
-      "onUseMacroName": "",
       "rollAttackPerTarget": "default",
       "itemCondition": "",
       "effectCondition": "",

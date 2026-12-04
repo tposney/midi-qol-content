@@ -428,15 +428,23 @@
   "effects": [],
   "flags": {
     "midi-qol": {
-      "onUseMacroName": "[postActiveEffects]ItemMacro",
-      "onUseMacroParts": {
-        "items": [
-          {
-            "macroName": "ItemMacro",
-            "option": "postActiveEffects"
-          }
-        ]
-      }
+      "entries": [
+        {
+          "id": "onUse.0",
+          "on": "point:use.postActiveEffects",
+          "who": {
+            "is": "this"
+          },
+          "do": [
+            {
+              "type": "macro",
+              "name": "ItemMacro",
+              "tag": "OnUse",
+              "pass": "postActiveEffects"
+            }
+          ]
+        }
+      ]
     },
     "dae": {
       "macro": {

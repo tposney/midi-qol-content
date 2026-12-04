@@ -77,16 +77,16 @@
             "type": "upgrade"
           },
           {
-            "key": "flags.midi-qol.onUseMacroName",
-            "value": "ItemMacro,preDamageRollConfig",
+            "key": "flags.midi-qol.entries",
+            "value": "[{\"id\": \"gloves-of-soul-catching-elemental.preDamageRollConfig\", \"on\": \"point:use.preDamageRollConfig\", \"who\": {\"is\": \"self\"}, \"do\": [{\"type\": \"macro\", \"name\": \"ItemMacro\", \"tag\": \"OnUse\", \"pass\": \"preDamageRollConfig\"}]}]",
             "priority": 20,
-            "type": "custom"
+            "type": "add"
           },
           {
-            "key": "flags.midi-qol.onUseMacroName",
-            "value": "ItemMacro,postDamageRoll",
+            "key": "flags.midi-qol.entries",
+            "value": "[{\"id\": \"gloves-of-soul-catching-elemental.postDamageRoll\", \"on\": \"point:use.postDamageRoll\", \"who\": {\"is\": \"self\"}, \"do\": [{\"type\": \"macro\", \"name\": \"ItemMacro\", \"tag\": \"OnUse\", \"pass\": \"postDamageRoll\"}]}]",
             "priority": 20,
-            "type": "custom"
+            "type": "add"
           }
         ]
       },
@@ -109,7 +109,6 @@
   "sort": 0,
   "flags": {
     "midi-qol": {
-      "onUseMacroName": "",
       "effectActivation": false
     },
     "dae": {

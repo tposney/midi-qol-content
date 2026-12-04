@@ -6,7 +6,6 @@
   "flags": {
     "midi-qol": {
       "criticalThreshold": "20",
-      "onUseMacroName": "[postActiveEffects]ItemMacro",
       "effectActivation": true,
       "fumbleThreshold": null,
       "rollAttackPerTarget": "default",
@@ -17,7 +16,24 @@
       "reactionCondition": "",
       "AoETargetType": "any",
       "AoETargetTypeIncludeSelf": true,
-      "autoTarget": "default"
+      "autoTarget": "default",
+      "entries": [
+        {
+          "id": "onUse.0",
+          "on": "point:use.postActiveEffects",
+          "who": {
+            "is": "this"
+          },
+          "do": [
+            {
+              "type": "macro",
+              "name": "ItemMacro",
+              "tag": "OnUse",
+              "pass": "postActiveEffects"
+            }
+          ]
+        }
+      ]
     },
     "magicitems": {
       "enabled": false,

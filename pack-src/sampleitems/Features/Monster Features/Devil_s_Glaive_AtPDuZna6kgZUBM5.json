@@ -89,7 +89,6 @@
   ],
   "flags": {
     "midi-qol": {
-      "onUseMacroName": "",
       "criticalThreshold": "20",
       "effectActivation": false,
       "fumbleThreshold": null,

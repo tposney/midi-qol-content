@@ -94,22 +94,16 @@
       "system": {
         "changes": [
           {
-            "key": "flags.midi-qol.onUseMacroName",
-            "value": "ItemMacro,preCleanup",
+            "key": "flags.midi-qol.entries",
+            "value": "[{\"id\": \"counter-mage.preAttackRoll\", \"on\": \"point:use.preAttackRoll\", \"who\": {\"is\": \"self\"}, \"do\": [{\"type\": \"macro\", \"name\": \"ItemMacro\", \"tag\": \"OnUse\", \"pass\": \"preAttackRoll\"}]}]",
             "priority": 20,
-            "type": "custom"
+            "type": "add"
           },
           {
-            "key": "flags.midi-qol.onUseMacroName",
-            "value": "ItemMacro,preAttackRoll",
+            "key": "flags.midi-qol.entries",
+            "value": "[{\"id\": \"counter-mage.postActiveEffects\", \"on\": \"point:use.postActiveEffects\", \"who\": {\"is\": \"self\"}, \"do\": [{\"type\": \"macro\", \"name\": \"ItemMacro\", \"tag\": \"OnUse\", \"pass\": \"postActiveEffects\"}]}]",
             "priority": 20,
-            "type": "custom"
-          },
-          {
-            "key": "flags.midi-qol.onUseMacroName",
-            "value": "ItemMacro,postActiveEffects",
-            "priority": 20,
-            "type": "custom"
+            "type": "add"
           }
         ]
       },
@@ -159,7 +153,6 @@
       }
     },
     "midi-qol": {
-      "onUseMacroName": "",
       "effectActivation": false,
       "rollAttackPerTarget": "default",
       "itemCondition": "",

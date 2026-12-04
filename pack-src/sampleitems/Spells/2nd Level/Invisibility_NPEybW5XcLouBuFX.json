@@ -5,7 +5,6 @@
   "effects": [],
   "flags": {
     "midi-qol": {
-      "onUseMacroName": "",
       "effectActivation": false,
       "rollAttackPerTarget": "default",
       "itemCondition": "",

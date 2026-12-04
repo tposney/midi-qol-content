@@ -40,10 +40,10 @@
       "system": {
         "changes": [
           {
-            "key": "flags.midi-qol.onUseMacroName",
-            "value": "ItemMacro, isDamaged",
+            "key": "flags.midi-qol.entries",
+            "value": "[{\"id\": \"undead-fortitude.isDamaged\", \"on\": \"point:target.isDamaged\", \"who\": {\"is\": \"self\"}, \"do\": [{\"type\": \"macro\", \"name\": \"ItemMacro\", \"tag\": \"TargetOnUse\", \"pass\": \"isDamaged\"}]}]",
             "priority": 20,
-            "type": "custom"
+            "type": "add"
           }
         ]
       },
@@ -85,11 +85,7 @@
         "_stats": {}
       }
     },
-    "midi-qol": {
-      "onUseMacroParts": {
-        "items": []
-      }
-    },
+    "midi-qol": {},
     "midiProperties": {
       "confirmTargets": "default",
       "autoFailFriendly": false,

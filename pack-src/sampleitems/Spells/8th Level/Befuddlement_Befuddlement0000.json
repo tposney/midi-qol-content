@@ -36,10 +36,10 @@
       "system": {
         "changes": [
           {
-            "key": "flags.midi-qol.onUseMacroName",
-            "value": "ItemMacro, preItemRoll",
+            "key": "flags.midi-qol.entries",
+            "value": "[{\"id\": \"befuddled\", \"on\": \"use.configure\", \"who\": {\"is\": \"self\"}, \"label\": \"Befuddled\", \"if\": \"tags.use.kind === 'spell'\", \"do\": [{\"type\": \"abort\", \"reason\": \"Befuddled: cannot cast spells\"}]}]",
             "priority": 20,
-            "type": "custom"
+            "type": "add"
           }
         ]
       },
@@ -71,40 +71,12 @@
       "ida": false
     },
     "midi-qol": {
-      "onUseMacroName": "",
       "rollAttackPerTarget": "default",
       "itemCondition": "",
       "effectCondition": "",
       "reactionCondition": "",
       "otherCondition": "",
       "removeAttackDamageButtons": "default"
-    },
-    "dae": {
-      "macro": {
-        "name": "Befuddlement",
-        "img": "icons/skills/trades/academics-investigation-puzzles.webp",
-        "type": "script",
-        "scope": "global",
-        "command": "if (args[0].tag !== \"OnUse\") return;\nif (workflow.item.type !== \"spell\") return;\nui.notifications.warn(`${actor.name} is Befuddled and cannot cast spells!`);\nreturn false;",
-        "author": "Zl1BOUaPLwDEujaL",
-        "ownership": {
-          "default": 3
-        },
-        "_id": null,
-        "folder": null,
-        "sort": 0,
-        "flags": {},
-        "_stats": {
-          "coreVersion": "13.346",
-          "systemId": "dnd5e",
-          "systemVersion": "4.3.6",
-          "createdTime": null,
-          "modifiedTime": null,
-          "lastModifiedBy": null,
-          "compendiumSource": null,
-          "duplicateSource": null
-        }
-      }
     },
     "dnd5e": {
       "riders": {

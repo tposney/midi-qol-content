@@ -517,14 +517,7 @@
         "disableOnHidden": true,
         "evaluatePreApply": false,
         "showRadius": false,
-        "changes": [
-          {
-            "key": "flags.midi-qol.onUseMacroName",
-            "value": "ItemMacro, isSaveFailure",
-            "priority": 20,
-            "type": "custom"
-          }
-        ]
+        "changes": []
       }
     },
     {
@@ -612,7 +605,45 @@
       "AoETargetTypeIncludeSelf": true,
       "autoTarget": "default",
       "removeAttackDamageButtons": "default",
-      "onUseMacroName": "[postActiveEffects]ItemMacro"
+      "entries": [
+        {
+          "id": "onUse.0",
+          "on": "point:use.postActiveEffects",
+          "who": {
+            "is": "this"
+          },
+          "do": [
+            {
+              "type": "macro",
+              "name": "ItemMacro",
+              "tag": "OnUse",
+              "pass": "postActiveEffects"
+            }
+          ]
+        },
+        {
+          "id": "prayer-of-fortune",
+          "on": "saveFailed",
+          "who": {
+            "is": "near",
+            "within": 60,
+            "of": "self",
+            "filter": "event.creature?.uuid !== self.actor?.uuid"
+          },
+          "offer": "reaction",
+          "activity": "jewel3prayReact0",
+          "label": "Prayer of Fortune: reroll the failed save",
+          "do": [
+            {
+              "type": "bonus",
+              "kind": "reroll",
+              "keep": "new",
+              "rolls": "save",
+              "label": "Prayer of Fortune"
+            }
+          ]
+        }
+      ]
     },
     "dnd5e": {
       "riders": {

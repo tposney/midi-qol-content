@@ -1072,9 +1072,29 @@ export function register77SampleItemTests() {
               save: { ability: ["dex"], dc: { calculation: "", formula: "15" } }, damage: { onSave: "none", parts: [{ custom: { enabled: true, formula: "1" }, types: ["fire"] }] },
               midiProperties: { forceConsumeDialog: "never" } } } } });
             const charges = a1.items.get(jewel.id).system.uses.value;
-            const cast = use(hex, undefined, [a2Token]);
-            assert.isTrue(await react("Prayer of Fortune"), "the Jewel's owner is offered Prayer of Fortune when actor2 fails");
-            await cast;
+            // The owner's rule, offered as its reaction (midi's entry offers dialog); the save's d20s counted
+            const offered = new Promise<boolean>(resolve => {
+              const id = Hooks.on("renderApplicationV2" as any, (app: any) => {
+                const offers = app.element?.querySelector?.(".midi-qol-entry-offers");
+                if (!offers) return;
+                Hooks.off("renderApplicationV2" as any, id);
+                setTimeout(() => {
+                  const box = (Array.from(offers.querySelectorAll("label")) as HTMLElement[]).find(l => l.textContent?.includes("Prayer of Fortune"))?.querySelector("input") as HTMLInputElement | undefined;
+                  if (box) { box.checked = true; (app.element.querySelector('button[data-action="use"]') as HTMLButtonElement)?.click(); } else void app.close();
+                  resolve(!!box);
+                }, 200);
+              });
+              setTimeout(() => { Hooks.off("renderApplicationV2" as any, id); resolve(false); }, 20000);
+            });
+            let d20s = 0;
+            const evaluate = Roll.prototype.evaluate;
+            (Roll.prototype as any).evaluate = function (this: Roll, ...args: any[]) { if (/d20/.test(this.formula)) d20s++; return (evaluate as any).apply(this, args); };
+            try {
+              const cast = use(hex, undefined, [a2Token]);
+              assert.isTrue(await offered, "the Jewel's owner is offered Prayer of Fortune when actor2 fails");
+              await cast;
+            } finally { (Roll.prototype as any).evaluate = evaluate; }
+            assert.equal(d20s, 2, "the failed save is rolled again");
             assert.equal(a1.items.get(jewel.id).system.uses.value, charges - 1, "one charge spent");
           });
 

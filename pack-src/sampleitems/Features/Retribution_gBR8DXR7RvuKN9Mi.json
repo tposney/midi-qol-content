@@ -6,7 +6,6 @@
   "flags": {
     "core": {},
     "midi-qol": {
-      "onUseMacroName": "",
       "rollAttackPerTarget": "default",
       "itemCondition": "",
       "effectCondition": "",

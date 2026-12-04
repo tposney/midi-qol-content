@@ -103,7 +103,6 @@
   "sort": 0,
   "flags": {
     "midi-qol": {
-      "onUseMacroName": "",
       "effectActivation": false
     },
     "dae": {
