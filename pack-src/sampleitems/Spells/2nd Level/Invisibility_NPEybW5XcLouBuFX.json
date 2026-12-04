@@ -197,7 +197,8 @@
               ],
               "onSave": false
             }
-          ]
+          ],
+          "autoCEEffects": "none"
         },
         "useConditionReason": "",
         "otherActivityId": "none",

@@ -138,7 +138,8 @@
           "displayActivityName": false,
           "rollMode": "default",
           "toggleEffect": true,
-          "forceConsumeDialog": "never"
+          "forceConsumeDialog": "never",
+          "autoCEEffects": "none"
         },
         "useConditionText": "",
         "useConditionReason": "",
@@ -226,7 +227,8 @@
           "displayActivityName": false,
           "rollMode": "default",
           "toggleEffect": false,
-          "forceConsumeDialog": "never"
+          "forceConsumeDialog": "never",
+          "autoCEEffects": "none"
         },
         "useConditionText": "",
         "useConditionReason": "",

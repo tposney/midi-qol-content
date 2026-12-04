@@ -108,7 +108,10 @@
           "spent": 0,
           "recovery": []
         },
-        "sort": 0
+        "sort": 0,
+        "midiProperties": {
+          "autoCEEffects": "none"
+        }
       }
     },
     "identifier": "warding-bond"

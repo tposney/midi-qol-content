@@ -111,6 +111,9 @@
         "roll": {
           "prompt": false,
           "visible": false
+        },
+        "midiProperties": {
+          "autoCEEffects": "none"
         }
       },
       "epCandleExt00000": {
@@ -158,6 +161,9 @@
         "roll": {
           "prompt": false,
           "visible": false
+        },
+        "midiProperties": {
+          "autoCEEffects": "none"
         }
       }
     },

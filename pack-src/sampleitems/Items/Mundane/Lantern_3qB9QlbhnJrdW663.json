@@ -292,7 +292,8 @@
           "otherActivityCompatible": true,
           "displayActivityName": false,
           "rollMode": "default",
-          "chooseEffects": false
+          "chooseEffects": false,
+          "autoCEEffects": "none"
         },
         "useConditionReason": "",
         "otherActivityId": "",

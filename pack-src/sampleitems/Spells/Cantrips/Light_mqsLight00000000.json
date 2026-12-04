@@ -126,7 +126,8 @@
           "visible": false
         },
         "midiProperties": {
-          "chooseEffects": true
+          "chooseEffects": true,
+          "autoCEEffects": "none"
         }
       }
     },

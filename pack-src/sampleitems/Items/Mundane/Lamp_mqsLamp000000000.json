@@ -113,6 +113,9 @@
         "roll": {
           "prompt": false,
           "visible": false
+        },
+        "midiProperties": {
+          "autoCEEffects": "none"
         }
       },
       "epLampExt0000000": {

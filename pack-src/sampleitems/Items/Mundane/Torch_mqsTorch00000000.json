@@ -201,7 +201,7 @@
           "magicDamage": false,
           "noConcentrationCheck": false,
           "skipConcentrationCheck": false,
-          "autoCEEffects": "default"
+          "autoCEEffects": "none"
         },
         "isOverTimeFlag": false,
         "overTimeProperties": {
@@ -298,6 +298,9 @@
         "roll": {
           "prompt": false,
           "visible": false
+        },
+        "midiProperties": {
+          "autoCEEffects": "none"
         }
       },
       "epTorchExt000000": {
@@ -345,6 +348,9 @@
         "roll": {
           "prompt": false,
           "visible": false
+        },
+        "midiProperties": {
+          "autoCEEffects": "none"
         }
       }
     },

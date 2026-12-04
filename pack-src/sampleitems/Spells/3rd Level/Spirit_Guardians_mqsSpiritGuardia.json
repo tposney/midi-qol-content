@@ -217,7 +217,7 @@
           "magicDamage": false,
           "noConcentrationCheck": false,
           "skipConcentrationCheck": false,
-          "autoCEEffects": "default",
+          "autoCEEffects": "none",
           "statuses": [],
           "otherActivityId": "none"
         },
@@ -406,7 +406,7 @@
           "magicDamage": false,
           "noConcentrationCheck": false,
           "skipConcentrationCheck": false,
-          "autoCEEffects": "default",
+          "autoCEEffects": "none",
           "statuses": [],
           "otherActivityId": "none"
         },
