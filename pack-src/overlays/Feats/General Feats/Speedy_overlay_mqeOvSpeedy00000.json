@@ -1,0 +1,59 @@
+{
+  "name": "Speedy (overlay)",
+  "type": "feat",
+  "img": "icons/skills/movement/feet-winged-boots-glowing-yellow.webp",
+  "_id": "mqeOvSpeedy00000",
+  "_key": "!items!mqeOvSpeedy00000",
+  "folder": "aZEBUVjV9e0LhWKG",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p><em>Overlay (midi-qol):</em> Agile Movement: Opportunity Attacks against you are made with Disadvantage. The Speed increase is the item's own effect. Not automated: Dash over Difficult Terrain. It changes no item: midi applies it to any item with the identifier <code>speedy</code> (2024 rules) that nothing else automates.</p>",
+      "chatFlavor": ""
+    },
+    "identifier": "speedy-overlay",
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "overlay": {
+        "identifier": "speedy",
+        "rules": "2024",
+        "version": "1"
+      },
+      "entries": [
+        {
+          "id": "agile-movement",
+          "on": "targeted",
+          "who": {
+            "is": "self"
+          },
+          "label": "Speedy: Agile Movement",
+          "if": "tags.use.reaction === 'isOpportunity' && !!tags.use.attack",
+          "do": [
+            {
+              "type": "modifier",
+              "mode": "disadvantage",
+              "rolls": "attack",
+              "for": "source",
+              "label": "Speedy"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "coreVersion": "14.360",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.0"
+  }
+}

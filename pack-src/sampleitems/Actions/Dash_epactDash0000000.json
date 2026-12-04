@@ -1,0 +1,104 @@
+{
+  "name": "Dash",
+  "type": "feat",
+  "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+  "effects": [],
+  "folder": "tWh6UgUeg2lxQ8uJ",
+  "flags": {},
+  "system": {
+    "activities": {
+      "epActDash0000000": {
+        "_id": "epActDash0000000",
+        "type": "utility",
+        "name": "Dash",
+        "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+        "identifier": "dash",
+        "activation": {
+          "type": "action",
+          "value": null,
+          "override": true
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": false
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "template": {
+            "type": "",
+            "count": "",
+            "contiguous": false,
+            "units": "ft"
+          },
+          "affects": {
+            "type": "self",
+            "count": "",
+            "choice": false
+          }
+        },
+        "range": {
+          "override": true,
+          "units": "self"
+        },
+        "duration": {
+          "units": "inst",
+          "override": true,
+          "concentration": false
+        },
+        "effects": [],
+        "midiProperties": {
+          "forceConsumeDialog": "never"
+        },
+        "roll": {
+          "formula": "",
+          "name": "",
+          "prompt": false,
+          "visible": false
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": []
+    },
+    "advancement": [],
+    "description": {
+      "value": "<p>&Reference[dash]{Dash}</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: In combat, using it gives you the Dashing status until the end of your turn and adds your Speed to the movement you may use this turn (each Dash adds another). midi recognises any activity or single-activity item identified or named Dash, so Cunning Action's Dash does the same.</p></div>",
+      "chatFlavor": ""
+    },
+    "identifier": "dash",
+    "source": {
+      "revision": 1,
+      "rules": "2024"
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "",
+      "subtype": ""
+    }
+  },
+  "_id": "epactDash0000000",
+  "sort": 0,
+  "_key": "!items!epactDash0000000",
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "coreVersion": "14.360",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.0"
+  }
+}

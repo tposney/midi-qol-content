@@ -1,0 +1,62 @@
+{
+  "name": "Flyby (overlay)",
+  "type": "feat",
+  "img": "icons/creatures/birds/raptor-hawk-flying.webp",
+  "_id": "mqeOvFlyby000000",
+  "_key": "!items!mqeOvFlyby000000",
+  "folder": "mslkQGQxMppPl3jK",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p><em>Overlay (midi-qol):</em> the creature provokes no Opportunity Attack when it flies out of an enemy's reach (its token moving with the Fly movement action); walking out of reach still provokes. It changes no item: midi applies it to any item with the identifier <code>flyby</code> (2024 rules) that nothing else automates.</p>",
+      "chatFlavor": ""
+    },
+    "identifier": "flyby-overlay",
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "effects": [
+    {
+      "_id": "mqeOvFlybyEff000",
+      "_key": "!items.effects!mqeOvFlyby000000.mqeOvFlybyEff000",
+      "name": "Flyby",
+      "img": "icons/creatures/birds/raptor-hawk-flying.webp",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "flags.midi-qol.noOpportunityAttacks",
+            "value": "movementAction === \"fly\"",
+            "priority": 20,
+            "type": "override"
+          }
+        ]
+      },
+      "disabled": false,
+      "transfer": true,
+      "statuses": [],
+      "description": "<p>Flying out of an enemy's reach provokes no Opportunity Attack.</p>",
+      "flags": {}
+    }
+  ],
+  "flags": {
+    "midi-qol": {
+      "overlay": {
+        "identifier": "flyby",
+        "rules": "2024",
+        "version": "1"
+      }
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "coreVersion": "14.360",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.0"
+  }
+}

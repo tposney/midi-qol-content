@@ -1,0 +1,55 @@
+{
+  "name": "Polearm Master (overlay)",
+  "type": "feat",
+  "img": "icons/weapons/polearms/halberd-crescent-glowing.webp",
+  "_id": "mqeOvPolearmMast",
+  "_key": "!items!mqeOvPolearmMast",
+  "folder": "aZEBUVjV9e0LhWKG",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p><em>Overlay (midi-qol):</em> Reactive Strike: while you hold a Quarterstaff, a Spear or a weapon with the Heavy and Reach properties, a creature that enters your reach by its own movement in combat is stopped there and you are offered a melee attack against it as your reaction. Pole Strike is the item's own bonus action attack. It changes no item: midi applies it to any item with the identifier <code>polearm-master</code> (2024 rules) that nothing else automates.</p>",
+      "chatFlavor": ""
+    },
+    "identifier": "polearm-master-overlay",
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "overlay": {
+        "identifier": "polearm-master",
+        "rules": "2024",
+        "version": "1"
+      },
+      "entries": [
+        {
+          "id": "reactive-strike",
+          "on": "entersReach",
+          "who": {
+            "is": "self"
+          },
+          "label": "Polearm Master: Reactive Strike",
+          "if": "self.actor.items.some(i => i.type === 'weapon' && i.system.equipped && (['quarterstaff', 'spear'].includes(i.system.type?.baseItem) || (i.system.properties?.has('hvy') && i.system.properties?.has('rch'))))",
+          "do": [
+            {
+              "type": "opportunityAttack"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "coreVersion": "14.360",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.0"
+  }
+}

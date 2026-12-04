@@ -1,0 +1,104 @@
+{
+  "name": "Disengage",
+  "type": "feat",
+  "img": "icons/skills/movement/arrow-upward-yellow.webp",
+  "effects": [],
+  "folder": "tWh6UgUeg2lxQ8uJ",
+  "flags": {},
+  "system": {
+    "activities": {
+      "epActDisengage00": {
+        "_id": "epActDisengage00",
+        "type": "utility",
+        "name": "Disengage",
+        "img": "icons/skills/movement/arrow-upward-yellow.webp",
+        "identifier": "disengage",
+        "activation": {
+          "type": "action",
+          "value": null,
+          "override": true
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": false
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "template": {
+            "type": "",
+            "count": "",
+            "contiguous": false,
+            "units": "ft"
+          },
+          "affects": {
+            "type": "self",
+            "count": "",
+            "choice": false
+          }
+        },
+        "range": {
+          "override": true,
+          "units": "self"
+        },
+        "duration": {
+          "units": "inst",
+          "override": true,
+          "concentration": false
+        },
+        "effects": [],
+        "midiProperties": {
+          "forceConsumeDialog": "never"
+        },
+        "roll": {
+          "formula": "",
+          "name": "",
+          "prompt": false,
+          "visible": false
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": []
+    },
+    "advancement": [],
+    "description": {
+      "value": "<p>&Reference[disengage]{Disengage}</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: Using it gives you the Disengaged status until the end of your turn: your movement provokes no Opportunity Attacks (setting <em>Opportunity attacks</em>). midi recognises any activity or single-activity item identified or named Disengage, so Cunning Action's Disengage does the same.</p></div>",
+      "chatFlavor": ""
+    },
+    "identifier": "disengage",
+    "source": {
+      "revision": 1,
+      "rules": "2024"
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "",
+      "subtype": ""
+    }
+  },
+  "_id": "epactDisengage00",
+  "sort": 0,
+  "_key": "!items!epactDisengage00",
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "coreVersion": "14.360",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.0"
+  }
+}

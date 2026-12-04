@@ -1,0 +1,243 @@
+/**
+ * 212 - Movement Sample Tests
+ *
+ * The samples for the movement budget and opportunity attacks, each checked against what its rule says:
+ * Dash and Disengage (sample items), dnd5e's Cunning Action, and the overlays for Flyby (dnd5e), Polearm Master and
+ * Speedy (the Player's Handbook's items; skipped without that module).
+ *
+ * "test scene": actor1 at (3600, 1800); Orc2 at (3600, 1900), 5 ft south of it; actor2 at (3600, 2000), 10 ft south.
+ */
+import { resetActors, getActor, getToken, workflowOptions, testMessage, waitFor, promptChoices, bonusOption, updateUserTargets, completeActivityUse, actor1Name, actor2Name, target2Name } from '../helpers.js';
+
+const SAMPLES = "midi-qol-content.midiqol-sample-items";
+const PHB_FEATS = "dnd-players-handbook.feats";
+
+export function register212MovementSampleTests() {
+  globalThis.quench.registerBatch(
+    "quench.midi-qol-content.movementSamples",
+    (context) => {
+      const { describe, it, before, after, beforeEach, afterEach } = context;
+      const assert: any = context.assert;
+      const MQ = () => (globalThis as any).MidiQOL;
+      const cleanup: (() => Promise<unknown> | unknown)[] = [];
+      const settle = (ms = 500) => new Promise(r => setTimeout(r, ms));
+      const reactionDialogs = () => [...foundry.applications.instances.values()].filter((app: any) => app.rendered && app.constructor.name === "ReactionDialog") as any[];
+      const decline = (dialog: any) => (dialog?.element.querySelector("[data-bonus-action='skip']") ?? dialog?.element.querySelector(".dialog-button.decline"))?.click();
+      let mover: any, orc: any, ally: any, home: { x: number, y: number }, saved: Record<string, unknown>, npcTactics: unknown;
+      const g = () => canvas!.grid!.size;
+      const east = (n: number) => ({ x: home.x + n * g(), y: home.y });
+
+      async function inCombat(tokens: any[]) {
+        const [combat] = await Combat.createDocuments([{ scene: canvas!.scene!.id, active: true }] as any);
+        cleanup.push(() => (combat as any).delete());
+        await (combat as any).createEmbeddedDocuments("Combatant", tokens.map(t => ({ tokenId: t.id, sceneId: canvas!.scene!.id, actorId: t.actorId })));
+        await (combat as any).startCombat();
+        await (combat as any).update({ turn: (combat as any).turns.findIndex((c: any) => c.tokenId === mover.id) });
+        await settle();
+        return combat as any;
+      }
+      /** A pack's item given to an actor; undefined when the pack or the item is missing */
+      async function give(actor: any, packId: string, name: string, changes: Record<string, unknown> = {}) {
+        const pack: any = game.packs!.get(packId);
+        const entry = pack ? (await pack.getIndex()).find((i: any) => i.name === name) : undefined;
+        if (!entry) return undefined;
+        const [item] = await actor.createEmbeddedDocuments("Item", [foundry.utils.mergeObject((await pack.getDocument(entry._id)).toObject(), changes)]);
+        cleanup.push(async () => { if (actor.items.has(item.id)) await actor.items.get(item.id).delete(); });
+        await settle(300);
+        return actor.items.get(item.id);
+      }
+      const activityNamed = (item: any, name: string) => item.system.activities.find((a: any) => a.name === name);
+      const use = (activity: any) => completeActivityUse(activity, { midiOptions: { workflowOptions } }, { configure: false }, {});
+      /** A move that goes through with no opportunity attack offered */
+      async function movesFreely(waypoints: any[], label: string) {
+        await mover.move(waypoints, { animate: false });
+        const last = waypoints.at(-1);
+        await waitFor(() => mover.x === last.x && mover.y === last.y, 4000);
+        await settle(800);
+        assert.equal(reactionDialogs().length, 0, `no opportunity attack offered ${label}`);
+        assert.deepEqual([mover.x, mover.y], [last.x, last.y], `the move completed ${label}`);
+      }
+      const goHome = () => mover.update(home, { animate: false, isUndo: true });
+      /** The orc's opportunity attack on the mover as it walks away, taken: the attack's workflow */
+      async function orcOpportunityAttack() {
+        let attacked: any;
+        const hook = Hooks.on("midi-qol.AttackRollComplete" as any, (workflow: any) => { if (workflow.actor === orc.actor) attacked = workflow; });
+        cleanup.push(() => Hooks.off("midi-qol.AttackRollComplete" as any, hook));
+        await mover.move([{ ...east(3), action: "walk" }], { animate: false });
+        assert.ok(await waitFor(() => reactionDialogs().length, 10000), "the opportunity attack is offered");
+        const first = promptChoices(reactionDialogs()[0])[0];
+        bonusOption(reactionDialogs()[0], first.split(" ")[0])!.choose();
+        assert.ok(await waitFor(() => !!attacked, 15000), "the orc's attack");
+        await waitFor(() => mover.x === east(3).x, 8000);
+        await settle(800);
+        return attacked;
+      }
+
+      describe("212. Movement Sample Tests", function () {
+        before(async function () {
+          await resetActors();
+          mover = getToken(actor1Name)!.document;
+          orc = getToken(target2Name)!.document;
+          ally = getToken(actor2Name)!.document;
+          home = { x: mover.x, y: mover.y };
+          const cs = MQ().configSettings();
+          saved = { opportunityAttacks: cs.opportunityAttacks, gmDoReactions: cs.gmDoReactions, showReactionChatMessage: cs.showReactionChatMessage, reactionTimeout: cs.reactionTimeout };
+          Object.assign(cs, { opportunityAttacks: "prompt", gmDoReactions: "all", showReactionChatMessage: false, reactionTimeout: 30 });
+          npcTactics = game.modules.get("npc-tactics")?.active ? game.settings.get("npc-tactics" as any, "opportunityAttacks" as any) : undefined;
+          if (npcTactics) await game.settings.set("npc-tactics" as any, "opportunityAttacks" as any, false as any);
+        });
+        after(async function () {
+          Object.assign(MQ().configSettings(), saved);
+          if (npcTactics) await game.settings.set("npc-tactics" as any, "opportunityAttacks" as any, true as any);
+          await resetActors();
+        });
+        beforeEach(function () {
+          if (orc.y - mover.y !== g() || orc.x !== mover.x || ally.y - mover.y !== 2 * g() || ally.x !== mover.x) this.skip();
+        });
+        afterEach(async function () {
+          for (const app of reactionDialogs()) await app.close();
+          for (const undo of cleanup.splice(0).reverse()) { try { await undo(); } catch { /* gone */ } }
+          await settle(800);
+          for (const actor of [mover.actor, orc.actor, ally.actor]) {
+            for (const status of ["dashing", "disengaged"]) if (actor.statuses.has(status)) { try { await actor.toggleStatusEffect(status, { active: false }); } catch { /* expired */ } }
+            await MQ().removeReactionUsed?.(actor, true);
+            await actor.update({ "system.attributes.hp.value": actor.system.attributes.hp.max });
+          }
+          if (mover.x !== home.x || mover.y !== home.y) await goHome();
+          if (mover.movementAction !== "walk") await mover.update({ movementAction: "walk" });
+          updateUserTargets([]);
+        });
+
+        it("212.1 Dash (sample): Dashing and a Speed more of movement this turn, a second Dash another; gone when the turn ends", async function () {
+          await testMessage("212.1", "Dash sample");
+          this.timeout(40000);
+          const combat = await inCombat([mover, orc]);
+          const dash = await give(mover.actor, SAMPLES, "Dash");
+          assert.ok(dash, "the Dash sample is in the pack");
+          const before = MQ().economy.movement(mover);
+          assert.equal(before.allowed, before.speed, "one Speed before");
+          await use(dash.system.activities.contents[0]);
+          assert.ok(await waitFor(() => mover.actor.statuses.has("dashing"), 3000), "Dashing");
+          assert.equal(MQ().economy.movement(mover).allowed, 2 * before.speed, "extra movement equal to its Speed");
+          await use(dash.system.activities.contents[0]);
+          await settle(600);
+          assert.equal(MQ().economy.movement(mover).allowed, 3 * before.speed, "a second Dash: another Speed");
+          await combat.nextTurn();
+          assert.ok(await waitFor(() => !mover.actor.statuses.has("dashing"), 5000), "Dashing ends with the turn");
+        });
+
+        it("212.2 Disengage (sample): Disengaged, leaving the orc's reach provokes nothing; gone when the turn ends, then it provokes", async function () {
+          await testMessage("212.2", "Disengage sample");
+          this.timeout(40000);
+          const combat = await inCombat([mover, orc]);
+          const disengage = await give(mover.actor, SAMPLES, "Disengage");
+          assert.ok(disengage, "the Disengage sample is in the pack");
+          await use(disengage.system.activities.contents[0]);
+          assert.ok(await waitFor(() => mover.actor.statuses.has("disengaged"), 3000), "Disengaged");
+          await movesFreely([east(3)], "when Disengaged");
+          await goHome();
+          await combat.nextTurn();
+          assert.ok(await waitFor(() => !mover.actor.statuses.has("disengaged"), 5000), "Disengaged ends with the turn");
+          await mover.move([{ ...east(3), action: "walk" }], { animate: false });
+          assert.ok(await waitFor(() => reactionDialogs().length, 10000), "no longer Disengaged: leaving provokes");
+        });
+
+        it("212.3 dnd5e's Cunning Action: its Dash and Disengage activities do the same", async function () {
+          await testMessage("212.3", "Cunning Action");
+          this.timeout(40000);
+          await inCombat([mover, orc]);
+          const cunning = await give(mover.actor, "dnd5e.classes24", "Cunning Action");
+          if (!cunning) return this.skip();
+          const speed = MQ().economy.movement(mover).speed;
+          await use(activityNamed(cunning, "Dash"));
+          assert.ok(await waitFor(() => mover.actor.statuses.has("dashing"), 3000), "Dashing");
+          assert.equal(MQ().economy.movement(mover).allowed, 2 * speed);
+          await MQ().removeBonusActionUsed?.(mover.actor, true);
+          await use(activityNamed(cunning, "Disengage"));
+          assert.ok(await waitFor(() => mover.actor.statuses.has("disengaged"), 3000), "Disengaged");
+          await movesFreely([east(3)], "after Cunning Action's Disengage");
+        });
+
+        it("212.4 Flyby (overlay on dnd5e's trait): flying out of the orc's reach provokes nothing; walking out still does", async function () {
+          await testMessage("212.4", "Flyby overlay");
+          this.timeout(40000);
+          await inCombat([mover, orc]);
+          const flyby = await give(mover.actor, "dnd5e.monsterfeatures24", "Flyby");
+          if (!flyby) return this.skip();
+          assert.deepEqual(MQ().rules.for(flyby), { source: "midi-qol-content", identifier: "flyby" }, "midi's overlay");
+          assert.ok(await waitFor(() => !!foundry.utils.getProperty(mover.actor, "flags.midi-qol.noOpportunityAttacks"), 3000), "the overlay's effect is on the creature");
+          await movesFreely([{ ...east(3), action: "fly" }], "flying");
+          await goHome();
+          await mover.move([{ ...east(3), action: "walk" }], { animate: false });
+          assert.ok(await waitFor(() => reactionDialogs().length, 10000), "walking out of reach still provokes");
+        });
+
+        it("212.5 Polearm Master (overlay): holding a Spear, a creature entering its reach is stopped there and a melee attack offered; not without such a weapon", async function () {
+          await testMessage("212.5", "Polearm Master overlay");
+          this.timeout(60000);
+          const holder = ally.actor;
+          const feat = await give(holder, PHB_FEATS, "Polearm Master");
+          if (!feat) return this.skip();
+          assert.deepEqual(MQ().rules.for(feat), { source: "midi-qol-content", identifier: "polearm-master" }, "midi's overlay");
+          const qualifies = (i: any) => i.type === "weapon" && i.system.equipped && (["quarterstaff", "spear"].includes(i.system.type?.baseItem) || (i.system.properties?.has("hvy") && i.system.properties?.has("rch")));
+          assert.isFalse(holder.items.some(qualifies), "the holder starts without a qualifying weapon");
+          await inCombat([mover, ally]);
+          // 5 ft south-west: beside the holder (and still beside the orc, which is not in the combat)
+          const beside = { x: home.x - g(), y: home.y + g() };
+          await movesFreely([beside], "with no qualifying weapon held");
+          await goHome();
+          const spear = await give(holder, "dnd5e.equipment24", "Spear", { "system.equipped": true });
+          assert.ok(spear && qualifies(spear), "a Spear, equipped");
+          await mover.move([beside], { animate: false });
+          assert.ok(await waitFor(() => reactionDialogs().length, 10000), "Reactive Strike is offered");
+          assert.deepEqual([mover.x, mover.y], [beside.x, beside.y], "with the creature in the space where it entered the reach");
+          const choices = promptChoices(reactionDialogs()[0]);
+          assert.ok(choices.some(c => c.includes("Spear")), `a melee attack with the weapon: ${choices}`);
+          let attacked: any;
+          const hook = Hooks.on("midi-qol.AttackRollComplete" as any, (workflow: any) => { if (workflow.actor === holder) attacked = workflow; });
+          cleanup.push(() => Hooks.off("midi-qol.AttackRollComplete" as any, hook));
+          bonusOption(reactionDialogs()[0], "Spear")!.choose();
+          // A Spear can be thrown: dnd5e asks how it attacks
+          const rollDialog = () => [...foundry.applications.instances.values()].find((app: any) => app.rendered && app.constructor.name === "AttackRollConfigurationDialog") as any;
+          await waitFor(() => !!attacked || !!rollDialog(), 15000);
+          rollDialog()?.element.querySelector("button[data-action='normal']")?.click();
+          assert.ok(await waitFor(() => !!attacked, 15000), "the holder attacks");
+          assert.deepEqual([...attacked.targets].map((t: any) => (t.document ?? t).id), [mover.id], "the creature that entered");
+          assert.ok(await waitFor(() => MQ().hasUsedReaction(holder), 5000), "as its reaction");
+          // Its reaction spent: nothing more is offered this round
+          await goHome();
+          await movesFreely([beside], "with the reaction spent");
+        });
+
+        it("212.6 Speedy (overlay): an opportunity attack against the feat's holder has Disadvantage; another attack, or one without the feat, does not", async function () {
+          await testMessage("212.6", "Speedy overlay");
+          this.timeout(90000);
+          const speedBefore = mover.actor.system.attributes.movement.walk;
+          const speedy = await give(mover.actor, PHB_FEATS, "Speedy");
+          if (!speedy) return this.skip();
+          assert.deepEqual(MQ().rules.for(speedy), { source: "midi-qol-content", identifier: "speedy" }, "midi's overlay");
+          assert.equal(mover.actor.system.attributes.movement.walk, speedBefore + 10, "the item's own Speed increase");
+          await inCombat([mover, orc]);
+          const withFeat = await orcOpportunityAttack();
+          assert.isTrue(withFeat.attackRoll.hasDisadvantage, "the opportunity attack is made with Disadvantage");
+          assert.isFalse(withFeat.attackRoll.hasAdvantage);
+          // An ordinary attack by the orc is unaffected
+          await goHome();
+          const axe = orc.actor.items.find((i: any) => i.name === "Greataxe");
+          const plain = await completeActivityUse(axe.system.activities.contents[0], { midiOptions: { targetUuids: [mover.uuid], workflowOptions: { targetConfirmation: "none" } } }, { configure: false }, {});
+          assert.isFalse(plain.attackRoll.hasDisadvantage, "an attack that is no opportunity attack: no Disadvantage");
+          // Without the feat the opportunity attack is a plain roll
+          await speedy.delete();
+          for (const undo of cleanup.splice(0).reverse()) { try { await undo(); } catch { /* gone */ } }
+          await settle(800);
+          await MQ().removeReactionUsed?.(orc.actor, true);
+          await mover.actor.update({ "system.attributes.hp.value": mover.actor.system.attributes.hp.max });
+          await inCombat([mover, orc]);
+          const without = await orcOpportunityAttack();
+          assert.isFalse(without.attackRoll.hasDisadvantage, "without Speedy: no Disadvantage");
+        });
+      });
+    },
+    { displayName: "212. Movement Sample Tests" }
+  );
+}
