@@ -307,6 +307,22 @@ export function register212MovementSampleTests() {
           assert.ok(choices.some(c => c.includes("Spear")), `the Spear: ${choices}`);
           assert.isFalse(choices.some(c => c.includes("Shortsword")), "not the Shortsword");
         });
+
+        it("212.10 Polearm Master (overlay): dnd5e's own Reactive Strike (a reaction that does nothing) is taken away while the overlay acts, back when it is off", async function () {
+          await testMessage("212.10", "Polearm Master removes Reactive Strike");
+          this.timeout(30000);
+          const holder = ally.actor;
+          const feat = await give(holder, PHB_FEATS, "Polearm Master");
+          if (!feat) return this.skip();
+          const item = () => holder.items.get(feat.id);
+          const strike = () => item()?.system.activities.find((a: any) => a.name === "Reactive Strike");
+          assert.ok(strike(), "the item has dnd5e's activity");
+          assert.ok(await waitFor(() => strike()?.isHidden, 5000), "hidden by the overlay");
+          assert.isFalse(strike().canUse, "so it is never offered or used");
+          assert.ok(item().system.activities.find((a: any) => a.name === "Pole Strike")?.canUse, "Pole Strike stays");
+          await item().setFlag("midi-qol", "overlayMode", "disable");
+          assert.ok(await waitFor(() => strike() && !strike().isHidden, 5000), "the overlay off for the item: it is back");
+        });
       });
     },
     { displayName: "212. Movement Sample Tests" }

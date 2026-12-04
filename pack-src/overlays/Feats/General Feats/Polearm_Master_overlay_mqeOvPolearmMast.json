@@ -10,7 +10,7 @@
   },
   "system": {
     "description": {
-      "value": "<p><em>Overlay (midi-qol):</em> Reactive Strike: while you hold a Quarterstaff, a Spear or a weapon with the Heavy and Reach properties, a creature that enters your reach by its own movement in combat is stopped there and you are offered a melee attack against it as your reaction, with only such a weapon. Pole Strike is the item's own bonus action attack. It changes no item: midi applies it to any item with the identifier <code>polearm-master</code> (2024 rules) that nothing else automates.</p>",
+      "value": "<p><em>Overlay (midi-qol):</em> Reactive Strike: while you hold a Quarterstaff, a Spear or a weapon with the Heavy and Reach properties, a creature that enters your reach by its own movement in combat is stopped there and you are offered a melee attack against it as your reaction, with only such a weapon. Pole Strike is the item's own bonus action attack. The item's own Reactive Strike activity (a reaction that does nothing, for tracking it by hand) is removed while the overlay acts. It changes no item's data: midi applies it to any item with the identifier <code>polearm-master</code> (2024 rules) that nothing else automates.</p>",
       "chatFlavor": ""
     },
     "identifier": "polearm-master-overlay",
@@ -25,7 +25,14 @@
       "overlay": {
         "identifier": "polearm-master",
         "rules": "2024",
-        "version": "2"
+        "version": "3",
+        "removes": [
+          {
+            "kind": "activity",
+            "type": "utility",
+            "name": "Reactive Strike"
+          }
+        ]
       },
       "entries": [
         {
