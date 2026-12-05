@@ -150,7 +150,21 @@
      "name": "",
      "prompt": false,
      "visible": false
-    }
+    },
+    "midiEntries": [
+     {
+      "id": "push-move",
+      "on": "use.target.each",
+      "label": "Push: 10 feet away",
+      "do": [
+       {
+        "type": "move",
+        "push": 10,
+        "to": "target"
+       }
+      ]
+     }
+    ]
    },
    "mqeWmSap00000000": {
     "_id": "mqeWmSap00000000",
@@ -488,7 +502,7 @@
    "overlay": {
     "identifier": "weapon-mastery",
     "rules": "2024",
-    "version": "1"
+    "version": "3"
    },
    "entries": [
     {
@@ -579,21 +593,6 @@
        "to": "target",
        "consume": false,
        "configure": false
-      }
-     ]
-    },
-    {
-     "id": "push-move",
-     "on": "use.target.each",
-     "activity": "mqeWmPush0000000",
-     "label": "Push: 10 feet away",
-     "do": [
-      {
-       "type": "move",
-       "move": {
-        "push": 10
-       },
-       "to": "target"
       }
      ]
     }
