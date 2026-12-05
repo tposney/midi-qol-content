@@ -10,7 +10,7 @@
  },
  "system": {
   "description": {
-   "value": "<p><em>Overlay (midi-qol):</em> Weapon masteries as activities. When you attack with a weapon whose mastery dnd5e offers you (a weapon you have mastered: the Weapon Mastery feature's choices), its mastery is used after the attack: <strong>Topple</strong> (a hit: Constitution save, DC 8 + the attack's ability modifier + your proficiency bonus, or Prone), <strong>Push</strong> (a hit on a Large or smaller creature: you may push it 10 feet away), <strong>Sap</strong> (a hit: Disadvantage on its next attack roll before your next turn), <strong>Slow</strong> (a hit that deals damage: its Speed is 10 feet lower until your next turn), <strong>Graze</strong> (a miss: damage equal to the attack's ability modifier, of the weapon's type). Cleave, Vex and Nick are not automated yet. The masteries apply only while midi's are chosen for Weapon masteries in midi's Services tab (choosing them turns Coven's Automation Toolkit's own masteries off). It changes no item's data: midi applies it to any item with the identifier <code>weapon-mastery</code> (2024 rules).</p>",
+   "value": "<p><em>Overlay (midi-qol):</em> Weapon masteries as activities. When you attack with a weapon whose mastery dnd5e offers you (a weapon you have mastered: the Weapon Mastery feature's choices), its mastery is used after the attack: <strong>Topple</strong> (a hit: Constitution save, DC 8 + the attack's ability modifier + your proficiency bonus, or Prone), <strong>Push</strong> (a hit on a Large or smaller creature: you may push it 10 feet away), <strong>Sap</strong> (a hit: Disadvantage on its next attack roll before your next turn), <strong>Slow</strong> (a hit that deals damage: its Speed is 10 feet lower until your next turn), <strong>Graze</strong> (a miss: damage equal to the attack's ability modifier, of the weapon's type), <strong>Vex</strong> (a hit that deals damage: Advantage on your next attack roll against it before the end of your next turn). <strong>Cleave</strong> (a melee hit, once a turn: you may attack another enemy within 5 feet of it with the same weapon, without your ability modifier to its damage). Nick is not automated yet. The masteries apply only while midi's are chosen for Weapon masteries in midi's Services tab (choosing them turns Coven's Automation Toolkit's own masteries off). It changes no item's data: midi applies it to any item with the identifier <code>weapon-mastery</code> (2024 rules).</p>",
    "chatFlavor": ""
   },
   "identifier": "weapon-mastery-overlay",
@@ -372,6 +372,71 @@
       }
      ]
     }
+   },
+   "mqeWmVex00000000": {
+    "_id": "mqeWmVex00000000",
+    "type": "utility",
+    "name": "Vex",
+    "sort": 0,
+    "activation": {
+     "type": "special",
+     "value": null,
+     "override": false,
+     "condition": ""
+    },
+    "consumption": {
+     "scaling": {
+      "allowed": false
+     },
+     "spellSlot": true,
+     "targets": []
+    },
+    "description": {
+     "chatFlavor": ""
+    },
+    "duration": {
+     "units": "inst",
+     "concentration": false,
+     "override": false
+    },
+    "effects": [
+     {
+      "_id": "mqeWmVexEff00000"
+     }
+    ],
+    "range": {
+     "override": false
+    },
+    "target": {
+     "template": {
+      "contiguous": false,
+      "units": "ft",
+      "type": ""
+     },
+     "affects": {
+      "choice": false,
+      "type": "creature",
+      "count": "1"
+     },
+     "override": false,
+     "prompt": false
+    },
+    "uses": {
+     "spent": 0,
+     "recovery": [],
+     "max": ""
+    },
+    "midiProperties": {
+     "automationOnly": true,
+     "forceConsumeDialog": "never",
+     "confirmTargets": "never"
+    },
+    "roll": {
+     "formula": "",
+     "name": "",
+     "prompt": false,
+     "visible": false
+    }
    }
   }
  },
@@ -427,7 +492,8 @@
    "disabled": false,
    "duration": {
     "value": 1,
-    "units": "rounds"
+    "units": "rounds",
+    "expiry": "sourceStart"
    },
    "description": "<p>Disadvantage on the next attack roll before the start of the attacker's next turn.</p>",
    "tint": "#ffffff",
@@ -442,8 +508,7 @@
      "durationExpression": "",
      "macroRepeat": "none",
      "specialDuration": [
-      "1Attack",
-      "turnStartSource"
+      "1Attack"
      ],
      "enableCondition": "",
      "disableCondition": "",
@@ -471,7 +536,8 @@
    "disabled": false,
    "duration": {
     "value": 1,
-    "units": "rounds"
+    "units": "rounds",
+    "expiry": "sourceStart"
    },
    "description": "<p>Speed reduced by 10 feet until the start of the attacker's next turn (not more than 10 feet from several hits).</p>",
    "tint": "#ffffff",
@@ -485,9 +551,7 @@
      "stackable": "noneName",
      "durationExpression": "",
      "macroRepeat": "none",
-     "specialDuration": [
-      "turnStartSource"
-     ],
+     "specialDuration": [],
      "enableCondition": "",
      "disableCondition": "",
      "disableIncapacitated": false,
@@ -495,6 +559,54 @@
     }
    },
    "_key": "!items.effects!mqeOvWeaponMast0.mqeWmSlowEff0000"
+  },
+  {
+   "name": "Vexed",
+   "img": "icons/skills/targeting/crosshair-pointed-orange.webp",
+   "_id": "mqeWmVexEff00000",
+   "type": "base",
+   "system": {
+    "changes": [
+     {
+      "key": "flags.midi-qol.grants.advantage.attack.all",
+      "value": "workflow?.actor?.uuid === \"@actorUuid\"",
+      "priority": 20,
+      "type": "override"
+     },
+     {
+      "key": "flags.midi-qol.vexedBy",
+      "value": "@actorUuid",
+      "priority": 20,
+      "type": "override"
+     }
+    ]
+   },
+   "disabled": false,
+   "duration": {
+    "value": 1,
+    "units": "rounds",
+    "expiry": "sourceEnd"
+   },
+   "description": "<p>The creature that vexed it has Advantage on its next attack roll against it before the end of that creature's next turn.</p>",
+   "tint": "#ffffff",
+   "transfer": false,
+   "statuses": [],
+   "sort": 0,
+   "flags": {
+    "dae": {
+     "selfTarget": false,
+     "selfTargetAlways": false,
+     "stackable": "none",
+     "durationExpression": "",
+     "macroRepeat": "none",
+     "specialDuration": [],
+     "enableCondition": "",
+     "disableCondition": "",
+     "disableIncapacitated": false,
+     "dontApply": false
+    }
+   },
+   "_key": "!items.effects!mqeOvWeaponMast0.mqeWmVexEff00000"
   }
  ],
  "flags": {
@@ -502,7 +614,7 @@
    "overlay": {
     "identifier": "weapon-mastery",
     "rules": "2024",
-    "version": "3"
+    "version": "5"
    },
    "entries": [
     {
@@ -593,6 +705,88 @@
        "to": "target",
        "consume": false,
        "configure": false
+      }
+     ]
+    },
+    {
+     "id": "vex",
+     "on": "use.target.each",
+     "who": {
+      "is": "self"
+     },
+     "label": "Weapon Mastery: Vex",
+     "if": "isProvider('weaponMastery', 'midi-qol') && mastery === 'vex' && outcome?.attack?.hit && ((outcome?.damage?.hp ?? 0) + (outcome?.damage?.temp ?? 0)) > 0",
+     "do": [
+      {
+       "type": "use",
+       "activity": "mqeWmVex00000000",
+       "to": "target",
+       "consume": false,
+       "configure": false
+      }
+     ]
+    },
+    {
+     "id": "vex-used",
+     "on": [
+      "use.target.hit",
+      "use.target.missed"
+     ],
+     "who": {
+      "is": "self"
+     },
+     "label": "Weapon Mastery: Vex used",
+     "if": "target?.flags?.['midi-qol']?.vexedBy === actorUuid",
+     "do": [
+      {
+       "type": "effect",
+       "mode": "remove",
+       "what": "Vexed",
+       "to": "target"
+      }
+     ]
+    },
+    {
+     "id": "cleave",
+     "on": "use.target.each",
+     "who": {
+      "is": "self"
+     },
+     "label": "Weapon Mastery: Cleave",
+     "offer": "ask",
+     "limit": {
+      "per": "turn"
+     },
+     "if": "isProvider('weaponMastery', 'midi-qol') && mastery === 'cleave' && outcome?.attack?.hit && w.activity?.attack?.type?.value === 'melee' && !w.item?.flags?.['midi-qol']?.trigger",
+     "do": [
+      {
+       "type": "use",
+       "activity": "this",
+       "to": "near",
+       "near": {
+        "within": 5,
+        "max": "1",
+        "disposition": "enemy"
+       },
+       "consume": false,
+       "configure": false,
+       "chain": "1"
+      }
+     ]
+    },
+    {
+     "id": "cleave-damage",
+     "on": "use.damageRolled",
+     "who": {
+      "is": "self"
+     },
+     "label": "Weapon Mastery: Cleave's attack adds no ability modifier",
+     "if": "w.item?.flags?.['midi-qol']?.trigger?.mastery === 'cleave'",
+     "do": [
+      {
+       "type": "damageChange",
+       "stage": "flatReduction",
+       "amount": "-max(@trigger.mod, 0)"
       }
      ]
     }
