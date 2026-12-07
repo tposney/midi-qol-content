@@ -39,7 +39,7 @@
                   "place": "target"
                 },
                 {
-                  "type": "hide"
+                  "type": "hideToken"
                 },
                 {
                   "type": "end"
@@ -58,7 +58,7 @@
                   "place": "target"
                 },
                 {
-                  "type": "hide"
+                  "type": "hideToken"
                 },
                 {
                   "type": "end"

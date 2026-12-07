@@ -1,12 +1,5 @@
 import {attack} from './actions/attack.mjs';
-import {checkCover} from './actions/checkCover.mjs';
-import {genericActions} from './actions/genericActions.mjs';
-import {hideAction, searchAction} from './actions/hide.mjs';
-import {influence} from './actions/influence.mjs';
-import {knockOut} from './actions/knockOut.mjs';
 import {magic} from './actions/magic.mjs';
-import {stabilize} from './actions/stabilize.mjs';
-import {suffocationHoldingBreath, suffocationOutOfAir} from './actions/suffocation.mjs';
 import {toggleEffect} from './actions/toggleEffect.mjs';
 import {automationNotes} from './automationNotes.mjs';
 import {auraTurn} from './features/auraTurn.mjs';
@@ -22,30 +15,16 @@ import {regeneration} from './features/regeneration.mjs';
 import {registerSwallowHooks, swallow} from './features/swallow.mjs';
 import {targetRestriction} from './features/targetRestriction.mjs';
 import {lightSource} from './items/lightSource.mjs';
-import {command} from './spells/command.mjs';
 import {detectMagic} from './spells/detectMagic.mjs';
-import {dragonsBreath} from './spells/dragonsBreath.mjs';
 import {ensnaringStrike} from './spells/ensnaringStrike.mjs';
 import {identify} from './spells/identify.mjs';
 import {lesserRestoration} from './spells/lesserRestoration.mjs';
 import {phantasmalForce} from './spells/phantasmalForce.mjs';
-import {sanctuary} from './spells/sanctuary.mjs';
 import {sleep} from './spells/sleep.mjs';
 // CAT macros of midi's sample items, keyed by the identifier items reference in flags.cat.macros.
-// Macros of sample items retired for CPR's (check-cover, generic-actions, hide, influence, knock-out, stabilize,
-// suffocation-*, command, dragons-breath, sanctuary) stay registered for copies still on actors; to be removed in 14.8.0.
 const catMacros = {
     'attack': attack,
-    'check-cover': checkCover,
-    'generic-actions': genericActions,
-    'hide': hideAction,
-    'influence': influence,
-    'knock-out': knockOut,
     'magic': magic,
-    'search': searchAction,
-    'stabilize': stabilize,
-    'suffocation-holding-breath': suffocationHoldingBreath,
-    'suffocation-out-of-air': suffocationOutOfAir,
     'toggle-effect': toggleEffect,
     'automation-notes': automationNotes,
     'aura-turn': auraTurn,
@@ -72,14 +51,11 @@ const catMacros = {
     'metamagic-heightened': metamagicHeightened,
     'preserve-life': preserveLife,
     'light-source': lightSource,
-    'command': command,
     'detect-magic': detectMagic,
-    'dragons-breath': dragonsBreath,
     'ensnaring-strike': ensnaringStrike,
     'identify': identify,
     'lesser-restoration': lesserRestoration,
     'phantasmal-force': phantasmalForce,
-    'sanctuary': sanctuary,
     'sleep': sleep
 };
 export function registerCATMacros(source) {

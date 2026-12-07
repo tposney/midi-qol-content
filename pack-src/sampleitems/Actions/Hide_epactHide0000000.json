@@ -1,0 +1,113 @@
+{
+  "name": "Hide",
+  "type": "feat",
+  "img": "icons/magic/perception/silhouette-stealth-shadow.webp",
+  "system": {
+    "activities": {
+      "epActHideste0000": {
+        "_id": "epActHideste0000",
+        "type": "check",
+        "name": "Stealth",
+        "img": "icons/magic/perception/silhouette-stealth-shadow.webp",
+        "identifier": "ste",
+        "activation": {
+          "type": "action",
+          "value": null,
+          "override": true
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": false
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "template": {
+            "type": "",
+            "count": "",
+            "contiguous": false,
+            "units": "ft"
+          },
+          "affects": {
+            "type": "self",
+            "count": "",
+            "choice": false
+          }
+        },
+        "range": {
+          "override": true,
+          "units": "self"
+        },
+        "duration": {
+          "units": "inst",
+          "override": true,
+          "concentration": false
+        },
+        "effects": [],
+        "midiProperties": {
+          "forceConsumeDialog": "never"
+        },
+        "check": {
+          "associated": [
+            "ste"
+          ],
+          "ability": "",
+          "dc": {
+            "calculation": "",
+            "formula": "15"
+          }
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": []
+    },
+    "advancement": [],
+    "description": {
+      "value": "<p>&Reference[hide]{Hide}</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: A DC 15 Stealth check. On a success you have the Hiding condition, your total the DC to find you (a Search, or a passive Perception with that optional rule); enemies that don't perceive you treat you as Invisible. You can hide only where no enemy sees you, or behind three-quarters or total cover from each one that does (setting <em>Where a creature can hide</em>; features such as Naturally Stealthy widen it). Hiding ends when you make an attack roll, cast a spell with a Verbal component or are found. The Token HUD's Hide uses this item.</p></div>",
+      "chat": ""
+    },
+    "identifier": "hide",
+    "source": {
+      "revision": 1,
+      "rules": "2024"
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "",
+      "subtype": ""
+    }
+  },
+  "effects": [],
+  "folder": "tWh6UgUeg2lxQ8uJ",
+  "flags": {
+    "midi-qol": {
+      "entries": [
+        {
+          "id": "hide",
+          "on": "use.end",
+          "label": "Hide",
+          "do": [
+            {
+              "type": "hide"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "_id": "epactHide0000000",
+  "sort": 0,
+  "_key": "!items!epactHide0000000"
+}

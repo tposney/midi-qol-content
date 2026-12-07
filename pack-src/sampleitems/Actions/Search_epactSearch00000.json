@@ -4,120 +4,6 @@
   "img": "icons/tools/navigation/spyglass-telescope-blue.webp",
   "system": {
     "activities": {
-      "epActSearchins00": {
-        "_id": "epActSearchins00",
-        "type": "check",
-        "name": "Insight",
-        "img": "icons/tools/navigation/spyglass-telescope-blue.webp",
-        "identifier": "ins",
-        "activation": {
-          "type": "action",
-          "value": null,
-          "override": true
-        },
-        "consumption": {
-          "targets": [],
-          "scaling": {
-            "allowed": false
-          },
-          "spellSlot": false
-        },
-        "target": {
-          "override": true,
-          "prompt": false,
-          "template": {
-            "type": "",
-            "count": "",
-            "contiguous": false,
-            "units": "ft"
-          },
-          "affects": {
-            "type": "self",
-            "count": "",
-            "choice": false
-          }
-        },
-        "range": {
-          "override": true,
-          "units": "self"
-        },
-        "duration": {
-          "units": "inst",
-          "override": true,
-          "concentration": false
-        },
-        "effects": [],
-        "midiProperties": {
-          "forceConsumeDialog": "never"
-        },
-        "check": {
-          "associated": [
-            "ins"
-          ],
-          "ability": "",
-          "dc": {
-            "calculation": "",
-            "formula": ""
-          }
-        }
-      },
-      "epActSearchmed00": {
-        "_id": "epActSearchmed00",
-        "type": "check",
-        "name": "Medicine",
-        "img": "icons/tools/navigation/spyglass-telescope-blue.webp",
-        "identifier": "med",
-        "activation": {
-          "type": "action",
-          "value": null,
-          "override": true
-        },
-        "consumption": {
-          "targets": [],
-          "scaling": {
-            "allowed": false
-          },
-          "spellSlot": false
-        },
-        "target": {
-          "override": true,
-          "prompt": false,
-          "template": {
-            "type": "",
-            "count": "",
-            "contiguous": false,
-            "units": "ft"
-          },
-          "affects": {
-            "type": "self",
-            "count": "",
-            "choice": false
-          }
-        },
-        "range": {
-          "override": true,
-          "units": "self"
-        },
-        "duration": {
-          "units": "inst",
-          "override": true,
-          "concentration": false
-        },
-        "effects": [],
-        "midiProperties": {
-          "forceConsumeDialog": "never"
-        },
-        "check": {
-          "associated": [
-            "med"
-          ],
-          "ability": "",
-          "dc": {
-            "calculation": "",
-            "formula": ""
-          }
-        }
-      },
       "epActSearchprc00": {
         "_id": "epActSearchprc00",
         "type": "check",
@@ -173,27 +59,14 @@
             "calculation": "",
             "formula": ""
           }
-        },
-        "flags": {
-          "cat": {
-            "macros": {
-              "roll": [
-                {
-                  "source": "midi-qol-content",
-                  "rules": "all",
-                  "identifier": "search"
-                }
-              ]
-            }
-          }
         }
       },
-      "epActSearchsur00": {
-        "_id": "epActSearchsur00",
+      "epActSearchinv00": {
+        "_id": "epActSearchinv00",
         "type": "check",
-        "name": "Survival",
+        "name": "Investigation",
         "img": "icons/tools/navigation/spyglass-telescope-blue.webp",
-        "identifier": "sur",
+        "identifier": "inv",
         "activation": {
           "type": "action",
           "value": null,
@@ -236,7 +109,7 @@
         },
         "check": {
           "associated": [
-            "sur"
+            "inv"
           ],
           "ability": "",
           "dc": {
@@ -252,7 +125,7 @@
     },
     "advancement": [],
     "description": {
-      "value": "<p>&Reference[search]{Search}</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: Rolls the chosen skill. Perception finds hidden enemies in your line of sight whose Hide DC your total meets; the GM confirms who is found (setting <em>Search: GM confirms who is found</em>), and they are no longer hidden.</p><p><em>Automation requires Coven's Automation Toolkit (CAT).</em></p></div>",
+      "value": "<p>&Reference[search]{Search}</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: Perception or Investigation (the skills the GM allows: setting <em>Skills a Search uses</em>). The check finds what is hidden within your reach that you could see there: hiding enemies whose Hide DC your total meets, and anything another module makes findable (secret doors, traps, hidden objects with Midi QOL World). The GM confirms what is found (setting <em>The GM confirms what a Search finds</em>); found creatures stop hiding. The Token HUD's Search uses this item.</p></div>",
       "chat": ""
     },
     "identifier": "search",
@@ -280,6 +153,20 @@
       "automation": {
         "version": "14.20.0"
       }
+    },
+    "midi-qol": {
+      "entries": [
+        {
+          "id": "search",
+          "on": "use.end",
+          "label": "Search",
+          "do": [
+            {
+              "type": "search"
+            }
+          ]
+        }
+      ]
     }
   },
   "_id": "epactSearch00000",
