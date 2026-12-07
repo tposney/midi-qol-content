@@ -403,6 +403,21 @@ export function register98SampleItemMacroTests() {
             assert.isTrue(await waitFor(() => !named(orc, "Rising"), 5000), "Rising ends");
           });
 
+          it("98.26 Finger of Death out of combat: a humanoid it kills rises as a Zombie in its place at once, its body hidden", async function () {
+            await testMessage("98.26", "Finger of Death out of combat");
+            this.timeout(60000);
+            const spell = await add(a1, "FingerOfDeath000");
+            await saves("con", [orc]);
+            await orc.update({ "system.attributes.hp.value": 5 });
+            await use(spell, undefined, [orcToken]);
+            assert.equal(hp(orc).value, 0, "Orc2 is killed");
+            const zombie = () => scene().tokens.find((t: any) => !tokensBefore.has(t.id) && t.name === "Zombie");
+            assert.isTrue(await waitFor(() => !!zombie(), 20000), "a Zombie is summoned at once");
+            assert.deepEqual([zombie().x, zombie().y], [orcToken.document.x, orcToken.document.y], "where Orc2 stood");
+            assert.isTrue(await waitFor(() => orcToken.document.hidden, 5000), "Orc2's token is hidden");
+            assert.isTrue(await waitFor(() => !named(orc, "Rising"), 5000), "Rising ends");
+          });
+
           it("98.18 Mass Heal: the pool heals each target chosen and ends Blinded, Deafened and Poisoned", async function () {
             await testMessage("98.18", "Mass Heal");
             this.timeout(60000);
