@@ -112,21 +112,21 @@
             {
               "type": "effect",
               "mode": "remove",
-              "what": "Slayer's Prey",
+              "what": "slayersPreyRngr0",
               "to": "self"
             },
             {
               "type": "effect",
               "mode": "apply",
-              "what": "Slayer's Prey",
+              "what": "slayersPreyRngr0",
               "to": "self"
             },
             {
               "type": "effect",
               "mode": "apply",
-              "what": "Marked",
+              "what": "4YzIMnzXG4F9fNLa",
               "to": "target",
-              "dependsOn": "Slayer's Prey"
+              "dependsOn": "slayersPreyRngr0"
             }
           ]
         }

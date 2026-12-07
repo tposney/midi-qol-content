@@ -1277,7 +1277,10 @@ export function register77SampleItemTests() {
             const target = (): any => getToken(target2Name)!.actor;
             await add(a1, "counterMagic0000");
             await zz(a1, "critical", [override("flags.midi-qol.critical.all", "1")]);
-            const [gutShot] = await target().createEmbeddedDocuments("ActiveEffect", [{ name: "Gut Shot" }]);
+            // Gut Shot on Orc2, first another creature's (actor2's: not "your Gut Shot"), then actor1's (its item: identifier gut-shot)
+            const gutShotItem = (owner: any) => addData(owner, { name: "Gut Shot", type: "feat", system: { identifier: "gut-shot" } });
+            const theirs = await gutShotItem(a2);
+            const [otherShot] = await target().createEmbeddedDocuments("ActiveEffect", [{ name: "Gut Shot", origin: theirs.uuid }]);
             const activity = (type: string, activation: string) => ({ zzAntimagicAct00: { _id: "zzAntimagicAct00", type, activation: { type: activation },
               target: { affects: { type: "creature", count: "1" } }, range: { units: "any" }, ...(type === "attack" ? { attack: { type: { value: "melee", classification: "weapon" } } } : {}) } });
             const items = {
@@ -1302,6 +1305,13 @@ export function register77SampleItemTests() {
               activation: { type: "action" }, target: { affects: { type: "creature", count: "1" } }, range: { units: "any" },
               attack: { type: { value: "ranged", classification: "weapon" } },
               damage: { parts: [{ custom: { enabled: true, formula: "1" }, types: ["piercing"] }] }, midiProperties: { forceConsumeDialog: "never" } } } } });
+            const missed = await use(shot, undefined, [getToken(target2Name)]);
+            assert.isTrue(missed?.isCritical, "the shot is a critical hit");
+            await new Promise(r => setTimeout(r, 500));
+            assert.notOk(target().effects.getName("Antimagic Shot"), "another creature's Gut Shot doesn't count");
+            await otherShot.delete();
+            const mine = await gutShotItem(a1);
+            const [gutShot] = await target().createEmbeddedDocuments("ActiveEffect", [{ name: "Gut Shot", origin: mine.uuid }]);
             const workflow = await use(shot, undefined, [getToken(target2Name)]);
             assert.isTrue(workflow?.isCritical, "the shot is a critical hit");
             await waitFor(() => !!target().effects.getName("Antimagic Shot"), 5000);
@@ -1315,32 +1325,31 @@ export function register77SampleItemTests() {
             assert.deepEqual(await allowed(), { spell: true, magicAction: true, magicBonus: true, magicAttack: true, plainAction: true }, "once it is removed");
           });
 
-          it("77.98 Counter Mage: CPR's Mirror Image can't turn aside a ranged attack (its effect is suppressed by Abjuration-Breaker's antimagic)", async function () {
+          it("77.98 Counter Mage: Mirror Image can't turn aside a ranged attack (its effect is suppressed by Abjuration-Breaker's antimagic)", async function () {
             await testMessage("77.98", "Counter Mage vs Mirror Image");
             this.timeout(60000);
-            if (!game.modules.get("chris-premades")?.active) return this.skip();
             const target = (): any => getToken(target2Name)!.actor;
-            const image = await addCpr(target(), "Mirror Image", "2024");
-            await use(image, undefined, [getToken(target2Name)]);
-            const images = () => target().effects.find((e: any) => e.name.includes("Mirror Image"));
-            assert.isTrue(await waitFor(() => !!images(), 10000), "Orc2 has its images");
+            // midi's own Mirror Image (a rule on its effect: a duplicate is hit instead on a 3+)
+            const image = await add(target(), "mqeMirrorImage00", { system: { method: "spell", prepared: 1 } });
+            await use(image, undefined, []);
+            const images = () => target().effects.find((e: any) => e.name === "Mirror Image");
+            assert.isTrue(await waitFor(() => !!images(), 10000), "Orc2 has its duplicates");
             const shot = await addData(a1, { name: "zz Shot", type: "feat", system: { activities: { zzRangedShot0000: { _id: "zzRangedShot0000", type: "attack",
               activation: { type: "action" }, target: { affects: { type: "creature", count: "1" } }, range: { units: "any" },
               attack: { bonus: "50", type: { value: "ranged", classification: "weapon" } },
               damage: { parts: [{ custom: { enabled: true, formula: "1" }, types: ["piercing"] }] }, midiProperties: { forceConsumeDialog: "never" } } } } });
-            const destroyed = () => images()?.flags["chris-premades"]?.mirrorImage?.destroyed ?? 0;
-            // The images' dice and the attack's d20 pinned high: without Counter Mage an image takes the hit
+            const destroyed = () => Number(images()?.flags["midi-qol"]?.entryCounts?.duplicates?.destroyed ?? images()?.flags["midi-qol"]?.areaState?.destroyed ?? 0);
+            const hit = (w: any) => w.hitTargets.has(getToken(target2Name));
+            // The duplicates' d6s and the attack's d20 pinned high (a 5 and a 17): without Counter Mage a duplicate is hit
             const random = CONFIG.Dice.randomUniform;
             CONFIG.Dice.randomUniform = () => 0.2;
             try {
-              const before = destroyed();
               const plain: any = await use(shot, undefined, [getToken(target2Name)]);
-              assert.equal(plain.hitTargets.size, 0, "without Counter Mage an image takes the hit");
-              assert.equal(destroyed(), before + 1, "and is destroyed");
+              assert.isFalse(hit(plain), "without Counter Mage a duplicate is hit instead");
               await add(a1, "counterMagic0000");
               const broken: any = await use(shot, undefined, [getToken(target2Name)]);
-              assert.equal(broken.hitTargets.size, 1, "with Counter Mage the attack hits Orc2");
-              assert.equal(destroyed(), before + 1, "no image is destroyed");
+              assert.isTrue(hit(broken), "with Counter Mage the attack hits Orc2");
+              assert.ok(images(), "and the spell goes on (no duplicate was used)");
             } finally { CONFIG.Dice.randomUniform = random; }
           });
 

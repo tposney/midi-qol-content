@@ -170,7 +170,7 @@
             {
               "type": "effect",
               "mode": "apply",
-              "what": "Abjuration-Breaker Suppression",
+              "what": "abjBreakerSupp00",
               "to": "target"
             }
           ]
@@ -186,7 +186,7 @@
             {
               "type": "effect",
               "mode": "remove",
-              "what": "Abjuration-Breaker Suppression",
+              "what": "abjBreakerSupp00",
               "to": "target"
             }
           ]
@@ -198,14 +198,14 @@
             "is": "self"
           },
           "label": "Antimagic Shot",
-          "if": "!!outcome?.attack?.critical && !!target.token?.actor?.appliedEffects?.some(e => e.name === 'Gut Shot')",
+          "if": "!!outcome?.attack?.critical && tags.target.fromUser.has('gut-shot')",
           "do": [
             {
               "type": "effect",
               "mode": "apply",
-              "what": "Antimagic Shot",
+              "what": "antimagicShotFx0",
               "to": "target",
-              "dependsOn": "Gut Shot",
+              "dependsOn": "gut-shot",
               "dependsOnOf": "target"
             }
           ]
@@ -227,7 +227,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>Our experience in combating spellcasters grants you the following benefits.</p><p><strong>Abjuration-Breaker.</strong> Whenever you make a ranged attack roll, you temporarily disrupt protective magic affecting the target. For the duration of the attack, the effects of spells targeting the creature, such as Mage Armor, as well as the properties and powers of magic items worn or carried by the creature, are suppressed and don't function. The target of the attack can't take a Reaction to cast spells such as Shield in response to the attack or damage.</p><p><strong>Antimagic Shot.</strong> When you score a Critical Hit and the target is affected by your Gut Shot feature, it also impedes the target's ability to cast spells. While the projectile is lodged in the target, it can't cast spells or take the Magic action. Additionally, the target has Disadvantage on Constitution saving throws it makes to maintain Concentration.</p><p><strong>Inured to Magic.</strong> When you fail a saving throw against a spell or magical effect, you can take a Reaction to roll 1d6 and add it to the roll, potentially turning the failure into a success.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: by rules, no macro. Abjuration-Breaker: a ranged attack puts its targets under dnd5e's antimagic for the attack (their magical effects and magic items suppressed, no spell reactions). Antimagic Shot: a critical hit on a target with a Gut Shot effect lodges Antimagic Shot, which ends with that Gut Shot (your Gut Shot automation must name its effect \"Gut Shot\"). Inured to Magic: an optional +1d6 to a failed save.</p></div>",
+      "value": "<p>Our experience in combating spellcasters grants you the following benefits.</p><p><strong>Abjuration-Breaker.</strong> Whenever you make a ranged attack roll, you temporarily disrupt protective magic affecting the target. For the duration of the attack, the effects of spells targeting the creature, such as Mage Armor, as well as the properties and powers of magic items worn or carried by the creature, are suppressed and don't function. The target of the attack can't take a Reaction to cast spells such as Shield in response to the attack or damage.</p><p><strong>Antimagic Shot.</strong> When you score a Critical Hit and the target is affected by your Gut Shot feature, it also impedes the target's ability to cast spells. While the projectile is lodged in the target, it can't cast spells or take the Magic action. Additionally, the target has Disadvantage on Constitution saving throws it makes to maintain Concentration.</p><p><strong>Inured to Magic.</strong> When you fail a saving throw against a spell or magical effect, you can take a Reaction to roll 1d6 and add it to the roll, potentially turning the failure into a success.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: by rules, no macro. Abjuration-Breaker: a ranged attack puts its targets under dnd5e's antimagic for the attack (their magical effects and magic items suppressed, no spell reactions). Antimagic Shot: a critical hit on a target under your Gut Shot lodges Antimagic Shot, which ends with that Gut Shot (your Gut Shot item, identifier <code>gut-shot</code>, whose effect is on the target). Inured to Magic: an optional +1d6 to a failed save.</p></div>",
       "chat": ""
     },
     "source": {

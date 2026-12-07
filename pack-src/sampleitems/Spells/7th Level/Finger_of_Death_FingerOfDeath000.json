@@ -276,7 +276,7 @@
               {
                 "type": "effect",
                 "mode": "apply",
-                "what": "Rising",
+                "what": "fodRisingEffect0",
                 "to": "target"
               }
             ]
