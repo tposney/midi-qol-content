@@ -168,23 +168,6 @@ export function register77SampleItemTests() {
         beforeEach(function () { (this.currentTest as any).__start = Date.now(); });
 
         describe("Spells", function () {
-          it("77.95 Dragon Slayer Longsword: its Bonus Damage activity rolls 3d6 against a dragon, not against others", async function () {
-            await testMessage("77.95", "Dragon Slayer Longsword");
-            this.timeout(45000);
-            const sword = await add(a1, "QEkOwc7gMKfxO8Kr", { system: { equipped: true } });
-            await zz(a1, "sure hit", [{ key: "system.bonuses.mwak.attack", type: "add", phase: "initial", value: "50" }]);
-            const extra = (workflow: any) => (workflow.otherDamageRolls ?? []).map((r: any) => r.formula);
-            const random = CONFIG.Dice.randomUniform;
-            CONFIG.Dice.randomUniform = () => 0.5;
-            try {
-              const humanoid: any = await use(sword, undefined, [orcToken]);
-              assert.deepEqual(extra(humanoid), [], "no bonus damage against a humanoid");
-              await zz(orc, "a dragon", [override("system.details.type.value", "dragon")]);
-              const dragon: any = await use(sword, undefined, [orcToken]);
-              assert.deepEqual(extra(dragon), ["3d6"], "3d6 against a dragon");
-            } finally { CONFIG.Dice.randomUniform = random; }
-          });
-
           it("77.94 Choose Blessing: each activity applies its own effect: Ethereal and Invisible their status, Blessed Bless's +1d4 (not Bleeding)", async function () {
             await testMessage("77.94", "Choose Blessing");
             this.timeout(45000);
@@ -946,6 +929,67 @@ export function register77SampleItemTests() {
             await weapon.system.activities.find((a: any) => a.type === "attack").update({ ammunition: ammo.id });
             return a1.items.get(weapon.id);
           }
+          // Dragon Slayer: a rule on the weapon, enchanted weapon or ammunition deals 3d6 of the weapon's own type to a Dragon
+          // it hits. The dice are pinned (each d6 a 4, the d20 a hit; a critical: every die its highest), so the extra is exact:
+          // the Dragon's damage list has one entry more than the humanoid's.
+          async function slayerDamage(weapon: any, { critical = false } = {}) {
+            await hard(orc);
+            const random = CONFIG.Dice.randomUniform;
+            CONFIG.Dice.randomUniform = () => critical ? 0.001 : 1 - 10.5 / 20;
+            const damages = async () => {
+              const workflow: any = await use(weapon, undefined, [orcToken]);
+              const entry = (workflow.damageList ?? []).find((d: any) => d.actorUuid === orc.uuid || d.targetUuid === orcToken.document.uuid);
+              await orc.update({ "system.attributes.hp.value": hp(orc).max });
+              return (entry?.calculatedDamages ?? []).map((d: any) => ({ type: d.type, value: d.value }));
+            };
+            try {
+              const humanoid = await damages();
+              await zz(orc, "a dragon", [override("system.details.type.value", "dragon")]);
+              const dragon = await damages();
+              return { humanoid, dragon, extra: dragon.length === humanoid.length + 1 ? dragon.at(-1) : undefined };
+            } finally {
+              CONFIG.Dice.randomUniform = random;
+              for (const e of orc.effects.filter((e: any) => e.name === "zz a dragon")) await e.delete();
+            }
+          }
+
+          it("77.95 Dragon Slayer Longsword: its rule deals 3d6 slashing to a Dragon it hits, nothing to a humanoid", async function () {
+            await testMessage("77.95", "Dragon Slayer Longsword");
+            this.timeout(45000);
+            const sword = await add(a1, "QEkOwc7gMKfxO8Kr", { system: { equipped: true, proficient: 1 } });
+            const { humanoid, extra } = await slayerDamage(sword);
+            assert.lengthOf(humanoid, 1, "only the sword's own damage against a humanoid");
+            assert.deepEqual(extra, { type: "slashing", value: 12 }, "3d6 slashing more against a Dragon");
+          });
+
+          it("77.96 Dragon Slayer - Weapon: the enchantment's rule on a mace deals 3d6 bludgeoning (the mace's type) to a Dragon, doubled on a critical", async function () {
+            await testMessage("77.96", "Dragon Slayer enchantment");
+            this.timeout(60000);
+            const enchantment = (await fromUuid(`${PACK}.S8Slo3MWDGp9trV9`) as any).effects.contents[0].toObject();
+            const mace = await addData(a1, foundry.utils.mergeObject((await fromUuid("Compendium.dnd5e.equipment24.Item.phbwepMace000000") as any).toObject(), { system: { equipped: true, proficient: 1 } }));
+            const [applied] = await mace.createEmbeddedDocuments("ActiveEffect", [{ ...enchantment, _id: undefined, disabled: false, transfer: true }]);
+            assert.ok(applied.isAppliedEnchantment, "the enchantment applies");
+            const enchanted = a1.items.get(mace.id);
+            assert.match(enchanted.name, /of Dragon Slaying/);
+            const hit = await slayerDamage(enchanted);
+            assert.deepEqual(hit.extra, { type: "bludgeoning", value: 12 }, "3d6 bludgeoning more against a Dragon");
+            const critical = await slayerDamage(enchanted, { critical: true });
+            assert.deepEqual(critical.extra, { type: "bludgeoning", value: 36 }, "6d6 on a critical hit");
+          });
+
+          it("77.97 Dragon Slayer - Ammunition: enchanted bolts' rule deals 3d6 piercing to a Dragon the crossbow hits", async function () {
+            await testMessage("77.97", "Dragon Slayer ammunition");
+            this.timeout(60000);
+            const crossbow = await addData(a1, foundry.utils.mergeObject((await fromUuid("Compendium.dnd5e.equipment24.Item.phbwepLightCross") as any).toObject(), { system: { equipped: true, proficient: 1 } }));
+            const bolts = await addData(a1, foundry.utils.mergeObject((await fromUuid("Compendium.dnd5e.equipment24.Item.phbamoBolts00000") as any).toObject(), { system: { quantity: 5 } }));
+            const enchantment = (await fromUuid(`${PACK}.bxyL81znoRDhA2OP`) as any).effects.contents[0].toObject();
+            const [applied] = await bolts.createEmbeddedDocuments("ActiveEffect", [{ ...enchantment, _id: undefined, disabled: false, transfer: true }]);
+            assert.ok(applied.isAppliedEnchantment, "the enchantment applies");
+            await crossbow.system.activities.find((a: any) => a.type === "attack").update({ ammunition: bolts.id });
+            const { extra } = await slayerDamage(a1.items.get(crossbow.id));
+            assert.deepEqual(extra, { type: "piercing", value: 12 }, "3d6 piercing more against a Dragon");
+          });
+
           async function unarmedHit(glovesId: string) {
             await add(a1, glovesId, { system: { equipped: true, attuned: true } });
             const unarmed = await addData(a1, (await fromUuid("Compendium.dnd5e.equipment24.Item.phbUnarmedStrike") as any).toObject());

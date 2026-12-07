@@ -271,7 +271,7 @@
             "id": "rising",
             "on": "use.target.each",
             "label": "Finger of Death: a Humanoid killed rises",
-            "if": "target.typeOrRace === 'humanoid' && target.attributes.hp.value <= 0",
+            "if": "isA(target, 'humanoid') && target.attributes.hp.value <= 0",
             "do": [
               {
                 "type": "effect",

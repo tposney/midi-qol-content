@@ -12,7 +12,22 @@
       "rollAttackPerTarget": "default",
       "removeAttackDamageButtons": "default",
       "itemCondition": "",
-      "effectCondition": ""
+      "effectCondition": "",
+      "entries": [
+        {
+          "id": "dragon-slayer",
+          "on": "use.target.hit",
+          "label": "Dragon Slayer",
+          "if": "isA(target, 'dragon')",
+          "do": [
+            {
+              "type": "damage",
+              "formula": "3d6",
+              "to": "target"
+            }
+          ]
+        }
+      ]
     },
     "dnd5e": {
       "persistSourceMigration": true,
@@ -46,7 +61,7 @@
   },
   "system": {
     "description": {
-      "value": "<p><em>(Requires attunement)</em></p><p>You gain a +1 bonus to attack and damage rolls made with this magic weapon.</p><p>When you hit a dragon with this weapon, the dragon takes an extra 3d6 damage of the weapon's type. For the purpose of this weapon, \"dragon\" refers to any creature with the dragon type, including dragon turtles and wyverns.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: Requires dnd5e 3.2+</p></div>",
+      "value": "<p><em>(Requires attunement)</em></p><p>You gain a +1 bonus to attack and damage rolls made with this magic weapon.</p><p>When you hit a dragon with this weapon, the dragon takes an extra 3d6 damage of the weapon's type. For the purpose of this weapon, \"dragon\" refers to any creature with the dragon type, including dragon turtles and wyverns.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: Its hits on a Dragon deal an extra 3d6 damage of the weapon's own type (doubled on a critical hit), by a rule on the sword. No macro.</p></div>",
       "chat": "<p><em>(Requires attunement)</em></p><p>You gain a +1 bonus to attack and damage rolls made with this magic weapon.</p><p>When you hit a dragon with this weapon, the dragon takes an extra 3d6 damage of the weapon's type. For the purpose of this weapon, \"dragon\" refers to any creature with the dragon type, including dragon turtles and wyverns.</p>"
     },
     "source": {
@@ -250,116 +265,6 @@
           "chooseEffects": false
         },
         "useConditionReason": "",
-        "isOverTimeFlag": false,
-        "overTimeProperties": {
-          "saveRemoves": true,
-          "preRemoveConditionText": "",
-          "postRemoveConditionText": ""
-        }
-      },
-      "9uK3kf0FIqhFjYtS": {
-        "type": "damage",
-        "_id": "9uK3kf0FIqhFjYtS",
-        "sort": 0,
-        "activation": {
-          "type": "action",
-          "value": null,
-          "override": false,
-          "condition": ""
-        },
-        "consumption": {
-          "scaling": {
-            "allowed": false
-          },
-          "spellSlot": true,
-          "targets": []
-        },
-        "description": {
-          "chatFlavor": ""
-        },
-        "duration": {
-          "units": "inst",
-          "concentration": false,
-          "override": false
-        },
-        "effects": [],
-        "range": {
-          "override": false
-        },
-        "target": {
-          "template": {
-            "contiguous": false,
-            "units": "ft",
-            "type": ""
-          },
-          "affects": {
-            "choice": false,
-            "count": "",
-            "type": ""
-          },
-          "override": false,
-          "prompt": false
-        },
-        "uses": {
-          "spent": 0,
-          "recovery": [],
-          "max": ""
-        },
-        "damage": {
-          "critical": {
-            "allow": true,
-            "bonus": ""
-          },
-          "parts": [
-            {
-              "custom": {
-                "enabled": false,
-                "formula": ""
-              },
-              "number": 3,
-              "denomination": 6,
-              "bonus": "",
-              "types": [
-                "slashing"
-              ],
-              "scaling": {
-                "number": 1
-              }
-            }
-          ]
-        },
-        "useConditionText": "raceOrType.includes(\"dragon\") && item.magicAvailable",
-        "effectConditionText": "",
-        "name": "Bonus Damage",
-        "midiProperties": {
-          "automationOnly": true,
-          "forceDialog": false,
-          "confirmTargets": "default",
-          "identifier": "",
-          "ignoreTraits": [],
-          "triggeredActivityId": "none",
-          "triggeredActivityConditionText": "",
-          "triggeredActivityTargets": "targets",
-          "triggeredActivityRollAs": "self",
-          "autoTargetType": "any",
-          "autoTargetAction": "default",
-          "otherActivityCompatible": true,
-          "displayActivityName": false,
-          "rollMode": "default",
-          "chooseEffects": false
-        },
-        "macroData": {
-          "name": "",
-          "command": ""
-        },
-        "ignoreTraits": {
-          "idi": false,
-          "idr": false,
-          "idv": false,
-          "ida": false
-        },
-        "useConditionReason": "",
-        "otherActivityId": "",
         "isOverTimeFlag": false,
         "overTimeProperties": {
           "saveRemoves": true,

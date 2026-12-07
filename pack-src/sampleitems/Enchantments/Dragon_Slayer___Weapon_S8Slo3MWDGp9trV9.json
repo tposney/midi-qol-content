@@ -38,9 +38,7 @@
               "max": null
             },
             "riders": {
-              "activity": [
-                "1f5j3czkKl75PtlG"
-              ],
+              "activity": [],
               "effect": [],
               "item": []
             }
@@ -114,115 +112,6 @@
           "preRemoveConditionText": "",
           "postRemoveConditionText": ""
         }
-      },
-      "1f5j3czkKl75PtlG": {
-        "type": "damage",
-        "sort": 0,
-        "activation": {
-          "type": "action",
-          "value": null,
-          "override": false,
-          "condition": ""
-        },
-        "consumption": {
-          "scaling": {
-            "allowed": false
-          },
-          "spellSlot": true,
-          "targets": []
-        },
-        "description": {
-          "chatFlavor": ""
-        },
-        "duration": {
-          "units": "inst",
-          "concentration": false,
-          "override": false
-        },
-        "effects": [],
-        "range": {
-          "override": false
-        },
-        "target": {
-          "template": {
-            "contiguous": false,
-            "units": "ft",
-            "type": ""
-          },
-          "affects": {
-            "choice": false,
-            "count": "",
-            "type": ""
-          },
-          "override": false,
-          "prompt": false
-        },
-        "uses": {
-          "spent": 0,
-          "recovery": [],
-          "max": ""
-        },
-        "damage": {
-          "critical": {
-            "allow": true,
-            "bonus": ""
-          },
-          "parts": [
-            {
-              "custom": {
-                "enabled": false,
-                "formula": ""
-              },
-              "number": 3,
-              "denomination": "6",
-              "bonus": "",
-              "types": [
-                "slashing"
-              ]
-            }
-          ]
-        },
-        "useConditionText": "raceOrType.includes(\"dragon\")",
-        "effectConditionText": "",
-        "name": "Slayer Damage",
-        "macroData": {
-          "name": "",
-          "command": ""
-        },
-        "ignoreTraits": {
-          "idi": false,
-          "idr": false,
-          "idv": false,
-          "ida": false
-        },
-        "midiProperties": {
-          "forceDialog": false,
-          "confirmTargets": "default",
-          "automationOnly": true,
-          "identifier": "",
-          "ignoreTraits": [],
-          "triggeredActivityId": "none",
-          "triggeredActivityConditionText": "",
-          "triggeredActivityTargets": "targets",
-          "triggeredActivityRollAs": "self",
-          "autoTargetType": "any",
-          "autoTargetAction": "default",
-          "otherActivityCompatible": true,
-          "displayActivityName": false,
-          "rollMode": "default",
-          "chooseEffects": false
-        },
-        "_id": "1f5j3czkKl75PtlG",
-        "useConditionReason": "",
-        "otherActivityId": "",
-        "isOverTimeFlag": false,
-        "overTimeProperties": {
-          "saveRemoves": true,
-          "preRemoveConditionText": "",
-          "postRemoveConditionText": ""
-        },
-        "img": "",
-        "appliedEffects": []
       }
     },
     "uses": {
@@ -231,7 +120,7 @@
       "max": ""
     },
     "description": {
-      "value": "<p><em>Weapon (Any Simple or Martial), Rare</em></p><p>You gain a +1 bonus to attack rolls and damage rolls made with this magic weapon.</p><p>The weapon deals an extra 3d6 damage of the weapon’s type if the target is a Dragon.</p><p>Midi: To use the item drag the dragon slayer effect to any weapon and it will do a bonus 3d6 damage to dragons.</p><p>This is based on a idea from the new Dungeons Master's Guide foundry premium content which has lots of clever ideas in it.</p><p>Midi Version 12.4.16</p>",
+      "value": "<p><em>Weapon (Any Simple or Martial), Rare</em></p><p>You gain a +1 bonus to attack rolls and damage rolls made with this magic weapon.</p><p>The weapon deals an extra 3d6 damage of the weapon’s type if the target is a Dragon.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: The enchanted weapon's hits on a Dragon deal an extra 3d6 damage of the weapon's own type (doubled on a critical hit), by a rule the enchantment gives the weapon: drag it onto a weapon. No macro.</p></div>",
       "chat": ""
     },
     "identifier": "dragon-slayer-weapon",
@@ -341,6 +230,12 @@
             "value": "1",
             "priority": 40,
             "type": "upgrade"
+          },
+          {
+            "key": "flags.midi-qol.entries",
+            "value": "[{\"id\": \"dragon-slayer\", \"on\": \"use.target.hit\", \"label\": \"Dragon Slayer\", \"if\": \"isA(target, 'dragon')\", \"do\": [{\"type\": \"damage\", \"formula\": \"3d6\", \"to\": \"target\"}]}]",
+            "priority": 20,
+            "type": "add"
           }
         ]
       },

@@ -23,16 +23,10 @@
         "type": "upgrade"
       },
       {
-        "key": "flags.dae.macro.command",
-        "value": "const version = \"14.0.6\";\ntry {\n  if (args[0]?.macroPass !== \"DamageBonus\") return {};\n  const target = workflow?.hitTargets?.first();\n  if (!target) return {};\n  const tactor = target.actor;\n  const detailsRace = (tactor?.system?.details?.race ?? \"\").toString();\n  const detailsType = tactor?.system?.details?.type?.value ?? \"\";\n  const raceOrType = `${detailsRace} ${detailsType}`.toLowerCase();\n  if (!raceOrType.includes(\"dragon\")) return {};\n  const baseTypes = rolledItem?.system?.damage?.base?.types ?? [];\n  const dmgType = [...baseTypes][0] ?? \"slashing\";\n  return { damageRoll: `3d6[${dmgType}]`, flavor: \"Dragon Slayer bonus damage\" };\n} catch (err) {\n  console.error(`Dragon Slayer Weapon ${version}`, err);\n}",
-        "priority": 50,
-        "type": "override"
-      },
-      {
-        "key": "flags.midi-qol.onUseMacroName",
-        "value": "ItemMacro, DamageBonus",
-        "priority": 50,
-        "type": "custom"
+        "key": "flags.midi-qol.entries",
+        "value": "[{\"id\": \"dragon-slayer\", \"on\": \"use.target.hit\", \"label\": \"Dragon Slayer\", \"if\": \"isA(target, 'dragon')\", \"do\": [{\"type\": \"damage\", \"formula\": \"3d6\", \"to\": \"target\"}]}]",
+        "priority": 20,
+        "type": "add"
       }
     ]
   },
