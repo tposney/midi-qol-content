@@ -356,7 +356,7 @@ export function register98SampleItemMacroTests() {
             assert.ok(attack.attackRoll, "and rolls");
           });
 
-          it("98.6 Delayed Blast Fireball: Trigger Explosion hits the creatures at the bead for 12d6 plus the turns waited", async function () {
+          it("98.6 Delayed Blast Fireball: the bead gains a charge at the end of the caster's turns; when it ends the creatures in it take (12 + charges)d6", async function () {
             await testMessage("98.6", "Delayed Blast Fireball");
             this.timeout(60000);
             const spell = await add(a1, "DelayBlstFrball0");
@@ -364,29 +364,43 @@ export function register98SampleItemMacroTests() {
             placeNext(() => centre(orcToken));
             await use(spell, "Place Bead", []);
             assert.isTrue(await waitFor(() => named(a1, "Delayed Blast Fireball (Charging)"), 10000), "actor1 is charging the bead");
+            const bead = () => scene().regions.find((r: any) => !regionsBefore.has(r.id) && String(foundry.utils.getProperty(r, "flags.dnd5e.item") ?? "").startsWith(a1.items.get(spell.id).uuid));
+            assert.ok(await waitFor(() => !!bead(), 10000), "the bead is placed");
             await combat.nextTurn();
-            assert.isTrue(await waitFor(() => a1.getFlag("midi-qol", "delayedBlastFireball") === 1, 10000), "actor1's turn end adds a die");
+            assert.isTrue(await waitFor(() => bead()?.getFlag("midi-qol", "areaState")?.charge === 1, 10000), "actor1's turn end charges the bead");
             await saves("dex", [orc]);
             const before = hp(orc).value;
-            const workflow: any = await use(spell, "Trigger Explosion", []);
-            assert.isTrue(workflow.targets.has(orcToken), "Orc2, at the bead, is a target");
+            const exploded: any[] = [];
+            const hook = Hooks.on("midi-qol.RollComplete" as any, (w: any) => { if (w.activity?.name === "Trigger Explosion") exploded.push(w); });
+            try {
+              await bead().delete();
+              assert.isTrue(await waitFor(() => exploded.length > 0, 20000), "the bead explodes when deleted");
+            } finally { Hooks.off("midi-qol.RollComplete" as any, hook); }
+            const workflow = exploded[0];
+            assert.isTrue(workflow.targets.has(orcToken), "Orc2, in the bead's area, is a target");
             assert.equal(workflow.damageRolls?.[0]?.dice?.[0]?.number, 13, "13d6");
             await waitFor(() => hp(orc).value < before, 10000);
             assert.equal(hp(orc).value, before - workflow.damageTotal, "Orc2 takes the damage");
           });
 
-          it("98.9 Finger of Death: a humanoid it kills rises as a Zombie in its place", async function () {
+          it("98.9 Finger of Death: a humanoid it kills in combat rises as a Zombie in its place at the start of the caster's next turn, its body hidden", async function () {
             await testMessage("98.9", "Finger of Death");
             this.timeout(60000);
             const spell = await add(a1, "FingerOfDeath000");
+            await newCombat(a1Token, orcToken);
             await saves("con", [orc]);
             await orc.update({ "system.attributes.hp.value": 5 });
             await use(spell, undefined, [orcToken]);
             assert.equal(hp(orc).value, 0, "Orc2 is killed");
+            assert.isTrue(await waitFor(() => !!named(orc, "Rising"), 10000), "Orc2 is Rising");
             const zombie = () => scene().tokens.find((t: any) => !tokensBefore.has(t.id) && t.name === "Zombie");
-            assert.isTrue(await waitFor(() => !!zombie(), 20000), "a Zombie is summoned");
+            assert.notOk(zombie(), "not yet");
+            await combat.nextTurn();
+            await combat.nextTurn();
+            assert.isTrue(await waitFor(() => !!zombie(), 20000), "a Zombie is summoned at actor1's turn start");
             assert.deepEqual([zombie().x, zombie().y], [orcToken.document.x, orcToken.document.y], "where Orc2 stood");
             assert.isTrue(await waitFor(() => orcToken.document.hidden, 5000), "Orc2's token is hidden");
+            assert.isTrue(await waitFor(() => !named(orc, "Rising"), 5000), "Rising ends");
           });
 
           it("98.18 Mass Heal: the pool heals each target chosen and ends Blinded, Deafened and Poisoned", async function () {

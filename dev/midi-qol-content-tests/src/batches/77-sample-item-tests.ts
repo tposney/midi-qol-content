@@ -1149,34 +1149,37 @@ export function register77SampleItemTests() {
             assert.deepEqual(mismatch.seen, [], "the damage list's figures agree");
           });
 
-          it("77.86 Counter Mage: a ranged attack puts the target under antimagic for the attack, and turns off unmarked spell effects", async function () {
+          it("77.86 Counter Mage: a ranged attack puts the target under dnd5e's antimagic for the attack: its spell and magic item effects suppressed, its spells unusable", async function () {
             await testMessage("77.86", "Counter Mage");
             this.timeout(30000);
             // The unlinked token's actor as it is now: a reference kept from before can be replaced while the test runs
             const target = (): any => getToken(target2Name)!.actor;
             await add(a1, "counterMagic0000");
-            const spell = await addData(target(), { name: "zz Orc Spell", type: "spell", system: { level: 1 } });
-            // By name: created documents don't always come back in the order asked for
+            const spell = await addData(target(), { name: "zz Orc Spell", type: "spell", system: { level: 1, activities: { zzOrcSpellAct000: { _id: "zzOrcSpellAct000", type: "utility", activation: { type: "reaction" } } } } });
+            // By name: created documents don't always come back in the order asked for. One given as not magical: an
+            // effect from a spell is marked magical as it is created (midi), so antimagic suppresses both
             await target().createEmbeddedDocuments("ActiveEffect", [
               { name: "zz Unmarked Ward", origin: spell.uuid, system: { magical: false, changes: [{ key: "system.attributes.ac.bonus", value: "1", type: "add" }] } },
               { name: "zz Marked Ward", origin: spell.uuid, system: { magical: true, changes: [{ key: "system.attributes.ac.bonus", value: "1", type: "add" }] } }]);
             const unmarked = target().effects.getName("zz Unmarked Ward"), marked = target().effects.getName("zz Marked Ward");
+            assert.isTrue(unmarked.system.magical, "an effect from a spell is marked magical");
             const shot = await addData(a1, { name: "zz Shot", type: "feat", system: { activities: { zzRangedShot0000: { _id: "zzRangedShot0000", type: "attack",
               activation: { type: "action" }, target: { affects: { type: "creature", count: "1" } }, range: { units: "any" },
               attack: { type: { value: "ranged", classification: "weapon" } },
               damage: { parts: [{ custom: { enabled: true, formula: "1" }, types: ["piercing"] }] }, midiProperties: { forceConsumeDialog: "never" } } } } });
             let during: any;
             const hook = Hooks.on("midi-qol.AttackRollComplete", async () => {
-              during = { antimagic: target().statuses.has("antimagic"), unmarked: target().effects.get(unmarked.id)?.disabled, marked: target().effects.get(marked.id)?.isSuppressed };
+              during = { antimagic: target().statuses.has("antimagic"), unmarked: target().effects.get(unmarked.id)?.isSuppressed, marked: target().effects.get(marked.id)?.isSuppressed,
+                spellUsable: target().items.get(spell.id)?.system.activities.contents[0]?.canUse };
             });
             try {
               await use(shot, undefined, [getToken(target2Name)]);
             } finally { Hooks.off("midi-qol.AttackRollComplete", hook); }
-            assert.deepEqual(during, { antimagic: true, unmarked: true, marked: true }, "during the attack");
+            assert.deepEqual(during, { antimagic: true, unmarked: true, marked: true, spellUsable: false }, "during the attack");
             await waitFor(() => !target().statuses.has("antimagic"), 5000);
             assert.isFalse(target().statuses.has("antimagic"), "antimagic ends with the attack");
-            assert.isFalse(target().effects.get(unmarked.id)?.disabled, "the unmarked effect is back");
-            assert.isFalse(target().effects.get(marked.id)?.isSuppressed, "and the marked one");
+            assert.isFalse(target().effects.get(unmarked.id)?.isSuppressed, "the effects are back");
+            assert.isFalse(target().effects.get(marked.id)?.isSuppressed, "both");
           });
 
           it("77.88 Counter Mage: Antimagic Shot stops spells and a magic item's Magic action, not its other uses", async function () {
@@ -1195,21 +1198,30 @@ export function register77SampleItemTests() {
               magicAttack: await addData(target(), { name: "zz Magic Club", type: "weapon", system: { properties: ["mgc"], activities: activity("attack", "action") } }),
               plainAction: await addData(target(), { name: "zz Plain Gear", type: "equipment", system: { activities: activity("utility", "action") } }),
             };
-            const allowed = () => Object.fromEntries(Object.entries(items).map(([key, item]) =>
-              [key, Hooks.call("dnd5e.preUseActivity", target().items.get(item.id).system.activities.contents[0], {}, {}, {}) !== false]));
-            assert.deepEqual(allowed(), { spell: true, magicAction: true, magicBonus: true, magicAttack: true, plainAction: true }, "before the shot");
+            // Each of Orc2's uses as it would make it: refused (aborted, or not used) under the shot
+            const allowed = async () => {
+              const out: Record<string, boolean> = {};
+              for (const [key, item] of Object.entries(items)) {
+                const activity = target().items.get(item.id).system.activities.contents[0];
+                const w: any = await completeActivityUse(activity, { midiOptions: { targetUuids: [a1Token.document.uuid], workflowOptions }, consume: { spellSlot: false, resources: false } }, { configure: false }, {});
+                out[key] = !!w && !w.aborted;
+              }
+              return out;
+            };
+            assert.deepEqual(await allowed(), { spell: true, magicAction: true, magicBonus: true, magicAttack: true, plainAction: true }, "before the shot");
             const shot = await addData(a1, { name: "zz Shot", type: "feat", system: { activities: { zzRangedShot0000: { _id: "zzRangedShot0000", type: "attack",
               activation: { type: "action" }, target: { affects: { type: "creature", count: "1" } }, range: { units: "any" },
               attack: { type: { value: "ranged", classification: "weapon" } },
               damage: { parts: [{ custom: { enabled: true, formula: "1" }, types: ["piercing"] }] }, midiProperties: { forceConsumeDialog: "never" } } } } });
             const workflow = await use(shot, undefined, [getToken(target2Name)]);
             assert.isTrue(workflow?.isCritical, "the shot is a critical hit");
-            await waitFor(() => !!target().effects.getName("Antimagic Shot") && target().getFlag("midi-qol", "antimagicShotHookId") !== undefined, 5000);
-            assert.ok(target().effects.getName("Antimagic Shot"), "Antimagic Shot lodged");
-            assert.deepEqual(allowed(), { spell: false, magicAction: false, magicBonus: true, magicAttack: true, plainAction: true }, "under Antimagic Shot");
-            await target().effects.getName("Antimagic Shot").delete();
-            await waitFor(() => target().getFlag("midi-qol", "antimagicShotHookId") === undefined, 5000);
-            assert.deepEqual(allowed(), { spell: true, magicAction: true, magicBonus: true, magicAttack: true, plainAction: true }, "once it is removed");
+            await waitFor(() => !!target().effects.getName("Antimagic Shot"), 5000);
+            const lodged = target().effects.getName("Antimagic Shot");
+            assert.ok(lodged, "Antimagic Shot lodged");
+            assert.equal(lodged.getFlag("midi-qol", "entries")?.[0]?.on, "use.configure", "its rule is on the effect (kept across reloads)");
+            assert.deepEqual(await allowed(), { spell: false, magicAction: false, magicBonus: true, magicAttack: true, plainAction: true }, "under Antimagic Shot");
+            await lodged.delete();
+            assert.deepEqual(await allowed(), { spell: true, magicAction: true, magicBonus: true, magicAttack: true, plainAction: true }, "once it is removed");
           });
 
           it("77.87 Reverse Gravity: a creature that fails hits the ceiling and takes falling damage, which falling resistance reduces", async function () {

@@ -2,7 +2,55 @@
   "name": "Finger of Death",
   "type": "spell",
   "img": "icons/magic/unholy/hand-light-pink.webp",
-  "effects": [],
+  "effects": [
+    {
+      "_id": "fodRisingEffect0",
+      "_key": "!items.effects!FingerOfDeath000.fodRisingEffect0",
+      "name": "Rising",
+      "img": "icons/magic/death/undead-zombie-grave-green.webp",
+      "type": "base",
+      "system": {
+        "changes": []
+      },
+      "disabled": false,
+      "duration": {},
+      "description": "<p>Killed by Finger of Death: rises as a Zombie at the start of the caster's next turn.</p>",
+      "tint": "#ffffff",
+      "transfer": false,
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "dae": {
+          "selfTarget": false,
+          "stackable": "none",
+          "specialDuration": [],
+          "dontApply": false
+        },
+        "midi-qol": {
+          "entries": [
+            {
+              "id": "rise",
+              "on": "originTurnStart",
+              "label": "Finger of Death: rises as a Zombie",
+              "do": [
+                {
+                  "type": "use",
+                  "activity": "bfoGmw7iFaVObnn6",
+                  "place": "target"
+                },
+                {
+                  "type": "hide"
+                },
+                {
+                  "type": "end"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
   "flags": {
     "midiProperties": {
       "magicdam": true,
@@ -31,51 +79,7 @@
       "effectCondition": "",
       "reactionCondition": "",
       "otherCondition": "",
-      "removeAttackDamageButtons": "default",
-      "entries": [
-        {
-          "id": "onUse.0",
-          "on": "point:use.postActiveEffects",
-          "who": {
-            "is": "this"
-          },
-          "do": [
-            {
-              "type": "macro",
-              "name": "ItemMacro",
-              "tag": "OnUse",
-              "pass": "postActiveEffects"
-            }
-          ]
-        }
-      ]
-    },
-    "dae": {
-      "macro": {
-        "name": "Finger of Death",
-        "img": "icons/magic/unholy/hand-light-pink.webp",
-        "type": "script",
-        "scope": "global",
-        "command": "// Finger of Death — Raise Zombie automation\n// postActiveEffects: check for humanoids killed, raise as zombies\n\nasync function raiseZombies(casterActor, spellItem, targetTokenUuids) {\n  const raiseActivity = spellItem.system.activities.find(\n    a => a.identifier === \"raise-zombie\"\n  );\n  for (const tokenDocUuid of targetTokenUuids) {\n    const tokenDoc = await fromUuid(tokenDocUuid);\n    if (!tokenDoc) continue;\n    const targetActor = tokenDoc.actor;\n    const isDead = targetActor?.statuses?.has(\"dead\")\n      || targetActor?.statuses?.has(\"defeated\");\n    if (!isDead) continue;\n    await MidiQOL.socket().executeAsGM(\"toggleTokenHidden\", { tokenUuid: tokenDoc.uuid, force: true });\n    if (raiseActivity) {\n      await MidiQOL.socket().executeAsGM(\"completeActivityUse\", {\n        activityUuid: raiseActivity.uuid,\n        actorUuid: casterActor.uuid,\n        usage: {\n          summons: {\n            placements: [{\n              x: tokenDoc.x,\n              y: tokenDoc.y,\n              elevation: tokenDoc.elevation\n            }]\n          }\n        },\n        dialog: {},\n        message: {}\n      });\n    }\n  }\n}\n\nif (args[0]?.macroPass === \"postActiveEffects\") {\n  const validTargets = [];\n  for (const entry of workflow.damageList) {\n    if (entry.newHP > 0) continue;\n    const targetActor = await fromUuid(entry.actorUuid);\n    if (!targetActor) continue;\n    const creatureType = targetActor.system?.details?.type?.value?.toLowerCase();\n    if (creatureType !== \"humanoid\") continue;\n    validTargets.push(entry.targetUuid);\n  }\n  if (validTargets.length === 0) return;\n\n  const inCombat = !!game.combat?.started;\n  if (!inCombat) {\n    await raiseZombies(actor, item, validTargets);\n  } else {\n    await actor.setFlag(\"midi-qol\", \"fingerOfDeathTargets\", validTargets);\n    function cleanup() {\n      Hooks.off(\"updateCombat\", updateHookId);\n      Hooks.off(\"deleteCombat\", deleteHookId);\n      delete globalThis._midiFingerOfDeathHooks?.[actor.uuid];\n      actor.unsetFlag(\"midi-qol\", \"fingerOfDeathTargets\");\n    }\n    const updateHookId = Hooks.on(\"updateCombat\", async (combat, data, options, userId) => {\n      if (data.round === undefined && data.turn === undefined) return;\n      const combatant = combat.combatant;\n      if (combatant?.actor?.uuid !== actor.uuid) return;\n      const targets = actor.getFlag(\"midi-qol\", \"fingerOfDeathTargets\") ?? [];\n      const toRaise = [];\n      const stillPending = [];\n      for (const tokenUuid of targets) {\n        const tokenDoc = await fromUuid(tokenUuid);\n        if (!tokenDoc?.actor) continue;\n        const hp = tokenDoc.actor.system.attributes.hp.value;\n        const isDead = tokenDoc.actor.statuses?.has(\"dead\") || tokenDoc.actor.statuses?.has(\"defeated\");\n        if (hp > 0) continue;\n        if (isDead) { toRaise.push(tokenUuid); }\n        else { stillPending.push(tokenUuid); }\n      }\n      if (toRaise.length) await raiseZombies(actor, item, toRaise);\n      if (stillPending.length) {\n        await actor.setFlag(\"midi-qol\", \"fingerOfDeathTargets\", stillPending);\n      } else {\n        cleanup();\n      }\n    });\n    const deleteHookId = Hooks.on(\"deleteCombat\", () => {\n      cleanup();\n    });\n    globalThis._midiFingerOfDeathHooks ??= {};\n    globalThis._midiFingerOfDeathHooks[actor.uuid] = { updateHookId, deleteHookId };\n  }\n}",
-        "author": "",
-        "ownership": {
-          "default": 3
-        },
-        "_id": null,
-        "folder": null,
-        "sort": 0,
-        "flags": {},
-        "_stats": {
-          "coreVersion": "13.346",
-          "systemId": "dnd5e",
-          "systemVersion": "4.3.6",
-          "createdTime": null,
-          "modifiedTime": null,
-          "lastModifiedBy": null,
-          "compendiumSource": null,
-          "duplicateSource": null
-        }
-      }
+      "removeAttackDamageButtons": "default"
     },
     "dnd5e": {
       "riders": {
@@ -265,7 +269,23 @@
           "saveRemoves": true,
           "preRemoveConditionText": "",
           "postRemoveConditionText": ""
-        }
+        },
+        "midiEntries": [
+          {
+            "id": "rising",
+            "on": "use.target.each",
+            "label": "Finger of Death: a Humanoid killed rises",
+            "if": "target.typeOrRace === 'humanoid' && target.attributes.hp.value <= 0",
+            "do": [
+              {
+                "type": "effect",
+                "mode": "apply",
+                "what": "Rising",
+                "to": "target"
+              }
+            ]
+          }
+        ]
       },
       "bfoGmw7iFaVObnn6": {
         "type": "summon",
