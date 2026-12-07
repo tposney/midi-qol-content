@@ -10,7 +10,6 @@ import {forcedMovement} from './features/forcedMovement.mjs';
 import {grappleOnHit, targetGrappledMacro} from './features/grappleBite.mjs';
 import {carefulSpell, distantSpell, empoweredSpell, extendedSpell, heightenedSpell, metamagicCareful, metamagicHeightened, quickenedSpell, seekingSpell, subtleSpell, transmutedSpell, twinnedSpell} from './features/metamagic.mjs';
 import {preserveLife} from './features/preserveLife.mjs';
-import {regeneration} from './features/regeneration.mjs';
 import {registerSwallowHooks, swallow} from './features/swallow.mjs';
 import {targetRestriction} from './features/targetRestriction.mjs';
 import {lightSource} from './items/lightSource.mjs';
@@ -32,7 +31,6 @@ const catMacros = {
     'grapple-on-hit': grappleOnHit,
     'infernal-wound': infernalWound,
     'target-grappled': targetGrappledMacro,
-    'regeneration': regeneration,
     'swallow': swallow,
     'target-restriction': targetRestriction,
     'careful-spell': carefulSpell,

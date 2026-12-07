@@ -698,6 +698,23 @@ export function register77SampleItemTests() {
             });
           }
 
+          it("77.100 Regeneration's card is whispered to the GMs and the creature's owners", async function () {
+            await testMessage("77.100", "Regeneration card whisper");
+            this.timeout(40000);
+            await add(a1, "mqmRegenerationO");
+            await a1.update({ "system.attributes.hp.value": 1 });
+            await newCombat(a1Token, orcToken);
+            let workflow: any;
+            const healed = waitForHook("midi-qol.RollComplete", (w: any) => w.item?.name === "Regeneration" && w.actor === a1 && !!(workflow = w), 10000);
+            await combat.startCombat();
+            assert.isTrue(await healed, "it regenerates");
+            const whisper: string[] = workflow.chatCard?.whisper ?? [];
+            const expected = game.users!.filter((u: any) => u.isGM || a1.testUserPermission(u, "OWNER")).map((u: any) => u.id);
+            assert.isAbove(whisper.length, 0, "whispered");
+            assert.sameMembers(whisper, expected, "to the GMs and actor1's owners");
+            assert.ok(game.users!.some((u: any) => !u.isGM && a1.testUserPermission(u, "OWNER") && whisper.includes(u.id)), "a player owner is among them");
+          });
+
           it("77.53 Parry: every SRD creature's Parry adds its own bonus to AC", async function () {
             await testMessage("77.53", "Parry bonuses");
             this.timeout(30000);

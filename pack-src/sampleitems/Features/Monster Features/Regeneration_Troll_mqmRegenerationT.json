@@ -123,7 +123,7 @@
           "otherActivityAsParentType": true,
           "identifier": "",
           "displayActivityName": false,
-          "rollMode": "default",
+          "rollMode": "gmOwners",
           "chooseEffects": false,
           "toggleEffect": false,
           "ignoreFullCover": false,
@@ -176,7 +176,7 @@
       "max": ""
     },
     "description": {
-      "value": "<p>The troll regains 15 Hit Points at the start of each of its turns. If the troll takes Acid or Fire damage, this trait doesn't function on the troll's next turn. The troll dies only if it starts its turn with 0 Hit Points and doesn't regenerate.</p><div class=\"cat-description\"><p><em>midi-qol: Heals at the start of its turn, from 0 Hit Points too (removing Dead), unless it took Acid or Fire damage since the end of its last turn. dnd5e 6.0.6's Troll has a generic 10 HP Regeneration; this is the SRD 5.2.1 rule.</em></p><p><em>Automation requires Coven's Automation Toolkit (CAT).</em></p></div>",
+      "value": "<p>The troll regains 15 Hit Points at the start of each of its turns. If the troll takes Acid or Fire damage, this trait doesn't function on the troll's next turn. The troll dies only if it starts its turn with 0 Hit Points and doesn't regenerate.</p><div class=\"cat-description\"><p><em>midi-qol: Heals at the start of its turn, from 0 Hit Points too (removing Dead), unless it took Acid or Fire damage since the start of its last turn. dnd5e 6.0.6's Troll has a generic 10 HP Regeneration; this is the SRD 5.2.1 rule. Its card is whispered to the GM and the creature's owners.</em></p></div>",
       "chat": ""
     },
     "identifier": "regeneration",
@@ -202,7 +202,72 @@
   },
   "folder": "MonsterFeatFldr0",
   "img": "icons/skills/wounds/injury-stitched-flesh-red.webp",
-  "effects": [],
+  "effects": [
+    {
+      "_id": "regenerationRule",
+      "name": "Regeneration",
+      "description": "",
+      "disabled": false,
+      "duration": {},
+      "origin": null,
+      "transfer": true,
+      "flags": {
+        "dae": {
+          "stackable": "none",
+          "showIcon": false
+        },
+        "midi-qol": {
+          "entries": [
+            {
+              "id": "regeneration",
+              "on": [
+                "damaged",
+                "turnStart"
+              ],
+              "label": "Regeneration",
+              "do": [
+                {
+                  "type": "state",
+                  "values": {
+                    "stopped": 1
+                  },
+                  "if": "!!event.damage && ((taken?.acid ?? 0) > 0 || (taken?.fire ?? 0) > 0)"
+                },
+                {
+                  "type": "use",
+                  "activity": "5cGvjZJIJVicjJ3d",
+                  "to": "self",
+                  "if": "!event.damage && !entry.counts?.stopped && attributes.hp.value >= 0 && attributes.hp.value < attributes.hp.effectiveMax"
+                },
+                {
+                  "type": "effect",
+                  "mode": "remove",
+                  "what": "dead",
+                  "to": "self",
+                  "if": "!event.damage && !entry.counts?.stopped && attributes.hp.value >= 0 && attributes.hp.value < attributes.hp.effectiveMax"
+                },
+                {
+                  "type": "state",
+                  "values": {
+                    "stopped": 0
+                  },
+                  "if": "!event.damage"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "statuses": [],
+      "img": "icons/skills/wounds/injury-stitched-flesh-red.webp",
+      "type": "base",
+      "system": {
+        "changes": []
+      },
+      "sort": 0,
+      "_key": "!items.effects!mqmRegenerationT.regenerationRule"
+    }
+  ],
   "flags": {
     "dnd5e": {
       "riders": {
@@ -210,37 +275,10 @@
         "effect": []
       }
     },
-    "midi-qol": {
-      "regeneration": {
-        "activity": "5cGvjZJIJVicjJ3d",
-        "suppressTypes": [
-          "acid",
-          "fire"
-        ],
-        "minHp": 0,
-        "revive": true
-      }
-    },
     "cat": {
       "automation": {
         "version": "14.20.0",
         "monsterIdentifier": "troll"
-      },
-      "macros": {
-        "roll": [
-          {
-            "source": "midi-qol-content",
-            "rules": "all",
-            "identifier": "regeneration"
-          }
-        ],
-        "combat": [
-          {
-            "source": "midi-qol-content",
-            "rules": "all",
-            "identifier": "regeneration"
-          }
-        ]
       }
     }
   },

@@ -156,9 +156,10 @@ export function register76SampleAutomationTests() {
             damage: { parts: [{ custom: { enabled: true, formula: "1" }, types: ["fire"] }] }, midiProperties: { forceConsumeDialog: "never" } } } } }]);
           created.push({ actor, id: fire.id });
           await orc.update({ "system.attributes.hp.value": 3 });
-          const marked = waitForHook("updateItem", (i: any) => i.parent?.uuid === orcToken.actor.uuid && i.getFlag("midi-qol", "regenerationDamaged"), 8000);
+          // The rule's state, on the item's Regeneration effect
+          const stopped = () => orc.items.getName("Regeneration")?.effects.get("regenerationRule")?.getFlag("midi-qol", "entryState")?.regeneration?.stopped === 1;
           await use(fire, "zzEmberDamage000", [orcToken]);
-          assert.isTrue(await marked, "fire damage is recorded");
+          assert.isTrue(await waitFor(stopped, 8000), "fire damage is recorded");
           const hpBefore = hp(orc).value;
           assert.isFalse(await hpChange(orc, () => combat.nextTurn(), 4000), "no healing on the turn after fire damage");
           assert.equal(hp(orc).value, hpBefore, "hit points unchanged");

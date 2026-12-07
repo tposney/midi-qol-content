@@ -123,7 +123,7 @@
           "otherActivityAsParentType": true,
           "identifier": "",
           "displayActivityName": false,
-          "rollMode": "default",
+          "rollMode": "gmOwners",
           "chooseEffects": false,
           "toggleEffect": false,
           "ignoreFullCover": false,
@@ -176,7 +176,7 @@
       "max": ""
     },
     "description": {
-      "value": "<p>The [[lookup @name lowercase]]{monster} regains [[lookup @healing.formula activity=5cGvjZJIJVicjJ3d]] Hit Points at the start of each of its turns if it has at least 1 Hit Point.</p><div class=\"cat-description\"><p><em>midi-qol: Heals at the start of its turn while it has at least 1 Hit Point.</em></p><p><em>Automation requires Coven's Automation Toolkit (CAT).</em></p></div>",
+      "value": "<p>The [[lookup @name lowercase]]{monster} regains [[lookup @healing.formula activity=5cGvjZJIJVicjJ3d]] Hit Points at the start of each of its turns if it has at least 1 Hit Point.</p><div class=\"cat-description\"><p><em>midi-qol: Heals at the start of its turn while it has at least 1 Hit Point. Its card is whispered to the GM and the creature's owners.</em></p></div>",
       "chat": ""
     },
     "identifier": "regeneration",
@@ -202,7 +202,48 @@
   },
   "folder": "MonsterFeatFldr0",
   "img": "icons/skills/wounds/injury-stitched-flesh-red.webp",
-  "effects": [],
+  "effects": [
+    {
+      "_id": "regenerationRule",
+      "name": "Regeneration",
+      "description": "",
+      "disabled": false,
+      "duration": {},
+      "origin": null,
+      "transfer": true,
+      "flags": {
+        "dae": {
+          "stackable": "none",
+          "showIcon": false
+        },
+        "midi-qol": {
+          "entries": [
+            {
+              "id": "regeneration",
+              "on": "turnStart",
+              "label": "Regeneration",
+              "do": [
+                {
+                  "type": "use",
+                  "activity": "5cGvjZJIJVicjJ3d",
+                  "to": "self",
+                  "if": "attributes.hp.value >= 1 && attributes.hp.value < attributes.hp.effectiveMax"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "statuses": [],
+      "img": "icons/skills/wounds/injury-stitched-flesh-red.webp",
+      "type": "base",
+      "system": {
+        "changes": []
+      },
+      "sort": 0,
+      "_key": "!items.effects!mqmRegenerationS.regenerationRule"
+    }
+  ],
   "flags": {
     "dnd5e": {
       "riders": {
@@ -210,32 +251,10 @@
         "effect": []
       }
     },
-    "midi-qol": {
-      "regeneration": {
-        "activity": "5cGvjZJIJVicjJ3d",
-        "minHp": 1
-      }
-    },
     "cat": {
       "automation": {
         "version": "14.20.0",
         "monsterIdentifier": "shield-guardian"
-      },
-      "macros": {
-        "roll": [
-          {
-            "source": "midi-qol-content",
-            "rules": "all",
-            "identifier": "regeneration"
-          }
-        ],
-        "combat": [
-          {
-            "source": "midi-qol-content",
-            "rules": "all",
-            "identifier": "regeneration"
-          }
-        ]
       }
     }
   },
