@@ -168,6 +168,25 @@ export function register77SampleItemTests() {
         beforeEach(function () { (this.currentTest as any).__start = Date.now(); });
 
         describe("Spells", function () {
+          it("77.94 Choose Blessing: each activity applies its own effect: Ethereal and Invisible their status, Blessed Bless's +1d4 (not Bleeding)", async function () {
+            await testMessage("77.94", "Choose Blessing");
+            this.timeout(45000);
+            const spell = await add(a1, "o3BiQo12if2yjgff", { system: { prepared: 1, method: "spell" } });
+            const on = (name: string) => a2.effects.find((e: any) => e.name === name);
+            for (const [name, status] of [["Ethereal", "ethereal"], ["Invisible", "invisible"]]) {
+              await use(spell, name, [a2Token]);
+              assert.isTrue(await waitFor(() => !!on(name), 10000), `${name} applied to actor2`);
+              assert.isTrue(a2.statuses.has(status), `actor2 is ${status}`);
+            }
+            await use(spell, "Blessed", [a2Token]);
+            assert.isTrue(await waitFor(() => !!on("Blessed"), 10000), "Blessed applied to actor2");
+            assert.isFalse(a2.statuses.has("bleeding"), "not Bleeding");
+            assert.equal(String(a2.system.bonuses.abilities.save).trim(), "1d4", "+1d4 to saving throws");
+            assert.equal(String(a2.system.bonuses.mwak.attack).trim(), "1d4", "+1d4 to attack rolls");
+            const [save] = await a2.rollSavingThrow({ ability: "dex" }, { configure: false }, { create: false });
+            assert.match(save.formula, /1d4/, "a saving throw adds the 1d4");
+          });
+
           it("77.2 Command (Grovel, CPR's): Prone at the start of the target's turn, and its owner is told", async function () {
             await testMessage("77.2", "Command Grovel (CPR)");
             this.timeout(40000);
