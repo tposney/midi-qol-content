@@ -1,5 +1,5 @@
-2026/12/07-16:49:11.364457 7661f09fd6c0 Delete type=3 #1
-2026/12/07-16:49:11.365494 7661a37fe6c0 Level-0 table #5: started
-2026/12/07-16:49:11.366980 7661a37fe6c0 Level-0 table #5: 57195 bytes OK
-2026/12/07-16:49:11.368084 7661a37fe6c0 Delete type=0 #3
-2026/12/07-16:49:11.368122 7661a37fe6c0 Manual compaction at level-0 from '!folders!DMk8wSKujFG5RGWK' @ 72057594037927935 : 1 .. '!items.effects!mqeOvWeaponMast0.mqeWmVexEff00000' @ 0 : 0; will stop at (end)
+2026/12/07-17:21:41.876981 72fb72bfd6c0 Delete type=3 #1
+2026/12/07-17:21:41.878089 72fb71bfb6c0 Level-0 table #5: started
+2026/12/07-17:21:41.879678 72fb71bfb6c0 Level-0 table #5: 57195 bytes OK
+2026/12/07-17:21:41.880678 72fb71bfb6c0 Delete type=0 #3
+2026/12/07-17:21:41.880723 72fb71bfb6c0 Manual compaction at level-0 from '!folders!DMk8wSKujFG5RGWK' @ 72057594037927935 : 1 .. '!items.effects!mqeOvWeaponMast0.mqeWmVexEff00000' @ 0 : 0; will stop at (end)

@@ -133,7 +133,7 @@
                 "is": "self"
               },
               "label": "Antimagic Shot",
-              "if": "tags.use.kind === 'spell' || (w.activity?.activation?.type === 'action' && !!w.item?.system?.properties?.has?.('mgc') && w.activity?.type !== 'attack')",
+              "if": "tags.use.kind === 'spell' || tags.use.magicAction",
               "do": [
                 {
                   "type": "abort",
@@ -164,30 +164,15 @@
           "who": {
             "is": "self"
           },
-          "label": "Abjuration-Breaker",
-          "if": "w.activity?.attack?.type?.value === 'ranged'",
+          "label": "Abjuration-Breaker (for the attack)",
+          "if": "['rwak', 'rsak'].includes(tags.use.attack)",
           "do": [
             {
               "type": "effect",
               "mode": "apply",
               "what": "abjBreakerSupp00",
-              "to": "target"
-            }
-          ]
-        },
-        {
-          "id": "abjuration-breaker.end",
-          "on": "use.end",
-          "who": {
-            "is": "self"
-          },
-          "label": "Abjuration-Breaker ends",
-          "do": [
-            {
-              "type": "effect",
-              "mode": "remove",
-              "what": "abjBreakerSupp00",
-              "to": "target"
+              "to": "target",
+              "expiry": "useEnd"
             }
           ]
         },
@@ -205,8 +190,7 @@
               "mode": "apply",
               "what": "antimagicShotFx0",
               "to": "target",
-              "dependsOn": "gut-shot",
-              "dependsOnOf": "target"
+              "dependsOnItem": "gut-shot"
             }
           ]
         }
