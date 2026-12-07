@@ -1,7 +1,7 @@
 {
-  "name": "Life Stealer - Weapon",
+  "name": "Sword of Life Stealing",
   "type": "weapon",
-  "img": "icons/weapons/swords/sword-guard-engraved.webp",
+  "img": "icons/weapons/swords/sword-guard-worn.webp",
   "system": {
     "activities": {
       "YCd17eWSMhL1ZP9b": {
@@ -38,9 +38,7 @@
               "max": null
             },
             "riders": {
-              "activity": [
-                "w06UzJg55dmoMOam"
-              ],
+              "activity": [],
               "effect": [],
               "item": []
             }
@@ -74,8 +72,7 @@
         "restrictions": {
           "allowMagical": false,
           "categories": [],
-          "properties": [],
-          "type": "weapon"
+          "properties": []
         },
         "useConditionText": "",
         "effectConditionText": "",
@@ -114,116 +111,6 @@
           "preRemoveConditionText": "",
           "postRemoveConditionText": ""
         }
-      },
-      "w06UzJg55dmoMOam": {
-        "type": "damage",
-        "sort": 0,
-        "activation": {
-          "type": "special",
-          "value": null,
-          "override": false,
-          "condition": ""
-        },
-        "consumption": {
-          "scaling": {
-            "allowed": false
-          },
-          "spellSlot": true,
-          "targets": []
-        },
-        "description": {
-          "chatFlavor": ""
-        },
-        "duration": {
-          "units": "inst",
-          "concentration": false,
-          "override": false
-        },
-        "effects": [],
-        "range": {
-          "override": false
-        },
-        "target": {
-          "template": {
-            "contiguous": false,
-            "units": "ft",
-            "type": ""
-          },
-          "affects": {
-            "choice": false,
-            "count": "1",
-            "type": "creature",
-            "special": ""
-          },
-          "override": false,
-          "prompt": true
-        },
-        "uses": {
-          "spent": 0,
-          "recovery": [],
-          "max": ""
-        },
-        "damage": {
-          "critical": {
-            "allow": false
-          },
-          "parts": [
-            {
-              "custom": {
-                "enabled": false,
-                "formula": ""
-              },
-              "number": 3,
-              "denomination": 6,
-              "bonus": "",
-              "types": [
-                "necrotic"
-              ],
-              "scaling": {
-                "number": 1
-              }
-            }
-          ]
-        },
-        "useConditionText": "item.magicAvailable && w.d20AttackRoll === 20 && ![\"undead\", \"construct\"].includes(raceOrType)",
-        "effectConditionText": "",
-        "name": "Necrotic Damage",
-        "macroData": {
-          "name": "Necrotic Damage",
-          "command": "const version = \"12.4.7\";\ntry {\n    if (args[0].otherDamageTotal > (actor.system.attributes.hp.temp ?? 0)) {\n        ChatMessage.create({content: `${rolledItem.name} steals ${args[0].otherDamageTotal} HP`})\n        await actor.update({\"system.attributes.hp.temp\": args[0].otherDamageTotal})\n    }\n} catch (err)  {\n    console.error(`${rolledItem.name} ${version}`, err);\n}"
-        },
-        "ignoreTraits": {
-          "idi": false,
-          "idr": false,
-          "idv": false,
-          "ida": false
-        },
-        "midiProperties": {
-          "forceDialog": false,
-          "confirmTargets": "default",
-          "automationOnly": true,
-          "identifier": "life-stealer",
-          "ignoreTraits": [],
-          "triggeredActivityId": "none",
-          "triggeredActivityConditionText": "",
-          "triggeredActivityTargets": "targets",
-          "triggeredActivityRollAs": "self",
-          "autoTargetType": "any",
-          "autoTargetAction": "default",
-          "otherActivityCompatible": true,
-          "displayActivityName": false,
-          "rollMode": "default",
-          "chooseEffects": false
-        },
-        "_id": "w06UzJg55dmoMOam",
-        "useConditionReason": "",
-        "otherActivityId": "",
-        "isOverTimeFlag": false,
-        "overTimeProperties": {
-          "saveRemoves": true,
-          "preRemoveConditionText": "",
-          "postRemoveConditionText": ""
-        }
       }
     },
     "uses": {
@@ -232,10 +119,10 @@
       "max": ""
     },
     "description": {
-      "value": "<p><em>Weapon (Any Simple or Martial), Rare</em></p><p><span style=\"font-family:'Roboto Condensed', sans-serif\">When you attack a creature with this magic weapon and roll a 20 on the attack roll, that target takes an extra 3d6 necrotic damage, provided that the target isn't a construct or an undead. You gain temporary hit points equal to the extra damage dealt.</span></p><p>Midi: To use the item simply drag the Life Stealer effect to any weapon and it will do extra damage when a natural 20 is rolled.</p><p>This is based on a idea from the new Dungeons Master's Guide foundry premium content which has lots of clever ideas in it.</p>",
+      "value": "<p><em>Weapon (@UUID[Compendium.dnd5e.equipment24.Item.phbwepGlaive0000]{Glaive}, @UUID[Compendium.dnd5e.equipment24.Item.phbwepGreatsword]{Greatsword}, @UUID[Compendium.dnd5e.equipment24.Item.phbwepLongsword0]{Longsword}, @UUID[Compendium.dnd5e.equipment24.Item.phbwepRapier0000]{Rapier}, @UUID[Compendium.dnd5e.equipment24.Item.phbwepScimitar00]{Scimitar}, or @UUID[Compendium.dnd5e.equipment24.Item.phbwepShortsword]{Shortsword}), Rare (Requires Attunement)</em></p><p>When you attack a creature with this magic weapon and roll a 20 on the d20 for the attack roll, that target takes an extra 15 Necrotic damage if it isn't a Construct or an Undead, and you gain Temporary Hit Points equal to the amount of Necrotic damage taken.</p><p>@Embed[Compendium.dnd5e.content24.JournalEntry.dmgFoundryRefere.JournalEntryPage.Ok4iCgD25ENgoRxE cite=false caption=false classes=\"hide-in-embed\"]</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: by rules, no macro: the enchantment gives the sword a rule. On a natural 20 against a creature that isn't a Construct or an Undead, it deals an extra 15 Necrotic damage, and you gain temporary hit points equal to the Necrotic damage it took (after resistance). Apply it to a sword with its Enchant activity.</p></div>",
       "chat": ""
     },
-    "identifier": "life-stealer-weapon",
+    "identifier": "sword-of-life-stealing",
     "source": {
       "revision": 1,
       "rules": "2024",
@@ -259,7 +146,7 @@
       "denomination": "gp"
     },
     "rarity": "rare",
-    "attunement": "",
+    "attunement": "required",
     "attuned": false,
     "equipped": false,
     "armor": {
@@ -319,7 +206,7 @@
   "effects": [
     {
       "type": "enchantment",
-      "name": "Life Stealer",
+      "name": "Sword of Life Stealing",
       "img": "systems/dnd5e/icons/spell-tiers/spell3.webp",
       "disabled": true,
       "_id": "ZveR6kPKafjcwQdY",
@@ -328,32 +215,80 @@
           {
             "key": "name",
             "value": "{} of Life Stealing",
-            "priority": 50,
-            "type": "override"
+            "priority": null,
+            "type": "override",
+            "phase": "initial",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "system.rarity",
+            "value": "rare",
+            "priority": null,
+            "type": "override",
+            "phase": "initial",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "system.description.value",
+            "value": "{}<p>@Embed[Compendium.dnd5e.equipment24.Item.dmgSwordOfLifeSt caption=false]</p>",
+            "priority": null,
+            "type": "override",
+            "phase": "initial",
+            "conditions": "{}",
+            "replacement": ""
           },
           {
             "key": "system.properties",
             "value": "mgc",
-            "priority": 20,
-            "type": "add"
-          },
-          {
-            "key": "system.magicalBonus",
-            "value": "1",
-            "priority": 40,
-            "type": "upgrade"
-          },
-          {
-            "key": "flags.midi-qol.onUseMacroName",
-            "value": "ActivityMacro.life-stealer, postActiveEffects",
-            "priority": 50,
-            "type": "custom"
+            "priority": null,
+            "type": "add",
+            "phase": "initial",
+            "conditions": "{}",
+            "replacement": ""
           },
           {
             "key": "system.attunement",
             "value": "required",
+            "priority": null,
+            "type": "override",
+            "phase": "initial",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "system.price.value",
+            "value": 4000,
+            "priority": null,
+            "type": "add",
+            "phase": "initial",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "system.price.denomination",
+            "value": "gp",
+            "priority": null,
+            "type": "override",
+            "phase": "initial",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "img",
+            "value": "icons/weapons/swords/sword-guard-worn.webp",
+            "priority": null,
+            "type": "override",
+            "phase": "initial",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "flags.midi-qol.entries",
+            "value": "[{\"id\": \"life-stealing\", \"on\": \"use.target.hit\", \"label\": \"Sword of Life Stealing\", \"if\": \"outcome?.attack?.natural === 20 && !isA(target, 'construct', 'undead')\", \"do\": [{\"type\": \"damage\", \"formula\": \"15\", \"damageType\": \"necrotic\", \"to\": \"target\", \"label\": \"Sword of Life Stealing\"}]}, {\"id\": \"life-stealing.temp\", \"on\": \"use.target.each\", \"label\": \"Sword of Life Stealing: temporary hit points\", \"if\": \"outcome?.attack?.natural === 20 && !isA(target, 'construct', 'undead') && (taken?.necrotic ?? 0) > 0\", \"do\": [{\"type\": \"heal\", \"formula\": \"@taken.necrotic\", \"healingType\": \"temphp\", \"to\": \"self\", \"label\": \"Sword of Life Stealing\"}]}]",
             "priority": 20,
-            "type": "override"
+            "type": "add"
           }
         ]
       },
@@ -409,6 +344,11 @@
       "removeAttackDamageButtons": "default",
       "itemCondition": "",
       "effectCondition": ""
+    },
+    "cat": {
+      "automation": {
+        "version": "14.20.0"
+      }
     }
   },
   "_stats": {

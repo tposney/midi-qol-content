@@ -1,0 +1,123 @@
+{
+  "name": "Sword of Life Stealing",
+  "type": "enchantment",
+  "img": "icons/weapons/swords/sword-guard-engraved.webp",
+  "system": {
+    "changes": [
+      {
+        "key": "name",
+        "value": "{} of Life Stealing",
+        "priority": null,
+        "type": "override",
+        "phase": "initial",
+        "conditions": "{}",
+        "replacement": ""
+      },
+      {
+        "key": "system.rarity",
+        "value": "rare",
+        "priority": null,
+        "type": "override",
+        "phase": "initial",
+        "conditions": "{}",
+        "replacement": ""
+      },
+      {
+        "key": "system.description.value",
+        "value": "{}<p>@Embed[Compendium.dnd5e.equipment24.Item.dmgSwordOfLifeSt caption=false]</p>",
+        "priority": null,
+        "type": "override",
+        "phase": "initial",
+        "conditions": "{}",
+        "replacement": ""
+      },
+      {
+        "key": "system.properties",
+        "value": "mgc",
+        "priority": null,
+        "type": "add",
+        "phase": "initial",
+        "conditions": "{}",
+        "replacement": ""
+      },
+      {
+        "key": "system.attunement",
+        "value": "required",
+        "priority": null,
+        "type": "override",
+        "phase": "initial",
+        "conditions": "{}",
+        "replacement": ""
+      },
+      {
+        "key": "system.price.value",
+        "value": 4000,
+        "priority": null,
+        "type": "add",
+        "phase": "initial",
+        "conditions": "{}",
+        "replacement": ""
+      },
+      {
+        "key": "system.price.denomination",
+        "value": "gp",
+        "priority": null,
+        "type": "override",
+        "phase": "initial",
+        "conditions": "{}",
+        "replacement": ""
+      },
+      {
+        "key": "img",
+        "value": "icons/weapons/swords/sword-guard-worn.webp",
+        "priority": null,
+        "type": "override",
+        "phase": "initial",
+        "conditions": "{}",
+        "replacement": ""
+      },
+      {
+        "key": "flags.midi-qol.entries",
+        "value": "[{\"id\": \"life-stealing\", \"on\": \"use.target.hit\", \"label\": \"Sword of Life Stealing\", \"if\": \"outcome?.attack?.natural === 20 && !isA(target, 'construct', 'undead')\", \"do\": [{\"type\": \"damage\", \"formula\": \"15\", \"damageType\": \"necrotic\", \"to\": \"target\", \"label\": \"Sword of Life Stealing\"}]}, {\"id\": \"life-stealing.temp\", \"on\": \"use.target.each\", \"label\": \"Sword of Life Stealing: temporary hit points\", \"if\": \"outcome?.attack?.natural === 20 && !isA(target, 'construct', 'undead') && (taken?.necrotic ?? 0) > 0\", \"do\": [{\"type\": \"heal\", \"formula\": \"@taken.necrotic\", \"healingType\": \"temphp\", \"to\": \"self\", \"label\": \"Sword of Life Stealing\"}]}]",
+        "priority": 20,
+        "type": "add"
+      }
+    ]
+  },
+  "disabled": true,
+  "start": null,
+  "duration": {
+    "value": null,
+    "units": "seconds",
+    "expiry": null,
+    "expired": false
+  },
+  "description": "<p>Enchants a sword as the 2024 Sword of Life Stealing: on a natural 20 against a creature that isn't a Construct or an Undead, an extra 15 Necrotic damage and temporary hit points equal to the Necrotic damage it took (by rules).</p>",
+  "origin": "Compendium.midi-qol-content.midiqol-active-effects.ActiveEffect.midiLifeStealFx0",
+  "tint": "#ffffff",
+  "transfer": false,
+  "statuses": [],
+  "showIcon": 0,
+  "folder": "midiEnchantFldr0",
+  "sort": 0,
+  "flags": {
+    "dae": {
+      "specialDuration": [],
+      "enableCondition": "",
+      "disableCondition": "",
+      "stackable": "multi",
+      "macroRepeat": "none"
+    },
+    "core": {
+      "overlay": false
+    },
+    "chris-premades": {
+      "info": {
+        "source": "midi-qol-content.midiqol-active-effects",
+        "version": "14.6.0"
+      }
+    }
+  },
+  "_id": "midiLifeStealFx0",
+  "_key": "!effects!midiLifeStealFx0"
+}

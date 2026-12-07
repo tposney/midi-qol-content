@@ -1,0 +1,455 @@
+{
+  "name": "Sword of Wounding",
+  "type": "weapon",
+  "img": "icons/skills/melee/strike-sword-blood-red.webp",
+  "system": {
+    "activities": {
+      "YCd17eWSMhL1ZP9b": {
+        "type": "enchant",
+        "name": "Wounding Weapon",
+        "_id": "YCd17eWSMhL1ZP9b",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": null,
+          "override": false,
+          "condition": ""
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": true,
+          "targets": []
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [
+          {
+            "_id": "ZveR6kPKafjcwQdY",
+            "level": {
+              "min": null,
+              "max": null
+            },
+            "riders": {
+              "activity": [],
+              "effect": [],
+              "item": []
+            }
+          }
+        ],
+        "range": {
+          "override": false
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "choice": false,
+            "count": "",
+            "type": ""
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "enchant": {
+          "identifier": ""
+        },
+        "restrictions": {
+          "allowMagical": false,
+          "categories": [],
+          "properties": [],
+          "type": "weapon"
+        },
+        "useConditionText": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "forceDialog": false,
+          "confirmTargets": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "identifier": "",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false
+        },
+        "useConditionReason": "",
+        "otherActivityId": "",
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "description": {
+      "value": "<p><em>Weapon (@UUID[Compendium.dnd5e.equipment24.Item.phbwepGlaive0000]{Glaive}, @UUID[Compendium.dnd5e.equipment24.Item.phbwepGreatsword]{Greatsword}, @UUID[Compendium.dnd5e.equipment24.Item.phbwepLongsword0]{Longsword}, @UUID[Compendium.dnd5e.equipment24.Item.phbwepRapier0000]{Rapier}, @UUID[Compendium.dnd5e.equipment24.Item.phbwepScimitar00]{Scimitar}, or @UUID[Compendium.dnd5e.equipment24.Item.phbwepShortsword]{Shortsword}), Rare (Requires Attunement)</em></p><p>When you hit a creature with an attack using this magic weapon, the target takes an extra 2d6 Necrotic damage and must succeed on a DC 15 Constitution saving throw or be unable to regain Hit Points for 1 hour. The target repeats the save at the end of each of its turns, ending the effect on itself on a success.</p><p>@Embed[Compendium.dnd5e.content24.JournalEntry.dmgFoundryRefere.JournalEntryPage.Ok4iCgD25ENgoRxE cite=false caption=false classes=\"hide-in-embed\"]</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: by rules, no macro. The extra 2d6 Necrotic is part of the enchanted sword's damage; on a hit the target makes a DC 15 Constitution save or is Wounded and Cannot Heal for 1 hour: it regains no hit points from healing midi applies (not from rests or hit points edited by hand), and repeats the save at the end of each of its turns, ending it on a success. Apply it to a sword with its Enchant activity.</p></div>",
+      "chat": ""
+    },
+    "identifier": "sword-of-wounding",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "book": "",
+      "page": "",
+      "custom": "midi-qol sample",
+      "license": ""
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 4000,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "required",
+    "attuned": false,
+    "equipped": false,
+    "armor": {
+      "value": null
+    },
+    "cover": null,
+    "crewed": false,
+    "hp": {
+      "value": null,
+      "max": null,
+      "dt": null,
+      "conditions": ""
+    },
+    "type": {
+      "value": "",
+      "baseItem": ""
+    },
+    "ammunition": {},
+    "damage": {
+      "base": {
+        "number": null,
+        "denomination": null,
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        },
+        "bonus": ""
+      },
+      "versatile": {
+        "number": null,
+        "denomination": null,
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      }
+    },
+    "magicalBonus": 1,
+    "properties": [
+      "mgc"
+    ],
+    "proficient": null,
+    "range": {
+      "value": null,
+      "long": null,
+      "reach": null,
+      "units": ""
+    },
+    "mastery": ""
+  },
+  "effects": [
+    {
+      "type": "enchantment",
+      "name": "Sword of Wounding",
+      "img": "icons/magic/water/heart-ice-freeze.webp",
+      "disabled": false,
+      "_id": "ZveR6kPKafjcwQdY",
+      "system": {
+        "changes": [
+          {
+            "key": "name",
+            "value": "{} of Wounding",
+            "priority": null,
+            "type": "override",
+            "phase": "initial",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "system.rarity",
+            "value": "rare",
+            "priority": null,
+            "type": "override",
+            "phase": "initial",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "system.attunement",
+            "value": "required",
+            "priority": null,
+            "type": "override",
+            "phase": "initial",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "system.properties",
+            "value": "mgc",
+            "priority": null,
+            "type": "add",
+            "phase": "initial",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "system.damage.parts",
+            "value": [
+              [
+                "2d6",
+                "necrotic"
+              ]
+            ],
+            "priority": null,
+            "type": "add",
+            "phase": "initial",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "system.description.value",
+            "value": "{}<p>@Embed[Compendium.dnd5e.equipment24.Item.dmgSwordOfWoundi caption=false]</p>",
+            "priority": null,
+            "type": "override",
+            "phase": "initial",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "system.price.value",
+            "value": 4000,
+            "priority": null,
+            "type": "add",
+            "phase": "initial",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "system.price.denomination",
+            "value": "gp",
+            "priority": null,
+            "type": "override",
+            "phase": "initial",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "flags.midi-qol.entries",
+            "value": "[{\"id\": \"wounding\", \"on\": \"use.target.hit\", \"label\": \"Sword of Wounding\", \"do\": [{\"type\": \"save\", \"ability\": [\"con\"], \"dc\": \"15\", \"to\": \"target\", \"label\": \"Sword of Wounding\", \"else\": [{\"type\": \"effect\", \"mode\": \"apply\", \"what\": \"MpSL19PAvrQTJZTG\", \"to\": \"target\"}]}]}]",
+            "priority": 20,
+            "type": "add"
+          }
+        ]
+      },
+      "duration": {},
+      "description": "",
+      "origin": null,
+      "transfer": false,
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "dae": {
+          "enableCondition": "",
+          "disableCondition": "",
+          "stackable": "multi",
+          "durationExpression": "",
+          "macroRepeat": "none",
+          "specialDuration": []
+        },
+        "core": {
+          "overlay": false
+        }
+      },
+      "_stats": {
+        "compendiumSource": "Item.AHBtevoHo5K46Y7F.ActiveEffect.ZveR6kPKafjcwQdY",
+        "duplicateSource": null,
+        "coreVersion": "13.346",
+        "systemId": "dnd5e",
+        "systemVersion": "4.3.6",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "exportSource": null
+      },
+      "_key": "!items.effects!edNz67q1wmIV1xWu.ZveR6kPKafjcwQdY",
+      "showIcon": 0
+    },
+    {
+      "_id": "MpSL19PAvrQTJZTG",
+      "disabled": false,
+      "duration": {
+        "value": 3600,
+        "units": "seconds"
+      },
+      "origin": "Item.AHBtevoHo5K46Y7F",
+      "transfer": false,
+      "flags": {
+        "dae": {
+          "stackable": "noneName",
+          "showIcon": true
+        },
+        "midi-qol": {
+          "entries": [
+            {
+              "id": "cannot-heal",
+              "on": "healing",
+              "label": "Wounded: can't regain hit points",
+              "do": [
+                {
+                  "type": "damageChange",
+                  "stage": "complete",
+                  "multiplier": 0,
+                  "damageTypes": [
+                    "healing"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "close-wound",
+              "on": "turnEnd",
+              "label": "Wounded: the save to end it",
+              "do": [
+                {
+                  "type": "save",
+                  "ability": [
+                    "con"
+                  ],
+                  "dc": "15",
+                  "label": "Sword of Wounding",
+                  "then": [
+                    {
+                      "type": "end"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "name": "Wounded and Cannot Heal",
+      "description": "<p>Can't regain hit points; a DC 15 Constitution save at the end of each of its turns ends it.</p>",
+      "statuses": [],
+      "_stats": {
+        "compendiumSource": "Actor.3ZGg2qDcCMlXnq1j.Item.JDUO1Jzgz5gpMMdn.ActiveEffect.BqzfX8p9NqtZ1Qxx",
+        "duplicateSource": null,
+        "coreVersion": "13.346",
+        "systemId": "dnd5e",
+        "systemVersion": "4.3.6",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "exportSource": null
+      },
+      "img": "icons/magic/water/heart-ice-freeze.webp",
+      "type": "base",
+      "system": {
+        "changes": []
+      },
+      "sort": 0,
+      "_key": "!items.effects!edNz67q1wmIV1xWu.MpSL19PAvrQTJZTG",
+      "showIcon": 0
+    }
+  ],
+  "folder": "Rcyn9RLxkqLeYlIN",
+  "flags": {
+    "dnd5e": {
+      "riders": {
+        "activity": [],
+        "effect": []
+      }
+    },
+    "tidy5e-sheet": {
+      "section": "",
+      "actionSection": ""
+    },
+    "midi-qol": {
+      "autoTarget": "default",
+      "rollAttackPerTarget": "default",
+      "removeAttackDamageButtons": "default",
+      "itemCondition": "",
+      "effectCondition": ""
+    },
+    "cat": {
+      "automation": {
+        "version": "14.20.0"
+      }
+    }
+  },
+  "_stats": {
+    "compendiumSource": "Compendium.world.fixup.Item.cv5XCJdJKeIjhfQp",
+    "duplicateSource": null,
+    "coreVersion": "13.348",
+    "systemId": "dnd5e",
+    "systemVersion": "5.1.9",
+    "createdTime": 1741783018743,
+    "modifiedTime": 1758889502874,
+    "lastModifiedBy": "pEOrrBXRIpR6dPVY",
+    "exportSource": null
+  },
+  "_id": "edNz67q1wmIV1xWu",
+  "sort": 100049,
+  "ownership": {
+    "default": 0,
+    "Zl1BOUaPLwDEujaL": 3
+  },
+  "_key": "!items!edNz67q1wmIV1xWu"
+}

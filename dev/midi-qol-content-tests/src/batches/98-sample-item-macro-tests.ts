@@ -102,7 +102,7 @@ export function register98SampleItemMacroTests() {
       }) as any;
       const saveRoll = (workflow: any) => Object.values(workflow.tokenSaves ?? {})[0] as any;
       const named = (actor: any, name: string) => actor.effects.find((e: any) => e.name === name);
-      const wounds = () => orc.effects.filter((e: any) => e.name === "Wounded");
+      const wounds = () => orc.effects.filter((e: any) => e.name === "Wounded and Cannot Heal");
       // An enchant activity's card, and the weapon dropped on it
       async function enchant(source: any, weapon: any) {
         const seen = new Set(game.messages!.keys());
@@ -580,29 +580,49 @@ export function register98SampleItemMacroTests() {
         });
 
         describe("Weapons", function () {
-          it("98.14 Life Stealer - Weapon: an enchanted weapon's natural 20 adds 3d6 necrotic, gained as temporary hit points", async function () {
-            await testMessage("98.14", "Life Stealer enchantment");
+          // Sword of Life Stealing (2024): its rules on the enchanted sword; Orc2's damage from the use, by type
+          const orcTook = (workflow: any, type: string) => ((workflow.damageList ?? []).find((d: any) => d.actorUuid === orc.uuid)?.calculatedDamages ?? [])
+            .filter((d: any) => d.type === type).reduce((sum: number, d: any) => sum + d.value, 0);
+          // The attack's d20 showing `face` (a min-20 override raises the total, not the die the rule reads)
+          async function rolling<T>(face: number, run: () => Promise<T>): Promise<T> {
+            const random = CONFIG.Dice.randomUniform;
+            CONFIG.Dice.randomUniform = () => 1 - (face - 0.5) / 20;
+            try { return await run(); } finally { CONFIG.Dice.randomUniform = random; }
+          }
+          async function lifeStealer() {
+            const weapon = await enchant(await add(a1, "bun3sPWYh5CFpQex"), await blade());
+            assert.include(weapon.name, "of Life Stealing", "the sword is enchanted");
+            await hard(orc);
+            return weapon;
+          }
+
+          it("98.14 Sword of Life Stealing: a natural 20 deals an extra 15 necrotic, gained as temporary hit points", async function () {
+            await testMessage("98.14", "Sword of Life Stealing");
             this.timeout(60000);
-            await pairingOthers(async () => {
-              const weapon = await enchant(await add(a1, "bun3sPWYh5CFpQex"), await blade());
-              assert.include(weapon.name, "of Life Stealing", "the weapon is enchanted");
-              await hard(orc); await natural20(a1);
-              const workflow: any = await use(weapon, undefined, [orcToken]);
-              assert.equal(workflow.otherDamageRolls?.[0]?.formula, "3d6", "3d6 necrotic is rolled");
-              await waitFor(() => hp(a1).temp === workflow.otherDamageTotal, 10000);
-              assert.equal(hp(a1).temp, workflow.otherDamageTotal, "actor1 gains it as temporary hit points");
-            });
+            const weapon = await lifeStealer();
+            const workflow: any = await rolling(20, () => use(weapon, undefined, [orcToken]));
+            assert.equal(orcTook(workflow, "necrotic"), 15, "Orc2 takes 15 necrotic");
+            assert.isTrue(await waitFor(() => hp(a1).temp === 15, 10000), `actor1 gains 15 temporary hit points (${hp(a1).temp})`);
           });
 
-          it("98.15 Longsword of Life Stealing: a natural 20 adds 3d6 necrotic, gained as temporary hit points", async function () {
-            await testMessage("98.15", "Longsword of Life Stealing");
-            this.timeout(60000);
-            const weapon = await add(a1, "8hCyRx0oaTPrM2MM", { system: { equipped: true, attuned: true } });
-            await hard(orc); await natural20(a1);
-            const workflow: any = await use(weapon, undefined, [orcToken]);
-            assert.equal(workflow.otherDamageRolls?.[0]?.formula, "3d6", "3d6 necrotic is rolled");
-            await waitFor(() => hp(a1).temp === workflow.otherDamageTotal, 10000);
-            assert.equal(hp(a1).temp, workflow.otherDamageTotal, "actor1 gains it as temporary hit points");
+          it("98.15 Sword of Life Stealing: not on a critical 19, not against an Undead; temporary hit points follow the necrotic taken", async function () {
+            await testMessage("98.15", "Sword of Life Stealing limits");
+            this.timeout(90000);
+            const weapon = await lifeStealer();
+            // A 19 that is a critical (Improved Critical): not a natural 20
+            await zz(a1, "critical on 19", [override("flags.dnd5e.weaponCriticalThreshold", "19")]);
+            const nineteen: any = await rolling(19, () => use(weapon, undefined, [orcToken]));
+            assert.isTrue(nineteen.isCritical, "the 19 is a critical hit");
+            assert.equal(orcTook(nineteen, "necrotic"), 0, "no extra necrotic");
+            const undead = await zz(orc, "undead", [override("system.details.type.value", "undead")]);
+            const dead: any = await rolling(20, () => use(weapon, undefined, [orcToken]));
+            assert.equal(orcTook(dead, "necrotic"), 0, "none against an Undead");
+            await orc.deleteEmbeddedDocuments("ActiveEffect", undead.map((e: any) => e.id));
+            await zz(orc, "necrotic resistance", [{ key: "system.traits.dr.value", type: "add", phase: "initial", value: "necrotic" }]);
+            await a1.update({ "system.attributes.hp.temp": 0 });
+            const resisted: any = await rolling(20, () => use(weapon, undefined, [orcToken]));
+            assert.equal(orcTook(resisted, "necrotic"), 7, "a resistant Orc2 takes 7");
+            assert.isTrue(await waitFor(() => hp(a1).temp === 7, 10000), `temporary hit points equal to the necrotic taken (${hp(a1).temp})`);
           });
 
           it("98.16 Longsword of Sharpness: a natural 20 adds 4d6 slashing", async function () {
@@ -617,43 +637,52 @@ export function register98SampleItemMacroTests() {
             assert.equal(hp(orc).value, before - workflow.damageTotal - workflow.otherDamageTotal, "Orc2 takes both");
           });
 
-          it("98.17 Longsword of Wounding: a hit wounds once a turn; the wound deals 1d4 necrotic at the target's turn start", async function () {
-            await testMessage("98.17", "Longsword of Wounding");
-            this.timeout(90000);
-            const weapon = await add(a1, "1zySwsdhrnK1xOUy", { system: { equipped: true, attuned: true } });
-            await newCombat(a1Token, orcToken);
-            await saves("con", [orc]);
-            await noFumble(a1);
-            const workflow: any = await use(weapon, undefined, [orcToken]);
-            assert.isTrue(workflow.hitTargets.has(orcToken), "the attack hits");
-            assert.isTrue(await waitFor(() => wounds().length === 1, 10000), "Orc2 is Wounded");
-            await use(weapon, undefined, [orcToken]);
-            assert.deepEqual(wounds().map((e: any) => e.flags.dae?.stacks ?? 1), [1], "a second hit in the turn adds no wound");
-            const before = hp(orc).value;
-            await combat.nextTurn();
-            await waitFor(() => hp(orc).value < before, 15000);
-            assert.isBelow(hp(orc).value, before, "Orc2 takes the wound's damage at its turn start");
-            assert.lengthOf(wounds(), 1, "and, failing its save, stays Wounded");
-          });
+          // Sword of Wounding (2024): the extra 2d6 necrotic is the enchanted sword's damage; its rule wounds on a failed save
+          async function wounder() {
+            const weapon = await enchant(await add(a1, "edNz67q1wmIV1xWu"), await blade());
+            assert.include(weapon.name, "of Wounding", "the sword is enchanted");
+            await hard(orc); await noFumble(a1);
+            return weapon;
+          }
 
-          it("98.25 Wounding Weapon: an enchanted weapon's hit wounds once a turn; the wound deals 1d4 necrotic at the target's turn start", async function () {
-            await testMessage("98.25", "Wounding Weapon enchantment");
+          it("98.17 Sword of Wounding: a hit adds 2d6 necrotic; a failed save wounds: no healing, and a save at the end of its turns ends it", async function () {
+            await testMessage("98.17", "Sword of Wounding");
             this.timeout(90000);
             await pairingOthers(async () => {
-              const weapon = await enchant(await add(a1, "edNz67q1wmIV1xWu"), await blade());
-              assert.include(weapon.name, "of Wounding", "the weapon is enchanted");
+              const weapon = await wounder();
               await newCombat(a1Token, orcToken);
-              await hard(orc); await saves("con", [orc]); await noFumble(a1);
+              await saves("con", [orc]);
               const workflow: any = await use(weapon, undefined, [orcToken]);
               assert.isTrue(workflow.hitTargets.has(orcToken), "the attack hits");
-              assert.isTrue(await waitFor(() => wounds().length === 1, 10000), "Orc2 is Wounded");
-              await use(weapon, undefined, [orcToken]);
-              assert.deepEqual(wounds().map((e: any) => e.flags.dae?.stacks ?? 1), [1], "a second hit in the turn adds no wound");
+              const necrotic = ((workflow.damageList ?? []).find((d: any) => d.actorUuid === orc.uuid)?.calculatedDamages ?? []).filter((d: any) => d.type === "necrotic");
+              assert.isNotEmpty(necrotic, "with necrotic damage");
+              assert.isTrue(await waitFor(() => wounds().length === 1, 10000), "Orc2 fails its save and is Wounded");
+              // No healing while Wounded
+              const heal = await addData(a2, { name: "zz Heal", type: "feat", system: { activities: { zzHealActivity00: { _id: "zzHealActivity00", type: "heal", activation: { type: "action" },
+                target: { affects: { type: "creature", count: "1" } }, range: { units: "any" }, healing: { custom: { enabled: true, formula: "5" }, types: ["healing"] } } } } });
+              await orc.update({ "system.attributes.hp.value": Math.max(1, hp(orc).max - 10) });
               const before = hp(orc).value;
+              await use(heal, undefined, [orcToken]);
+              assert.equal(hp(orc).value, before, "Orc2 regains no hit points");
+              // At the end of its turn it saves again: a success ends it
+              for (const e of orc.effects.filter((e: any) => e.name === "zz con save")) await e.delete();
+              await zz(orc, "con save", [override("system.abilities.con.save.roll.min", "40")]);
               await combat.nextTurn();
-              await waitFor(() => hp(orc).value < before, 15000);
-              assert.isBelow(hp(orc).value, before, "Orc2 takes the wound's damage at its turn start");
-              assert.lengthOf(wounds(), 1, "and, failing its save, stays Wounded");
+              await combat.nextTurn();
+              assert.isTrue(await waitFor(() => wounds().length === 0, 15000), "its save at the end of its turn ends the wound");
+            });
+          });
+
+          it("98.25 Sword of Wounding: a successful save leaves the target unwounded", async function () {
+            await testMessage("98.25", "Sword of Wounding save");
+            this.timeout(60000);
+            await pairingOthers(async () => {
+              const weapon = await wounder();
+              await saves("con", []);
+              const workflow: any = await use(weapon, undefined, [orcToken]);
+              assert.isTrue(workflow.hitTargets.has(orcToken), "the attack hits");
+              await new Promise(r => setTimeout(r, 1000));
+              assert.lengthOf(wounds(), 0, "Orc2 saves and is not Wounded");
             });
           });
         });
