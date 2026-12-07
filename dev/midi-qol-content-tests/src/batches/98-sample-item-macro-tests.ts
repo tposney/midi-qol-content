@@ -321,20 +321,35 @@ export function register98SampleItemMacroTests() {
             assert.isBelow(hp(a1).value, before, "actor1 takes the force damage");
           });
 
-          it("98.22 Slayer's Prey: weapon hits on the marked creature add 1d6, others don't", async function () {
+          it("98.22 Slayer's Prey: the first weapon hit each turn on the marked creature adds 1d6 of the weapon's type; marking another ends the old mark, and so does a rest", async function () {
             await testMessage("98.22", "Slayer's Prey");
-            this.timeout(60000);
+            this.timeout(90000);
             const feat = await add(a1, "XafMyar7lvZ9SfPA");
+            const skeleton = skeletonToken.actor;
             await use(feat, undefined, [orcToken]);
-            assert.isTrue(await waitFor(() => named(orc, "Marked") && named(a1, "Slayer's Prey"), 10000), "Orc2 is Marked and actor1 has the Slayer's Prey effect");
-            await hard(orc); await hard(skeletonToken.actor); await noFumble(a1);
-            const prey = (workflow: any) => (workflow.bonusDamageRolls ?? []).find((roll: any) => roll.options.flavor === "Slayer's Prey");
-            const marked: any = await use(sword(), undefined, [orcToken]);
-            assert.isTrue(marked.hitTargets.has(orcToken), "the attack on Orc2 hits");
-            assert.match(prey(marked)?.formula ?? "", /d6/, "with the bonus damage");
+            assert.isTrue(await waitFor(() => named(orc, "Marked"), 10000), "Orc2 is Marked");
+            await hard(orc); await hard(skeleton); await noFumble(a1);
+            const prey = (workflow: any, token: any) => (workflow.damageList ?? []).find((d: any) => d.targetUuid === token.document.uuid)?.calculatedDamages
+              ?.find((d: any) => (d.allActives ?? []).includes("Slayer's Prey"));
+            const slashing = sword().system.activities.find((a: any) => a.type === "attack").damage.parts[0].types.first() ?? "slashing";
+            const first: any = await use(sword(), undefined, [orcToken]);
+            assert.isTrue(first.hitTargets.has(orcToken), "the attack on Orc2 hits");
+            assert.equal(prey(first, orcToken)?.type, slashing, "with the extra damage, of the weapon's type");
             const other: any = await use(sword(), undefined, [skeletonToken]);
             assert.isTrue(other.hitTargets.has(skeletonToken), "the attack on Skeleton1 hits");
-            assert.isUndefined(prey(other), "with no bonus damage");
+            assert.isUndefined(prey(other, skeletonToken), "with no extra damage");
+            // In combat: once a turn
+            await newCombat(a1Token, orcToken);
+            const once: any = await use(sword(), undefined, [orcToken]);
+            assert.ok(prey(once, orcToken), "the turn's first hit has it");
+            const twice: any = await use(sword(), undefined, [orcToken]);
+            assert.isTrue(twice.hitTargets.has(orcToken), "the second hit on Orc2 hits");
+            assert.isUndefined(prey(twice, orcToken), "and has no extra damage");
+            // Marking Skeleton1 ends Orc2's mark
+            await use(feat, undefined, [skeletonToken]);
+            assert.isTrue(await waitFor(() => named(skeleton, "Marked") && !named(orc, "Marked"), 10000), "Skeleton1 is Marked, Orc2 no longer");
+            await a1.shortRest({ dialog: false, chat: false });
+            assert.isTrue(await waitFor(() => !named(skeleton, "Marked"), 10000), "a short rest ends the mark");
           });
         });
 

@@ -11,38 +11,34 @@
           "macroRepeat": "none",
           "transfer": false
         },
-        "ActiveAuras": {
-          "isAura": false,
-          "ignoreSelf": false,
-          "hidden": false,
-          "height": false,
-          "alignment": "",
-          "type": "",
-          "aura": "None",
-          "radius": null,
-          "save": "",
-          "savedc": null,
-          "hostile": false,
-          "onlyOnce": false,
-          "time": "None"
-        },
-        "dnd5e": {
-          "dependents": [
+        "midi-qol": {
+          "entries": [
             {
-              "uuid": "Scene.GO63mgFDMhBfPVWf.Token.tNrS55o6fT1Q3VtL.Actor.MWPXgZQsrn3rjjCF.ActiveEffect.FVLWmGgJ7y7ExqjM"
+              "id": "prey",
+              "on": "hit",
+              "limit": {
+                "per": "turn"
+              },
+              "if": "source.actor?.uuid === origin.actor?.uuid && use.activity?.attack?.type?.classification !== 'spell'",
+              "label": "Slayer's Prey",
+              "do": [
+                {
+                  "type": "damage",
+                  "formula": "1d6",
+                  "to": "target",
+                  "label": "Slayer's Prey"
+                }
+              ]
             }
           ]
         }
       },
       "disabled": false,
-      "duration": {
-        "value": 3600,
-        "units": "seconds"
-      },
+      "duration": {},
       "origin": "Actor.bZz0UNijKQidTQEV.Item.gDJIoRL1J8BzIr3y",
       "transfer": false,
       "name": "Marked",
-      "description": "",
+      "description": "<p>Your Slayer's Prey: the first time each turn you hit it with a weapon attack, it takes an extra 1d6 damage.</p>",
       "statuses": [],
       "_stats": {
         "compendiumSource": null,
@@ -92,17 +88,32 @@
       "removeAttackDamageButtons": "default",
       "entries": [
         {
-          "id": "onUse.0",
-          "on": "point:use.postActiveEffects",
-          "who": {
-            "is": "this"
-          },
+          "id": "retarget",
+          "on": "use.targeted",
+          "label": "Slayer's Prey: the old prey is no longer marked",
           "do": [
             {
-              "type": "macro",
-              "name": "ItemMacro",
-              "tag": "OnUse",
-              "pass": "postActiveEffects"
+              "type": "effect",
+              "mode": "remove",
+              "what": {
+                "origin": "this item"
+              },
+              "to": "anyone"
+            }
+          ]
+        },
+        {
+          "id": "rest",
+          "on": "rested",
+          "label": "Slayer's Prey: ends when you finish a rest",
+          "do": [
+            {
+              "type": "effect",
+              "mode": "remove",
+              "what": {
+                "origin": "this item"
+              },
+              "to": "anyone"
             }
           ]
         }
@@ -177,33 +188,6 @@
     "scene-packer": {
       "sourceId": "Item.S4ZCosrLFDYt5f8h"
     },
-    "dae": {
-      "macro": {
-        "name": "Slayer's Prey",
-        "img": "icons/magic/fire/projectile-arrow-fire-red-yellow.webp",
-        "type": "script",
-        "scope": "global",
-        "command": "// Sample Slayers prey\nconst version = \"11.4.38\";\ntry {\n  if (args[0].tag === \"OnUse\") {\n      let targetUuid = args[0].hitTargetUuids[0];\n      if (!actor || !targetUuid) {\n        console.error(\"Slayers's Prey: no token/target selected\", targetUuid, actor);\n        return;\n      }\n      \n      // First remove the old effects from the target and ourselves \n      let item = fromUuidSync(args[0].itemUuid);\n\n      // have to remove the effect from old target if we are changing targets\n      let oldTargetUuid = foundry.utils.getProperty(actor, \"flags.midi-qol.slayersPrey\");\n      if (oldTargetUuid && oldTargetUuid !== targetUuid) await DAE.deleteActiveEffect(oldTargetUuid, item.uuid)\n      \n      // Check if we already have the effect on ourselves.\n      let effect = actor.effects.find(e=>e.origin === args[0].itemUuid);\n\n      const effectData = {\n        system: { changes: [\n          {key: \"flags.midi-qol.slayersPrey\", type: \"override\", value: targetUuid, priority: 20}, // who is marked\n          {key: \"flags.dnd5e.DamageBonusMacro\", type: \"override\", value: `ItemMacro.${macroItem.name}`, priority: 20}, // macro to apply the damage\n        ] },\n        origin: args[0].uuid, //flag the effect as associated to the spell being cast\n        disabled: false,\n        duration: macroItem.effects.contents[0].duration,\n        img: macroItem.img,\n        name: macroItem.name\n      }\n      \n      if (effect) await effect.update(effectData);\n      else await actor.createEmbeddedDocuments(\"ActiveEffect\", [effectData]);\n  } else if (args[0].tag === \"DamageBonus\") {\n      if (args[0].hitTargets.length === 0) return;\n      const targetUuid = args[0].hitTargetUuids[0];\n      // only weapon attacks\n      if (![\"mwak\",\"rwak\"].includes(rolledActivity.actionType)) return {};\n      // only on the marked target\n      if (targetUuid !== foundry.utils.getProperty(actor.flags, \"midi-qol.slayersPrey\")) return {};\n      let damageType = rolledActivity.damage.parts[0].types.first();\n      return {damageRoll: `1d6[${damageType}]`, flavor: macroItem.name}\n  }\n} catch (err) {\n    console.error(`Slayer's Prey ${version}`, err);\n}",
-        "author": "Zl1BOUaPLwDEujaL",
-        "ownership": {
-          "default": 3
-        },
-        "_id": null,
-        "folder": null,
-        "sort": 0,
-        "flags": {},
-        "_stats": {
-          "systemId": "dnd5e",
-          "systemVersion": "4.3.8",
-          "coreVersion": "12.331",
-          "createdTime": null,
-          "modifiedTime": null,
-          "lastModifiedBy": null,
-          "compendiumSource": null,
-          "duplicateSource": null
-        }
-      }
-    },
     "dnd5e": {
       "persistSourceMigration": true,
       "riders": {
@@ -231,13 +215,13 @@
   },
   "system": {
     "description": {
-      "value": "",
+      "value": "<div class=\"cat-description\"><p><strong>midi-qol</strong>: as a bonus action, mark a creature within 60 feet. The first time each turn you hit it with a weapon attack, it takes an extra 1d6 damage of the weapon's type (out of combat, every hit). Marking another creature ends the old mark, and so does finishing a short or long rest.</p><p>No rules text (not SRD; Xanathar's Guide to Everything, Monster Slayer): give the character your own copy and apply this automation to it with CAT's CatKit, which keeps your copy's description.</p></div>",
       "chat": ""
     },
     "source": {
       "custom": "",
       "revision": 1,
-      "rules": "2024"
+      "rules": "2014"
     },
     "uses": {
       "max": "",
@@ -272,8 +256,8 @@
         },
         "duration": {
           "concentration": false,
-          "value": "1",
-          "units": "hour",
+          "value": "",
+          "units": "perm",
           "special": "",
           "override": false
         },
@@ -283,7 +267,7 @@
           }
         ],
         "range": {
-          "value": "90",
+          "value": "60",
           "units": "ft",
           "special": "",
           "override": false
