@@ -1277,7 +1277,7 @@ export function register77SampleItemTests() {
             const target = (): any => getToken(target2Name)!.actor;
             await add(a1, "counterMagic0000");
             await zz(a1, "critical", [override("flags.midi-qol.critical.all", "1")]);
-            await target().createEmbeddedDocuments("ActiveEffect", [{ name: "Gut Shot" }]);
+            const [gutShot] = await target().createEmbeddedDocuments("ActiveEffect", [{ name: "Gut Shot" }]);
             const activity = (type: string, activation: string) => ({ zzAntimagicAct00: { _id: "zzAntimagicAct00", type, activation: { type: activation },
               target: { affects: { type: "creature", count: "1" } }, range: { units: "any" }, ...(type === "attack" ? { attack: { type: { value: "melee", classification: "weapon" } } } : {}) } });
             const items = {
@@ -1308,9 +1308,40 @@ export function register77SampleItemTests() {
             const lodged = target().effects.getName("Antimagic Shot");
             assert.ok(lodged, "Antimagic Shot lodged");
             assert.equal(lodged.getFlag("midi-qol", "entries")?.[0]?.on, "use.configure", "its rule is on the effect (kept across reloads)");
+            assert.equal(lodged.getFlag("dnd5e", "dependentOn"), gutShot.uuid, "it lasts while the projectile is lodged: it depends on Gut Shot");
             assert.deepEqual(await allowed(), { spell: false, magicAction: false, magicBonus: true, magicAttack: true, plainAction: true }, "under Antimagic Shot");
-            await lodged.delete();
+            await gutShot.delete();
+            assert.isTrue(await waitFor(() => !target().effects.getName("Antimagic Shot"), 5000), "Gut Shot ending ends it");
             assert.deepEqual(await allowed(), { spell: true, magicAction: true, magicBonus: true, magicAttack: true, plainAction: true }, "once it is removed");
+          });
+
+          it("77.98 Counter Mage: CPR's Mirror Image can't turn aside a ranged attack (its effect is suppressed by Abjuration-Breaker's antimagic)", async function () {
+            await testMessage("77.98", "Counter Mage vs Mirror Image");
+            this.timeout(60000);
+            if (!game.modules.get("chris-premades")?.active) return this.skip();
+            const target = (): any => getToken(target2Name)!.actor;
+            const image = await addCpr(target(), "Mirror Image", "2024");
+            await use(image, undefined, [getToken(target2Name)]);
+            const images = () => target().effects.find((e: any) => e.name.includes("Mirror Image"));
+            assert.isTrue(await waitFor(() => !!images(), 10000), "Orc2 has its images");
+            const shot = await addData(a1, { name: "zz Shot", type: "feat", system: { activities: { zzRangedShot0000: { _id: "zzRangedShot0000", type: "attack",
+              activation: { type: "action" }, target: { affects: { type: "creature", count: "1" } }, range: { units: "any" },
+              attack: { bonus: "50", type: { value: "ranged", classification: "weapon" } },
+              damage: { parts: [{ custom: { enabled: true, formula: "1" }, types: ["piercing"] }] }, midiProperties: { forceConsumeDialog: "never" } } } } });
+            const destroyed = () => images()?.flags["chris-premades"]?.mirrorImage?.destroyed ?? 0;
+            // The images' dice and the attack's d20 pinned high: without Counter Mage an image takes the hit
+            const random = CONFIG.Dice.randomUniform;
+            CONFIG.Dice.randomUniform = () => 0.2;
+            try {
+              const before = destroyed();
+              const plain: any = await use(shot, undefined, [getToken(target2Name)]);
+              assert.equal(plain.hitTargets.size, 0, "without Counter Mage an image takes the hit");
+              assert.equal(destroyed(), before + 1, "and is destroyed");
+              await add(a1, "counterMagic0000");
+              const broken: any = await use(shot, undefined, [getToken(target2Name)]);
+              assert.equal(broken.hitTargets.size, 1, "with Counter Mage the attack hits Orc2");
+              assert.equal(destroyed(), before + 1, "no image is destroyed");
+            } finally { CONFIG.Dice.randomUniform = random; }
           });
 
           it("77.87 Reverse Gravity: a creature that fails hits the ceiling and takes falling damage, which falling resistance reduces", async function () {

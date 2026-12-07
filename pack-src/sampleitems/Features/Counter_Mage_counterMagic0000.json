@@ -95,37 +95,61 @@
           "showIcon": true
         }
       }
+    },
+    {
+      "_id": "antimagicShotFx0",
+      "_key": "!items.effects!counterMagic0000.antimagicShotFx0",
+      "name": "Antimagic Shot",
+      "img": "icons/magic/defensive/shield-barrier-deflect-teal.webp",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "flags.midi-qol.disadvantage.concentration",
+            "type": "override",
+            "value": "1",
+            "priority": 20
+          }
+        ]
+      },
+      "disabled": false,
+      "duration": {},
+      "description": "<p>Antimagic Shot: while the projectile is lodged (it ends with Gut Shot), no spells or Magic action, and Disadvantage on Constitution saving throws to maintain Concentration.</p>",
+      "tint": "#ffffff",
+      "transfer": false,
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "dae": {
+          "stackable": "none",
+          "showIcon": true
+        },
+        "midi-qol": {
+          "entries": [
+            {
+              "id": "antimagic-shot",
+              "on": "use.configure",
+              "who": {
+                "is": "self"
+              },
+              "label": "Antimagic Shot",
+              "if": "tags.use.kind === 'spell' || (w.activity?.activation?.type === 'action' && !!w.item?.system?.properties?.has?.('mgc') && w.activity?.type !== 'attack')",
+              "do": [
+                {
+                  "type": "abort",
+                  "reason": "Antimagic Shot: no spells or Magic action"
+                }
+              ]
+            }
+          ]
+        }
+      }
     }
   ],
   "flags": {
     "dae": {
       "activeEquipped": false,
-      "alwaysActive": false,
-      "macro": {
-        "name": "Counter Mage",
-        "img": "icons/magic/defensive/shield-barrier-deflect-teal.webp",
-        "type": "script",
-        "scope": "global",
-        "command": "// Counter Mage feat macro\n// Abjuration-Breaker is the feature's rules: its Abjuration-Breaker Suppression effect (dnd5e's antimagic status: the\n// target's magical effects and magic items suppressed, its spell reactions unusable) on a ranged attack's targets for\n// the attack. This macro: CPR's Mirror Image fix-up (preAttackRoll) and Antimagic Shot (postActiveEffects; its rule,\n// use.configure: abort, blocks spells and the Magic action).\nconst macroPass = args[0].macroPass ?? args[0];\n\nif (macroPass === \"preAttackRoll\") {\n  if (![\"rwak\", \"rsak\"].includes(rolledActivity?.actionType)) return;\n  // CPR's Mirror Image may remove targets even though its effect is suppressed — re-add them\n  const abWorkflowId = workflow.id;\n  Hooks.once(\"midi-qol.premades.postAttackRollComplete\", (wf) => {\n    if (wf.id !== abWorkflowId) return;\n    for (const target of wf.targets.documents) {\n      if (wf.hitTargets.has(target) || wf.isFumble) continue;\n      const targetAC = target.actor?.system?.attributes?.ac?.value;\n      if (targetAC !== undefined && wf.attackTotal >= targetAC) wf.hitTargets.add(target);\n    }\n  });\n\n  return;\n}\n\nif (macroPass === \"postActiveEffects\") {\n  if (workflow.isCritical) {\n    for (const target of workflow.hitTargets.documents) {\n      const targetActor = target.actor;\n      if (!targetActor) continue;\n      const gutShot = targetActor.appliedEffects.find(e => e.name === \"Gut Shot\" && !e.disabled);\n      if (!gutShot) continue;\n\n      const created = await MidiQOL.createEffects({ actorUuid: targetActor.uuid, effects: [{\n        name: \"Antimagic Shot\",\n        img: macroItem.img,\n        origin: macroItem.uuid,\n        transfer: false,\n        duration: { value: 10, units: \"rounds\" },\n        system: { changes: [\n          { key: \"flags.midi-qol.disadvantage.concentration\", type: \"override\", value: \"1\", priority: 20 }\n        ] },\n        flags: {\n          dae: { stackable: \"none\", transfer: false, showIcon: true },\n          // No spells or Magic action while it lasts: a rule on the effect (kept across reloads)\n          \"midi-qol\": { entries: [{ id: \"antimagic-shot\", on: \"use.configure\", who: { is: \"self\" }, label: \"Antimagic Shot\",\n            if: \"tags.use.kind === 'spell' || (w.activity?.activation?.type === 'action' && !!w.item?.system?.properties?.has?.('mgc') && w.activity?.type !== 'attack')\",\n            do: [{ type: \"abort\", reason: \"Antimagic Shot: no spells or Magic action\" }] }] }\n        }\n      }]});\n      // Mark Antimagic Shot as a dependent of Gut Shot so it is removed automatically when Gut Shot ends.\n      const createdId = created?.[0]?._id ?? created?.[0]?.id;\n      const antimagicShot = createdId ? targetActor.effects.get(createdId) : undefined;\n      if (antimagicShot) await MidiQOL.addDependent(gutShot, antimagicShot);\n    }\n  }\n  return;\n}",
-        "author": "Zl1BOUaPLwDEujaL",
-        "ownership": {
-          "default": 3
-        },
-        "_id": null,
-        "folder": null,
-        "sort": 0,
-        "flags": {},
-        "_stats": {
-          "systemId": "dnd5e",
-          "systemVersion": "4.3.6",
-          "coreVersion": "13.346",
-          "createdTime": null,
-          "modifiedTime": null,
-          "lastModifiedBy": null,
-          "compendiumSource": null,
-          "duplicateSource": null
-        }
-      }
+      "alwaysActive": false
     },
     "midi-qol": {
       "rollAttackPerTarget": "default",
@@ -134,20 +158,6 @@
       "autoTarget": "default",
       "removeAttackDamageButtons": "default",
       "entries": [
-        {
-          "id": "counter-mage.preAttackRoll",
-          "on": "point:use.preAttackRoll",
-          "who": {
-            "is": "self"
-          },
-          "do": [
-            {
-              "type": "macro",
-              "name": "ItemMacro",
-              "pass": "preAttackRoll"
-            }
-          ]
-        },
         {
           "id": "abjuration-breaker",
           "on": "point:use.preAttackRoll",
@@ -182,16 +192,21 @@
           ]
         },
         {
-          "id": "counter-mage.postActiveEffects",
-          "on": "point:use.postActiveEffects",
+          "id": "antimagic-shot",
+          "on": "use.target.hit",
           "who": {
             "is": "self"
           },
+          "label": "Antimagic Shot",
+          "if": "!!outcome?.attack?.critical && !!target.token?.actor?.appliedEffects?.some(e => e.name === 'Gut Shot')",
           "do": [
             {
-              "type": "macro",
-              "name": "ItemMacro",
-              "pass": "postActiveEffects"
+              "type": "effect",
+              "mode": "apply",
+              "what": "Antimagic Shot",
+              "to": "target",
+              "dependsOn": "Gut Shot",
+              "dependsOnOf": "target"
             }
           ]
         }
@@ -212,7 +227,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>Our experience in combating spellcasters grants you the following benefits.</p><p><strong>Abjuration-Breaker.</strong> Whenever you make a ranged attack roll, you temporarily disrupt protective magic affecting the target. For the duration of the attack, the effects of spells targeting the creature, such as Mage Armor, as well as the properties and powers of magic items worn or carried by the creature, are suppressed and don't function. The target of the attack can't take a Reaction to cast spells such as Shield in response to the attack or damage.</p><p><strong>Antimagic Shot.</strong> When you score a Critical Hit and the target is affected by your Gut Shot feature, it also impedes the target's ability to cast spells. While the projectile is lodged in the target, it can't cast spells or take the Magic action. Additionally, the target has Disadvantage on Constitution saving throws it makes to maintain Concentration.</p><p><strong>Inured to Magic.</strong> When you fail a saving throw against a spell or magical effect, you can take a Reaction to roll 1d6 and add it to the roll, potentially turning the failure into a success.</p>",
+      "value": "<p>Our experience in combating spellcasters grants you the following benefits.</p><p><strong>Abjuration-Breaker.</strong> Whenever you make a ranged attack roll, you temporarily disrupt protective magic affecting the target. For the duration of the attack, the effects of spells targeting the creature, such as Mage Armor, as well as the properties and powers of magic items worn or carried by the creature, are suppressed and don't function. The target of the attack can't take a Reaction to cast spells such as Shield in response to the attack or damage.</p><p><strong>Antimagic Shot.</strong> When you score a Critical Hit and the target is affected by your Gut Shot feature, it also impedes the target's ability to cast spells. While the projectile is lodged in the target, it can't cast spells or take the Magic action. Additionally, the target has Disadvantage on Constitution saving throws it makes to maintain Concentration.</p><p><strong>Inured to Magic.</strong> When you fail a saving throw against a spell or magical effect, you can take a Reaction to roll 1d6 and add it to the roll, potentially turning the failure into a success.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: by rules, no macro. Abjuration-Breaker: a ranged attack puts its targets under dnd5e's antimagic for the attack (their magical effects and magic items suppressed, no spell reactions). Antimagic Shot: a critical hit on a target with a Gut Shot effect lodges Antimagic Shot, which ends with that Gut Shot (your Gut Shot automation must name its effect \"Gut Shot\"). Inured to Magic: an optional +1d6 to a failed save.</p></div>",
       "chat": ""
     },
     "source": {
