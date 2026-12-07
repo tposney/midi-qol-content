@@ -107,13 +107,13 @@
                 "is": "self"
               },
               "label": "Gloves of Soul Catching",
-              "if": "[\"heal\", \"advantage\"].includes(use.choices?.[\"soul-catching\"])",
+              "if": "choices['soul-catching']",
               "do": [
                 {
                   "type": "heal",
                   "formula": "@rolls.soulCatching",
                   "to": "self",
-                  "if": "use.choices?.[\"soul-catching\"] === \"heal\"",
+                  "if": "choices['soul-catching'] === 'heal'",
                   "label": "Gloves of Soul Catching"
                 },
                 {
@@ -121,7 +121,7 @@
                   "mode": "apply",
                   "what": "glvSoulCatchAdvE",
                   "to": "self",
-                  "if": "use.choices?.[\"soul-catching\"] === \"advantage\""
+                  "if": "choices['soul-catching'] === 'advantage'"
                 }
               ]
             }
