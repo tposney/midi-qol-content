@@ -84,17 +84,11 @@
   ],
   "flags": {
     "midi-qol": {
-      "criticalThreshold": "20",
-      "effectActivation": false,
       "fumbleThreshold": null,
       "removeAttackDamageButtons": "default",
       "itemCondition": "",
-      "reactionCondition": "",
-      "otherCondition": "",
       "effectCondition": "",
       "rollAttackPerTarget": "default",
-      "AoETargetType": "any",
-      "AoETargetTypeIncludeSelf": true,
       "autoTarget": "default",
       "entries": [
         {
@@ -114,86 +108,7 @@
         }
       ]
     },
-    "magicitems": {
-      "enabled": false,
-      "equipped": false,
-      "attuned": false,
-      "charges": "0",
-      "chargeType": "c1",
-      "destroy": false,
-      "destroyFlavorText": "reaches 0 charges: it crumbles into ashes and is destroyed.",
-      "rechargeable": false,
-      "recharge": "0",
-      "rechargeType": "t1",
-      "rechargeUnit": "r1",
-      "sorting": "l"
-    },
     "core": {},
-    "betterRolls5e": {
-      "quickOther": {
-        "context": "",
-        "value": true,
-        "altValue": true
-      },
-      "quickDesc": {
-        "value": true,
-        "altValue": true
-      },
-      "quickAttack": {
-        "value": true,
-        "altValue": true
-      },
-      "quickSave": {
-        "value": true,
-        "altValue": true
-      },
-      "quickProperties": {
-        "value": true,
-        "altValue": true
-      },
-      "quickFlavor": {
-        "value": true,
-        "altValue": true
-      },
-      "quickCharges": {
-        "value": {
-          "quantity": false
-        },
-        "altValue": {
-          "quantity": false
-        }
-      }
-    },
-    "cf": {
-      "id": "temp_mxc6kjqa6kp",
-      "color": "#000000"
-    },
-    "midiProperties": {
-      "nodam": false,
-      "fulldam": false,
-      "halfdam": false,
-      "rollOther": true,
-      "critOther": false,
-      "magicdam": false,
-      "magiceffect": false,
-      "concentration": false,
-      "toggleEffect": false,
-      "autoFailFriendly": false,
-      "autoSaveFriendly": false,
-      "offHandWeapon": false,
-      "ignoreTotalCover": false,
-      "confirmTargets": "default",
-      "otherSaveDamage": "default",
-      "noConcentrationCheck": false,
-      "idr": false,
-      "idi": false,
-      "idv": false,
-      "ida": false
-    },
-    "scene-packer": {
-      "sourceId": "Compendium.world.backup-sample-items.Item.cO9peyFd7VWrFEM5",
-      "hash": "b8e8c381483d58394363257a9f236ba712f811b8"
-    },
     "dnd5e": {
       "persistSourceMigration": true,
       "riders": {

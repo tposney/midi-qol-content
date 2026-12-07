@@ -50,3 +50,21 @@ test("no CAT automation is stamped above the module's version", () => {
     .filter(([, v]) => typeof v === "string" && above(v, version));
   assert.deepEqual(stamped, []);
 });
+
+// Legacy data tools/cleanup-legacy.mjs removed: none of it comes back
+test("no legacy flags or change format in pack-src", () => {
+  const found = [];
+  const visit = (node, file) => {
+    if (!node || typeof node !== "object") return;
+    if (Array.isArray(node)) { for (const n of node) visit(n, file); return; }
+    const flags = node.flags ?? {};
+    for (const key of ["itemacro", "ActiveAuras", "times-up", "midiProperties", "betterRolls5e", "favtab", "scene-packer", "cf"]) if (key in flags) found.push(`${file}: ${key}`);
+    if (flags.magicitems && !flags.magicitems.enabled) found.push(`${file}: magicitems`);
+    for (const key of ["otherCondition", "effectActivation", "criticalThreshold", "reactionCondition", "AoETargetType", "AoETargetTypeIncludeSelf"])
+      if (flags["midi-qol"] && key in flags["midi-qol"]) found.push(`${file}: midi-qol.${key}`);
+    if (Array.isArray(node.changes) && node.changes.some(c => "mode" in c)) found.push(`${file}: top-level changes with mode`);
+    for (const [key, value] of Object.entries(node)) if (key !== "flags") visit(value, file);
+  };
+  for (const file of jsonFiles(ROOT)) visit(JSON.parse(readFileSync(file, "utf8")), file.slice(ROOT.length + 1));
+  assert.deepEqual(found, []);
+});

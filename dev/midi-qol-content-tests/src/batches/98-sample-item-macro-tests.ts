@@ -258,11 +258,15 @@ export function register98SampleItemMacroTests() {
             const shown: unknown = game.settings.get("midi-qol" as any, "ShowAllBonusOffers" as any);
             if (shown !== true) await game.settings.set("midi-qol" as any, "ShowAllBonusOffers" as any, true as any);
             midi().services.wrap("bonusPrompt", "midi-qol-content-tests.98", () => ({ ask: async (request: any) => request.candidates.map((c: any) => c.id) }));
+            // A failing save: after the roll a bonus is offered only when there is a failure to change
+            const random = CONFIG.Dice.randomUniform;
+            CONFIG.Dice.randomUniform = () => 1 - 1.5 / 20;
             try {
               const rolled: any = await a2.rollSavingThrow({ ability: "dex", target: 10 }, { configure: false }, { create: false });
               const roll = Array.isArray(rolled) ? rolled[0] : rolled;
               assert.include(roll?.formula ?? "", "1d4", `the bond's 1d4 added (${roll?.formula})`);
             } finally {
+              CONFIG.Dice.randomUniform = random;
               midi().services.unwrap("bonusPrompt", "midi-qol-content-tests.98");
               if (shown !== true) await game.settings.set("midi-qol" as any, "ShowAllBonusOffers" as any, shown as any);
             }

@@ -26,22 +26,6 @@
           "dontApply": false,
           "durationExpression": ""
         },
-        "ActiveAuras": {
-          "isAura": false,
-          "radius": "",
-          "aura": "None",
-          "alignment": "",
-          "type": "",
-          "ignoreSelf": false,
-          "height": false,
-          "hidden": false,
-          "hostile": false,
-          "onlyOnce": false,
-          "nameOverride": "",
-          "customCheck": "",
-          "displayTemp": false,
-          "wallsBlock": "system"
-        },
         "dnd5e-helpers": {
           "rest-effect": "Ignore"
         },
@@ -89,55 +73,12 @@
   ],
   "flags": {
     "core": {},
-    "itemacro": {
-      "macro": {
-        "data": {
-          "_id": null,
-          "name": "Greatsword of Wounding",
-          "type": "script",
-          "author": "devnIbfBHb74U9Zv",
-          "img": "icons/svg/dice-target.svg",
-          "scope": "global",
-          "command": "//\nconst lastArg = args[args.length - 1];\nlet ttoken = await fromUuid(lastArg.tokenUuid);\nconst tactor = ttoken?.actor;\nconst item = await fromUuid(lastArg.origin);\nif (args[0] === \"on\") {\n  const sourceActor = item.parent;\n\n  const combatTime = game.combat.round + game.combat.turn / 100;\n  const lastTime = foundry.utils.getProperty(sourceActor.data.flags, \"midi-qol.woundedTime\");\n  lastArg.canWound = !game.combat || (combatTime !== lastTime);\n  if (game.combat && lastArg.canWound) {\n    let combatTime = game.combat.round + game.combat.turn / 100;\n    let lastTime = foundry.utils.getProperty(sourceActor.data.flags, \"midi-qol.woundedTime\");\n    if (combatTime !== lastTime) {\n      foundry.utils.setProperty(sourceActor.data.flags, \"midi-qol.woundedTime\", combatTime)\n    }\n  } \n  if (!lastArg.canWound) {\n    const stacks = foundry.utils.getProperty(lastArg.efData, \"flags.dae.stacks\") || 1;\n    const label = lastArg.efData.label.replace(/\\s+\\(\\d*\\)/, \"\") +` (${stacks - 1})`;\n    Hooks.once(\"midi-qol.RollComplete\", () => {\n    tactor.updateEmbeddedDocuments(\"ActiveEffect\", [{ _id: lastArg.efData._id, \"flags.dae.stacks\": stacks - 1, \"label\": label }]);\n    });\n  }\n} else if (args[0] === \"each\") {\n  const woundCount = foundry.utils.getProperty(lastArg.efData, \"flags.dae.stacks\");\n  if (!woundCount) return;\n  const saveType = \"con\";\n  const DC = 15;\n  const flavor = `${CONFIG.DND5E.abilities[saveType]} DC${DC} ${item?.name || \"\"}`;\n  let save = (await tactor.rollAbilitySave(saveType, { flavor, fastForward: true })).total;\n  if (save >= DC) {\n    const effectsToDelete = tactor.effects.filter(ef => ef.data.origin === lastArg.origin).map(ef => ef.id);\n    ChatMessage.create({content: \"Save was made\"});\n    await MidiQOL.socket().executeAsGM(\"removeEffects\", { actorUuid: tactor.uuid, effects: [lastArg.effectId] })\n  } else {\n    let damageRoll = new Roll(`${woundCount}d4[necrotic]`).roll(); // could be argument\n    new MidiQOL.DamageOnlyWorkflow(tactor, ttoken, damageRoll.total, \"necrotic\", [ttoken], damageRoll, { flavor: `Failed Save for ${item.name}`, itemData: item?.toObject(), itemCardUuid: \"new\" })\n  }\n} else if (args[0] === \"off\") {\n  // do any clean up\n}",
-          "folder": null,
-          "sort": 0,
-          "permission": {
-            "default": 0
-          },
-          "flags": {}
-        },
-        "name": "Greatsword of Wounding 10.0.10",
-        "type": "script",
-        "img": "icons/svg/dice-target.svg",
-        "scope": "global",
-        "command": "const version = \"10.0.10\";\ntry {\n  const lastArg = args[args.length - 1];\n  let ttoken = await fromUuid(lastArg.tokenUuid);\n  const tactor = ttoken?.actor;\n  const item = await fromUuid(lastArg.origin);\n  if (args[0] === \"on\") {\n    const sourceActor = item.parent;\n    const combatTime = game.combat.round + game.combat.turn / 100;\n    const lastTime = foundry.utils.getProperty(sourceActor.flags, \"midi-qol.woundedTime\");\n    lastArg.canWound = !game.combat || (combatTime !== lastTime);\n    if (game.combat && lastArg.canWound) {\n      let combatTime = game.combat.round + game.combat.turn / 100;\n      let lastTime = foundry.utils.getProperty(sourceActor.flags, \"midi-qol.woundedTime\");\n      if (combatTime !== lastTime) {\n        foundry.utils.setProperty(sourceActor.flags, \"midi-qol.woundedTime\", combatTime)\n      }\n    } \n    if (!lastArg.canWound) {\n      const stacks = foundry.utils.getProperty(lastArg.efData, \"flags.dae.stacks\") || 1;\n      const label = lastArg.efData.label.replace(/\\s+\\(\\d*\\)/, \"\") +` (${stacks - 1})`;\n      Hooks.once(\"midi-qol.RollComplete\", () => {\n      tactor.updateEmbeddedDocuments(\"ActiveEffect\", [{ _id: lastArg.efData._id, \"flags.dae.stacks\": stacks - 1, \"label\": label }]);\n      });\n    }\n  } else if (args[0] === \"each\") {\n    const woundCount = foundry.utils.getProperty(lastArg.efData, \"flags.dae.stacks\");\n    if (!woundCount) return;\n    const saveType = \"con\";\n    const DC = 15;\n    const flavor = `${CONFIG.DND5E.abilities[saveType]} DC${DC} ${item?.name || \"\"}`;\n    let save = (await tactor.rollAbilitySave(saveType, { flavor, fastForward: true })).total;\n    if (save >= DC) {\n      const effectsToDelete = tactor.effects.filter(ef => ef.origin === lastArg.origin).map(ef => ef.id);\n      ChatMessage.create({content: \"Save was made\"});\n      await MidiQOL.socket().executeAsGM(\"removeEffects\", { actorUuid: tactor.uuid, effects: [lastArg.effectId] })\n    } else {\n      let damageRoll = await new Roll(`${woundCount}d4[necrotic]`).roll({async: true}); // could be argument\n      new MidiQOL.DamageOnlyWorkflow(tactor, ttoken, damageRoll.total, \"necrotic\", [ttoken], damageRoll, { flavor: `Failed Save for ${item.name}`, itemData: item?.toObject(false), itemCardUuid: \"new\" })\n    }\n  } else if (args[0] === \"off\") {\n    // do any clean up\n  }\n} catch (err)  {\n    console.error(`Greatsword of Wounding ${version}`, err);\n}",
-        "sort": 0,
-        "ownership": {
-          "default": 0
-        },
-        "flags": {},
-        "_stats": {
-          "systemId": null,
-          "systemVersion": null,
-          "coreVersion": null,
-          "createdTime": null,
-          "modifiedTime": null,
-          "lastModifiedBy": null
-        }
-      }
-    },
     "midi-qol": {
-      "criticalThreshold": "20",
-      "effectActivation": false,
       "fumbleThreshold": null,
       "rollAttackPerTarget": "default",
       "removeAttackDamageButtons": "default",
       "itemCondition": "",
-      "otherCondition": "",
       "effectCondition": "",
-      "reactionCondition": "",
-      "AoETargetType": "any",
-      "AoETargetTypeIncludeSelf": true,
       "autoTarget": "default",
       "entries": [
         {
@@ -156,48 +97,6 @@
           ]
         }
       ]
-    },
-    "magicitems": {
-      "enabled": false,
-      "equipped": false,
-      "attuned": false,
-      "charges": "0",
-      "chargeType": "c1",
-      "destroy": false,
-      "destroyFlavorText": "reaches 0 charges: it crumbles into ashes and is destroyed.",
-      "rechargeable": false,
-      "recharge": "0",
-      "rechargeType": "t1",
-      "rechargeUnit": "r1",
-      "sorting": "l"
-    },
-    "cf": {
-      "id": "temp_mxc6kjqa6kp",
-      "color": "#000000"
-    },
-    "midiProperties": {
-      "nodam": false,
-      "fulldam": false,
-      "halfdam": false,
-      "rollOther": false,
-      "critOther": false,
-      "magicdam": false,
-      "magiceffect": false,
-      "concentration": false,
-      "toggleEffect": false,
-      "autoFailFriendly": false,
-      "autoSaveFriendly": false,
-      "offHandWeapon": false,
-      "ignoreTotalCover": false,
-      "confirmTargets": "default",
-      "saveDamage": "default",
-      "bonusSaveDamage": "default",
-      "otherSaveDamage": "default",
-      "noConcentrationCheck": false,
-      "idr": false,
-      "idi": false,
-      "idv": false,
-      "ida": false
     },
     "dae": {
       "macro": {

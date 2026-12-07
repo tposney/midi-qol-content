@@ -18,20 +18,7 @@
         "dfreds-convenient-effects": {
           "description": ""
         },
-        "core": {},
-        "ActiveAuras": {
-          "isAura": false,
-          "aura": "None",
-          "radius": "undefined",
-          "alignment": "",
-          "type": "",
-          "ignoreSelf": false,
-          "height": false,
-          "hidden": false,
-          "displayTemp": false,
-          "hostile": false,
-          "onlyOnce": false
-        }
+        "core": {}
       },
       "disabled": false,
       "duration": {},
@@ -80,78 +67,13 @@
     }
   ],
   "flags": {
-    "magicitems": {
-      "enabled": false,
-      "equipped": false,
-      "attuned": false,
-      "charges": "0",
-      "chargeType": "c1",
-      "destroy": false,
-      "destroyFlavorText": "reaches 0 charges: it crumbles into ashes and is destroyed.",
-      "rechargeable": false,
-      "recharge": "0",
-      "rechargeType": "t1",
-      "rechargeUnit": "r1",
-      "sorting": "l"
-    },
-    "betterRolls5e": {
-      "critRange": {
-        "value": null
-      },
-      "critDamage": {
-        "value": ""
-      },
-      "quickDesc": {
-        "value": true,
-        "altValue": true
-      },
-      "quickProperties": {
-        "value": true,
-        "altValue": true
-      },
-      "quickOther": {
-        "value": true,
-        "altValue": true
-      },
-      "quickFlavor": {
-        "value": true,
-        "altValue": true
-      }
-    },
     "core": {},
-    "scene-packer": {
-      "hash": "df990fe569177ade44694c44bd09338f5479460f",
-      "sourceId": "Scene.QPG20BLsHJ7eug0j.Token.oVrCZ9PC5oIeMFYf.Item.QALqgiV656MBVWxb"
-    },
-    "cf": {
-      "id": "temp_1xw0kahfmt1"
-    },
-    "midiProperties": {
-      "confirmTargets": "default",
-      "autoFailFriendly": false,
-      "autoSaveFriendly": false,
-      "critOther": false,
-      "offHandWeapon": false,
-      "magicdam": false,
-      "magiceffect": false,
-      "noConcentrationCheck": false,
-      "toggleEffect": false,
-      "ignoreTotalCover": false,
-      "idr": false,
-      "idi": false,
-      "idv": false,
-      "ida": false
-    },
     "midi-qol": {
       "rollAttackPerTarget": "default",
       "itemCondition": "",
       "effectCondition": "",
-      "reactionCondition": "",
-      "AoETargetType": "any",
-      "AoETargetTypeIncludeSelf": true,
       "autoTarget": "default",
-      "removeAttackDamageButtons": "default",
-      "otherCondition": ""
+      "removeAttackDamageButtons": "default"
     },
     "tidy5e-sheet": {
       "section": "",
@@ -164,7 +86,7 @@
     },
     "cat": {
       "automation": {
-        "version": "14.6.9"
+        "version": "14.20.0"
       }
     }
   },

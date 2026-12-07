@@ -15,14 +15,6 @@
           "selfTargetAlways": false,
           "durationExpression": ""
         },
-        "ActiveAuras": {
-          "isAura": false,
-          "ignoreSelf": false,
-          "hidden": false,
-          "height": false,
-          "aura": "None",
-          "radius": null
-        },
         "core": {}
       },
       "disabled": false,
@@ -80,23 +72,6 @@
     "dae": {
       "alwaysActive": true,
       "activeEquipped": false
-    },
-    "favtab": {
-      "isFavorite": false
-    },
-    "magicitems": {
-      "enabled": false,
-      "equipped": false,
-      "attuned": false,
-      "charges": "0",
-      "chargeType": "c1",
-      "destroy": false,
-      "destroyFlavorText": "reaches 0 charges: it crumbles into ashes and is destroyed.",
-      "rechargeable": false,
-      "recharge": "0",
-      "rechargeType": "t1",
-      "rechargeUnit": "r1",
-      "sorting": "l"
     },
     "autoanimations": {
       "killAnim": false,
@@ -169,32 +144,10 @@
         "customPath": ""
       }
     },
-    "cf": {
-      "id": "temp_1xw0kahfmt1",
-      "color": "#000000"
-    },
-    "midiProperties": {
-      "confirmTargets": "default",
-      "autoFailFriendly": false,
-      "autoSaveFriendly": false,
-      "critOther": false,
-      "offHandWeapon": false,
-      "magicdam": false,
-      "magiceffect": false,
-      "noConcentrationCheck": false,
-      "toggleEffect": false,
-      "ignoreTotalCover": false,
-      "idr": false,
-      "idi": false,
-      "idv": false,
-      "ida": false
-    },
     "midi-qol": {
       "rollAttackPerTarget": "default",
       "itemCondition": "",
-      "effectCondition": "",
-      "reactionCondition": "",
-      "otherCondition": ""
+      "effectCondition": ""
     },
     "tidy5e-sheet": {
       "section": "",
@@ -207,7 +160,7 @@
     },
     "cat": {
       "automation": {
-        "version": "14.6.5"
+        "version": "14.20.0"
       }
     }
   },

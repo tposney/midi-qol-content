@@ -102,9 +102,7 @@
   "folder": "YuEENpWPYkjPMzah",
   "sort": 0,
   "flags": {
-    "midi-qol": {
-      "effectActivation": false
-    },
+    "midi-qol": {},
     "dae": {
       "macro": {
         "name": "Gloves of Soul Catching",

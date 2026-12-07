@@ -1,5 +1,5 @@
-2026/12/07-15:24:30.901540 7b33eb7fe6c0 Delete type=3 #1
-2026/12/07-15:24:30.902295 7b33ea7fc6c0 Level-0 table #5: started
-2026/12/07-15:24:30.903111 7b33ea7fc6c0 Level-0 table #5: 4954 bytes OK
-2026/12/07-15:24:30.903855 7b33ea7fc6c0 Delete type=0 #3
-2026/12/07-15:24:30.903901 7b33ea7fc6c0 Manual compaction at level-0 from '!effects!midiCrouchingFx0' @ 72057594037927935 : 1 .. '!folders!midiTokenFxFldr0' @ 0 : 0; will stop at (end)
+2026/12/07-15:34:14.251683 789f12ffd6c0 Delete type=3 #1
+2026/12/07-15:34:14.252112 789f11ffb6c0 Level-0 table #5: started
+2026/12/07-15:34:14.252798 789f11ffb6c0 Level-0 table #5: 4954 bytes OK
+2026/12/07-15:34:14.253534 789f11ffb6c0 Delete type=0 #3
+2026/12/07-15:34:14.253576 789f11ffb6c0 Manual compaction at level-0 from '!effects!midiCrouchingFx0' @ 72057594037927935 : 1 .. '!folders!midiTokenFxFldr0' @ 0 : 0; will stop at (end)

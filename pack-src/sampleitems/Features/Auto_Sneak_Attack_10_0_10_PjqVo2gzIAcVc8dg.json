@@ -15,20 +15,6 @@
           "selfTargetAlways": false,
           "durationExpression": ""
         },
-        "ActiveAuras": {
-          "isAura": false,
-          "ignoreSelf": false,
-          "hidden": false,
-          "height": false,
-          "alignment": "",
-          "type": "",
-          "aura": "None",
-          "radius": null,
-          "save": "",
-          "savedc": null,
-          "hostile": false,
-          "onlyOnce": false
-        },
         "core": {}
       },
       "disabled": false,
@@ -66,23 +52,6 @@
     }
   ],
   "flags": {
-    "magicitems": {
-      "enabled": false,
-      "equipped": false,
-      "attuned": false,
-      "charges": "0",
-      "chargeType": "c1",
-      "destroy": false,
-      "destroyFlavorText": "reaches 0 charges: it crumbles into ashes and is destroyed.",
-      "rechargeable": false,
-      "recharge": "0",
-      "rechargeType": "t1",
-      "rechargeUnit": "r1",
-      "sorting": "l"
-    },
-    "favtab": {
-      "isFavorite": false
-    },
     "autoanimations": {
       "killAnim": false,
       "override": false,
@@ -101,10 +70,6 @@
       "auraOpacity": 0.75,
       "ctaOption": false
     },
-    "cf": {
-      "id": "temp_qt0kn9os0vl",
-      "color": "#000000"
-    },
     "spellTemplateManager": {
       "stmData": {
         "ignoreDuration": false,
@@ -116,32 +81,12 @@
       }
     },
     "core": {},
-    "midiProperties": {
-      "confirmTargets": "default",
-      "autoFailFriendly": false,
-      "autoSaveFriendly": false,
-      "critOther": false,
-      "offHandWeapon": false,
-      "magicdam": false,
-      "magiceffect": false,
-      "noConcentrationCheck": false,
-      "toggleEffect": false,
-      "ignoreTotalCover": false,
-      "idr": false,
-      "idi": false,
-      "idv": false,
-      "ida": false
-    },
     "midi-qol": {
       "rollAttackPerTarget": "default",
       "itemCondition": "",
       "effectCondition": "",
-      "AoETargetType": "any",
-      "AoETargetTypeIncludeSelf": true,
       "autoTarget": "default",
-      "removeAttackDamageButtons": "default",
-      "reactionCondition": "",
-      "otherCondition": ""
+      "removeAttackDamageButtons": "default"
     },
     "dnd5e": {
       "persistSourceMigration": true,
@@ -155,7 +100,7 @@
     },
     "cat": {
       "automation": {
-        "version": "14.6.9"
+        "version": "14.20.0"
       }
     }
   },

@@ -55,33 +55,9 @@
   ],
   "flags": {
     "midi-qol": {
-      "effectActivation": false,
       "rollAttackPerTarget": "default",
       "itemCondition": "",
-      "reactionCondition": "",
-      "otherCondition": "",
       "effectCondition": ""
-    },
-    "midiProperties": {
-      "nodam": false,
-      "fulldam": false,
-      "halfdam": false,
-      "rollOther": false,
-      "critOther": false,
-      "magicdam": false,
-      "magiceffect": true,
-      "concentration": true,
-      "toggleEffect": false,
-      "confirmTargets": "default",
-      "autoFailFriendly": false,
-      "autoSaveFriendly": false,
-      "offHandWeapon": false,
-      "noConcentrationCheck": false,
-      "ignoreTotalCover": false,
-      "idr": false,
-      "idi": false,
-      "idv": false,
-      "ida": false
     },
     "dnd5e": {
       "riders": {

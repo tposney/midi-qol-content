@@ -168,6 +168,23 @@ export function register77SampleItemTests() {
         beforeEach(function () { (this.currentTest as any).__start = Date.now(); });
 
         describe("Spells", function () {
+          it("77.95 Dragon Slayer Longsword: its Bonus Damage activity rolls 3d6 against a dragon, not against others", async function () {
+            await testMessage("77.95", "Dragon Slayer Longsword");
+            this.timeout(45000);
+            const sword = await add(a1, "QEkOwc7gMKfxO8Kr", { system: { equipped: true } });
+            await zz(a1, "sure hit", [{ key: "system.bonuses.mwak.attack", type: "add", phase: "initial", value: "50" }]);
+            const extra = (workflow: any) => (workflow.otherDamageRolls ?? []).map((r: any) => r.formula);
+            const random = CONFIG.Dice.randomUniform;
+            CONFIG.Dice.randomUniform = () => 0.5;
+            try {
+              const humanoid: any = await use(sword, undefined, [orcToken]);
+              assert.deepEqual(extra(humanoid), [], "no bonus damage against a humanoid");
+              await zz(orc, "a dragon", [override("system.details.type.value", "dragon")]);
+              const dragon: any = await use(sword, undefined, [orcToken]);
+              assert.deepEqual(extra(dragon), ["3d6"], "3d6 against a dragon");
+            } finally { CONFIG.Dice.randomUniform = random; }
+          });
+
           it("77.94 Choose Blessing: each activity applies its own effect: Ethereal and Invisible their status, Blessed Bless's +1d4 (not Bleeding)", async function () {
             await testMessage("77.94", "Choose Blessing");
             this.timeout(45000);

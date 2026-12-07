@@ -134,33 +134,10 @@
     }
   ],
   "flags": {
-    "midiProperties": {
-      "magicdam": false,
-      "magiceffect": true,
-      "nodam": false,
-      "fulldam": false,
-      "halfdam": false,
-      "autoFailFriendly": false,
-      "autoSaveFriendly": false,
-      "rollOther": false,
-      "critOther": false,
-      "offHandWeapon": false,
-      "concentration": false,
-      "toggleEffect": false,
-      "ignoreTotalCover": false,
-      "confirmTargets": "default",
-      "noConcentrationCheck": false,
-      "idr": false,
-      "idi": false,
-      "idv": false,
-      "ida": false
-    },
     "midi-qol": {
       "rollAttackPerTarget": "default",
       "itemCondition": "",
       "effectCondition": "",
-      "reactionCondition": "",
-      "otherCondition": "",
       "removeAttackDamageButtons": "default",
       "entries": [
         {
@@ -180,30 +157,6 @@
         }
       ]
     },
-    "itemacro": {
-      "macro": {
-        "name": "Divine Word",
-        "type": "script",
-        "img": "icons/svg/dice-target.svg",
-        "scope": "global",
-        "command": "// Divine Word — apply HP-threshold effects to targets that failed their save\nconst failedTargets = workflow.failedSaves.documents;\nif (!failedTargets.length) return;\n\nfor (const token of failedTargets) {\n  const hp = token.actor?.system?.attributes?.hp?.value ?? 0;\n  if (hp <= 0) continue;\n\n  if (hp <= 20) {\n    // 0-20 HP: the target dies\n    await token.actor.update({\"system.attributes.hp.value\": 0});\n    await MidiQOL.applyTokenDamage([{damage: hp, type: \"none\"}], hp, new Set([token]), workflow.item, new Set(), {forceApply: true});\n  } else if (hp <= 30) {\n    // 21-30 HP: Blinded, Deafened, and Stunned for 1 hour\n    const effect = workflow.item.effects.find(e => e._id === \"dvnWrdAllThree00\" || e.name.includes(\"Stunned\"));\n    if (effect) await MidiQOL.socket().executeAsGM(\"createEffects\", {actorUuid: token.actor.uuid, effects: [effect.toObject()]});\n  } else if (hp <= 40) {\n    // 31-40 HP: Blinded and Deafened for 10 minutes\n    const effect = workflow.item.effects.find(e => e._id === \"dvnWrdBlndDeaf00\" || (e.name.includes(\"Blinded\") && !e.name.includes(\"Stunned\")));\n    if (effect) await MidiQOL.socket().executeAsGM(\"createEffects\", {actorUuid: token.actor.uuid, effects: [effect.toObject()]});\n  } else if (hp <= 50) {\n    // 41-50 HP: Deafened for 1 minute\n    const effect = workflow.item.effects.find(e => e._id === \"dvnWrdDeafened00\" || (e.name.includes(\"Deafened\") && !e.name.includes(\"Blinded\")));\n    if (effect) await MidiQOL.socket().executeAsGM(\"createEffects\", {actorUuid: token.actor.uuid, effects: [effect.toObject()]});\n  }\n  // 51+ HP: no effect\n\n  // Extraplanar creatures (Celestial, Elemental, Fey, Fiend) are forced back to their plane\n  const creatureType = token.actor?.system?.details?.type?.value?.toLowerCase() ?? \"\";\n  if ([\"celestial\", \"elemental\", \"fey\", \"fiend\"].includes(creatureType)) {\n    const td = token;\n    await td.update({hidden: true});\n    ui.notifications.info(`${token.name} (${creatureType}) is banished back to its plane of origin by Divine Word and cannot return for 24 hours!`);\n  }\n}",
-        "sort": 0,
-        "ownership": {
-          "default": 3
-        },
-        "flags": {},
-        "_stats": {
-          "systemId": null,
-          "systemVersion": null,
-          "coreVersion": null,
-          "createdTime": null,
-          "modifiedTime": null,
-          "lastModifiedBy": null
-        },
-        "_id": null,
-        "folder": null
-      }
-    },
     "dnd5e": {
       "riders": {
         "activity": []
@@ -212,6 +165,14 @@
     "cat": {
       "automation": {
         "version": "14.20.0"
+      }
+    },
+    "dae": {
+      "macro": {
+        "name": "Divine Word",
+        "type": "script",
+        "scope": "global",
+        "command": "// Divine Word — apply HP-threshold effects to targets that failed their save\nconst failedTargets = workflow.failedSaves.documents;\nif (!failedTargets.length) return;\n\nfor (const token of failedTargets) {\n  const hp = token.actor?.system?.attributes?.hp?.value ?? 0;\n  if (hp <= 0) continue;\n\n  if (hp <= 20) {\n    // 0-20 HP: the target dies\n    await token.actor.update({\"system.attributes.hp.value\": 0});\n    await MidiQOL.applyTokenDamage([{damage: hp, type: \"none\"}], hp, new Set([token]), workflow.item, new Set(), {forceApply: true});\n  } else if (hp <= 30) {\n    // 21-30 HP: Blinded, Deafened, and Stunned for 1 hour\n    const effect = workflow.item.effects.find(e => e._id === \"dvnWrdAllThree00\" || e.name.includes(\"Stunned\"));\n    if (effect) await MidiQOL.socket().executeAsGM(\"createEffects\", {actorUuid: token.actor.uuid, effects: [effect.toObject()]});\n  } else if (hp <= 40) {\n    // 31-40 HP: Blinded and Deafened for 10 minutes\n    const effect = workflow.item.effects.find(e => e._id === \"dvnWrdBlndDeaf00\" || (e.name.includes(\"Blinded\") && !e.name.includes(\"Stunned\")));\n    if (effect) await MidiQOL.socket().executeAsGM(\"createEffects\", {actorUuid: token.actor.uuid, effects: [effect.toObject()]});\n  } else if (hp <= 50) {\n    // 41-50 HP: Deafened for 1 minute\n    const effect = workflow.item.effects.find(e => e._id === \"dvnWrdDeafened00\" || (e.name.includes(\"Deafened\") && !e.name.includes(\"Blinded\")));\n    if (effect) await MidiQOL.socket().executeAsGM(\"createEffects\", {actorUuid: token.actor.uuid, effects: [effect.toObject()]});\n  }\n  // 51+ HP: no effect\n\n  // Extraplanar creatures (Celestial, Elemental, Fey, Fiend) are forced back to their plane\n  const creatureType = token.actor?.system?.details?.type?.value?.toLowerCase() ?? \"\";\n  if ([\"celestial\", \"elemental\", \"fey\", \"fiend\"].includes(creatureType)) {\n    const td = token;\n    await td.update({hidden: true});\n    ui.notifications.info(`${token.name} (${creatureType}) is banished back to its plane of origin by Divine Word and cannot return for 24 hours!`);\n  }\n}"
       }
     }
   },

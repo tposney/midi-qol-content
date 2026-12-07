@@ -331,9 +331,6 @@
       }
     },
     "midi-qol": {},
-    "midiProperties": {
-      "confirmTargets": "default"
-    },
     "chris-premades": {
       "info": {
         "source": "midi-qol-content.midiqol-sample-items",

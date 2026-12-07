@@ -51,9 +51,7 @@
       "rollAttackPerTarget": "default",
       "removeAttackDamageButtons": "default",
       "itemCondition": "",
-      "otherCondition": "",
       "effectCondition": "",
-      "reactionCondition": "",
       "entries": [
         {
           "id": "onUse.0",
@@ -71,15 +69,6 @@
           ]
         }
       ]
-    },
-    "midiProperties": {
-      "confirmTargets": "default",
-      "magicdam": false,
-      "magiceffect": false,
-      "idr": false,
-      "idi": false,
-      "idv": false,
-      "ida": false
     },
     "dnd5e": {
       "riders": {

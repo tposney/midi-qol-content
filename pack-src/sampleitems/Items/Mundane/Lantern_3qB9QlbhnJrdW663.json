@@ -57,20 +57,6 @@
   ],
   "folder": "LIVHl8j2x0qfD4Kx",
   "flags": {
-    "magicitems": {
-      "enabled": false,
-      "equipped": false,
-      "attuned": false,
-      "charges": "0",
-      "chargeType": "c1",
-      "destroy": false,
-      "destroyFlavorText": "reaches 0 charges: it crumbles into ashes and is destroyed.",
-      "rechargeable": false,
-      "recharge": "0",
-      "rechargeType": "t1",
-      "rechargeUnit": "r1",
-      "sorting": "l"
-    },
     "core": {},
     "dnd5e": {
       "riders": {
@@ -87,28 +73,10 @@
       "section": "",
       "actionSection": ""
     },
-    "midiProperties": {
-      "confirmTargets": "default",
-      "autoFailFriendly": false,
-      "autoSaveFriendly": false,
-      "critOther": false,
-      "offHandWeapon": false,
-      "magicdam": false,
-      "magiceffect": false,
-      "noConcentrationCheck": false,
-      "toggleEffect": true,
-      "ignoreTotalCover": false,
-      "idr": false,
-      "idi": false,
-      "idv": false,
-      "ida": false
-    },
     "midi-qol": {
       "rollAttackPerTarget": "default",
       "forceCEOff": false,
       "itemCondition": "",
-      "reactionCondition": "",
-      "otherCondition": "",
       "effectCondition": ""
     },
     "dae": {
@@ -293,7 +261,8 @@
           "displayActivityName": false,
           "rollMode": "default",
           "chooseEffects": false,
-          "autoCEEffects": "none"
+          "autoCEEffects": "none",
+          "toggleEffect": true
         },
         "useConditionReason": "",
         "otherActivityId": "",

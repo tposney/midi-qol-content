@@ -144,7 +144,8 @@
           "otherActivityCompatible": true,
           "displayActivityName": false,
           "rollMode": "default",
-          "chooseEffects": false
+          "chooseEffects": false,
+          "toggleEffect": true
         },
         "useConditionReason": "",
         "otherActivityId": "",
@@ -190,22 +191,6 @@
         "dfreds-convenient-effects": {
           "description": ""
         },
-        "ActiveAuras": {
-          "isAura": false,
-          "aura": "None",
-          "radius": "undefined",
-          "alignment": "",
-          "type": "",
-          "ignoreSelf": false,
-          "height": false,
-          "hidden": false,
-          "displayTemp": false,
-          "hostile": false,
-          "onlyOnce": false,
-          "nameOverride": "",
-          "customCheck": "",
-          "wallsBlock": "system"
-        },
         "effectmacro": {}
       },
       "name": "Goggles of Night",
@@ -242,75 +227,10 @@
   ],
   "flags": {
     "core": {},
-    "favtab": {
-      "isFavorite": true
-    },
-    "itemacro": {
-      "macro": {
-        "name": "Googgles of Night Item Macro new",
-        "type": "script",
-        "img": "icons/svg/dice-target.svg",
-        "scope": "global",
-        "command": "const tokenDocument = token.document;\nif (args[0] === \"on\") {\n    const updates = {};\n    updates[\"flags.midi-qol.gogglesSave\"] = {\n        \"sight\": tokenDocument._source.sight\n    };\n    let newRange = 60;\n    if (tokenDocument.sight.visionMode === \"darkvision\") newRange = tokenDocument.sight.range + 60;\n\n    updates[\"sight\"] = CONFIG.Canvas.visionModes[\"darkvision\"].vision.defaults;\n    updates.sight.visionMode = \"darkvision\";\n    updates.sight.range = newRange;\n    return await tokenDocument.update(updates)\n} else if (args[0] === \"off\") {\n    const updates = tokenDocument.flags[\"midi-qol\"]?.gogglesSave ?? {};\n    updates[\"flags.midi-qol.gogglesSave\"] = _del;\n    return await tokenDocument.update(updates)\n}",
-        "sort": 0,
-        "ownership": {
-          "default": 0
-        },
-        "flags": {},
-        "_stats": {
-          "systemId": null,
-          "systemVersion": null,
-          "coreVersion": null,
-          "createdTime": null,
-          "modifiedTime": null,
-          "lastModifiedBy": null
-        }
-      }
-    },
-    "magicitems": {
-      "enabled": false,
-      "equipped": false,
-      "attuned": false,
-      "charges": "0",
-      "chargeType": "c1",
-      "destroy": false,
-      "destroyFlavorText": "reaches 0 charges: it crumbles into ashes and is destroyed.",
-      "rechargeable": false,
-      "recharge": "0",
-      "rechargeType": "t1",
-      "rechargeUnit": "r1",
-      "sorting": "l",
-      "default": ""
-    },
-    "cf": {
-      "id": "temp_mxc6kjqa6kp"
-    },
-    "scene-packer": {
-      "hash": "839526529253d61264f45b1e92dcb7e1f0383391",
-      "sourceId": "Item.BbUCCGZcYny2nHw8"
-    },
-    "midiProperties": {
-      "confirmTargets": "default",
-      "autoFailFriendly": false,
-      "autoSaveFriendly": false,
-      "critOther": false,
-      "offHandWeapon": false,
-      "magicdam": false,
-      "magiceffect": false,
-      "noConcentrationCheck": false,
-      "toggleEffect": true,
-      "ignoreTotalCover": false,
-      "idr": false,
-      "idi": false,
-      "idv": false,
-      "ida": false
-    },
     "midi-qol": {
       "rollAttackPerTarget": "default",
       "itemCondition": "",
-      "effectCondition": "",
-      "reactionCondition": "",
-      "otherCondition": ""
+      "effectCondition": ""
     },
     "dae": {
       "macro": {
@@ -356,7 +276,7 @@
     },
     "cat": {
       "automation": {
-        "version": "14.6.5"
+        "version": "14.20.0"
       }
     }
   },

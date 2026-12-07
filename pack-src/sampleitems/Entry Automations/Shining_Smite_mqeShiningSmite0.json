@@ -183,15 +183,16 @@
       "img": "icons/magic/light/explosion-star-glow-silhouette.webp",
       "_id": "pBjrcT286iCAQrjm",
       "type": "base",
-      "system": {},
-      "changes": [
-        {
-          "key": "system.traits.ci.value",
-          "mode": 2,
-          "value": "invisible",
-          "priority": null
-        }
-      ],
+      "system": {
+        "changes": [
+          {
+            "key": "system.traits.ci.value",
+            "value": "invisible",
+            "priority": null,
+            "type": "add"
+          }
+        ]
+      },
       "description": "<p>Until the spell ends, the target sheds &amp;Reference[BrightLight] in a 5-foot radius, attack rolls against it have Advantage, and it can’t benefit from the &amp;Reference[Invisible] condition.</p>",
       "tint": "#ffffff",
       "transfer": false,

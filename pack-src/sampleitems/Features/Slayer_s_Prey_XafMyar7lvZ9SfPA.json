@@ -97,29 +97,10 @@
     }
   ],
   "flags": {
-    "magicitems": {
-      "enabled": false,
-      "equipped": false,
-      "attuned": false,
-      "charges": "0",
-      "chargeType": "c1",
-      "destroy": false,
-      "destroyFlavorText": "reaches 0 charges: it crumbles into ashes and is destroyed.",
-      "rechargeable": false,
-      "recharge": "0",
-      "rechargeType": "t1",
-      "rechargeUnit": "r1",
-      "sorting": "l"
-    },
     "midi-qol": {
-      "effectActivation": false,
       "rollAttackPerTarget": "default",
       "itemCondition": "",
       "effectCondition": "",
-      "reactionCondition": "",
-      "otherCondition": "",
-      "AoETargetType": "any",
-      "AoETargetTypeIncludeSelf": true,
       "autoTarget": "default",
       "removeAttackDamageButtons": "default",
       "entries": [
@@ -151,75 +132,7 @@
         }
       ]
     },
-    "itemacro": {
-      "macro": {
-        "data": {
-          "_id": null,
-          "name": "Slayer's Prey",
-          "type": "script",
-          "author": "devnIbfBHb74U9Zv",
-          "img": "icons/svg/dice-target.svg",
-          "scope": "global",
-          "command": "// Sample Slayers prey\nif (args[0].tag === \"OnUse\") {\n    let targetUuid = args[0].hitTargetUuids[0];\n    if (!actor || !targetUuid) {\n      console.error(\"Slayers's Prey: no token/target selected\", targetUuid, actor);\n      return;\n    }\n    \n    // First remove the old effects from the target and ourselves \n    let item = fromUuidSync(args[0].itemUuid);\n\n    // have to remove the effect from old target if we are changing targets\n    let oldTargetUuid = foundry.utils.getProperty(actor.data, \"flags.midi-qol.slayersPrey\");\n    if (oldTargetUuid && oldTargetUuid !== targetUuid) await DAE.deleteActiveEffect(oldTargetUuid, item.uuid)\n    \n    // Check if we already have the effect on ourselves.\n    let effect = actor.effects.find(e=>e.data.origin === args[0].itemUuid);\n\n    const effectData = {\n      changes: [\n        {key: \"flags.midi-qol.slayersPrey\", type: \"override\", value: targetUuid, priority: 20}, // who is marked\n        {key: \"flags.dnd5e.DamageBonusMacro\", type: \"override\", value: `ItemMacro.${args[0].item.name}`, priority: 20}, // macro to apply the damage\n      ],\n      origin: args[0].uuid, //flag the effect as associated to the spell being cast\n      disabled: false,\n      duration: args[0].item.effects[0].duration,\n      img: args[0].item.img,\n      label: args[0].item.name\n    }\n    \n    if (effect) await effect.update(effectData);\n    else await actor.createEmbeddedDocuments(\"ActiveEffect\", [effectData]);\n} else if (args[0].tag === \"DamageBonus\") {\n    if (args[0].hitTargets.length === 0) return;\n    const targetUuid = args[0].hitTargetUuids[0];\n    // only weapon attacks\n    if (![\"mwak\",\"rwak\"].includes(args[0].item.data.actionType)) return {};\n    // only on the marked target\n    if (targetUuid !== foundry.utils.getProperty(args[0].actor.flags, \"midi-qol.slayersPrey\")) return {};\n    let damageType = args[0].item.data.damage.parts[0][1];\n    return {damageRoll: `1d6[${damageType}]`, flavor: \"Slayers Prey Damage\"}\n}",
-          "folder": null,
-          "sort": 0,
-          "permission": {
-            "default": 0
-          },
-          "flags": {}
-        },
-        "name": "Slayer's Prey",
-        "type": "script",
-        "img": "icons/svg/dice-target.svg",
-        "scope": "global",
-        "command": "// Sample Slayers prey\nconst version = \"10.0.10\";\ntry {\n  if (args[0].tag === \"OnUse\") {\n      let targetUuid = args[0].hitTargetUuids[0];\n      if (!actor || !targetUuid) {\n        console.error(\"Slayers's Prey: no token/target selected\", targetUuid, actor);\n        return;\n      }\n      \n      // First remove the old effects from the target and ourselves \n      let item = fromUuidSync(args[0].itemUuid);\n\n      // have to remove the effect from old target if we are changing targets\n      let oldTargetUuid = foundry.utils.getProperty(actor, \"flags.midi-qol.slayersPrey\");\n      if (oldTargetUuid && oldTargetUuid !== targetUuid) await DAE.deleteActiveEffect(oldTargetUuid, item.uuid)\n      \n      // Check if we already have the effect on ourselves.\n      let effect = actor.effects.find(e=>e.origin === args[0].itemUuid);\n\n      const effectData = {\n        system: { changes: [\n          {key: \"flags.midi-qol.slayersPrey\", type: \"override\", value: targetUuid, priority: 20}, // who is marked\n          {key: \"flags.dnd5e.DamageBonusMacro\", type: \"override\", value: `ItemMacro.${args[0].item.name}`, priority: 20}, // macro to apply the damage\n        ] },\n        origin: args[0].uuid, //flag the effect as associated to the spell being cast\n        disabled: false,\n        duration: args[0].item.effects[0].duration,\n        img: args[0].item.img,\n        label: args[0].item.name\n      }\n      \n      if (effect) await effect.update(effectData);\n      else await actor.createEmbeddedDocuments(\"ActiveEffect\", [effectData]);\n  } else if (args[0].tag === \"DamageBonus\") {\n      if (args[0].hitTargets.length === 0) return;\n      const targetUuid = args[0].hitTargetUuids[0];\n      // only weapon attacks\n      if (![\"mwak\",\"rwak\"].includes(args[0].item.system.actionType)) return {};\n      // only on the marked target\n      if (targetUuid !== foundry.utils.getProperty(args[0].actor.flags, \"midi-qol.slayersPrey\")) return {};\n      let damageType = args[0].item.system.damage.parts[0][1];\n      return {damageRoll: `1d6[${damageType}]`, flavor: \"Slayers Prey Damage\"}\n  }\n} catch (err) {\n    console.error(`Slayer's Prey ${version}`, err);\n}",
-        "sort": 0,
-        "ownership": {
-          "default": 0
-        },
-        "flags": {},
-        "_stats": {
-          "systemId": null,
-          "systemVersion": null,
-          "coreVersion": null,
-          "createdTime": null,
-          "modifiedTime": null,
-          "lastModifiedBy": null
-        }
-      }
-    },
     "core": {},
-    "favtab": {
-      "isFavorite": false
-    },
-    "cf": {
-      "id": "temp_qt0kn9os0vl",
-      "color": "#000000"
-    },
-    "midiProperties": {
-      "nodam": false,
-      "halfdam": false,
-      "fulldam": false,
-      "rollOther": false,
-      "critOther": false,
-      "concentration": false,
-      "magicdam": false,
-      "magiceffect": false,
-      "toggleEffect": false,
-      "autoFailFriendly": false,
-      "autoSaveFriendly": false,
-      "offHandWeapon": false,
-      "ignoreTotalCover": false,
-      "confirmTargets": "default",
-      "noConcentrationCheck": false,
-      "idr": false,
-      "idi": false,
-      "idv": false,
-      "ida": false
-    },
-    "scene-packer": {
-      "sourceId": "Item.S4ZCosrLFDYt5f8h"
-    },
     "dnd5e": {
       "persistSourceMigration": true,
       "riders": {

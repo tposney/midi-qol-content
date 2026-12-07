@@ -6,57 +6,12 @@
   "folder": "BoNTKXCkKfgX3FzH",
   "flags": {
     "core": {},
-    "favtab": {
-      "isFavorite": true
-    },
     "midi-qol": {
-      "effectActivation": false,
       "fumbleThreshold": null,
       "rollAttackPerTarget": "always",
       "removeAttackDamageButtons": "default",
       "itemCondition": "",
-      "otherCondition": "",
-      "effectCondition": "",
-      "reactionCondition": ""
-    },
-    "midiProperties": {
-      "nodam": false,
-      "fulldam": false,
-      "halfdam": false,
-      "rollOther": false,
-      "critOther": false,
-      "magicdam": false,
-      "magiceffect": false,
-      "concentration": false,
-      "toggleEffect": false,
-      "autoFailFriendly": false,
-      "autoSaveFriendly": false,
-      "offHandWeapon": false,
-      "noConcentrationCheck": false,
-      "ignoreTotalCover": false,
-      "confirmTargets": "default",
-      "idr": false,
-      "idi": false,
-      "idv": false,
-      "ida": false
-    },
-    "magicitems": {
-      "enabled": false,
-      "equipped": false,
-      "attuned": false,
-      "charges": "0",
-      "chargeType": "c1",
-      "destroy": false,
-      "destroyFlavorText": "reaches 0 charges: it crumbles into ashes and is destroyed.",
-      "rechargeable": false,
-      "recharge": "0",
-      "rechargeType": "t1",
-      "rechargeUnit": "r1",
-      "sorting": "l",
-      "default": ""
-    },
-    "scene-packer": {
-      "hash": "69606498d1195bede4da825a138124d038cd17a2"
+      "effectCondition": ""
     },
     "dnd5e": {
       "persistSourceMigration": true,
@@ -79,7 +34,7 @@
     },
     "cat": {
       "automation": {
-        "version": "14.6.9"
+        "version": "14.20.0"
       }
     }
   },
