@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { compilePack, extractPack } from "@foundryvtt/foundryvtt-cli";
+import { writePlainItems } from "./plain-items.mjs";
 
 process.chdir(path.join(import.meta.dirname, ".."));
 const PACKAGE = JSON.parse(fs.readFileSync("package.json", "utf8"));
@@ -292,6 +293,8 @@ function addCatAutomationData(doc) {
 
 
 async function compile() {
+  // Overlays shipped as plain items too: written from their overlay before the sample items are compiled
+  for (const file of writePlainItems()) plog(`Plain item from its overlay: ${path.relative("pack-src", file)}`);
   for (const [name, documentType] of Object.entries(PACKS)) {
     fs.rmSync(`packs/${name}`, { recursive: true, force: true });
     await ensurePackIds(`pack-src/${name}`, { documentType });

@@ -614,7 +614,11 @@
    "overlay": {
     "identifier": "weapon-mastery",
     "rules": "2024",
-    "version": "5"
+    "version": "5",
+    "plain": {
+     "_id": "mqeWeaponMastery",
+     "dir": "Features"
+    }
    },
    "entries": [
     {

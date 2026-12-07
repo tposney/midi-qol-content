@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { overlaysWithPlainItems, plainItemOf } from "../tools/plain-items.mjs";
 
 const ROOT = join(import.meta.dirname, "..", "pack-src");
 const jsonFiles = dir => readdirSync(dir).flatMap(name => {
@@ -26,4 +27,15 @@ test("overlays are in the overlays pack, never the sample items, and say so in t
 
 test("nothing names midi's old compendiums", () => {
   assert.deepEqual(jsonFiles(ROOT).filter(file => /Compendium\.midi-qol\.midiqol/.test(readFileSync(file, "utf8"))), []);
+});
+
+// An overlay shipped as a plain item too: its file in the sample items is the one the compile writes from the overlay
+test("each overlay's plain item is in step with its overlay", () => {
+  const overlays = overlaysWithPlainItems();
+  for (const overlay of overlays) {
+    const { file, doc } = plainItemOf(overlay);
+    assert.equal(doc._id.length, 16, `${overlay.name}: a 16-character id`);
+    assert.deepEqual(JSON.parse(readFileSync(file, "utf8")), doc, `${file} differs from its overlay: npm run compilePacks`);
+    assert.equal(doc.flags["midi-qol"].overlayMode, "disable", "overlays switched off for it");
+  }
 });

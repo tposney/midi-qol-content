@@ -1,0 +1,800 @@
+{
+ "name": "Weapon Mastery",
+ "type": "feat",
+ "img": "icons/skills/melee/weapons-crossed-swords-yellow.webp",
+ "_id": "mqeWeaponMastery",
+ "_key": "!items!mqeWeaponMastery",
+ "folder": "fZIl4G4qj3C894LI",
+ "ownership": {
+  "default": 0
+ },
+ "system": {
+  "description": {
+   "value": "<p><em>midi-qol:</em> Weapon masteries as activities. When you attack with a weapon whose mastery dnd5e offers you (a weapon you have mastered: the Weapon Mastery feature's choices), its mastery is used after the attack: <strong>Topple</strong> (a hit: Constitution save, DC 8 + the attack's ability modifier + your proficiency bonus, or Prone), <strong>Push</strong> (a hit on a Large or smaller creature: you may push it 10 feet away), <strong>Sap</strong> (a hit: Disadvantage on its next attack roll before your next turn), <strong>Slow</strong> (a hit that deals damage: its Speed is 10 feet lower until your next turn), <strong>Graze</strong> (a miss: damage equal to the attack's ability modifier, of the weapon's type), <strong>Vex</strong> (a hit that deals damage: Advantage on your next attack roll against it before the end of your next turn). <strong>Cleave</strong> (a melee hit, once a turn: you may attack another enemy within 5 feet of it with the same weapon, without your ability modifier to its damage). Nick is not automated yet. The masteries apply only while midi's are chosen for Weapon masteries in midi's Services tab (choosing them turns Coven's Automation Toolkit's own masteries off). The same as the overlay of this name, as an item of its own: drop it on a character (overlays are switched off for it).</p>",
+   "chatFlavor": ""
+  },
+  "identifier": "weapon-mastery",
+  "source": {
+   "rules": "2024"
+  },
+  "activities": {
+   "mqeWmTopple00000": {
+    "_id": "mqeWmTopple00000",
+    "type": "save",
+    "name": "Topple",
+    "sort": 0,
+    "activation": {
+     "type": "special",
+     "value": null,
+     "override": false,
+     "condition": ""
+    },
+    "consumption": {
+     "scaling": {
+      "allowed": false
+     },
+     "spellSlot": true,
+     "targets": []
+    },
+    "description": {
+     "chatFlavor": ""
+    },
+    "duration": {
+     "units": "inst",
+     "concentration": false,
+     "override": false
+    },
+    "effects": [
+     {
+      "_id": "mqeWmProneEff000",
+      "onSave": false
+     }
+    ],
+    "range": {
+     "override": false
+    },
+    "target": {
+     "template": {
+      "contiguous": false,
+      "units": "ft",
+      "type": ""
+     },
+     "affects": {
+      "choice": false,
+      "type": "creature",
+      "count": "1"
+     },
+     "override": false,
+     "prompt": false
+    },
+    "uses": {
+     "spent": 0,
+     "recovery": [],
+     "max": ""
+    },
+    "midiProperties": {
+     "automationOnly": true,
+     "forceConsumeDialog": "never",
+     "confirmTargets": "never"
+    },
+    "save": {
+     "ability": [
+      "con"
+     ],
+     "dc": {
+      "calculation": "",
+      "formula": "8 + @prof + @trigger.mod"
+     }
+    },
+    "damage": {
+     "onSave": "none",
+     "parts": []
+    }
+   },
+   "mqeWmPush0000000": {
+    "_id": "mqeWmPush0000000",
+    "type": "utility",
+    "name": "Push",
+    "sort": 0,
+    "activation": {
+     "type": "special",
+     "value": null,
+     "override": false,
+     "condition": ""
+    },
+    "consumption": {
+     "scaling": {
+      "allowed": false
+     },
+     "spellSlot": true,
+     "targets": []
+    },
+    "description": {
+     "chatFlavor": ""
+    },
+    "duration": {
+     "units": "inst",
+     "concentration": false,
+     "override": false
+    },
+    "effects": [],
+    "range": {
+     "override": false
+    },
+    "target": {
+     "template": {
+      "contiguous": false,
+      "units": "ft",
+      "type": ""
+     },
+     "affects": {
+      "choice": false,
+      "type": "creature",
+      "count": "1"
+     },
+     "override": false,
+     "prompt": false
+    },
+    "uses": {
+     "spent": 0,
+     "recovery": [],
+     "max": ""
+    },
+    "midiProperties": {
+     "automationOnly": true,
+     "forceConsumeDialog": "never",
+     "confirmTargets": "never"
+    },
+    "roll": {
+     "formula": "",
+     "name": "",
+     "prompt": false,
+     "visible": false
+    },
+    "midiEntries": [
+     {
+      "id": "push-move",
+      "on": "use.target.each",
+      "label": "Push: 10 feet away",
+      "do": [
+       {
+        "type": "move",
+        "push": 10,
+        "to": "target"
+       }
+      ]
+     }
+    ]
+   },
+   "mqeWmSap00000000": {
+    "_id": "mqeWmSap00000000",
+    "type": "utility",
+    "name": "Sap",
+    "sort": 0,
+    "activation": {
+     "type": "special",
+     "value": null,
+     "override": false,
+     "condition": ""
+    },
+    "consumption": {
+     "scaling": {
+      "allowed": false
+     },
+     "spellSlot": true,
+     "targets": []
+    },
+    "description": {
+     "chatFlavor": ""
+    },
+    "duration": {
+     "units": "inst",
+     "concentration": false,
+     "override": false
+    },
+    "effects": [
+     {
+      "_id": "mqeWmSapEff00000"
+     }
+    ],
+    "range": {
+     "override": false
+    },
+    "target": {
+     "template": {
+      "contiguous": false,
+      "units": "ft",
+      "type": ""
+     },
+     "affects": {
+      "choice": false,
+      "type": "creature",
+      "count": "1"
+     },
+     "override": false,
+     "prompt": false
+    },
+    "uses": {
+     "spent": 0,
+     "recovery": [],
+     "max": ""
+    },
+    "midiProperties": {
+     "automationOnly": true,
+     "forceConsumeDialog": "never",
+     "confirmTargets": "never"
+    },
+    "roll": {
+     "formula": "",
+     "name": "",
+     "prompt": false,
+     "visible": false
+    }
+   },
+   "mqeWmSlow0000000": {
+    "_id": "mqeWmSlow0000000",
+    "type": "utility",
+    "name": "Slow",
+    "sort": 0,
+    "activation": {
+     "type": "special",
+     "value": null,
+     "override": false,
+     "condition": ""
+    },
+    "consumption": {
+     "scaling": {
+      "allowed": false
+     },
+     "spellSlot": true,
+     "targets": []
+    },
+    "description": {
+     "chatFlavor": ""
+    },
+    "duration": {
+     "units": "inst",
+     "concentration": false,
+     "override": false
+    },
+    "effects": [
+     {
+      "_id": "mqeWmSlowEff0000"
+     }
+    ],
+    "range": {
+     "override": false
+    },
+    "target": {
+     "template": {
+      "contiguous": false,
+      "units": "ft",
+      "type": ""
+     },
+     "affects": {
+      "choice": false,
+      "type": "creature",
+      "count": "1"
+     },
+     "override": false,
+     "prompt": false
+    },
+    "uses": {
+     "spent": 0,
+     "recovery": [],
+     "max": ""
+    },
+    "midiProperties": {
+     "automationOnly": true,
+     "forceConsumeDialog": "never",
+     "confirmTargets": "never"
+    },
+    "roll": {
+     "formula": "",
+     "name": "",
+     "prompt": false,
+     "visible": false
+    }
+   },
+   "mqeWmGraze000000": {
+    "_id": "mqeWmGraze000000",
+    "type": "damage",
+    "name": "Graze",
+    "sort": 0,
+    "activation": {
+     "type": "special",
+     "value": null,
+     "override": false,
+     "condition": ""
+    },
+    "consumption": {
+     "scaling": {
+      "allowed": false
+     },
+     "spellSlot": true,
+     "targets": []
+    },
+    "description": {
+     "chatFlavor": ""
+    },
+    "duration": {
+     "units": "inst",
+     "concentration": false,
+     "override": false
+    },
+    "effects": [],
+    "range": {
+     "override": false
+    },
+    "target": {
+     "template": {
+      "contiguous": false,
+      "units": "ft",
+      "type": ""
+     },
+     "affects": {
+      "choice": false,
+      "type": "creature",
+      "count": "1"
+     },
+     "override": false,
+     "prompt": false
+    },
+    "uses": {
+     "spent": 0,
+     "recovery": [],
+     "max": ""
+    },
+    "midiProperties": {
+     "automationOnly": true,
+     "forceConsumeDialog": "never",
+     "confirmTargets": "never"
+    },
+    "damage": {
+     "critical": {
+      "allow": false
+     },
+     "parts": [
+      {
+       "number": null,
+       "denomination": null,
+       "bonus": "",
+       "types": [],
+       "custom": {
+        "enabled": true,
+        "formula": "@trigger.mod"
+       },
+       "scaling": {
+        "mode": "",
+        "number": null,
+        "formula": ""
+       }
+      }
+     ]
+    }
+   },
+   "mqeWmVex00000000": {
+    "_id": "mqeWmVex00000000",
+    "type": "utility",
+    "name": "Vex",
+    "sort": 0,
+    "activation": {
+     "type": "special",
+     "value": null,
+     "override": false,
+     "condition": ""
+    },
+    "consumption": {
+     "scaling": {
+      "allowed": false
+     },
+     "spellSlot": true,
+     "targets": []
+    },
+    "description": {
+     "chatFlavor": ""
+    },
+    "duration": {
+     "units": "inst",
+     "concentration": false,
+     "override": false
+    },
+    "effects": [
+     {
+      "_id": "mqeWmVexEff00000"
+     }
+    ],
+    "range": {
+     "override": false
+    },
+    "target": {
+     "template": {
+      "contiguous": false,
+      "units": "ft",
+      "type": ""
+     },
+     "affects": {
+      "choice": false,
+      "type": "creature",
+      "count": "1"
+     },
+     "override": false,
+     "prompt": false
+    },
+    "uses": {
+     "spent": 0,
+     "recovery": [],
+     "max": ""
+    },
+    "midiProperties": {
+     "automationOnly": true,
+     "forceConsumeDialog": "never",
+     "confirmTargets": "never"
+    },
+    "roll": {
+     "formula": "",
+     "name": "",
+     "prompt": false,
+     "visible": false
+    }
+   }
+  }
+ },
+ "effects": [
+  {
+   "name": "Prone",
+   "img": "systems/dnd5e/icons/svg/statuses/prone.svg",
+   "_id": "mqeWmProneEff000",
+   "type": "base",
+   "system": {
+    "changes": []
+   },
+   "disabled": false,
+   "duration": {},
+   "description": "<p>Toppled: the &amp;Reference[Prone] condition.</p>",
+   "tint": "#ffffff",
+   "transfer": false,
+   "statuses": [
+    "prone"
+   ],
+   "sort": 0,
+   "flags": {
+    "dae": {
+     "selfTarget": false,
+     "selfTargetAlways": false,
+     "stackable": "none",
+     "durationExpression": "",
+     "macroRepeat": "none",
+     "specialDuration": [],
+     "enableCondition": "",
+     "disableCondition": "",
+     "disableIncapacitated": false,
+     "dontApply": false
+    }
+   },
+   "_key": "!items.effects!mqeWeaponMastery.mqeWmProneEff000"
+  },
+  {
+   "name": "Sapped",
+   "img": "icons/skills/melee/strike-hammer-destructive-orange.webp",
+   "_id": "mqeWmSapEff00000",
+   "type": "base",
+   "system": {
+    "changes": [
+     {
+      "key": "flags.midi-qol.disadvantage.attack.all",
+      "value": "1",
+      "priority": 20,
+      "type": "override"
+     }
+    ]
+   },
+   "disabled": false,
+   "duration": {
+    "value": 1,
+    "units": "rounds",
+    "expiry": "sourceStart"
+   },
+   "description": "<p>Disadvantage on the next attack roll before the start of the attacker's next turn.</p>",
+   "tint": "#ffffff",
+   "transfer": false,
+   "statuses": [],
+   "sort": 0,
+   "flags": {
+    "dae": {
+     "selfTarget": false,
+     "selfTargetAlways": false,
+     "stackable": "none",
+     "durationExpression": "",
+     "macroRepeat": "none",
+     "specialDuration": [
+      "1Attack"
+     ],
+     "enableCondition": "",
+     "disableCondition": "",
+     "disableIncapacitated": false,
+     "dontApply": false
+    }
+   },
+   "_key": "!items.effects!mqeWeaponMastery.mqeWmSapEff00000"
+  },
+  {
+   "name": "Slowed (Weapon Mastery)",
+   "img": "icons/magic/time/hourglass-brown-orange.webp",
+   "_id": "mqeWmSlowEff0000",
+   "type": "base",
+   "system": {
+    "changes": [
+     {
+      "key": "system.attributes.movement.bonus",
+      "value": "-10",
+      "priority": 20,
+      "type": "add"
+     }
+    ]
+   },
+   "disabled": false,
+   "duration": {
+    "value": 1,
+    "units": "rounds",
+    "expiry": "sourceStart"
+   },
+   "description": "<p>Speed reduced by 10 feet until the start of the attacker's next turn (not more than 10 feet from several hits).</p>",
+   "tint": "#ffffff",
+   "transfer": false,
+   "statuses": [],
+   "sort": 0,
+   "flags": {
+    "dae": {
+     "selfTarget": false,
+     "selfTargetAlways": false,
+     "stackable": "noneName",
+     "durationExpression": "",
+     "macroRepeat": "none",
+     "specialDuration": [],
+     "enableCondition": "",
+     "disableCondition": "",
+     "disableIncapacitated": false,
+     "dontApply": false
+    }
+   },
+   "_key": "!items.effects!mqeWeaponMastery.mqeWmSlowEff0000"
+  },
+  {
+   "name": "Vexed",
+   "img": "icons/skills/targeting/crosshair-pointed-orange.webp",
+   "_id": "mqeWmVexEff00000",
+   "type": "base",
+   "system": {
+    "changes": [
+     {
+      "key": "flags.midi-qol.grants.advantage.attack.all",
+      "value": "workflow?.actor?.uuid === \"@actorUuid\"",
+      "priority": 20,
+      "type": "override"
+     },
+     {
+      "key": "flags.midi-qol.vexedBy",
+      "value": "@actorUuid",
+      "priority": 20,
+      "type": "override"
+     }
+    ]
+   },
+   "disabled": false,
+   "duration": {
+    "value": 1,
+    "units": "rounds",
+    "expiry": "sourceEnd"
+   },
+   "description": "<p>The creature that vexed it has Advantage on its next attack roll against it before the end of that creature's next turn.</p>",
+   "tint": "#ffffff",
+   "transfer": false,
+   "statuses": [],
+   "sort": 0,
+   "flags": {
+    "dae": {
+     "selfTarget": false,
+     "selfTargetAlways": false,
+     "stackable": "none",
+     "durationExpression": "",
+     "macroRepeat": "none",
+     "specialDuration": [],
+     "enableCondition": "",
+     "disableCondition": "",
+     "disableIncapacitated": false,
+     "dontApply": false
+    }
+   },
+   "_key": "!items.effects!mqeWeaponMastery.mqeWmVexEff00000"
+  }
+ ],
+ "flags": {
+  "midi-qol": {
+   "entries": [
+    {
+     "id": "topple",
+     "on": "use.target.each",
+     "who": {
+      "is": "self"
+     },
+     "label": "Weapon Mastery: Topple",
+     "if": "isProvider('weaponMastery', 'midi-qol') && mastery === 'topple' && outcome?.attack?.hit",
+     "do": [
+      {
+       "type": "use",
+       "activity": "mqeWmTopple00000",
+       "to": "target",
+       "consume": false,
+       "configure": false
+      }
+     ]
+    },
+    {
+     "id": "push",
+     "on": "use.target.each",
+     "who": {
+      "is": "self"
+     },
+     "label": "Weapon Mastery: Push",
+     "if": "isProvider('weaponMastery', 'midi-qol') && mastery === 'push' && outcome?.attack?.hit && tags.target.sizeRank <= 3",
+     "do": [
+      {
+       "type": "use",
+       "activity": "mqeWmPush0000000",
+       "to": "target",
+       "consume": false,
+       "configure": false
+      }
+     ],
+     "offer": "ask"
+    },
+    {
+     "id": "sap",
+     "on": "use.target.each",
+     "who": {
+      "is": "self"
+     },
+     "label": "Weapon Mastery: Sap",
+     "if": "isProvider('weaponMastery', 'midi-qol') && mastery === 'sap' && outcome?.attack?.hit",
+     "do": [
+      {
+       "type": "use",
+       "activity": "mqeWmSap00000000",
+       "to": "target",
+       "consume": false,
+       "configure": false
+      }
+     ]
+    },
+    {
+     "id": "slow",
+     "on": "use.target.each",
+     "who": {
+      "is": "self"
+     },
+     "label": "Weapon Mastery: Slow",
+     "if": "isProvider('weaponMastery', 'midi-qol') && mastery === 'slow' && outcome?.attack?.hit && ((outcome?.damage?.hp ?? 0) + (outcome?.damage?.temp ?? 0)) > 0",
+     "do": [
+      {
+       "type": "use",
+       "activity": "mqeWmSlow0000000",
+       "to": "target",
+       "consume": false,
+       "configure": false
+      }
+     ]
+    },
+    {
+     "id": "graze",
+     "on": "use.target.each",
+     "who": {
+      "is": "self"
+     },
+     "label": "Weapon Mastery: Graze",
+     "if": "isProvider('weaponMastery', 'midi-qol') && mastery === 'graze' && outcome?.attack && !outcome.attack.hit && w.triggerFacts().mod > 0",
+     "do": [
+      {
+       "type": "use",
+       "activity": "mqeWmGraze000000",
+       "to": "target",
+       "consume": false,
+       "configure": false
+      }
+     ]
+    },
+    {
+     "id": "vex",
+     "on": "use.target.each",
+     "who": {
+      "is": "self"
+     },
+     "label": "Weapon Mastery: Vex",
+     "if": "isProvider('weaponMastery', 'midi-qol') && mastery === 'vex' && outcome?.attack?.hit && ((outcome?.damage?.hp ?? 0) + (outcome?.damage?.temp ?? 0)) > 0",
+     "do": [
+      {
+       "type": "use",
+       "activity": "mqeWmVex00000000",
+       "to": "target",
+       "consume": false,
+       "configure": false
+      }
+     ]
+    },
+    {
+     "id": "vex-used",
+     "on": [
+      "use.target.hit",
+      "use.target.missed"
+     ],
+     "who": {
+      "is": "self"
+     },
+     "label": "Weapon Mastery: Vex used",
+     "if": "target?.flags?.['midi-qol']?.vexedBy === actorUuid",
+     "do": [
+      {
+       "type": "effect",
+       "mode": "remove",
+       "what": "Vexed",
+       "to": "target"
+      }
+     ]
+    },
+    {
+     "id": "cleave",
+     "on": "use.target.each",
+     "who": {
+      "is": "self"
+     },
+     "label": "Weapon Mastery: Cleave",
+     "offer": "ask",
+     "limit": {
+      "per": "turn"
+     },
+     "if": "isProvider('weaponMastery', 'midi-qol') && mastery === 'cleave' && outcome?.attack?.hit && w.activity?.attack?.type?.value === 'melee' && !w.item?.flags?.['midi-qol']?.trigger",
+     "do": [
+      {
+       "type": "use",
+       "activity": "this",
+       "to": "near",
+       "near": {
+        "within": 5,
+        "max": "1",
+        "disposition": "enemy"
+       },
+       "consume": false,
+       "configure": false,
+       "chain": "1"
+      }
+     ]
+    },
+    {
+     "id": "cleave-damage",
+     "on": "use.damageRolled",
+     "who": {
+      "is": "self"
+     },
+     "label": "Weapon Mastery: Cleave's attack adds no ability modifier",
+     "if": "w.item?.flags?.['midi-qol']?.trigger?.mastery === 'cleave'",
+     "do": [
+      {
+       "type": "damageChange",
+       "stage": "flatReduction",
+       "amount": "-max(@trigger.mod, 0)"
+      }
+     ]
+    }
+   ],
+   "overlayMode": "disable",
+   "plainOf": "mqeOvWeaponMast0"
+  }
+ },
+ "_stats": {
+  "compendiumSource": null,
+  "duplicateSource": null,
+  "coreVersion": "14.360",
+  "systemId": "dnd5e",
+  "systemVersion": "6.1.0"
+ }
+}
