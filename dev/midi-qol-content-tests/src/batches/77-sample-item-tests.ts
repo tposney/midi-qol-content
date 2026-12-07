@@ -1159,33 +1159,63 @@ export function register77SampleItemTests() {
             assert.include([...a1.system.traits.dr.value], "slashing", "with resistance to all damage");
           });
 
+          // The gloves' rule asks which benefit (closing: not used): its select, then OK
+          async function chooseGloves(value: string) {
+            const prompt = await waitApp(app => app.constructor.name === "DialogV2" && !!app.element?.querySelector('select[name="choice-0"] option[value="heal"]'), 20000);
+            const select = prompt?.element.querySelector('select[name="choice-0"]');
+            if (select) select.value = value;
+            prompt?.element.querySelector('button[data-action="ok"]')?.click();
+            return !!prompt;
+          }
+          // By its name (the rule's damage `as`): a critical hit makes it 4d10
+          const glovesRoll = (workflow: any) => workflow.bonusDamageRolls?.find((r: any) => r.options?.["midi-qol"]?.contribution?.name === "soulCatching");
+
           it("77.76 Gloves of Soul Catching: Constitution 20, and a hit's 2d10 force heals the wearer", async function () {
             await testMessage("77.76", "Gloves of Soul Catching");
             this.timeout(40000);
             const unarmed = await unarmedHit("GlovesSoulCatch0");
             assert.equal(a1.system.abilities.con.value, 20, "Constitution 20");
             const used = strike(unarmed);
-            const prompt = await waitApp(app => app.constructor.name === "DialogV2" && app.element?.querySelector('button[data-action="heal"]'), 20000);
-            prompt?.element.querySelector('button[data-action="heal"]')?.click();
+            assert.isTrue(await chooseGloves("heal"), "the wearer is asked");
             const workflow = await used;
-            const extra = workflow.bonusDamageRolls?.reduce((sum: number, r: any) => sum + r.total, 0) ?? 0;
+            const gloves = glovesRoll(workflow);
+            assert.ok(gloves, "2d10 added");
+            assert.equal(gloves.options.type, "force", "as force");
             await waitFor(() => hp(a1).value > 5, 10000);
-            assert.isAtLeast(extra, 2, "2d10 force added");
-            assert.equal(hp(a1).value, 5 + extra, "the wearer regains the force damage");
+            assert.equal(hp(a1).value, 5 + gloves.total, "the wearer regains the 2d10 rolled");
           });
 
-          it("77.77 Gloves of Soul Catching (Elemental): the 2d10 is part of the strike's damage roll", async function () {
+          it("77.77 Gloves of Soul Catching (Elemental): the 2d10 takes the strike's damage type", async function () {
             await testMessage("77.77", "Gloves of Soul Catching Elemental");
             this.timeout(40000);
             const unarmed = await unarmedHit("GlovesSoulCatEl0");
             const used = strike(unarmed);
-            const prompt = await waitApp(app => app.constructor.name === "DialogV2" && app.element?.querySelector('button[data-action="heal"]'), 20000);
-            prompt?.element.querySelector('button[data-action="heal"]')?.click();
+            assert.isTrue(await chooseGloves("heal"), "the wearer is asked");
             const workflow = await used;
-            const gloves = workflow.damageRolls?.find((r: any) => r.formula.includes("2d10"));
-            assert.ok(gloves, "2d10 is rolled with the strike");
+            const gloves = glovesRoll(workflow);
+            assert.ok(gloves, "2d10 added");
+            assert.equal(gloves.options.type, workflow.damageRolls[0].options.type, "the strike's own type");
             await waitFor(() => hp(a1).value > 5, 10000);
-            assert.equal(hp(a1).value, 5 + gloves.total, "the wearer regains what it dealt");
+            assert.equal(hp(a1).value, 5 + gloves.total, "the wearer regains the 2d10 rolled");
+          });
+
+          it("77.104 Gloves of Soul Catching: advantage instead, used up by the next attack", async function () {
+            await testMessage("77.104", "Gloves of Soul Catching advantage");
+            this.timeout(40000);
+            const unarmed = await unarmedHit("GlovesSoulCatch0");
+            const used = strike(unarmed);
+            assert.isTrue(await chooseGloves("advantage"), "the wearer is asked");
+            await used;
+            const advantage = () => a1.effects.find((e: any) => e.name === "Gloves of Soul Catching: Advantage");
+            await waitFor(() => !!advantage(), 8000);
+            assert.ok(advantage(), "the advantage effect");
+            assert.equal(hp(a1).value, 5, "no healing");
+            const sword = a1.items.getName("Longsword");
+            const next = await completeActivityUseNoFumble(sword.system.activities.find((a: any) => a.type === "attack"),
+              { midiOptions: { targetUuids: [orcToken.document.uuid], workflowOptions } }, { configure: false }, {});
+            assert.isTrue(!!next.advantage, "the next attack has advantage");
+            await waitFor(() => !advantage(), 8000);
+            assert.notOk(advantage(), "and uses it up");
           });
 
           it("77.78 Dragonhide Belt, +2: +2 to the wearer's save DCs", async function () {
