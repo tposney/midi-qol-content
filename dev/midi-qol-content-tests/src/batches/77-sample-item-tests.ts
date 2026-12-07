@@ -650,6 +650,22 @@ export function register77SampleItemTests() {
             const drained = waitForHook("updateActor", (a: any, u: any) => a.uuid === orc.uuid && foundry.utils.hasProperty(u, "system.attributes.hp.tempmax"), 10000);
             await use(item, item.system.activities.find((a: any) => a.type === "save").name || undefined, [orcToken]);
             assert.isTrue(await drained, "the maximum drops");
+            assert.equal(hp(orc).tempmax, -(hp(orc).max - hp(orc).value), "by the necrotic taken");
+          });
+
+          it("77.99 Life Drain (Wraith) against necrotic resistance: the maximum drops by the halved necrotic taken", async function () {
+            await testMessage("77.99", "Life Drain resisted");
+            this.timeout(30000);
+            const item = await add(a1, "mqmLifeDrainWrai");
+            await zz(orc, "easy to hit", [override("system.attributes.ac.override", "1")]);
+            await zz(orc, "resists necrotic", [{ key: "system.traits.dr.value", type: "add", value: "necrotic" }]);
+            const drained = waitForHook("updateActor", (a: any, u: any) => a.uuid === orc.uuid && foundry.utils.hasProperty(u, "system.attributes.hp.tempmax"), 10000);
+            const workflow = await completeActivityUseNoFumble(item.system.activities.find((a: any) => a.type === "attack"), { midiOptions: { targetUuids: [orcToken.document.uuid], workflowOptions } }, { configure: false }, {});
+            assert.isTrue(await drained, "the maximum drops");
+            const rolled = workflow.damageTotal;
+            const lost = hp(orc).max - hp(orc).value;
+            assert.isBelow(lost, rolled, "the necrotic is resisted");
+            assert.equal(hp(orc).tempmax, -lost, "by the necrotic taken, not the damage rolled");
           });
 
           it("77.49 Tentacles (Grick): a hit Grapples a Medium or smaller target", async function () {

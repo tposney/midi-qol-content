@@ -174,6 +174,10 @@ export function register76SampleAutomationTests() {
           assert.isFalse(orc.statuses.has("dead"), "and no longer Dead");
         });
 
+        // midi's card notes on a use card (the drain's and the heal's), by their text
+        const notesOn = (workflow: any, text: string) => game.messages!.contents.filter((m: any) => m.type === "midi-qol.note"
+          && (m._source.system?.origin === workflow?.chatCard?.id) && String(m.system?.html ?? "").includes(text));
+
         it("76.5 the Specter's Life Drain lowers the target's hit point maximum by the damage", async function () {
           await testMessage("76.5", "Life Drain on a hit");
           this.timeout(30000);
@@ -186,6 +190,7 @@ export function register76SampleAutomationTests() {
           assert.isTrue(await drained, "the maximum drops");
           const lost = max - hp(orc).value;
           assert.equal(hp(orc).tempmax, -lost, "by the damage taken");
+          assert.isTrue(await waitFor(() => notesOn(workflow, `hit point maximum reduced by ${lost}`).length > 0, 5000), "noted on the Life Drain card");
         });
 
         it("76.6 the Vampire's Bite needs a held or willing target, then drains and heals", async function () {
@@ -202,11 +207,13 @@ export function register76SampleAutomationTests() {
           assert.ok(!workflow || workflow.aborted, "the use is cancelled");
           await effectNamed(orc, "held", [override("system.abilities.con.save.roll.max", "1")], ["restrained"]);
           await actor.update({ "system.attributes.hp.value": hp(actor).max - 20 });
+          const before = hp(actor).value;
           const healed = waitForHook("updateActor", (a: any, update: any) => a === actor && foundry.utils.hasProperty(update, "system.attributes.hp.value"), 10000);
           await use(item, bite.id, [orcToken]);
           assert.isTrue(await healed, "the vampire regains hit points");
           await waitFor(() => (hp(orc).tempmax ?? 0) < 0, 3000);
           assert.isBelow(hp(orc).tempmax ?? 0, 0, "the target's maximum drops");
+          assert.equal(hp(actor).value - before, -hp(orc).tempmax, "the vampire regains what the target's maximum lost");
         });
 
         it("76.7 a Mephit's Death Burst runs when it gains the Dead status", async function () {

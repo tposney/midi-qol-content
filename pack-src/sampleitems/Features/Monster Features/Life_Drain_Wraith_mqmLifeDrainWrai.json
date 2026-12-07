@@ -205,7 +205,7 @@
       "max": ""
     },
     "description": {
-      "value": "<p class=\"feature\">[[/attack extended]]. [[/damage average extended]]. If the target is a creature, its Hit Point maximum decreases by an amount equal to the damage taken.</p><div class=\"cat-description\"><p><em>midi-qol: On a hit the target's Hit Point maximum drops by the damage taken (as negative temporary maximum, restored by a Long Rest); a maximum of 0 kills it.</em></p><p><em>Automation requires Coven's Automation Toolkit (CAT).</em></p></div>",
+      "value": "<p class=\"feature\">[[/attack extended]]. [[/damage average extended]]. If the target is a creature, its Hit Point maximum decreases by an amount equal to the damage taken.</p><div class=\"cat-description\"><p><em>midi-qol: On a hit the target's Hit Point maximum drops by the Necrotic damage it took (after resistances), noted on the card. A maximum of 0 kills it; a Long Rest restores it.</em></p></div>",
       "chat": ""
     },
     "identifier": "life-drain",
@@ -238,10 +238,21 @@
       }
     },
     "midi-qol": {
-      "maxHpDrain": [
+      "entries": [
         {
-          "activity": "ZCPz7voSLon5Bg5E",
-          "when": "hit"
+          "id": "life-drain",
+          "on": "use.target.each",
+          "label": "Life Drain",
+          "if": "[\"ZCPz7voSLon5Bg5E\"].includes(use.activity?.id) && (taken?.necrotic ?? 0) > 0",
+          "do": [
+            {
+              "type": "damage",
+              "damageType": "maximum",
+              "formula": "@taken.necrotic",
+              "to": "target",
+              "label": "Life Drain"
+            }
+          ]
         }
       ]
     },
@@ -249,15 +260,6 @@
       "automation": {
         "version": "14.20.0",
         "monsterIdentifier": "wraith"
-      },
-      "macros": {
-        "roll": [
-          {
-            "source": "midi-qol-content",
-            "rules": "all",
-            "identifier": "max-hp-drain"
-          }
-        ]
       }
     }
   },
