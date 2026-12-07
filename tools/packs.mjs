@@ -59,6 +59,8 @@ function generateFoundryId() {
  * pack-src files that differ from the last release (the newest tag of this module's major.minor reachable from HEAD, or
  * of any earlier version when that minor has none yet), or are new. Undefined, with a warning, when git can't tell: then only missing versions are set.
  */
+const MOVED_FROM_MIDI = "f1c11cd";
+
 function changedSinceRelease(packSrcDir) {
     const git = (...args) => execFileSync("git", args, { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).split("\n").filter(Boolean);
   const [major, minor] = PACKAGE.version.split(".");
@@ -66,7 +68,11 @@ function changedSinceRelease(packSrcDir) {
     // The first build of a minor version has no release of its own yet: compare with the last release before it.
     let release;
     try { [release] = git("describe", "--tags", "--abbrev=0", "--match", `v${major}.${minor}.*`); }
-    catch { [release] = git("describe", "--tags", "--abbrev=0", "--match", "v*"); }
+    catch {
+      // No release of this module yet: the commit that moved the content out of midi-qol, as midi last released it
+      try { [release] = git("describe", "--tags", "--abbrev=0", "--match", "v*"); }
+      catch { release = MOVED_FROM_MIDI; }
+    }
     // Paths relative to the working directory, as ensurePackIds compares them.
     const files = [...git("diff", "--name-only", "--relative", release, "--", packSrcDir), ...git("ls-files", "--others", "--exclude-standard", "--", packSrcDir)];
     plog(`CAT versions: ${files.length} file(s) in ${packSrcDir} changed since ${release}`);

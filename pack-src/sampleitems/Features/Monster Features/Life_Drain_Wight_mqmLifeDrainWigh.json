@@ -418,7 +418,7 @@
     },
     "cat": {
       "automation": {
-        "version": "14.6.5",
+        "version": "14.20.0",
         "monsterIdentifier": "wight"
       },
       "macros": {

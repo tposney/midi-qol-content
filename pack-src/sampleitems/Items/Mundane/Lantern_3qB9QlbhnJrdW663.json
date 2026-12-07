@@ -140,7 +140,7 @@
     },
     "cat": {
       "automation": {
-        "version": "15.0.0"
+        "version": "14.20.0"
       }
     }
   },

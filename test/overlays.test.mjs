@@ -39,3 +39,14 @@ test("each overlay's plain item is in step with its overlay", () => {
     assert.equal(doc.flags["midi-qol"].overlayMode, "disable", "overlays switched off for it");
   }
 });
+
+// CAT offers an automation when its version is above the copy's: one stamped above this module's version would never
+// be offered again after a change released under a lower one
+test("no CAT automation is stamped above the module's version", () => {
+  const version = JSON.parse(readFileSync(join(ROOT, "..", "package.json"), "utf8")).version;
+  const parts = v => v.split(".").map(Number);
+  const above = (a, b) => { const [x, y] = [parts(a), parts(b)]; for (let i = 0; i < 3; i++) if ((x[i] ?? 0) !== (y[i] ?? 0)) return (x[i] ?? 0) > (y[i] ?? 0); return false; };
+  const stamped = jsonFiles(ROOT).map(file => [file, JSON.parse(readFileSync(file, "utf8"))?.flags?.cat?.automation?.version])
+    .filter(([, v]) => typeof v === "string" && above(v, version));
+  assert.deepEqual(stamped, []);
+});
