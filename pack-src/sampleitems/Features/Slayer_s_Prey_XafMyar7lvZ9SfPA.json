@@ -58,6 +58,42 @@
       },
       "sort": 0,
       "_key": "!items.effects!XafMyar7lvZ9SfPA.4YzIMnzXG4F9fNLa"
+    },
+    {
+      "_id": "slayersPreyRngr0",
+      "flags": {
+        "dae": {
+          "specialDuration": [
+            "shortRest"
+          ],
+          "stackable": "noneName"
+        }
+      },
+      "disabled": false,
+      "duration": {},
+      "origin": "Actor.bZz0UNijKQidTQEV.Item.gDJIoRL1J8BzIr3y",
+      "transfer": false,
+      "name": "Slayer's Prey",
+      "description": "<p>Your Slayer's Prey: until you finish a short or long rest; your prey's mark ends with it.</p>",
+      "statuses": [],
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "coreVersion": "13.346",
+        "systemId": "dnd5e",
+        "systemVersion": "4.3.8",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "exportSource": null
+      },
+      "img": "icons/magic/fire/projectile-arrow-fire-red-yellow.webp",
+      "type": "base",
+      "system": {
+        "changes": []
+      },
+      "sort": 0,
+      "_key": "!items.effects!XafMyar7lvZ9SfPA.slayersPreyRngr0"
     }
   ],
   "flags": {
@@ -88,32 +124,28 @@
       "removeAttackDamageButtons": "default",
       "entries": [
         {
-          "id": "retarget",
+          "id": "mark",
           "on": "use.targeted",
-          "label": "Slayer's Prey: the old prey is no longer marked",
+          "label": "Slayer's Prey: mark the prey",
           "do": [
             {
               "type": "effect",
               "mode": "remove",
-              "what": {
-                "origin": "this item"
-              },
-              "to": "anyone"
-            }
-          ]
-        },
-        {
-          "id": "rest",
-          "on": "rested",
-          "label": "Slayer's Prey: ends when you finish a rest",
-          "do": [
+              "what": "Slayer's Prey",
+              "to": "self"
+            },
             {
               "type": "effect",
-              "mode": "remove",
-              "what": {
-                "origin": "this item"
-              },
-              "to": "anyone"
+              "mode": "apply",
+              "what": "Slayer's Prey",
+              "to": "self"
+            },
+            {
+              "type": "effect",
+              "mode": "apply",
+              "what": "Marked",
+              "to": "target",
+              "dependsOn": "Slayer's Prey"
             }
           ]
         }
@@ -261,11 +293,7 @@
           "special": "",
           "override": false
         },
-        "effects": [
-          {
-            "_id": "4YzIMnzXG4F9fNLa"
-          }
-        ],
+        "effects": [],
         "range": {
           "value": "60",
           "units": "ft",

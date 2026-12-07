@@ -327,7 +327,7 @@ export function register98SampleItemMacroTests() {
             const feat = await add(a1, "XafMyar7lvZ9SfPA");
             const skeleton = skeletonToken.actor;
             await use(feat, undefined, [orcToken]);
-            assert.isTrue(await waitFor(() => named(orc, "Marked"), 10000), "Orc2 is Marked");
+            assert.isTrue(await waitFor(() => named(orc, "Marked") && named(a1, "Slayer's Prey"), 10000), "Orc2 is Marked and actor1 has Slayer's Prey");
             await hard(orc); await hard(skeleton); await noFumble(a1);
             const prey = (workflow: any, token: any) => (workflow.damageList ?? []).find((d: any) => d.targetUuid === token.document.uuid)?.calculatedDamages
               ?.find((d: any) => (d.allActives ?? []).includes("Slayer's Prey"));
@@ -348,8 +348,9 @@ export function register98SampleItemMacroTests() {
             // Marking Skeleton1 ends Orc2's mark
             await use(feat, undefined, [skeletonToken]);
             assert.isTrue(await waitFor(() => named(skeleton, "Marked") && !named(orc, "Marked"), 10000), "Skeleton1 is Marked, Orc2 no longer");
+            assert.equal(a1.effects.filter((e: any) => e.name === "Slayer's Prey").length, 1, "actor1 has one Slayer's Prey");
             await a1.shortRest({ dialog: false, chat: false });
-            assert.isTrue(await waitFor(() => !named(skeleton, "Marked"), 10000), "a short rest ends the mark");
+            assert.isTrue(await waitFor(() => !named(skeleton, "Marked") && !named(a1, "Slayer's Prey"), 10000), "a short rest ends actor1's Slayer's Prey, and the mark with it");
           });
         });
 
