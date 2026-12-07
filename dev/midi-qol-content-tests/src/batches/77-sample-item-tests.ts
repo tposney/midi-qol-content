@@ -149,9 +149,10 @@ export function register77SampleItemTests() {
             || ZERO_HP.some(st => e.statuses.has(st)));
           // After the actors: deleting a spell ends its concentration, which restoreActors does itself.
           for (const { actor, id } of created.splice(0)) if (actor.items.has(id)) await actor.deleteEmbeddedDocuments("Item", [id]).catch(() => null);
-          // Items the test's items made themselves (an arrow given back when it is pulled out) are the test's too
+          // Items the test's items made themselves (an arrow given back when it is pulled out) are the test's too; a cast
+          // activity's cached spell is dnd5e's to delete with its item
           for (const actor of sceneActors()) {
-            const made = actor.items.filter((i: any) => (i._stats?.createdTime ?? 0) > start).map((i: any) => i.id);
+            const made = actor.items.filter((i: any) => (i._stats?.createdTime ?? 0) > start && !i.getFlag("dnd5e", "cachedFor")).map((i: any) => i.id);
             if (made.length) await actor.deleteEmbeddedDocuments("Item", made).catch(() => null);
           }
           await a1.update({ "system.spells": slots.a1 }); await a2.update({ "system.spells": slots.a2 });
@@ -1063,9 +1064,9 @@ export function register77SampleItemTests() {
             assert.equal(a1.system.attributes.spell.dc, dc + 2, "spell save DC +2");
           });
 
-          // The jewel's Ward is an Aura Effects aura: without the module the item can't be created.
+          // The Exalted jewel's Water Blessing is an Aura Effects aura: without the module the item can't be created.
           const itAura = game.modules.get("auraeffects")?.active ? it : it.skip;
-          itAura("77.79 Jewel of Three Prayers (Awakened): +2 AC, light, Free the Body, and Prayer of Fortune for an ally", async function () {
+          it("77.79 Jewel of Three Prayers (Awakened): +2 AC, light, Free the Body, and Prayer of Fortune for an ally the wearer can see", async function () {
             await testMessage("77.79", "Jewel of Three Prayers");
             this.timeout(60000);
             const ac = a1.system.attributes.ac.value;
@@ -1083,31 +1084,39 @@ export function register77SampleItemTests() {
             await use(jewel, "Free the Body", [a1Token]);
             await waitFor(() => !a1.statuses.has("grappled"), 10000);
             assert.isFalse(a1.statuses.has("grappled"), "a grapple's effect ends");
-            // The Ward aura reaches actor2 once actor1's token moves (Aura Effects builds the aura region then).
-            await a1Token.document.update({ x: 3700 }, { animate: false, isUndo: true } as any);
-            await a1Token.document.update({ x: 3600 }, { animate: false, isUndo: true } as any);
-            await waitFor(() => a2.effects.some((e: any) => e.name.includes("Ward")), 10000);
-            assert.ok(a2.effects.find((e: any) => e.name.includes("Ward")), "actor2, within 60 feet, has the Ward");
             await zz(a2, "dex fails", [override("system.abilities.dex.save.roll.max", "1")]);
+            await zz(orc, "dex fails", [override("system.abilities.dex.save.roll.max", "1")]);
             const hex = await addData(orc, { name: "zz Hex", type: "feat", system: { activities: { zzHexSave0000000: { _id: "zzHexSave0000000", type: "save",
               activation: { type: "action" }, target: { affects: { type: "creature", count: "1" } }, range: { units: "any" },
               save: { ability: ["dex"], dc: { calculation: "", formula: "15" } }, damage: { onSave: "none", parts: [{ custom: { enabled: true, formula: "1" }, types: ["fire"] }] },
               midiProperties: { forceConsumeDialog: "never" } } } } });
             const charges = a1.items.get(jewel.id).system.uses.value;
-            // The owner's rule, offered as its reaction (midi's entry offers dialog); the save's d20s counted
-            const offered = new Promise<boolean>(resolve => {
+            // The owner's rule, offered as its reaction (midi's entry offers dialog): accepted when `accept`
+            const offer = (accept: boolean, wait = 20000) => new Promise<boolean>(resolve => {
               const id = Hooks.on("renderApplicationV2" as any, (app: any) => {
                 const offers = app.element?.querySelector?.(".midi-qol-entry-offers");
                 if (!offers) return;
                 Hooks.off("renderApplicationV2" as any, id);
                 setTimeout(() => {
                   const box = (Array.from(offers.querySelectorAll("label")) as HTMLElement[]).find(l => l.textContent?.includes("Prayer of Fortune"))?.querySelector("input") as HTMLInputElement | undefined;
-                  if (box) { box.checked = true; (app.element.querySelector('button[data-action="use"]') as HTMLButtonElement)?.click(); } else void app.close();
+                  if (box && accept) { box.checked = true; (app.element.querySelector('button[data-action="use"]') as HTMLButtonElement)?.click(); } else void app.close();
                   resolve(!!box);
                 }, 200);
               });
-              setTimeout(() => { Hooks.off("renderApplicationV2" as any, id); resolve(false); }, 20000);
+              setTimeout(() => { Hooks.off("renderApplicationV2" as any, id); resolve(false); }, wait);
             });
+            // Not for an enemy (Orc1 casts at Orc2), nor for an ally while the wearer is Blinded
+            const enemy = offer(false, 8000);
+            await use(hex, undefined, [orcToken]);
+            assert.isFalse(await enemy, "not offered when Orc2, an enemy, fails");
+            await a1.toggleStatusEffect("blinded", { active: true });
+            try {
+              const unseen = offer(false, 8000);
+              await use(hex, undefined, [a2Token]);
+              assert.isFalse(await unseen, "not offered while the wearer can't see actor2");
+            } finally { await a1.toggleStatusEffect("blinded", { active: false }); }
+            assert.equal(a1.items.get(jewel.id).system.uses.value, charges, "no charge spent");
+            const offered = offer(true);
             let d20s = 0;
             const evaluate = Roll.prototype.evaluate;
             (Roll.prototype as any).evaluate = function (this: Roll, ...args: any[]) { if (/d20/.test(this.formula)) d20s++; return (evaluate as any).apply(this, args); };
@@ -1323,7 +1332,7 @@ export function register77SampleItemTests() {
               const workflow: any = await use(jewel, "Golden Flash", [a2Token]);
               const planned = (globalThis as any).MidiQOL.planTeleport(workflow.activity, { workflow });
               offered = await choose;
-              // The Ward offers Prayer of Fortune when a creature near the wearer fails a save (here, the radiance's): declined.
+              // Prayer of Fortune is for allies: any reaction offered for the radiance is declined.
               let done = false;
               planned.finally(() => { done = true; });
               while (!done) {

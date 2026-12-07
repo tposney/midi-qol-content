@@ -4,7 +4,7 @@
   "img": "icons/commodities/gems/gem-faceted-diamond-blue.webp",
   "system": {
     "description": {
-      "value": "<div class=\"cat-description\"><p><em>midi-qol: The awakened jewel: +2 AC while attuned, and charges regained at dawn. Light makes your token shed bright light for 15 feet and dim for 15 more until you end it; Invisibility (1 charge) casts the spell; Free the Body (1 charge, no action) ends Grappled, Paralyzed and Restrained on you; Prayer of Fortune (1 charge, a reaction) lets an ally you can see within 60 feet reroll a failed saving throw (the Aura Effects module is required). The rules allow any creature: set the Ward effect's Aura Effects disposition to Any for that.</em></p><p><em>No rules text (not SRD; Critical Role: Call of the Netherdeep): give the character your own copy and apply this automation to it with CAT's CatKit, which keeps your copy's description.</em></p></div>",
+      "value": "<div class=\"cat-description\"><p><em>midi-qol: The awakened jewel: +2 AC while attuned, and charges regained at dawn. Light makes your token shed bright light for 15 feet and dim for 15 more until you end it; Invisibility (1 charge) casts the spell; Free the Body (1 charge, no action) ends Grappled, Paralyzed and Restrained on you; Prayer of Fortune (1 charge, a reaction) lets an ally you can see within 60 feet reroll a failed saving throw. The rules allow any creature: delete <code>near.ally &amp;&amp;</code> from the item's Prayer of Fortune rule for that.</em></p><p><em>No rules text (not SRD; Critical Role: Call of the Netherdeep): give the character your own copy and apply this automation to it with CAT's CatKit, which keeps your copy's description.</em></p></div>",
       "chat": ""
     },
     "source": {
@@ -479,48 +479,6 @@
       }
     },
     {
-      "_id": "jewel3prayerAura",
-      "name": "Jewel of Three Prayers: Ward",
-      "img": "icons/commodities/gems/gem-faceted-diamond-blue.webp",
-      "type": "auraeffects.aura",
-      "disabled": false,
-      "transfer": true,
-      "origin": null,
-      "duration": {},
-      "description": "",
-      "statuses": [],
-      "sort": 0,
-      "flags": {
-        "dae": {
-          "disableIncapacitated": false,
-          "selfTarget": false,
-          "selfTargetAlways": false,
-          "dontApply": false,
-          "stackable": "noneName",
-          "showIcon": false,
-          "durationExpression": "",
-          "macroRepeat": "none",
-          "specialDuration": [],
-          "enableCondition": "",
-          "disableCondition": ""
-        }
-      },
-      "_key": "!items.effects!jewel3prayers000.jewel3prayerAura",
-      "system": {
-        "distanceFormula": "60",
-        "disposition": 1,
-        "applyToSelf": false,
-        "collisionTypes": [],
-        "script": "",
-        "canStack": false,
-        "combatOnly": false,
-        "disableOnHidden": true,
-        "evaluatePreApply": false,
-        "showRadius": false,
-        "changes": []
-      }
-    },
-    {
       "_id": "jewel3prayerLite",
       "name": "Jewel of Three Prayers: Light",
       "img": "icons/commodities/gems/gem-faceted-diamond-blue.webp",
@@ -628,7 +586,7 @@
             "is": "near",
             "within": 60,
             "of": "self",
-            "filter": "event.creature?.uuid !== self.actor?.uuid"
+            "filter": "event.creature?.uuid !== self.actor?.uuid && near.ally && canSee(self.actor, near.token)"
           },
           "offer": "reaction",
           "activity": "jewel3prayReact0",
