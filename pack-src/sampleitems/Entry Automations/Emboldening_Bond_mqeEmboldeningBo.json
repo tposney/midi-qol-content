@@ -1,5 +1,5 @@
 {
-  "name": "Emboldening Bond (entries)",
+  "name": "Emboldening Bond",
   "type": "feat",
   "img": "icons/magic/life/heart-cross-strong-flame-green.webp",
   "system": {
@@ -133,7 +133,13 @@
       "_key": "!items.effects!mqeEmboldeningBo.mqeBonded0000000"
     }
   ],
-  "flags": {},
+  "flags": {
+    "cat": {
+      "automation": {
+        "version": "14.20.0"
+      }
+    }
+  },
   "_id": "mqeEmboldeningBo",
   "_key": "!items!mqeEmboldeningBo",
   "folder": "mqsEntryFolder00",

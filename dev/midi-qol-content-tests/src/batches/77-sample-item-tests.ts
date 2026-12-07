@@ -209,7 +209,7 @@ export function register77SampleItemTests() {
           it("77.5 Ensnaring Strike: Restrained on a failure, piercing damage at the start of its turns", async function () {
             await testMessage("77.5", "Ensnaring Strike");
             this.timeout(40000);
-            const item = await add(a1, "mqsEnsnaringStri");
+            const item = await add(a1, "mqeEnsnaringStri");
             await saves("str", [orc]);
             await use(item, undefined, [orcToken]);
             await waitFor(() => orc.statuses.has("restrained"), 5000);
@@ -540,6 +540,28 @@ export function register77SampleItemTests() {
 
         describe("Monster Features", function () {
           const SAVE = (ability: string, fails: boolean) => override(`system.abilities.${ability}.save.roll.${fails ? "max" : "min"}`, fails ? "1" : "40");
+
+          it("77.93 Retribution: offered as a reaction only when its holder takes damage, not on a hit for none; the attacker takes its damage", async function () {
+            await testMessage("77.93", "Retribution");
+            this.timeout(40000);
+            await add(orc, "gBR8DXR7RvuKN9Mi");
+            const claw = (formula: string) => addData(a1, { name: `zz Claw ${formula}`, type: "weapon", system: { type: { value: "natural" }, equipped: true, proficient: 1,
+              activities: { zzClawAttack0000: { _id: "zzClawAttack0000", type: "attack", activation: { type: "action" }, target: { affects: { type: "creature", count: "1" } },
+                range: { units: "any" }, attack: { bonus: "50", type: { value: "melee", classification: "weapon" } },
+                damage: { includeBase: false, parts: [{ custom: { enabled: true, formula }, types: ["slashing"] }] }, midiProperties: { forceConsumeDialog: "never" } } } } });
+            const noDamage = await claw("0");
+            const offered = waitApp(a => a.constructor.name === "ReactionDialog", 4000);
+            await use(noDamage, undefined, [orcToken]);
+            assert.notOk(await offered, "a hit for no damage offers nothing");
+            const damaging = await claw("2");
+            const struck = hpChange(a1, 20000);
+            const attack = use(damaging, undefined, [orcToken]);
+            assert.isTrue(await react("Retribution"), "a hit that deals damage offers Retribution");
+            const usage = await waitApp(app => app.constructor.name.endsWith("ActivityUsageDialog"), 3000);
+            usage?.element.querySelector('button[data-action="use"]')?.click();
+            await attack;
+            assert.isTrue(await struck, "actor1 takes Retribution's damage");
+          });
 
           it("77.40 Unnerving Gaze: Frightened on a failure; a success makes the target immune for 24 hours", async function () {
             await testMessage("77.40", "Unnerving Gaze");

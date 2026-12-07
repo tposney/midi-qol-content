@@ -48,6 +48,11 @@
           ]
         }
       ]
+    },
+    "cat": {
+      "automation": {
+        "version": "14.20.0"
+      }
     }
   },
   "_id": "mqeArcaneWard000",

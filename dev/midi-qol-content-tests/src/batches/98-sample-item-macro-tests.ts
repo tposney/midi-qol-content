@@ -201,19 +201,18 @@ export function register98SampleItemMacroTests() {
             assert.isFalse(saveRoll(fire)?.hasAdvantage, "a fire save has none");
           });
 
-          it("98.2 Arcane Ward: Create Ward makes the ward, which absorbs damage before hit points", async function () {
+          it("98.2 Arcane Ward: the ward's hit points (the feature's uses) take damage before actor2's", async function () {
             await testMessage("98.2", "Arcane Ward");
             this.timeout(40000);
-            const ward = await add(a2, "FB8kRtefHwdtxmRt");
-            const uses = () => a2.items.get(ward.id).system.activities.contents[0].uses;
-            await use(ward, "Create Ward", []);
-            assert.isTrue(await waitFor(() => named(a2, "Arcane Ward"), 10000), "actor2 has the Arcane Ward effect");
-            await waitFor(() => uses().value === uses().max, 5000);
-            assert.equal(uses().value, uses().max, "the ward starts at full strength");
+            const ward = await add(a2, "mqeArcaneWard000", { system: { uses: { max: "5", spent: 0 } } });
+            const claw = await addData(orc, { name: "zz Claw", type: "feat", system: { activities: { zzClawDamage0000: { _id: "zzClawDamage0000", type: "damage",
+              activation: { type: "action" }, target: { affects: { type: "creature", count: "1" } }, range: { units: "any" },
+              damage: { parts: [{ custom: { enabled: true, formula: "3" }, types: ["slashing"] }] }, midiProperties: { forceConsumeDialog: "never" } } } } });
             const before = hp(a2).value;
-            await a2.update({ "system.attributes.hp.value": before - 3 });
-            await waitFor(() => uses().value === uses().max - 3, 5000);
-            assert.equal(uses().value, uses().max - 3, "the ward takes the 3 damage");
+            await use(claw, undefined, [a2Token]);
+            const spent = () => a2.items.get(ward.id).system.uses.spent;
+            await waitFor(() => spent() === 3, 5000);
+            assert.equal(spent(), 3, "the ward takes the 3 damage");
             assert.equal(hp(a2).value, before, "actor2 loses no hit points");
           });
 
@@ -248,14 +247,25 @@ export function register98SampleItemMacroTests() {
             assert.equal(hp(a2).value, innateBefore, "an innate spell (no slot): no bonus");
           });
 
-          it("98.7 Emboldening Bond: a bonded creature gets the 1d4 bonus effect", async function () {
+          it("98.7 Emboldening Bond: a bonded creature within 30 feet of another adds 1d4 to its save", async function () {
             await testMessage("98.7", "Emboldening Bond");
             this.timeout(40000);
-            const bond = await add(a1, "qJ9PCshiPMriQ7HE");
-            await use(bond, undefined, [a2Token]);
-            assert.isTrue(await waitFor(() => named(a2, "Emboldening Bond"), 10000), "actor2 is bonded");
-            assert.isTrue(await waitFor(() => named(a2, "Emboldening Bond Bonus"), 10000), "actor2 has the bonus effect");
-            assert.equal(a2.flags["midi-qol"]?.optional?.emboldeningBond?.attack?.all, "1d4", "an optional 1d4 on attacks");
+            const bond = await add(a1, "mqeEmboldeningBo");
+            await use(bond, undefined, [a1Token, a2Token]);
+            const bonded = (actor: any) => actor.effects.some((e: any) => e.name === "Bonded");
+            assert.isTrue(await waitFor(() => bonded(a1) && bonded(a2), 10000), "actor1 and actor2 are bonded");
+            // Every offer shown and taken (an offer that can't change the result is otherwise hidden)
+            const shown: unknown = game.settings.get("midi-qol" as any, "ShowAllBonusOffers" as any);
+            if (shown !== true) await game.settings.set("midi-qol" as any, "ShowAllBonusOffers" as any, true as any);
+            midi().services.wrap("bonusPrompt", "midi-qol-content-tests.98", () => ({ ask: async (request: any) => request.candidates.map((c: any) => c.id) }));
+            try {
+              const rolled: any = await a2.rollSavingThrow({ ability: "dex", target: 10 }, { configure: false }, { create: false });
+              const roll = Array.isArray(rolled) ? rolled[0] : rolled;
+              assert.include(roll?.formula ?? "", "1d4", `the bond's 1d4 added (${roll?.formula})`);
+            } finally {
+              midi().services.unwrap("bonusPrompt", "midi-qol-content-tests.98");
+              if (shown !== true) await game.settings.set("midi-qol" as any, "ShowAllBonusOffers" as any, shown as any);
+            }
           });
 
           it("98.8 Fey Ancestry (Elven): a save against an effect that charms is made with advantage", async function () {
