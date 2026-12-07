@@ -24,7 +24,24 @@
         "dnd5e-helpers": {
           "rest-effect": "Ignore"
         },
-        "core": {}
+        "core": {},
+        "midi-qol": {
+          "entries": [
+            {
+              "id": "regeneration",
+              "on": "turnStart",
+              "label": "Regeneration",
+              "do": [
+                {
+                  "type": "use",
+                  "activity": "regenHeal0000000",
+                  "to": "self",
+                  "if": "attributes.hp.value >= 1 && attributes.hp.value < attributes.hp.effectiveMax"
+                }
+              ]
+            }
+          ]
+        }
       },
       "name": "Regeneration",
       "description": "",
@@ -43,14 +60,7 @@
       "img": "icons/skills/wounds/anatomy-organ-heart-red.webp",
       "type": "base",
       "system": {
-        "changes": [
-          {
-            "key": "flags.midi-qol.OverTime",
-            "value": "turn=start,\ndamageRoll=10,\ndamageType=healing,\ncondition=@attributes.hp.value > 0 && @attributes.hp.value < @attributes.hp.max,\nrollMode=gmroll",
-            "priority": 20,
-            "type": "override"
-          }
-        ]
+        "changes": []
       },
       "sort": 0,
       "_key": "!items.effects!p5xZZSrJRAJKf5ue.LBpB0JVv3bMLRt6L",
@@ -88,7 +98,7 @@
   },
   "system": {
     "description": {
-      "value": "<section class=\"secret\"><p>The {creature} regains <strong>10 hit points</strong> at the start of its turn if it has at least <strong>1 hit point</strong>.</p></section><p>The {creature} regains <strong>10 hit points</strong> at the start of its turn.</p>",
+      "value": "<section class=\"secret\"><p>The {creature} regains <strong>10 hit points</strong> at the start of its turn if it has at least <strong>1 hit point</strong>.</p></section><p>The {creature} regains <strong>10 hit points</strong> at the start of its turn.</p><div class=\"cat-description\"><p><em>midi-qol: Heals at the start of its turn while it has at least 1 Hit Point. Its card is whispered to the GM and the creature's owners.</em></p></div>",
       "chat": ""
     },
     "source": {
@@ -110,7 +120,123 @@
     },
     "requirements": "",
     "properties": [],
-    "activities": {},
+    "activities": {
+      "regenHeal0000000": {
+        "_id": "regenHeal0000000",
+        "type": "heal",
+        "activation": {
+          "type": "special",
+          "value": null,
+          "override": false,
+          "condition": "starts its turn with at least 1 Hit Point"
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "concentration": false,
+          "value": "",
+          "units": "inst",
+          "special": "",
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "units": "self",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": ""
+          },
+          "affects": {
+            "count": "",
+            "type": "self",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": true,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "healing": {
+          "number": null,
+          "denomination": 0,
+          "bonus": "",
+          "types": [
+            "healing"
+          ],
+          "custom": {
+            "enabled": true,
+            "formula": "10"
+          },
+          "scaling": {
+            "mode": "whole",
+            "number": null,
+            "formula": ""
+          }
+        },
+        "sort": 0,
+        "useConditionText": "attributes.hp.value < attributes.hp.max",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "forceDialog": false,
+          "confirmTargets": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": true,
+          "otherActivityCompatible": true,
+          "identifier": "",
+          "displayActivityName": false,
+          "rollMode": "gmOwners",
+          "chooseEffects": false
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "turnChoice": "start"
+        },
+        "name": "Regeneration",
+        "useConditionReason": "",
+        "otherActivityId": ""
+      }
+    },
     "identifier": "regeneration",
     "enchant": {},
     "prerequisites": {

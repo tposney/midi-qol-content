@@ -678,21 +678,22 @@ export function register77SampleItemTests() {
             assert.isTrue(orc.statuses.has("grappled"), "Orc2 is Grappled");
           });
 
-          for (const [n, name, id, amount, fromZero] of [[50, "Troll Limb", "mqmRegeneratio00", 5, true], [51, "Oni", "mqmRegenerationO", 10, false], [52, "Shield Guardian", "mqmRegenerationS", 10, false]] as [number, string, string, number, boolean][]) {
+          for (const [n, name, id, amount, fromZero] of [[50, "Troll Limb", "mqmRegeneratio00", 5, true], [51, "Oni", "mqmRegenerationO", 10, false], [52, "Shield Guardian", "mqmRegenerationS", 10, false],
+            [101, "generic", "p5xZZSrJRAJKf5ue", 10, false], [102, "Rule", "fdH9Ckg6yg7t1Noj", 10, false]] as [number, string, string, number, boolean][]) {
             it(`77.${n} Regeneration (${name}): ${amount} hit points at the start of its turn${fromZero ? ", from 0 too" : ", not at 0"}`, async function () {
               await testMessage(`77.${n}`, `${name} Regeneration`);
               this.timeout(40000);
-              await add(orc, id);
+              const item = await add(orc, id);
               await orc.update({ "system.attributes.hp.value": 1 });
               await newCombat(orcToken, a1Token);
-              const healed = waitForHook("midi-qol.RollComplete", (w: any) => w.item?.name === "Regeneration", 10000);
+              const healed = waitForHook("midi-qol.RollComplete", (w: any) => w.item?.id === item.id, 10000);
               await combat.startCombat();
               assert.isTrue(await healed, "it regenerates");
               assert.equal(hp(orc).value, 1 + amount, `by ${amount}`);
               await combat.nextTurn();
               await orc.update({ "system.attributes.hp.value": 0 });
               await waitFor(() => orc.statuses.has("dead"), 5000);
-              const again = waitForHook("midi-qol.RollComplete", (w: any) => w.item?.name === "Regeneration", fromZero ? 10000 : 4000);
+              const again = waitForHook("midi-qol.RollComplete", (w: any) => w.item?.id === item.id, fromZero ? 10000 : 4000);
               await combat.nextTurn();
               assert.equal(await again, fromZero, fromZero ? "it regenerates from 0" : "not at 0 hit points");
             });
@@ -713,6 +714,24 @@ export function register77SampleItemTests() {
             assert.isAbove(whisper.length, 0, "whispered");
             assert.sameMembers(whisper, expected, "to the GMs and actor1's owners");
             assert.ok(game.users!.some((u: any) => !u.isGM && a1.testUserPermission(u, "OWNER") && whisper.includes(u.id)), "a player owner is among them");
+          });
+
+          it("77.103 Regenerate: 4d8 + 15, then 1 hit point at the start of each of the target's turns", async function () {
+            await testMessage("77.103", "Regenerate");
+            this.timeout(40000);
+            const spell = await add(a1, "Regenerate000000");
+            await orc.update({ "system.attributes.hp.value": 1 });
+            await completeActivityUseNoFumble(spell.system.activities.get("dnd5eactivity000"), { consume: { spellSlot: false }, midiOptions: { targetUuids: [orcToken.document.uuid], workflowOptions } }, { configure: false }, {});
+            await waitFor(() => orc.effects.some((e: any) => e.name === "Regenerate"), 8000);
+            assert.isAtLeast(hp(orc).value, 1 + 4 + 15, "the 4d8 + 15");
+            await orc.update({ "system.attributes.hp.value": 1 });
+            await newCombat(orcToken, a1Token);
+            let workflow: any;
+            const healed = waitForHook("midi-qol.RollComplete", (w: any) => w.activity?.id === "regenerate1HP000" && !!(workflow = w), 10000);
+            await combat.startCombat();
+            assert.isTrue(await healed, "it regenerates");
+            assert.equal(hp(orc).value, 2, "by 1");
+            assert.equal(workflow.chatCard?.whisper?.length > 0, true, "the card is whispered");
           });
 
           it("77.53 Parry: every SRD creature's Parry adds its own bonus to AC", async function () {

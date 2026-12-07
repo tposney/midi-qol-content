@@ -1,9 +1,9 @@
 {
-  "name": "Regeneration (activity over time)",
+  "name": "Regeneration (Rule)",
   "type": "feat",
   "system": {
     "description": {
-      "value": "<section class=\"secret\"><p>the [[lookup @name lowercase]] regains <strong>10 hit points</strong> at the start of its turn if it has at least <strong>1 hit point</strong>.</p></section><p>the [[lookup @name lowercase]] regains <strong>10 hit points</strong> at the start of its turn.</p>",
+      "value": "<section class=\"secret\"><p>the [[lookup @name lowercase]] regains <strong>10 hit points</strong> at the start of its turn if it has at least <strong>1 hit point</strong>.</p></section><p>the [[lookup @name lowercase]] regains <strong>10 hit points</strong> at the start of its turn.</p><div class=\"cat-description\"><p><em>midi-qol: Heals at the start of its turn while it has at least 1 Hit Point. Its card is whispered to the GM and the creature's owners.</em></p></div>",
       "chat": ""
     },
     "source": {
@@ -29,10 +29,10 @@
         "_id": "dnd5eactivity000",
         "type": "heal",
         "activation": {
-          "type": "",
+          "type": "special",
           "value": null,
-          "condition": "",
-          "override": false
+          "override": false,
+          "condition": "starts its turn with at least 1 Hit Point"
         },
         "consumption": {
           "targets": [],
@@ -126,10 +126,10 @@
           "otherActivityCompatible": true,
           "identifier": "",
           "displayActivityName": false,
-          "rollMode": "gmroll",
+          "rollMode": "gmOwners",
           "chooseEffects": false
         },
-        "isOverTimeFlag": true,
+        "isOverTimeFlag": false,
         "overTimeProperties": {
           "saveRemoves": true,
           "preRemoveConditionText": "",
@@ -195,14 +195,7 @@
       "_id": "K6NAHny5znkioCPj",
       "type": "base",
       "system": {
-        "changes": [
-          {
-            "key": "flags.midi-qol.ActivityOverTime",
-            "value": "heal",
-            "priority": 20,
-            "type": "override"
-          }
-        ]
+        "changes": []
       },
       "disabled": false,
       "duration": {},
@@ -229,6 +222,23 @@
         },
         "core": {
           "overlay": false
+        },
+        "midi-qol": {
+          "entries": [
+            {
+              "id": "regeneration",
+              "on": "turnStart",
+              "label": "Regeneration",
+              "do": [
+                {
+                  "type": "use",
+                  "activity": "dnd5eactivity000",
+                  "to": "self",
+                  "if": "attributes.hp.value >= 1 && attributes.hp.value < attributes.hp.effectiveMax"
+                }
+              ]
+            }
+          ]
         }
       },
       "_stats": {

@@ -18,6 +18,23 @@
           "specialDuration": [],
           "transfer": false,
           "dontApply": false
+        },
+        "midi-qol": {
+          "entries": [
+            {
+              "id": "regenerate",
+              "on": "turnStart",
+              "label": "Regenerate",
+              "do": [
+                {
+                  "type": "use",
+                  "activity": "regenerate1HP000",
+                  "to": "self",
+                  "if": "attributes.hp.value < attributes.hp.effectiveMax"
+                }
+              ]
+            }
+          ]
         }
       },
       "name": "Regenerate",
@@ -37,14 +54,7 @@
       "img": "icons/magic/life/cross-explosion-burst-green.webp",
       "type": "base",
       "system": {
-        "changes": [
-          {
-            "key": "flags.midi-qol.OverTime",
-            "value": "turn=start, damageRoll=1, damageType=healing, label=Regenerate (1 HP/turn)",
-            "priority": 20,
-            "type": "override"
-          }
-        ]
+        "changes": []
       },
       "sort": 0,
       "_key": "!items.effects!Regenerate000000.regenerateOTEff0",
@@ -71,7 +81,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>A creature you touch regains 4d8 + 15 Hit Points. For the duration, the target regains 1 Hit Point at the start of each of its turns, and any severed body parts regrow after 2 minutes.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: Automates the 4d8 + 15 instant healing and applies an OverTime effect that heals 1 HP at the start of each turn for 1 hour.</p></div>",
+      "value": "<p>A creature you touch regains 4d8 + 15 Hit Points. For the duration, the target regains 1 Hit Point at the start of each of its turns, and any severed body parts regrow after 2 minutes.</p><div class=\"cat-description\"><p><em>midi-qol: Heals 4d8 + 15 and gives the target an effect that uses the spell's Regenerate (1 Hit Point) activity at the start of each of its turns for 1 hour, while it is below its Hit Point maximum. That card is whispered to the GM and the owners.</em></p></div>",
       "chat": "<p>A creature you touch regains 4d8 + 15 Hit Points. For the duration, the target regains 1 Hit Point at the start of each of its turns, and any severed body parts regrow after 2 minutes.</p>"
     },
     "source": {
@@ -225,6 +235,116 @@
           "otherActivityCompatible": true,
           "displayActivityName": false,
           "rollMode": "default",
+          "chooseEffects": false,
+          "autoCEEffects": "none"
+        },
+        "useConditionReason": "",
+        "otherActivityId": "",
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        }
+      },
+      "regenerate1HP000": {
+        "_id": "regenerate1HP000",
+        "type": "heal",
+        "activation": {
+          "type": "special",
+          "value": null,
+          "override": false,
+          "condition": "the target starts its turn below its Hit Point maximum"
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "hour",
+          "value": "1",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "override": false,
+          "units": "self",
+          "value": null,
+          "special": ""
+        },
+        "target": {
+          "prompt": true,
+          "template": {
+            "contiguous": false,
+            "units": "",
+            "type": ""
+          },
+          "affects": {
+            "type": "self",
+            "count": "",
+            "choice": false
+          },
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "healing": {
+          "number": null,
+          "denomination": 0,
+          "bonus": "",
+          "types": [
+            "healing"
+          ],
+          "custom": {
+            "enabled": true,
+            "formula": "1"
+          },
+          "scaling": {
+            "mode": "",
+            "number": null,
+            "formula": ""
+          }
+        },
+        "name": "Regenerate (1 Hit Point)",
+        "sort": 1,
+        "useConditionText": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false
+        },
+        "midiProperties": {
+          "forceDialog": false,
+          "confirmTargets": "default",
+          "automationOnly": true,
+          "identifier": "",
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "otherActivityCompatible": true,
+          "displayActivityName": false,
+          "rollMode": "gmOwners",
           "chooseEffects": false,
           "autoCEEffects": "none"
         },
