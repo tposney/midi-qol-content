@@ -10,48 +10,10 @@
       "itemCondition": "",
       "effectCondition": "",
       "removeAttackDamageButtons": "default",
-      "reactionCondition": "reaction === \"isDamaged\"",
       "otherCondition": "",
       "AoETargetType": "any",
       "AoETargetTypeIncludeSelf": true,
       "autoTarget": "default"
-    },
-    "itemacro": {
-      "macro": {
-        "data": {
-          "_id": null,
-          "name": "Bleed",
-          "type": "script",
-          "author": "B2lUbVpUws20WKZ6",
-          "img": "icons/svg/dice-target.svg",
-          "scope": "global",
-          "command": "",
-          "folder": null,
-          "sort": 0,
-          "permission": {
-            "default": 0
-          },
-          "flags": {}
-        },
-        "name": "Retribution",
-        "type": "script",
-        "img": "icons/svg/dice-target.svg",
-        "scope": "global",
-        "command": "const version = \"10.0.33\"\ntry {\n    const actor = args[0].options?.actor;\n    const token = args[0].options?.token;\n    const target = fromUuidSync(args[0].tokenUuid);\n    \n    if (!actor || !token || !target) return;\n    const roll = foundry.utils.getProperty(actor, \"flags.midi-qol.retributionDamage\")\n    const damageRoll = await new Roll(roll).roll({async: true});\n    await new MidiQOL.DamageOnlyWorkflow(actor, token, damageRoll.total, \"\", [target], damageRoll, {itemCardUuid: \"new\", itemData: actor.items.getName(\"Retribution\")});\n    // Could do a MidiQOL.completeItemUse with the fetched item instead\n} catch (err) {\n    console.error(`Retribution ${version}`, err);\n}",
-        "sort": 0,
-        "ownership": {
-          "default": 0
-        },
-        "flags": {},
-        "_stats": {
-          "systemId": null,
-          "systemVersion": null,
-          "coreVersion": null,
-          "createdTime": null,
-          "modifiedTime": null,
-          "lastModifiedBy": null
-        }
-      }
     },
     "magicitems": {
       "enabled": false,
@@ -69,33 +31,6 @@
     },
     "cf": {
       "id": "temp_1xw0kahfmt1"
-    },
-    "dae": {
-      "macro": {
-        "name": "Retribution 11.4.38",
-        "img": "icons/skills/wounds/blood-drip-droplet-red.webp",
-        "type": "script",
-        "scope": "global",
-        "command": "",
-        "author": "Zl1BOUaPLwDEujaL",
-        "ownership": {
-          "default": 3
-        },
-        "_id": null,
-        "folder": null,
-        "sort": 0,
-        "flags": {},
-        "_stats": {
-          "systemId": "dnd5e",
-          "systemVersion": "4.0.4",
-          "coreVersion": "12.331",
-          "createdTime": null,
-          "modifiedTime": null,
-          "lastModifiedBy": null,
-          "compendiumSource": null,
-          "duplicateSource": null
-        }
-      }
     },
     "midiProperties": {
       "confirmTargets": "default",
@@ -139,7 +74,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>If attacked do damage to the attacker.</p>",
+      "value": "<p>When a creature deals it damage, it can use its Reaction to deal 1d12 Force damage to that creature.</p>",
       "chat": ""
     },
     "source": {
@@ -231,7 +166,7 @@
             }
           ]
         },
-        "useConditionText": "",
+        "useConditionText": "reaction === \"isDamaged\"",
         "effectConditionText": "",
         "name": "",
         "macroData": {
