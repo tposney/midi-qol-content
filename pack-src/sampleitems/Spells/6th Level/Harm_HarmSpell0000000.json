@@ -255,8 +255,7 @@
         }
       }
     },
-    "identifier": "harm",
-    "sourceClass": ""
+    "identifier": "harm"
   },
   "_stats": {
     "compendiumSource": null,

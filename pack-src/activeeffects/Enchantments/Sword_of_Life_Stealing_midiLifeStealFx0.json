@@ -94,7 +94,6 @@
   },
   "description": "<p>Enchants a sword as the 2024 Sword of Life Stealing: on a natural 20 against a creature that isn't a Construct or an Undead, an extra 15 Necrotic damage and temporary hit points equal to the Necrotic damage it took (by rules).</p>",
   "origin": "Compendium.midi-qol-content.midiqol-active-effects.ActiveEffect.midiLifeStealFx0",
-  "tint": "#ffffff",
   "transfer": false,
   "statuses": [],
   "showIcon": 0,

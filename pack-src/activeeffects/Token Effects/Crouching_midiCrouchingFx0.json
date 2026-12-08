@@ -30,7 +30,6 @@
   },
   "description": "Crouching reduces the token's vision origin and visibility test height to 50% of its full height.",
   "origin": null,
-  "tint": "#ffffff",
   "transfer": false,
   "statuses": [],
   "showIcon": 1,

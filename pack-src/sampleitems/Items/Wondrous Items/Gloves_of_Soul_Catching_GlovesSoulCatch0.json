@@ -208,12 +208,6 @@
   "sort": 0,
   "flags": {
     "midi-qol": {},
-    "chris-premades": {
-      "info": {
-        "source": "midi-qol-content.midiqol-sample-items",
-        "version": "13.0.65"
-      }
-    },
     "cat": {
       "automation": {
         "version": "14.20.0"

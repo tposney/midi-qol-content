@@ -327,13 +327,8 @@
       "name": "Hexed Strength",
       "origin": "Compendium.dnd5e.spells24.Item.phbsplHex0000000",
       "duration": {
-        "rounds": null,
-        "startTime": null,
-        "seconds": 3600,
-        "combat": null,
-        "turns": null,
-        "startRound": null,
-        "startTurn": null
+        "value": 3600,
+        "units": "seconds"
       },
       "disabled": false,
       "flags": {
@@ -384,7 +379,6 @@
         ]
       },
       "description": "<p>The target has Disadvantage on ability checks made with the chosen ability.</p>",
-      "tint": "#ffffff",
       "transfer": false,
       "statuses": [
         "cursed"
@@ -407,13 +401,8 @@
       "name": "Hexed Dexterity",
       "origin": "Compendium.dnd5e.spells24.Item.phbsplHex0000000",
       "duration": {
-        "rounds": 1,
-        "startTime": null,
-        "seconds": 3600,
-        "combat": null,
-        "turns": null,
-        "startRound": null,
-        "startTurn": null
+        "value": 3600,
+        "units": "seconds"
       },
       "disabled": false,
       "flags": {
@@ -464,7 +453,6 @@
         ]
       },
       "description": "<p>The target has Disadvantage on ability checks made with the chosen ability.</p>",
-      "tint": "#ffffff",
       "transfer": false,
       "statuses": [
         "cursed"
@@ -487,13 +475,8 @@
       "name": "Hexed Constitution",
       "origin": "Compendium.dnd5e.spells24.Item.phbsplHex0000000",
       "duration": {
-        "rounds": null,
-        "startTime": null,
-        "seconds": 3600,
-        "combat": null,
-        "turns": null,
-        "startRound": null,
-        "startTurn": null
+        "value": 3600,
+        "units": "seconds"
       },
       "disabled": false,
       "flags": {
@@ -544,7 +527,6 @@
         ]
       },
       "description": "<p>The target has Disadvantage on ability checks made with the chosen ability.</p>",
-      "tint": "#ffffff",
       "transfer": false,
       "statuses": [
         "cursed"
@@ -567,13 +549,8 @@
       "name": "Hexed Intelligence",
       "origin": "Compendium.dnd5e.spells24.Item.phbsplHex0000000",
       "duration": {
-        "rounds": null,
-        "startTime": null,
-        "seconds": 3600,
-        "combat": null,
-        "turns": null,
-        "startRound": null,
-        "startTurn": null
+        "value": 3600,
+        "units": "seconds"
       },
       "disabled": false,
       "flags": {
@@ -624,7 +601,6 @@
         ]
       },
       "description": "<p>The target has Disadvantage on ability checks made with the chosen ability.</p>",
-      "tint": "#ffffff",
       "transfer": false,
       "statuses": [
         "cursed"
@@ -647,13 +623,8 @@
       "name": "Hexed Wisdom",
       "origin": "Compendium.dnd5e.spells24.Item.phbsplHex0000000",
       "duration": {
-        "rounds": null,
-        "startTime": null,
-        "seconds": 3600,
-        "combat": null,
-        "turns": null,
-        "startRound": null,
-        "startTurn": null
+        "value": 3600,
+        "units": "seconds"
       },
       "disabled": false,
       "flags": {
@@ -704,7 +675,6 @@
         ]
       },
       "description": "<p>The target has Disadvantage on ability checks made with the chosen ability.</p>",
-      "tint": "#ffffff",
       "transfer": false,
       "statuses": [
         "cursed"
@@ -727,13 +697,8 @@
       "name": "Hexed Charisma",
       "origin": "Compendium.dnd5e.spells24.Item.phbsplHex0000000",
       "duration": {
-        "rounds": null,
-        "startTime": null,
-        "seconds": 3600,
-        "combat": null,
-        "turns": null,
-        "startRound": null,
-        "startTurn": null
+        "value": 3600,
+        "units": "seconds"
       },
       "disabled": false,
       "flags": {
@@ -784,7 +749,6 @@
         ]
       },
       "description": "<p>The target has Disadvantage on ability checks made with the chosen ability.</p>",
-      "tint": "#ffffff",
       "transfer": false,
       "statuses": [
         "cursed"

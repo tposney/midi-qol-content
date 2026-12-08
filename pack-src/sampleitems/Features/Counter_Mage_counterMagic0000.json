@@ -21,8 +21,7 @@
           "selfTargetAlways": false,
           "durationExpression": "",
           "disableIncapacitated": false,
-          "dontApply": false,
-          "showIcon": false
+          "dontApply": false
         },
         "core": {}
       },
@@ -80,7 +79,6 @@
         "units": "turns"
       },
       "description": "<p>Abjuration-Breaker: for the attack, the target's magical effects and the magic of its items are suppressed (dnd5e's Antimagic), and it can't cast spells as reactions.</p>",
-      "tint": "#ffffff",
       "transfer": false,
       "statuses": [
         "antimagic"
@@ -91,10 +89,10 @@
           "selfTarget": false,
           "stackable": "none",
           "specialDuration": [],
-          "dontApply": false,
-          "showIcon": true
+          "dontApply": false
         }
-      }
+      },
+      "showIcon": 2
     },
     {
       "_id": "antimagicShotFx0",
@@ -115,14 +113,12 @@
       "disabled": false,
       "duration": {},
       "description": "<p>Antimagic Shot: while the projectile is lodged (it ends with Gut Shot), no spells or Magic action, and Disadvantage on Constitution saving throws to maintain Concentration.</p>",
-      "tint": "#ffffff",
       "transfer": false,
       "statuses": [],
       "sort": 0,
       "flags": {
         "dae": {
-          "stackable": "none",
-          "showIcon": true
+          "stackable": "none"
         },
         "midi-qol": {
           "entries": [
@@ -143,7 +139,8 @@
             }
           ]
         }
-      }
+      },
+      "showIcon": 2
     }
   ],
   "flags": {

@@ -213,8 +213,7 @@
       "transfer": true,
       "flags": {
         "dae": {
-          "stackable": "none",
-          "showIcon": false
+          "stackable": "none"
         },
         "midi-qol": {
           "entries": [

@@ -3,9 +3,11 @@
  *
  * Overlays written as rules for items outside the SRD, applied to plain items of their identifier as a world's copy
  * would be: Agonizing Blast (a remembered choice of cantrips) and Compelled Duel (effects that last while the caster
- * concentrates, its endings, and the target's own moves stopped 30 feet from the caster).
+ * concentrates, its endings, and the target's own moves stopped 30 feet from the caster) and Mass Heal (an allocation of
+ * up to 700 hit points among its targets, each healed by its share). Also dnd5e's own items with overlays: Dimension
+ * Door (from a spell scroll, through the spell copy dnd5e adds) and Cloak of Displacement.
  */
-import { resetActors, getActor, getToken, testMessage, waitFor, actor1Name, actor2Name, target1Name, target2Name } from '../helpers.js';
+import { resetActors, getActor, getToken, testMessage, waitFor, actor1Name, actor2Name, actor3Name, target1Name, target2Name } from '../helpers.js';
 
 const SAVE = "t216save00000000";
 const STRIKE = "t216strike000000";
@@ -88,9 +90,11 @@ export function register216SpellOverlayRulesTests() {
           const cha = actor.system.abilities.cha.value;
           await actor.update({ "system.abilities.cha.value": 16 });
           cleanup.push(() => actor.update({ "system.abilities.cha.value": cha }));
-          const [invocation, blast] = await made(actor, [
+          // Created together, returned in any order: found by name
+          const both = await made(actor, [
             (await fromUuid("Compendium.dnd5e.classes24.Item.phbinvAgonizingB") as any).toObject(),
             (await fromUuid("Compendium.dnd5e.spells24.Item.phbsplEldritchBl") as any).toObject()]);
+          const invocation = both.find((i: any) => i.name === "Agonizing Blast"), blast = both.find((i: any) => i.name === "Eldritch Blast");
           assert.deepEqual(midi().rules.for(actor.items.get(invocation.id)), { source: "midi-qol-content", identifier: "agonizing-blast" }, "the overlay applies");
           highRolls();
           const attack = () => actor.items.get(blast.id).system.activities.contents.find((a: any) => a.type === "attack").id;
@@ -164,6 +168,110 @@ export function register216SpellOverlayRulesTests() {
           await wait(1500);
           assert.equal(midi().getDistance(getToken(actor1Name), getToken(target2Name)), 30, "stopped at 30 feet");
           assert.deepEqual(state(), dueling, "the duel goes on");
+        });
+
+        /** dnd5e's Mass Heal on actor1, actor2 and actor3 wounded (actor2 Blinded); the use's targets: both */
+        async function massHeal(): Promise<{ spell: any, a2: any, a3: any }> {
+          const [spell] = await made(caster(), [(await fromUuid("Compendium.dnd5e.spells24.Item.phbsplMassHeal00") as any).toObject()]);
+          assert.deepEqual(midi().rules.for(caster().items.get(spell.id)), { source: "midi-qol-content", identifier: "mass-heal" }, "the overlay applies");
+          const a2: any = getActor(actor2Name), a3: any = getActor(actor3Name);
+          for (const [actor, missing] of [[a2, 10], [a3, 25]] as const) {
+            const hp = actor.system.attributes.hp;
+            await actor.update({ "system.attributes.hp.value": hp.max - missing });
+            cleanup.push(() => actor.update({ "system.attributes.hp.value": actor.system.attributes.hp.max }));
+          }
+          await a2.toggleStatusEffect("blinded", { active: true });
+          cleanup.push(() => a2.statuses.has("blinded") ? a2.toggleStatusEffect("blinded", { active: false }) : undefined);
+          return { spell, a2, a3 };
+        }
+        const massHealUse = (spell: any, choices?: object) => midi().completeActivityUse(caster().items.get(spell.id).system.activities.contents[0], {
+          consume: { spellSlot: false }, midiOptions: { targetUuids: [getToken(actor2Name)!.document.uuid, getToken(actor3Name)!.document.uuid],
+            workflowOptions: { targetConfirmation: "none", autoRollDamage: "always", fastForwardDamage: true, ...(choices ? { choices } : {}) } } }, { configure: false }, {});
+
+        it("216.7 Mass Heal: each target healed by its share of the 700 (not dnd5e's 700 each); conditions end only on those healed", async function () {
+          await testMessage("216.7", "Mass Heal shares");
+          this.timeout(60000);
+          const { spell, a2, a3 } = await massHeal();
+          const before3 = a3.system.attributes.hp.value;
+          await massHealUse(spell, { pool: { [getToken(actor2Name)!.document.uuid]: 10, [getToken(actor3Name)!.document.uuid]: 0 } });
+          assert.isTrue(await waitFor(() => a2.system.attributes.hp.value === a2.system.attributes.hp.max, 8000), `actor2 healed by its 10 (${a2.system.attributes.hp.value}/${a2.system.attributes.hp.max})`);
+          assert.isFalse(a2.statuses.has("blinded"), "actor2, healed: no longer Blinded");
+          await wait(1000);
+          assert.equal(a3.system.attributes.hp.value, before3, "actor3, given no share: not healed");
+        });
+
+        it("216.8 Mass Heal: the form starts each target at its missing hit points; confirmed, both are healed to full", async function () {
+          await testMessage("216.8", "Mass Heal form");
+          this.timeout(60000);
+          const { spell, a2, a3 } = await massHeal();
+          const use = massHealUse(spell);
+          let shares: number[] = [];
+          const asked = await waitFor(() => {
+            const app = [...foundry.applications.instances.values()].find((a: any) => a.element?.isConnected && a.element.querySelector('input[name^="choice-0-"]'));
+            if (!app) return false;
+            shares = [...(app as any).element.querySelectorAll('input[name^="choice-0-"]')].map((input: any) => Number(input.value));
+            (app as any).element.querySelector('button[data-action="ok"]')?.click();
+            return true;
+          }, 10000);
+          assert.isTrue(asked, "the form is asked");
+          assert.deepEqual(shares, [10, 25], "each target starts at its missing hit points");
+          await use;
+          assert.isTrue(await waitFor(() => a2.system.attributes.hp.value === a2.system.attributes.hp.max && a3.system.attributes.hp.value === a3.system.attributes.hp.max, 8000), "both healed to full");
+          assert.isFalse(a2.statuses.has("blinded"), "actor2: no longer Blinded");
+        });
+
+        it("216.9 Dimension Door from dnd5e's spell scroll: its spell copy has the overlay, and the caster teleports alone", async function () {
+          await testMessage("216.9", "Dimension Door scroll");
+          this.timeout(60000);
+          const actor = caster(), token: any = getToken(actor1Name);
+          const home = { x: token.document.x, y: token.document.y };
+          cleanup.push(() => token.document.update(home, { animate: false, isUndo: true }));
+          const scroll: any = await (CONFIG.Item.documentClass as any).createScrollFromCompendiumSpell("Compendium.dnd5e.spells24.Item.phbsplDimensionD", { dialog: false });
+          const [item] = await made(actor, [scroll.toObject()]);
+          cleanup.push(() => { for (const i of actor.items.filter((i: any) => i.flags.dnd5e?.cachedFor?.includes(item.id))) i.delete().catch(() => undefined); });
+          // dnd5e adds the scroll's spell to the spellbook as the scroll is created; the overlay's changes follow
+          const copy = () => actor.items.find((i: any) => i.flags.dnd5e?.cachedFor?.includes(item.id));
+          assert.isTrue(await waitFor(() => copy()?.system.activities.get("hCOnUZIondeOKxE5")?.midiTeleport?.movers === "casterAndTargets", 5000), "the spell copy has the overlay's teleport settings");
+          assert.deepEqual(midi().rules.for(copy()), { source: "midi-qol-content", identifier: "dimension-door" });
+          assert.isTrue(copy().system.activities.get("dnd5eactivity000").midiProperties.automationOnly, "its Damage activity is midi's");
+          const before = new Set(game.messages!.keys());
+          const cast = actor.items.get(item.id).system.activities.find((a: any) => a.type === "cast");
+          await midi().completeActivityUse(cast, { midiOptions: { targetUuids: [], workflowOptions: { targetConfirmation: "none" } } }, { configure: false }, {});
+          let card: any;
+          assert.isTrue(await waitFor(() => (card = game.messages!.contents.find((m: any) => !before.has(m.id) && m.system?.buttons?.some((b: any) => b.action === "planTeleport"))), 8000), "the spell's card has the Teleport button");
+          const workflow = midi().Workflow.findWorkflow(card.uuid);
+          const dest = { x: home.x, y: home.y - 3 * canvas!.grid!.size };
+          workflow.workflowOptions.teleport = { destinations: { [token.document.uuid]: dest } };
+          await midi().planTeleport(workflow.activity, { workflow });
+          assert.isTrue(await waitFor(() => token.document.x === dest.x && token.document.y === dest.y, 5000), "the caster teleported");
+        });
+
+        it("216.10 Cloak of Displacement: attacks against the wearer have Disadvantage until it takes damage, then not until its next turn", async function () {
+          await testMessage("216.10", "Cloak of Displacement");
+          this.timeout(60000);
+          const wearer = caster();
+          const data: any = (await fromUuid("Compendium.dnd5e.equipment24.Item.dmgCloakOfDispla") as any).toObject();
+          data.system.equipped = true;
+          data.system.attuned = true;
+          const [cloak] = await made(wearer, [data]);
+          const hp = wearer.system.attributes.hp.value;
+          cleanup.push(() => wearer.update({ "system.attributes.hp.value": hp }));
+          cleanup.push(async () => { for (const e of wearer.effects.filter((e: any) => e.name === "Displacement Suppressed")) await e.delete().catch(() => undefined); });
+          assert.deepEqual(midi().rules.for(wearer.items.get(cloak.id)), { source: "midi-qol-content", identifier: "cloak-of-displacement" }, "the overlay applies");
+          const orc: any = getToken(target2Name)!.actor;
+          const weapon = orc.items.find((i: any) => i.type === "weapon" && i.system.activities.some((a: any) => a.type === "attack" && a.attack?.type?.value === "melee"));
+          const attackId = weapon.system.activities.find((a: any) => a.type === "attack").id;
+          const first = await use(weapon, attackId, getToken(actor1Name));
+          assert.equal(first.attackRoll?.options?.advantageMode, -1, "Disadvantage while displaced");
+          await midi().applyTokenDamage([{ damage: 1, type: "fire" }], 1, new Set([getToken(actor1Name)]), null, new Set(), {});
+          let suppressed: any;
+          assert.isTrue(await waitFor(() => (suppressed = wearer.appliedEffects.find((e: any) => e.name === "Displacement Suppressed")), 5000), "taking damage suppresses it");
+          assert.equal(suppressed._source.duration.expiry, "turnStart", "until the start of the wearer's turn");
+          const second = await use(weapon, attackId, getToken(actor1Name));
+          assert.equal(second.attackRoll?.options?.advantageMode, 0, "a normal attack while suppressed");
+          await suppressed.delete();
+          const third = await use(weapon, attackId, getToken(actor1Name));
+          assert.equal(third.attackRoll?.options?.advantageMode, -1, "Disadvantage again once it ends");
         });
       });
     },

@@ -42,7 +42,7 @@
     "dnd5e": {},
     "cat": {
       "automation": {
-        "version": "14.6.6",
+        "version": "14.20.0",
         "npc": true
       }
     }
@@ -99,7 +99,6 @@
         "expired": false
       },
       "origin": null,
-      "tint": "#ffffff",
       "statuses": [],
       "showIcon": 1,
       "folder": null,

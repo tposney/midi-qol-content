@@ -245,13 +245,8 @@
       "name": "Ensnared",
       "origin": "Compendium.dnd5e.spells24.Item.phbsplEnsnaringS",
       "duration": {
-        "rounds": null,
-        "startTime": null,
-        "seconds": 60,
-        "combat": null,
-        "turns": null,
-        "startRound": null,
-        "startTurn": null
+        "value": 60,
+        "units": "seconds"
       },
       "disabled": false,
       "flags": {
@@ -305,10 +300,10 @@
       "img": "icons/magic/nature/root-vine-entangled-hand.webp",
       "_id": "tFGMG3cjQTEeAhv2",
       "type": "base",
-      "system": {},
-      "changes": [],
+      "system": {
+        "changes": []
+      },
       "description": "<p><span style=\"font-family:Signika, sans-serif\">The target has the &amp;Reference[restrained apply=false] condition until the spell ends.</span></p><p><span style=\"font-family:Signika, sans-serif\">While Restrained, the target takes [[/damage 1d6 type=piercing]] (plus 1d6 per spell slot level above 1) damage at the start of each of its turns. The target or a creature within reach of it can take an action to make a [[/check ability=str skill=ath]] check against your spell save DC. On a success, the spell ends.</span></p>",
-      "tint": "#ffffff",
       "transfer": false,
       "statuses": [
         "restrained"

@@ -405,8 +405,7 @@
         }
       }
     },
-    "identifier": "power-word-stun",
-    "sourceClass": ""
+    "identifier": "power-word-stun"
   },
   "_stats": {
     "compendiumSource": null,

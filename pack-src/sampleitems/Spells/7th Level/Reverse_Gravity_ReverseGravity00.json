@@ -211,8 +211,7 @@
         }
       }
     },
-    "identifier": "reverse-gravity",
-    "sourceClass": ""
+    "identifier": "reverse-gravity"
   },
   "_stats": {
     "compendiumSource": null,

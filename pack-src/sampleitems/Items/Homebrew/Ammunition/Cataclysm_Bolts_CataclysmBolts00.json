@@ -128,12 +128,6 @@
       "section": "",
       "actionSection": ""
     },
-    "chris-premades": {
-      "info": {
-        "source": "midi-qol-content.midiqol-sample-items",
-        "version": "13.0.69"
-      }
-    },
     "dae": {
       "macro": {
         "name": "Cataclysm Bolts",

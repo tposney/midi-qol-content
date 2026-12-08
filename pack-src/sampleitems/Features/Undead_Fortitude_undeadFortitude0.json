@@ -61,8 +61,7 @@
           "macroRepeat": "none",
           "specialDuration": [],
           "disableCondition": "",
-          "disableIncapacitated": false,
-          "showIcon": false
+          "disableIncapacitated": false
         }
       },
       "sort": 0,

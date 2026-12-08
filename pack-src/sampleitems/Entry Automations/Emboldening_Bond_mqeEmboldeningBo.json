@@ -104,7 +104,8 @@
         "changes": []
       },
       "duration": {
-        "seconds": 600
+        "value": 600,
+        "units": "seconds"
       },
       "flags": {
         "midi-qol": {

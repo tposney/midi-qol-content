@@ -10,7 +10,7 @@
   },
   "system": {
     "description": {
-      "value": "<p><em>Overlay (midi-qol):</em> each target's Blinded, Deafened and Poisoned conditions end. It changes no item: midi applies it to any item with the identifier <code>mass-heal</code> (2024 rules) that nothing else automates.</p>",
+      "value": "<p><em>Overlay (midi-qol):</em> you divide up to 700 Hit Points among the targets as the spell is cast (each starts with the hit points it is missing); each is healed by its share, and those healed have their Blinded, Deafened and Poisoned conditions end. dnd5e's own heal of 700 to every target is set to 0. It applies to any item with the identifier <code>mass-heal</code> (2024 rules) that nothing else automates.</p>",
       "chatFlavor": ""
     },
     "identifier": "mass-heal-overlay",
@@ -25,13 +25,47 @@
       "overlay": {
         "identifier": "mass-heal",
         "rules": "2024",
-        "version": "1"
+        "version": "2",
+        "changes": [
+          {
+            "key": "system.activities.eCa5jzMXR0Pgp3ZV.healing.bonus",
+            "value": "0",
+            "type": "override"
+          }
+        ]
       },
       "entries": [
         {
+          "id": "pool",
+          "on": "use.targeted",
+          "label": "Mass Heal: divide the hit points",
+          "choose": {
+            "kind": "allocate",
+            "label": "Hit points",
+            "total": "700",
+            "upTo": true,
+            "each": "max(0, @target.attributes.hp.max - @target.attributes.hp.value)"
+          },
+          "do": []
+        },
+        {
+          "id": "heal",
+          "on": "use.target.each",
+          "label": "Mass Heal",
+          "if": "(choices.pool ?? 0) > 0",
+          "do": [
+            {
+              "type": "heal",
+              "formula": "@choices.pool",
+              "to": "target"
+            }
+          ]
+        },
+        {
           "id": "endConditions",
-          "on": "use.end",
+          "on": "use.target.each",
           "label": "Mass Heal: conditions ended",
+          "if": "(choices.pool ?? 0) > 0",
           "do": [
             {
               "type": "effect",

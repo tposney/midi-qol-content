@@ -491,13 +491,10 @@
         "capacity": 1,
         "damageAt": "ownerNextEnd",
         "requireGrappled": true
-      }
+      },
+      "overlayMode": "disable"
     },
     "cat": {
-      "automation": {
-        "version": "14.20.0",
-        "monsterIdentifier": "giant-frog"
-      },
       "macros": {
         "roll": [
           {

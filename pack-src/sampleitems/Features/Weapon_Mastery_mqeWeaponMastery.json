@@ -452,7 +452,6 @@
    "disabled": false,
    "duration": {},
    "description": "<p>Toppled: the &amp;Reference[Prone] condition.</p>",
-   "tint": "#ffffff",
    "transfer": false,
    "statuses": [
     "prone"
@@ -496,7 +495,6 @@
     "expiry": "sourceStart"
    },
    "description": "<p>Disadvantage on the next attack roll before the start of the attacker's next turn.</p>",
-   "tint": "#ffffff",
    "transfer": false,
    "statuses": [],
    "sort": 0,
@@ -540,7 +538,6 @@
     "expiry": "sourceStart"
    },
    "description": "<p>Speed reduced by 10 feet until the start of the attacker's next turn (not more than 10 feet from several hits).</p>",
-   "tint": "#ffffff",
    "transfer": false,
    "statuses": [],
    "sort": 0,
@@ -588,7 +585,6 @@
     "expiry": "sourceEnd"
    },
    "description": "<p>The creature that vexed it has Advantage on its next attack roll against it before the end of that creature's next turn.</p>",
-   "tint": "#ffffff",
    "transfer": false,
    "statuses": [],
    "sort": 0,

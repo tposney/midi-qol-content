@@ -1,0 +1,61 @@
+{
+  "name": "Dimension Door (overlay)",
+  "type": "spell",
+  "img": "icons/magic/movement/portal-vortex-orange.webp",
+  "_id": "mqeOvDimensionDr",
+  "_key": "!items!mqeOvDimensionDr",
+  "folder": "SpellFldr4thLevl",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p><em>Overlay (midi-qol):</em> dnd5e's Teleport activity, with midi's teleport settings: you plan your own move (up to 500 feet), and one willing creature you target goes to a space within 5 feet of your destination. If you or it would arrive in an occupied space, the spell fails: neither of you moves and the item's Damage activity deals each of you 4d6 Force damage (that activity is hidden from the spell's activity choice: midi uses it). Works for a spell scroll of dnd5e's Dimension Door too (its spell is added to the spellbook when used).</p>"
+    },
+    "identifier": "dimension-door-overlay",
+    "source": {
+      "rules": "2024"
+    },
+    "level": 4,
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "overlay": {
+        "identifier": "dimension-door",
+        "rules": "2024",
+        "version": "1",
+        "changes": [
+          {
+            "key": "system.activities.hCOnUZIondeOKxE5.midiTeleport.movers",
+            "value": "casterAndTargets",
+            "type": "override"
+          },
+          {
+            "key": "system.activities.hCOnUZIondeOKxE5.midiTeleport.blocked",
+            "value": "fail",
+            "type": "override"
+          },
+          {
+            "key": "system.activities.hCOnUZIondeOKxE5.target.affects.count",
+            "value": "1",
+            "type": "override"
+          },
+          {
+            "key": "system.activities.dnd5eactivity000.midiProperties.automationOnly",
+            "value": "true",
+            "type": "override"
+          }
+        ]
+      }
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2"
+  }
+}

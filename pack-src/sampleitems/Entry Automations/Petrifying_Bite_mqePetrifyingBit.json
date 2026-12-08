@@ -310,20 +310,12 @@
       "origin": "Compendium.dnd-monster-manual.features.Item.mmPetrifyingBite",
       "_id": "9dBgxzdq0cmzyhfR",
       "type": "base",
-      "system": {},
-      "changes": [],
-      "disabled": false,
-      "duration": {
-        "startTime": null,
-        "seconds": null,
-        "combat": null,
-        "rounds": null,
-        "turns": null,
-        "startRound": null,
-        "startTurn": null
+      "system": {
+        "changes": []
       },
+      "disabled": false,
+      "duration": {},
       "description": "<p>The target has the &amp;Reference[Restrained apply=false] condition and repeats the save at the end of its next turn if it is still Restrained, ending the effect on itself on a success.</p>",
-      "tint": "#ffffff",
       "transfer": false,
       "statuses": [
         "restrained"
@@ -377,20 +369,12 @@
       "origin": "Compendium.dnd-monster-manual.features.Item.mmPetrifyingBite",
       "_id": "ScizgnitVoBvVzPx",
       "type": "base",
-      "system": {},
-      "changes": [],
-      "disabled": false,
-      "duration": {
-        "startTime": null,
-        "seconds": null,
-        "combat": null,
-        "rounds": null,
-        "turns": null,
-        "startRound": null,
-        "startTurn": null
+      "system": {
+        "changes": []
       },
+      "disabled": false,
+      "duration": {},
       "description": "<p>The target has the &amp;Reference[Petrified apply=false] condition instead of the Restrained condition.</p>",
-      "tint": "#ffffff",
       "transfer": false,
       "statuses": [
         "petrified"

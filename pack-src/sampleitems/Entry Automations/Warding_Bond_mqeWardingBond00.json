@@ -124,13 +124,8 @@
       "name": "Bonded",
       "origin": "Compendium.dnd5e.spells24.Item.phbsplWardingBon",
       "duration": {
-        "rounds": null,
-        "startTime": null,
-        "seconds": 3600,
-        "combat": null,
-        "turns": null,
-        "startRound": null,
-        "startTurn": null
+        "value": 3600,
+        "units": "seconds"
       },
       "disabled": false,
       "flags": {
@@ -243,7 +238,7 @@
             "type": "add"
           },
           {
-            "key": "system.bonuses.abilities.save",
+            "key": "system.rolls.ability.save.bonus",
             "value": "1",
             "priority": null,
             "type": "add"
@@ -251,7 +246,6 @@
         ]
       },
       "description": "<p>While the target is within 60 feet of you, it gains a +1 bonus to AC and saving throws, and it has Resistance to all damage. Also, each time it takes damage, you take the same amount of damage.</p><p>The spell ends if you drop to 0 Hit Points or if you and the target become separated by more than 60 feet. It also ends if the spell is cast again on either of the connected creatures.</p>",
-      "tint": "#ffffff",
       "transfer": false,
       "statuses": [],
       "sort": 0,

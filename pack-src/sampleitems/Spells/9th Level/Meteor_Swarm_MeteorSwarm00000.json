@@ -224,8 +224,7 @@
         }
       }
     },
-    "identifier": "meteor-swarm",
-    "sourceClass": ""
+    "identifier": "meteor-swarm"
   },
   "_stats": {
     "compendiumSource": null,

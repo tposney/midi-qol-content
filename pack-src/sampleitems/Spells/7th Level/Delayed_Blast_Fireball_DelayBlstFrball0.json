@@ -381,8 +381,7 @@
         }
       }
     },
-    "identifier": "delayed-blast-fireball",
-    "sourceClass": ""
+    "identifier": "delayed-blast-fireball"
   },
   "_stats": {
     "compendiumSource": null,

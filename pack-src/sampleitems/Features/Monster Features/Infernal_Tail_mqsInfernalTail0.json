@@ -279,7 +279,6 @@
       "transfer": false,
       "statuses": [],
       "sort": 0,
-      "tint": "#ffffff",
       "description": "<p>Loses hit points at the start of each of its turns. The wound closes after its duration, when a spell restores hit points to the creature, or when it or a creature within 5 feet succeeds on a Wisdom (Medicine) check (an action) against the wound's DC.</p>",
       "duration": {
         "value": 10,

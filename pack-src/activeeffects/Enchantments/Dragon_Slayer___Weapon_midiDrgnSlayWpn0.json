@@ -40,7 +40,6 @@
   },
   "description": "Enchants a weapon as Dragon Slayer. Adds the magical property and +1 magical bonus.",
   "origin": "Compendium.midi-qol-content.midiqol-active-effects.ActiveEffect.midiDrgnSlayWpn0",
-  "tint": "#ffffff",
   "transfer": false,
   "statuses": [],
   "showIcon": 0,

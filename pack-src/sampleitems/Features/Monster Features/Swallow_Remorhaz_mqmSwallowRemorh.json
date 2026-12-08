@@ -692,13 +692,10 @@
         "damageAt": "ownerStart",
         "capacity": 2,
         "threshold": 30
-      }
+      },
+      "overlayMode": "disable"
     },
     "cat": {
-      "automation": {
-        "version": "14.20.0",
-        "monsterIdentifier": "remorhaz"
-      },
       "macros": {
         "roll": [
           {

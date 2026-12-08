@@ -248,7 +248,6 @@
           "selfTargetAlways": false,
           "dontApply": false,
           "stackable": "noneName",
-          "showIcon": false,
           "durationExpression": "",
           "macroRepeat": "none",
           "specialDuration": [],
@@ -287,7 +286,6 @@
           "selfTargetAlways": false,
           "dontApply": false,
           "stackable": "noneName",
-          "showIcon": false,
           "durationExpression": "",
           "macroRepeat": "none",
           "specialDuration": [],
@@ -351,12 +349,6 @@
       "riders": {
         "activity": [],
         "effect": []
-      }
-    },
-    "chris-premades": {
-      "info": {
-        "source": "midi-qol-content.midiqol-sample-items",
-        "version": "13.0.64"
       }
     },
     "cat": {

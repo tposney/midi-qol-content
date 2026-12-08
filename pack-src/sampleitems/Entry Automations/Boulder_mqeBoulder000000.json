@@ -175,20 +175,12 @@
       "origin": "Compendium.dnd5e.actors24.Actor.mmStoneGiant0000.Item.mmBoulder0000000",
       "_id": "wKWWzb7MJy7OauVf",
       "type": "base",
-      "system": {},
-      "changes": [],
-      "disabled": false,
-      "duration": {
-        "startTime": null,
-        "seconds": null,
-        "combat": null,
-        "rounds": null,
-        "turns": null,
-        "startRound": null,
-        "startTurn": null
+      "system": {
+        "changes": []
       },
+      "disabled": false,
+      "duration": {},
       "description": "<p>If the target is a Large or smaller creature, it has the &amp;Reference[Prone] condition.</p>",
-      "tint": "#ffffff",
       "transfer": false,
       "statuses": [
         "prone"

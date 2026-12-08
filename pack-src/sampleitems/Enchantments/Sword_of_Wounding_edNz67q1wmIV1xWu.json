@@ -342,8 +342,7 @@
       "transfer": false,
       "flags": {
         "dae": {
-          "stackable": "noneName",
-          "showIcon": true
+          "stackable": "noneName"
         },
         "midi-qol": {
           "entries": [
@@ -406,7 +405,7 @@
       },
       "sort": 0,
       "_key": "!items.effects!edNz67q1wmIV1xWu.MpSL19PAvrQTJZTG",
-      "showIcon": 0
+      "showIcon": 2
     }
   ],
   "folder": "Rcyn9RLxkqLeYlIN",

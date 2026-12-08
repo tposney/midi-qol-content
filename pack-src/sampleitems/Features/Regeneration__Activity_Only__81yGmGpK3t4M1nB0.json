@@ -157,7 +157,7 @@
           "otherActivityCompatible": true,
           "identifier": "",
           "displayActivityName": false,
-          "rollMode": "selfroll",
+          "rollMode": "self",
           "chooseEffects": false,
           "toggleEffect": false,
           "ignoreFullCover": false

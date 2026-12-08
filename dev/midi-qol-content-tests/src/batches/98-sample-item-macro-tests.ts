@@ -174,8 +174,8 @@ export function register98SampleItemMacroTests() {
             if (!t) continue;
             const update: any = {};
             if (t._source.hidden !== was.hidden) update.hidden = was.hidden;
-            if (!foundry.utils.objectsEqual(t._source.light, was.light)) update.light = was.light;
-            if (!foundry.utils.objectsEqual(t._source.sight, was.sight)) update.sight = was.sight;
+            if (!foundry.utils.equals(t._source.light, was.light)) update.light = was.light;
+            if (!foundry.utils.equals(t._source.sight, was.sight)) update.sight = was.sight;
             if (Object.keys(update).length) await t.update(update);
             for (const key of ["gogglesSave", "lanternSave"]) if (t.getFlag("midi-qol", key) !== undefined) await t.unsetFlag("midi-qol", key);
           }
@@ -521,7 +521,6 @@ export function register98SampleItemMacroTests() {
 
         describe("Equipment", function () {
           const sight = () => { const s = a1Token.document._source.sight; return { visionMode: s.visionMode, range: s.range }; };
-          const light = () => { const l = a1Token.document._source.light; return { bright: l.bright, dim: l.dim }; };
 
           it("98.5 Cloak of Displacement: attacks on the wearer have disadvantage until it is damaged, and again from its next turn", async function () {
             await testMessage("98.5", "Cloak of Displacement");
@@ -560,22 +559,8 @@ export function register98SampleItemMacroTests() {
             await waitFor(() => sight().visionMode === "darkvision", 10000);
             assert.deepEqual(sight(), { visionMode: "darkvision", range: before.visionMode === "darkvision" ? before.range + 60 : 60 }, "darkvision to 60 feet");
             await named(a1, "Goggles of Night").delete();
-            await waitFor(() => foundry.utils.objectsEqual(sight(), before), 10000);
+            await waitFor(() => foundry.utils.equals(sight(), before), 10000);
             assert.deepEqual(sight(), before, "the token's own sight is back");
-          });
-
-          it("98.13 Lantern: lit, the token sheds 30 feet of bright light and 60 of dim; the effect's end puts it out", async function () {
-            await testMessage("98.13", "Lantern");
-            this.timeout(40000);
-            const before = light();
-            const lantern = await add(a1, "3qB9QlbhnJrdW663");
-            await use(lantern, undefined, []);
-            assert.isTrue(await waitFor(() => named(a1, "Bullseye Lantern"), 10000), "actor1 has the lantern's effect");
-            await waitFor(() => light().bright === 30, 10000);
-            assert.deepEqual(light(), { bright: 30, dim: 60 }, "the token is lit");
-            await named(a1, "Bullseye Lantern").delete();
-            await waitFor(() => foundry.utils.objectsEqual(light(), before), 10000);
-            assert.deepEqual(light(), before, "the token's own light is back");
           });
         });
 

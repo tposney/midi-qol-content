@@ -142,13 +142,8 @@
       "name": "Shining",
       "origin": "Compendium.dnd5e.spells24.Item.phbsplShiningSmi",
       "duration": {
-        "rounds": null,
-        "startTime": null,
-        "seconds": 60,
-        "combat": null,
-        "turns": null,
-        "startRound": null,
-        "startTurn": null
+        "value": 60,
+        "units": "seconds"
       },
       "disabled": false,
       "flags": {
@@ -194,7 +189,6 @@
         ]
       },
       "description": "<p>Until the spell ends, the target sheds &amp;Reference[BrightLight] in a 5-foot radius, attack rolls against it have Advantage, and it can’t benefit from the &amp;Reference[Invisible] condition.</p>",
-      "tint": "#ffffff",
       "transfer": false,
       "statuses": [
         "marked"

@@ -227,10 +227,10 @@
             "identifier": "lesser-restoration"
           }
         ]
-      },
-      "automation": {
-        "version": "14.20.0"
       }
+    },
+    "midi-qol": {
+      "overlayMode": "disable"
     }
   },
   "_stats": {

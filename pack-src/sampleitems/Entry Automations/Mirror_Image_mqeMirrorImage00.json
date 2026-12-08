@@ -130,7 +130,8 @@
         "changes": []
       },
       "duration": {
-        "seconds": 60
+        "value": 60,
+        "units": "seconds"
       },
       "flags": {
         "midi-qol": {

@@ -15,7 +15,6 @@
       "disabled": false,
       "duration": {},
       "description": "<p>Killed by Finger of Death: rises as a Zombie at the start of the caster's next turn (out of combat, at once).</p>",
-      "tint": "#ffffff",
       "transfer": false,
       "statuses": [],
       "sort": 0,
@@ -397,8 +396,7 @@
         }
       }
     },
-    "identifier": "finger-of-death",
-    "sourceClass": ""
+    "identifier": "finger-of-death"
   },
   "_stats": {
     "compendiumSource": null,

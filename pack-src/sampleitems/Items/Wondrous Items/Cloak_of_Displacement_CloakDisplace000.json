@@ -75,16 +75,13 @@
         }
       }
     },
-    "midi-qol": {},
+    "midi-qol": {
+      "overlayMode": "disable"
+    },
     "dnd5e": {
       "riders": {
         "activity": [],
         "effect": []
-      }
-    },
-    "cat": {
-      "automation": {
-        "version": "14.20.0"
       }
     }
   },

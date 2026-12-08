@@ -25,16 +25,12 @@
             }
           ]
         }
-      ]
+      ],
+      "overlayMode": "disable"
     },
     "dnd5e": {
       "riders": {
         "activity": []
-      }
-    },
-    "cat": {
-      "automation": {
-        "version": "14.20.0"
       }
     },
     "dae": {
@@ -201,8 +197,7 @@
         }
       }
     },
-    "identifier": "mass-heal",
-    "sourceClass": ""
+    "identifier": "mass-heal"
   },
   "_stats": {
     "compendiumSource": null,

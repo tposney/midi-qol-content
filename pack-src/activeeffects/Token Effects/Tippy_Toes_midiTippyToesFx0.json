@@ -30,7 +30,6 @@
   },
   "description": "Standing on tippy toes raises the token's vision origin to 110% of its height (eyes above head level) and visibility test height to 100% (top of head).",
   "origin": null,
-  "tint": "#ffffff",
   "transfer": false,
   "statuses": [],
   "showIcon": 1,

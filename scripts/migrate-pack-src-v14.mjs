@@ -8,6 +8,10 @@
  * 3. Convert `duration.seconds/rounds/turns` to `duration.value` + `duration.units`
  * 4. Move `duration.startTime/startRound/startTurn/combat` to `start.*`
  * 5. Remove deprecated `tint` field if it's the default "#ffffff"
+ * 6. DAE's deprecated `flags.dae.showIcon`: set → core `showIcon: 2` (as DAE migrates it); removed either way
+ * 7. dnd5e 6 renamed an item's `system.sourceClass` to `sourceItem`: the old field is removed (its value moved when set)
+ *
+ * Every pack: sample items and overlays (items with effects) and the activeeffects pack (bare effects).
  *
  * Usage: node scripts/migrate-pack-src-v14.mjs [--dry-run]
  */
@@ -15,7 +19,8 @@
 import { readFileSync, writeFileSync, readdirSync, statSync } from "fs";
 import { join, relative } from "path";
 
-const PACK_SRC = join(import.meta.dirname, "..", "pack-src", "sampleitems");
+const PACK_SRC = join(import.meta.dirname, "..", "pack-src");
+const PACKS = ["sampleitems", "overlays", "activeeffects"];
 const DRY_RUN = process.argv.includes("--dry-run");
 
 const MODES_TO_TYPES = {
@@ -72,8 +77,8 @@ function migrateEffect(effect, itemName) {
     const newDuration = {};
     let hasNewDuration = false;
 
-    // Convert seconds/rounds/turns to value + units (priority: rounds > turns > seconds, matching v14)
-    for (const unit of ["rounds", "turns", "seconds"]) {
+    // Convert seconds/rounds/turns to value + units (core's order: seconds, turns, rounds; BaseActiveEffect#migrateDuration)
+    for (const unit of ["seconds", "turns", "rounds"]) {
       if (typeof dur[unit] === "number") {
         newDuration.value = dur[unit];
         newDuration.units = unit;
@@ -129,6 +134,13 @@ function migrateEffect(effect, itemName) {
     changed = true;
   }
 
+  // 6. DAE's showIcon flag → core showIcon
+  if (effect.flags?.dae && Object.hasOwn(effect.flags.dae, "showIcon")) {
+    if (effect.flags.dae.showIcon) effect.showIcon = 2;
+    delete effect.flags.dae.showIcon;
+    changed = true;
+  }
+
   if (changed) effectsMigrated++;
   return changed;
 }
@@ -137,6 +149,16 @@ function migrateFile(filePath) {
   const raw = readFileSync(filePath, "utf-8");
   const item = JSON.parse(raw);
   let changed = false;
+
+  // A bare effect (the activeeffects pack)
+  if (!item.system?.activities && ["base", "enchantment"].includes(item.type) && migrateEffect(item, item.name)) changed = true;
+
+  // 7. sourceClass → sourceItem
+  if (item.system && Object.hasOwn(item.system, "sourceClass")) {
+    if (item.system.sourceClass && !item.system.sourceItem) item.system.sourceItem = `class:${item.system.sourceClass}`;
+    delete item.system.sourceClass;
+    changed = true;
+  }
 
   if (Array.isArray(item.effects)) {
     for (const effect of item.effects) {
@@ -152,7 +174,9 @@ function migrateFile(filePath) {
     if (DRY_RUN) {
       console.log(`[DRY RUN] Would update: ${rel}`);
     } else {
-      writeFileSync(filePath, JSON.stringify(item, null, 2) + "\n", "utf-8");
+      // The file's own indentation and final newline, so only what changed shows in a diff
+      const indent = raw.match(/^\{\r?\n( +)/)?.[1].length ?? 2;
+      writeFileSync(filePath, JSON.stringify(item, null, indent) + (raw.endsWith("\n") ? "\n" : ""), "utf-8");
       console.log(`Updated: ${rel}`);
     }
   }
@@ -164,7 +188,7 @@ function migrateFile(filePath) {
 console.log(`Migrating pack-src to v14 ActiveEffect schema${DRY_RUN ? " (DRY RUN)" : ""}...`);
 console.log(`Source: ${PACK_SRC}\n`);
 
-const files = collectJsonFiles(PACK_SRC);
+const files = PACKS.flatMap(pack => collectJsonFiles(join(PACK_SRC, pack)));
 for (const file of files) {
   migrateFile(file);
 }

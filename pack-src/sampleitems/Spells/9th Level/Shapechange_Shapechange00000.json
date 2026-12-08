@@ -242,8 +242,7 @@
         }
       }
     },
-    "identifier": "shapechange",
-    "sourceClass": ""
+    "identifier": "shapechange"
   },
   "_stats": {
     "compendiumSource": null,

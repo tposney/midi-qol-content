@@ -902,13 +902,10 @@
         "damageAt": "swallowedStart",
         "capacity": 4,
         "threshold": 50
-      }
+      },
+      "overlayMode": "disable"
     },
     "cat": {
-      "automation": {
-        "version": "14.20.0",
-        "monsterIdentifier": "kraken"
-      },
       "macros": {
         "roll": [
           {

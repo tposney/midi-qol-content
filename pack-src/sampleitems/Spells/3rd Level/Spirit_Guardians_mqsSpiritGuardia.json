@@ -479,12 +479,9 @@
     "default": 0
   },
   "flags": {
-    "cat": {
-      "automation": {
-        "version": "14.20.0"
-      }
-    },
-    "midi-qol": {}
+    "midi-qol": {
+      "overlayMode": "disable"
+    }
   },
   "_stats": {
     "compendiumSource": "Compendium.dnd5e.spells24.Item.phbsplSpiritGuar",

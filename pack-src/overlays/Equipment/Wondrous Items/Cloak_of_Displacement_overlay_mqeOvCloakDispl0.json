@@ -1,0 +1,73 @@
+{
+  "name": "Cloak of Displacement (overlay)",
+  "type": "equipment",
+  "img": "icons/equipment/back/cloak-collared-blue.webp",
+  "_id": "mqeOvCloakDispl0",
+  "_key": "!items!mqeOvCloakDispl0",
+  "folder": "mqeFoldWondrous0",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p><em>Overlay (midi-qol):</em> while you wear and are attuned to the cloak, attack rolls against you have Disadvantage, unless your Speed is 0 or the cloak's Displacement Suppressed effect is on. When you take damage, Displacement Suppressed is applied to you until the start of your next turn. You can still turn the item's own Displacement Suppressed effect on by hand.</p>"
+    },
+    "identifier": "cloak-of-displacement-overlay",
+    "source": {
+      "rules": "2024"
+    },
+    "type": {
+      "value": "wondrous"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "overlay": {
+        "identifier": "cloak-of-displacement",
+        "rules": "2024",
+        "version": "1"
+      },
+      "entries": [
+        {
+          "id": "displaced",
+          "on": "attacked",
+          "label": "Cloak of Displacement",
+          "if": "['walk', 'fly', 'swim', 'climb', 'burrow'].some(k => (bearer.system.attributes.movement[k] ?? 0) > 0) && !bearer.appliedEffects.some(e => e.name === 'Displacement Suppressed')",
+          "do": [
+            {
+              "type": "bonus",
+              "kind": "mode",
+              "mode": "disadvantage",
+              "rolls": "attack",
+              "label": "Cloak of Displacement"
+            }
+          ]
+        },
+        {
+          "id": "suppress",
+          "on": "damaged",
+          "label": "Cloak of Displacement: suppressed",
+          "if": "!bearer.appliedEffects.some(e => e.name === 'Displacement Suppressed')",
+          "do": [
+            {
+              "type": "effect",
+              "mode": "apply",
+              "what": "Displacement Suppressed",
+              "to": "self",
+              "expiry": "turnStart"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2"
+  }
+}

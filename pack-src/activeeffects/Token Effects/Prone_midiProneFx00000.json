@@ -30,7 +30,6 @@
   },
   "description": "Prone reduces the token's vision origin and visibility test height to 15% of its full height.",
   "origin": null,
-  "tint": "#ffffff",
   "transfer": false,
   "statuses": [],
   "showIcon": 1,
