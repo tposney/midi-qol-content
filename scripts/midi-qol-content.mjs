@@ -43,7 +43,9 @@ function actorlessNotes() {
 Hooks.once('catReady', async () => {
     registerCATMacros(MODULE_ID);
     actorlessNotes();
+    // Overlays are midi's, not CAT automations (CAT 0.1.11 throws on an index entry without system.source)
     await globalThis.cat?.api.registerAutomationModule(MODULE_ID, {
+        ignoredPackIds: [`${MODULE_ID}.midiqol-overlays`],
         infoFetcherCallback: automationInfo
     });
 });
