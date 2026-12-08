@@ -1,0 +1,69 @@
+{
+ "name": "Agonizing Blast (overlay)",
+ "type": "feat",
+ "img": "icons/magic/unholy/beam-ringed-impact-purple.webp",
+ "_id": "mqeOvAgonizingBl",
+ "_key": "!items!mqeOvAgonizingBl",
+ "folder": "mqeFoldWarlock00",
+ "ownership": {
+  "default": 0
+ },
+ "system": {
+  "description": {
+   "value": "<p>Automates Agonizing Blast: choose the cantrips it improves in the item's Midi QOL settings (Settings). Their damage gets your Charisma modifier.</p>"
+  },
+  "identifier": "agonizing-blast-overlay",
+  "source": {
+   "rules": "2024"
+  },
+  "activities": {}
+ },
+ "effects": [],
+ "flags": {
+  "midi-qol": {
+   "overlay": {
+    "identifier": "agonizing-blast",
+    "rules": "2024",
+    "version": "1"
+   },
+   "configSpec": [
+    {
+     "key": "cantrips",
+     "label": "Cantrips it improves",
+     "hint": "Your cantrips whose damage gets your Charisma modifier",
+     "type": "select",
+     "multiple": true,
+     "options": {
+      "items": "type === 'spell' && system.level === 0"
+     }
+    }
+   ],
+   "entries": [
+    {
+     "id": "agonizing-blast",
+     "on": "use.damageRolled",
+     "who": {
+      "is": "self"
+     },
+     "label": "Agonizing Blast",
+     "if": "[config.cantrips ?? []].flat().includes(use.item?.system?.identifier)",
+     "do": [
+      {
+       "type": "bonus",
+       "kind": "add",
+       "formula": "@abilities.cha.mod",
+       "label": "Agonizing Blast"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "_stats": {
+  "compendiumSource": null,
+  "duplicateSource": null,
+  "coreVersion": "14.371",
+  "systemId": "dnd5e",
+  "systemVersion": "6.1.2"
+ }
+}

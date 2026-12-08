@@ -1,0 +1,202 @@
+{
+  "name": "Compelled Duel (overlay)",
+  "type": "spell",
+  "img": "icons/skills/melee/swords-parry-block-yellow.webp",
+  "_id": "mqeOvCompelledDu",
+  "_key": "!items!mqeOvCompelledDu",
+  "folder": "SpellFldr1stLevl",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p><em>Overlay (midi-qol):</em> a target that fails the save is Compelled: Disadvantage on attack rolls against creatures other than you, and its own moves stop 30 feet from you (forced movement isn't stopped). The spell ends when you attack another creature, cast a spell at another enemy, an ally of yours damages the target, or you end your turn more than 30 feet from it.</p>"
+    },
+    "identifier": "compelled-duel-overlay",
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "effects": [
+    {
+      "name": "Compelled Duel: Compelled",
+      "img": "icons/skills/melee/swords-parry-block-yellow.webp",
+      "_id": "mqeCdCompelled00",
+      "type": "base",
+      "system": {
+        "changes": []
+      },
+      "disabled": false,
+      "duration": {},
+      "tint": "#ffffff",
+      "transfer": false,
+      "statuses": [],
+      "sort": 0,
+      "description": "<p>Disadvantage on attack rolls against creatures other than the caster, and can't willingly move more than 30 feet away from the caster.</p>",
+      "flags": {
+        "midi-qol": {
+          "entries": [
+            {
+              "id": "compelled-duel.disadvantage",
+              "on": "use.attack",
+              "who": {
+                "is": "self"
+              },
+              "label": "Compelled Duel",
+              "if": "use.targets.some(t => t.actor?.uuid !== origin.actor?.uuid)",
+              "do": [
+                {
+                  "type": "modifier",
+                  "mode": "disadvantage",
+                  "rolls": "attack",
+                  "label": "Compelled Duel"
+                }
+              ]
+            },
+            {
+              "id": "compelled-duel.ally-damage",
+              "on": "damaged",
+              "label": "Compelled Duel ends: an ally of the caster damaged the target",
+              "if": "!!use && use.actor?.uuid !== origin.actor?.uuid && use.token?.disposition === origin.actor?.prototypeToken?.disposition",
+              "do": [
+                {
+                  "type": "effect",
+                  "mode": "remove",
+                  "what": "concentrating",
+                  "to": "origin"
+                }
+              ]
+            },
+            {
+              "id": "compelled-duel.far",
+              "on": "originTurnEnd",
+              "label": "Compelled Duel ends: the caster ended its turn more than 30 feet away",
+              "if": "getDistance(origin.actor?.uuid, self?.uuid) > 30",
+              "do": [
+                {
+                  "type": "effect",
+                  "mode": "remove",
+                  "what": "concentrating",
+                  "to": "origin"
+                }
+              ]
+            },
+            {
+              "id": "compelled-duel.leash",
+              "on": "leavesDistance",
+              "distance": {
+                "within": 30,
+                "of": "origin"
+              },
+              "label": "Compelled Duel: can't willingly move more than 30 feet from the caster",
+              "do": [
+                {
+                  "type": "abort"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "_key": "!items.effects!mqeOvCompelledDu.mqeCdCompelled00"
+    },
+    {
+      "name": "Compelled Duel: Dueling",
+      "img": "icons/skills/melee/swords-parry-block-yellow.webp",
+      "_id": "mqeCdDueling0000",
+      "type": "base",
+      "system": {
+        "changes": []
+      },
+      "disabled": false,
+      "duration": {},
+      "tint": "#ffffff",
+      "transfer": false,
+      "statuses": [],
+      "sort": 0,
+      "description": "<p>The spell ends if you attack another creature or cast a spell at another enemy.</p>",
+      "flags": {
+        "midi-qol": {
+          "entries": [
+            {
+              "id": "compelled-duel.attack-other",
+              "on": "attacks",
+              "label": "Compelled Duel ends: an attack against another creature",
+              "if": "use.targets.some(t => !t.actor?.appliedEffects?.some(e => e.name === 'Compelled Duel: Compelled' && e.origin === entry.origin?.uuid))",
+              "do": [
+                {
+                  "type": "effect",
+                  "mode": "remove",
+                  "what": "concentrating",
+                  "to": "self"
+                }
+              ]
+            },
+            {
+              "id": "compelled-duel.spell-other",
+              "on": "casts",
+              "label": "Compelled Duel ends: a spell at another enemy",
+              "if": "use.targets.some(t => t.disposition * (use.token?.disposition ?? 0) < 0 && !t.actor?.appliedEffects?.some(e => e.name === 'Compelled Duel: Compelled' && e.origin === entry.origin?.uuid))",
+              "do": [
+                {
+                  "type": "effect",
+                  "mode": "remove",
+                  "what": "concentrating",
+                  "to": "self"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "_key": "!items.effects!mqeOvCompelledDu.mqeCdDueling0000"
+    }
+  ],
+  "flags": {
+    "midi-qol": {
+      "overlay": {
+        "identifier": "compelled-duel",
+        "rules": "2024",
+        "version": "1"
+      },
+      "entries": [
+        {
+          "id": "compelled-duel",
+          "on": "use.target.saveFailed",
+          "label": "Compelled Duel",
+          "do": [
+            {
+              "type": "effect",
+              "mode": "apply",
+              "what": "Compelled Duel: Dueling",
+              "to": "self",
+              "dependsOn": "concentration"
+            },
+            {
+              "type": "effect",
+              "mode": "apply",
+              "what": "Compelled Duel: Compelled",
+              "to": "target",
+              "dependsOn": "concentration"
+            }
+          ]
+        },
+        {
+          "id": "compelled-duel.no-duel",
+          "on": "use.end",
+          "label": "Compelled Duel: the target saved",
+          "if": "!use.workflow?.failedSaves?.size",
+          "do": [
+            {
+              "type": "effect",
+              "mode": "remove",
+              "what": "concentrating",
+              "to": "self"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

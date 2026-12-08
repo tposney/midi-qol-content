@@ -11,6 +11,7 @@ import { register98SampleItemMacroTests } from './batches/98-sample-item-macro-t
 import { register148EntrySampleItemsTests } from './batches/148-entry-sample-items-tests.js';
 import { register199AttackRiderOverlayTests } from './batches/199-attack-rider-overlay-tests.js';
 import { register212MovementSampleTests } from './batches/212-movement-sample-tests.js';
+import { register216SpellOverlayRulesTests } from './batches/216-spell-overlay-rules-tests.js';
 
 const LOG = "midi-qol-content-tests |";
 let testsRegistered = false;
@@ -60,6 +61,7 @@ function registerAllTests() {
   register148EntrySampleItemsTests();
   register199AttackRiderOverlayTests();
   register212MovementSampleTests();
+  register216SpellOverlayRulesTests();
   console.log(LOG, "test batches registered");
 }
 
