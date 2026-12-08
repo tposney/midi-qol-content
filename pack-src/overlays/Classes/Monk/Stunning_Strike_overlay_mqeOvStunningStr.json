@@ -1,0 +1,140 @@
+{
+  "name": "Stunning Strike (overlay)",
+  "type": "feat",
+  "img": "icons/skills/melee/unarmed-punch-fist-yellow-red.webp",
+  "_id": "mqeOvStunningStr",
+  "_key": "!items!mqeOvStunningStr",
+  "folder": "mqeFoldMonk00000",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p><em>Overlay (midi-qol):</em> once per turn, when you hit a creature with a Monk weapon (a Simple melee weapon, a Martial melee weapon with the Light property) or an Unarmed Strike, you are asked whether to spend 1 Focus Point on a stunning strike: the item's Constitution save against your Wisdom DC. Failed: Stunned (and slowed) until the start of your next turn. Succeeded: Speed halved until the start of your next turn, and the next attack roll against the target before then has Advantage.</p>"
+    },
+    "identifier": "stunning-strike-overlay",
+    "source": {
+      "rules": "2024"
+    },
+    "type": {
+      "value": "class"
+    },
+    "activities": {
+      "mqeStunSave00000": {
+        "_id": "mqeStunSave00000",
+        "type": "save",
+        "name": "Save",
+        "midiEntries": [
+          {
+            "id": "stun-saved",
+            "on": "use.target.each",
+            "label": "Stunning Strike: saved",
+            "if": "!!outcome?.save?.success",
+            "do": [
+              {
+                "type": "effect",
+                "mode": "apply",
+                "what": "Slowed",
+                "to": "target",
+                "expiry": "sourceStart"
+              },
+              {
+                "type": "effect",
+                "mode": "apply",
+                "what": "Stunning Strike: Off Guard",
+                "to": "target",
+                "expiry": "sourceStart"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "effects": [
+    {
+      "_id": "mqeStunOffGuard0",
+      "_key": "!items.effects!mqeOvStunningStr.mqeStunOffGuard0",
+      "name": "Stunning Strike: Off Guard",
+      "img": "icons/skills/melee/unarmed-punch-fist-yellow-red.webp",
+      "type": "base",
+      "system": {
+        "changes": []
+      },
+      "disabled": false,
+      "transfer": false,
+      "statuses": [],
+      "description": "<p>The next attack roll made against this creature before the start of the monk's next turn has Advantage.</p>",
+      "flags": {
+        "midi-qol": {
+          "entries": [
+            {
+              "id": "off-guard",
+              "on": "attacked",
+              "label": "Stunning Strike: Off Guard",
+              "do": [
+                {
+                  "type": "bonus",
+                  "kind": "mode",
+                  "mode": "advantage",
+                  "rolls": "attack",
+                  "label": "Stunning Strike"
+                },
+                {
+                  "type": "end"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "flags": {
+    "midi-qol": {
+      "overlay": {
+        "identifier": "stunning-strike",
+        "rules": "2024",
+        "version": "1"
+      },
+      "entries": [
+        {
+          "id": "stunning-strike",
+          "on": "use.target.each",
+          "who": {
+            "is": "self"
+          },
+          "label": "Stunning Strike: spend 1 Focus Point?",
+          "offer": "ask",
+          "limit": {
+            "per": "turn"
+          },
+          "cost": {
+            "amount": 1,
+            "from": [
+              "monks-focus"
+            ],
+            "label": "Focus Points"
+          },
+          "if": "!!outcome?.attack?.hit && (w.item?.system?.identifier === 'unarmed-strike' || w.item?.system?.type?.value === 'simpleM' || (w.item?.system?.type?.value === 'martialM' && [...(w.item?.system?.properties ?? [])].includes('lgt')))",
+          "do": [
+            {
+              "type": "use",
+              "activity": "Xto99a8Zt46VLwaR",
+              "to": "target",
+              "consume": false,
+              "configure": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2"
+  }
+}

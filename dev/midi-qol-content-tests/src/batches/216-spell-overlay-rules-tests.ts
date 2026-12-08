@@ -5,7 +5,7 @@
  * would be: Agonizing Blast (a remembered choice of cantrips) and Compelled Duel (effects that last while the caster
  * concentrates, its endings, and the target's own moves stopped 30 feet from the caster) and Mass Heal (an allocation of
  * up to 700 hit points among its targets, each healed by its share). Also dnd5e's own items with overlays: Dimension
- * Door (from a spell scroll, through the spell copy dnd5e adds) and Cloak of Displacement.
+ * Door (from a spell scroll, through the spell copy dnd5e adds), Cloak of Displacement and Stunning Strike.
  */
 import { resetActors, getActor, getToken, testMessage, waitFor, actor1Name, actor2Name, actor3Name, target1Name, target2Name } from '../helpers.js';
 
@@ -272,6 +272,59 @@ export function register216SpellOverlayRulesTests() {
           await suppressed.delete();
           const third = await use(weapon, attackId, getToken(actor1Name));
           assert.equal(third.attackRoll?.options?.advantageMode, -1, "Disadvantage again once it ends");
+        });
+
+        it("216.11 Stunning Strike: a Monk weapon's hit offers it once a turn for 1 Focus Point; saved, the target is Slowed and Off Guard (the next attack has Advantage, then it ends)", async function () {
+          await testMessage("216.11", "Stunning Strike");
+          this.timeout(60000);
+          const monk = caster(), orcToken: any = getToken(target2Name), orc = orcToken.actor;
+          const [stun, focus, club] = await made(monk, [
+            (await fromUuid("Compendium.dnd5e.classes24.Item.phbmnkStunningSt") as any).toObject(),
+            { name: "216 Monk's Focus", type: "feat", system: { identifier: "monks-focus", uses: { max: "4", spent: 0 } } },
+            { name: "216 Club", type: "weapon", img: "icons/svg/sword.svg", system: { type: { value: "simpleM" }, equipped: true, damage: { base: { number: 1, denomination: 4, types: ["bludgeoning"] } },
+              activities: { t216ClubAttack00: { _id: "t216ClubAttack00", type: "attack", activation: { type: "action" }, attack: { ability: "str", type: { value: "melee", classification: "weapon" } }, damage: { includeBase: true, parts: [] } } } } }
+          ]).then(items => ["Stunning Strike", "216 Monk's Focus", "216 Club"].map(name => items.find((i: any) => i.name === name)));
+          assert.deepEqual(midi().rules.for(monk.items.get(stun.id)), { source: "midi-qol-content", identifier: "stunning-strike" }, "the overlay applies");
+          assert.isTrue(await waitFor(() => monk.items.get(stun.id)?.effects.some((e: any) => e.name === "Stunning Strike: Off Guard"), 5000), "the overlay's Off Guard effect is on the item");
+          const ac = foundry.utils.duplicate(orc._source.system.attributes.ac);
+          await orc.update({ "system.attributes.ac.calc": "flat", "system.attributes.ac.flat": 0 });
+          cleanup.push(() => orc.update({ "system.attributes.ac": ac }));
+          // In combat, on the monk's turn: "once a turn" counts there
+          const [combat] = await Combat.createDocuments([{ scene: canvas!.scene!.id, active: true }] as any) as any[];
+          cleanup.push(() => combat.delete());
+          // Run before the combat goes (cleanups run last first): dnd5e ends these effects as their source leaves it
+          cleanup.push(async () => { for (const e of orc.effects.filter((e: any) => /^(Slowed|Stunned|Stunning Strike)/.test(e.name))) await e.delete().catch(() => undefined); });
+          await combat.createEmbeddedDocuments("Combatant", [[getToken(actor1Name), 20], [orcToken, 5]].map(([t, initiative]: any) => ({ tokenId: t.id, sceneId: canvas!.scene!.id, actorId: t.document.actorId, initiative })));
+          await combat.startCombat();
+          await wait(500);
+          // The rolls high: the club hits and the orc makes its save
+          highRolls();
+          const offers: string[][] = [];
+          const hook = Hooks.on("renderDialogV2", (app: any) => {
+            const list = app.element?.querySelector(".midi-qol-entry-offers");
+            if (!list) return;
+            setTimeout(() => {
+              const labels = Array.from(list.querySelectorAll("label")) as HTMLElement[];
+              offers.push(labels.map(l => l.textContent!.trim()));
+              const input = labels.find(l => l.textContent!.includes("Stunning Strike"))?.querySelector("input") as HTMLInputElement | undefined;
+              if (input) input.checked = true;
+              app.element.querySelector('button[data-action="use"]')?.click();
+            }, 200);
+          });
+          cleanup.push(async () => { Hooks.off("renderDialogV2", hook); });
+          const spent = () => monk.items.get(focus.id).system.uses.spent;
+          await use(club, "t216ClubAttack00", orcToken);
+          assert.isTrue(offers.some(o => o.some(l => l.includes("Stunning Strike"))), `offered on the hit: ${JSON.stringify(offers)}`);
+          assert.isTrue(await waitFor(() => spent() === 1, 5000), "1 Focus Point spent");
+          assert.isTrue(await waitFor(() => ["Slowed", "Stunning Strike: Off Guard"].every(n => orc.effects.some((e: any) => e.name === n)), 8000), "saved: Slowed and Off Guard");
+          assert.isFalse(orc.statuses.has("stunned"), "not Stunned");
+          const asked = offers.length;
+          const second = await use(club, "t216ClubAttack00", orcToken);
+          assert.equal(offers.filter((o, i) => i >= asked && o.some(l => l.includes("Stunning Strike"))).length, 0, "not offered again this turn");
+          assert.equal(spent(), 1, "no more Focus spent");
+          assert.equal(second.attackRoll?.options?.advantageMode, 1, "the next attack has Advantage");
+          assert.isTrue(await waitFor(() => !orc.effects.some((e: any) => e.name === "Stunning Strike: Off Guard"), 5000), "Off Guard ends with it");
+          assert.isTrue(orc.effects.some((e: any) => e.name === "Slowed"), "Slowed lasts");
         });
       });
     },
