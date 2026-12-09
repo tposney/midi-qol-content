@@ -326,6 +326,42 @@ export function register216SpellOverlayRulesTests() {
           assert.isTrue(await waitFor(() => !orc.effects.some((e: any) => e.name === "Stunning Strike: Off Guard"), 5000), "Off Guard ends with it");
           assert.isTrue(orc.effects.some((e: any) => e.name === "Slowed"), "Slowed lasts");
         });
+
+        it("216.12 Empowered Strikes: an Unarmed Strike's damage asks Force or its normal type (dnd5e's damage icons); Force retypes it", async function () {
+          await testMessage("216.12", "Empowered Strikes");
+          this.timeout(60000);
+          const monk = caster(), orcToken: any = getToken(target2Name), orc = orcToken.actor;
+          const [empowered, unarmed] = await made(monk, [
+            (await fromUuid("Compendium.dnd5e.classes24.Item.phbmnkEmpoweredS") as any).toObject(),
+            { name: "216 Unarmed Strike", type: "weapon", img: "icons/svg/sword.svg", system: { identifier: "unarmed-strike", type: { value: "simpleM" }, equipped: true,
+              damage: { base: { number: 1, denomination: 4, types: ["bludgeoning"] } },
+              activities: { t216Unarmed00000: { _id: "t216Unarmed00000", type: "attack", activation: { type: "action" }, attack: { ability: "str", type: { value: "melee", classification: "unarmed" } }, damage: { includeBase: true, parts: [] } } } } }
+          ]).then(items => ["Empowered Strikes", "216 Unarmed Strike"].map(name => items.find((i: any) => i.name === name)));
+          assert.deepEqual(midi().rules.for(monk.items.get(empowered.id)), { source: "midi-qol-content", identifier: "empowered-strikes" }, "the overlay applies");
+          const ac = foundry.utils.duplicate(orc._source.system.attributes.ac);
+          await orc.update({ "system.attributes.ac.calc": "flat", "system.attributes.ac.flat": 0 });
+          cleanup.push(() => orc.update({ "system.attributes.ac": ac }));
+          highRolls();
+          const asked: { options: string[], imgs: number }[] = [];
+          const answer = (value: string) => Hooks.on("renderDialogV2", (app: any) => {
+            const select = app.element?.querySelector('select[name="choice-0"]') as HTMLSelectElement | null;
+            if (!select) return;
+            asked.push({ options: Array.from(select.options).map(o => o.value), imgs: select.querySelectorAll("option img").length });
+            setTimeout(() => { select.value = value; app.element.querySelector('button[data-action="ok"]')?.click(); }, 200);
+          });
+          let hook = answer("force");
+          cleanup.push(async () => { Hooks.off("renderDialogV2", hook); });
+          const forced = await use(unarmed, "t216Unarmed00000", orcToken);
+          assert.deepEqual(asked[0]?.options, ["normal", "force"], "Force or its normal type");
+          assert.equal(asked[0]?.imgs, 1, "Force with dnd5e's icon");
+          const typeOf = (w: any) => (w.damageRolls ?? []).map((r: any) => r.options?.type);
+          assert.include(typeOf(forced), "force", `retyped: ${typeOf(forced)}`);
+          Hooks.off("renderDialogV2", hook);
+          hook = answer("normal");
+          const normal = await use(unarmed, "t216Unarmed00000", orcToken);
+          assert.include(typeOf(normal), "bludgeoning", `kept: ${typeOf(normal)}`);
+          assert.notInclude(typeOf(normal), "force");
+        });
       });
     },
     { displayName: "216. Spell Overlay Rules Tests" }

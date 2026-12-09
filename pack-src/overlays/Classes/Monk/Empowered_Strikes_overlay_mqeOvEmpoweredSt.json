@@ -1,0 +1,68 @@
+{
+  "name": "Empowered Strikes (overlay)",
+  "type": "feat",
+  "img": "icons/magic/lightning/fist-unarmed-strike-blue.webp",
+  "_id": "mqeOvEmpoweredSt",
+  "_key": "!items!mqeOvEmpoweredSt",
+  "folder": "mqeFoldMonk00000",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p><em>Overlay (midi-qol):</em> when your Unarmed Strike deals damage, you choose Force damage or its normal damage type. With another choice of damage type at the same time (Elemental Attunement's Elemental Strikes), both are asked in one form.</p>"
+    },
+    "identifier": "empowered-strikes-overlay",
+    "source": {
+      "rules": "2024"
+    },
+    "type": {
+      "value": "class"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "overlay": {
+        "identifier": "empowered-strikes",
+        "rules": "2024",
+        "version": "1"
+      },
+      "entries": [
+        {
+          "id": "empowered-strikes",
+          "on": "use.damageRolled",
+          "who": {
+            "is": "self"
+          },
+          "label": "Empowered Strikes: damage type",
+          "if": "w.item?.system?.identifier === 'unarmed-strike'",
+          "choose": {
+            "kind": "damageType",
+            "options": [
+              { "value": "normal", "label": "Its normal type" },
+              "force"
+            ],
+            "label": "Empowered Strikes: damage type"
+          },
+          "do": [
+            {
+              "type": "change",
+              "retype": {
+                "to": "force"
+              },
+              "if": "choices['empowered-strikes'] === 'force'"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2"
+  }
+}

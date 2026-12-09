@@ -1218,12 +1218,20 @@ export function register77SampleItemTests() {
             assert.notOk(advantage(), "and uses it up");
           });
 
-          it("77.78 Dragonhide Belt, +2: +2 to the wearer's save DCs", async function () {
+          it("77.78 Dragonhide Belt, +2: +2 to the save DCs of the wearer's Monk features (Focus), not its spell save DC", async function () {
             await testMessage("77.78", "Dragonhide Belt");
-            this.timeout(20000);
+            this.timeout(40000);
             const dc = a1.system.attributes.spell.dc;
             await add(a1, "DragonhideBelt00", { system: { equipped: true, attuned: true } });
-            assert.equal(a1.system.attributes.spell.dc, dc + 2, "spell save DC +2");
+            assert.equal(a1.system.attributes.spell.dc, dc, "spell save DC unchanged");
+            const focus = await addData(a1, { name: "77 Monk's Focus", type: "feat", system: { identifier: "monks-focus", uses: { max: "5", spent: 0 } } });
+            const save = (id: string, consumed: boolean) => ({ _id: id, type: "save", name: id, activation: { type: "action" }, target: { affects: { type: "creature", count: "1" } },
+              range: { units: "ft", value: "30" }, save: { ability: ["con"], dc: { calculation: "", formula: "13" } }, damage: { parts: [] },
+              consumption: { targets: consumed ? [{ type: "itemUses", value: "1", target: focus.id }] : [] } });
+            const feature = await addData(a1, { name: "77 Focus Feature", type: "feat", system: { activities: { t77FocusSave0000: save("t77FocusSave0000", true), t77PlainSave0000: save("t77PlainSave0000", false) } } });
+            const dcOf = async (name: string) => { const workflow: any = await use(feature, name, [orcToken]); return workflow?.saveDC; };
+            assert.equal(await dcOf("t77FocusSave0000"), 15, "a save paid with Focus: DC 13 + 2");
+            assert.equal(await dcOf("t77PlainSave0000"), 13, "another save: DC 13");
           });
 
           // The Exalted jewel's Water Blessing is an Aura Effects aura: without the module the item can't be created.
