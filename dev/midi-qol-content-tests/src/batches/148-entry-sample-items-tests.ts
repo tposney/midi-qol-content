@@ -17,7 +17,7 @@ const FAST = { autoRollAttack: true, autoRollDamage: "always", fastForwardAttack
 
 export function register148EntrySampleItemsTests() {
   globalThis.quench.registerBatch(
-    "quench.midi-qol-content.entrySampleItems",
+    "quench.midi-qol.entrySampleItems",
     (context) => {
       const { describe, it, before, after, afterEach } = context;
       const assert: any = context.assert;

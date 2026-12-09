@@ -11,7 +11,7 @@ const ACTORS = "dnd5e.actors24";
 
 export function register199AttackRiderOverlayTests() {
   globalThis.quench.registerBatch(
-    "quench.midi-qol-content.attackRiderOverlays",
+    "quench.midi-qol.attackRiderOverlays",
     (context) => {
       const { describe, it, before, after, afterEach } = context;
       const assert: any = context.assert;

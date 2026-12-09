@@ -18,7 +18,7 @@ const ITEMS = {
 
 export function register76SampleAutomationTests() {
   globalThis.quench.registerBatch(
-    "quench.midi-qol-content.sampleAutomation",
+    "quench.midi-qol.sampleAutomation",
     (context) => {
       const { describe, it, before, afterEach } = context;
       const assert: any = context.assert;

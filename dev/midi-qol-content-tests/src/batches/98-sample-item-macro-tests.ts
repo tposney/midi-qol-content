@@ -15,7 +15,7 @@ const DIALOGS = ["DialogApp", "ReactionDialog", "DialogV2", "ActivityUsageDialog
 
 export function register98SampleItemMacroTests() {
   globalThis.quench.registerBatch(
-    "quench.midi-qol-content.sampleItemMacros",
+    "quench.midi-qol.sampleItemMacros",
     (context) => {
       const { describe, it, before, beforeEach, afterEach } = context;
       const assert: any = context.assert;

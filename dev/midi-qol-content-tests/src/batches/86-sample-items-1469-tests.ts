@@ -14,7 +14,7 @@ const SCENE = "Ha0MAUFx9RWCQmui";
 
 export function register86SampleItems1469Tests() {
   globalThis.quench.registerBatch(
-    "quench.midi-qol-content.sampleItems1469",
+    "quench.midi-qol.sampleItems1469",
     (context) => {
       const { describe, it, before, afterEach } = context;
       const assert: any = context.assert;

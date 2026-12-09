@@ -13,7 +13,7 @@ const SCENE = "Ha0MAUFx9RWCQmui";
 
 export function register78DetectMagicTests() {
   globalThis.quench.registerBatch(
-    "quench.midi-qol-content.detectMagic",
+    "quench.midi-qol.detectMagic",
     (context) => {
       const { describe, it, before, beforeEach, afterEach } = context;
       const assert: any = context.assert;

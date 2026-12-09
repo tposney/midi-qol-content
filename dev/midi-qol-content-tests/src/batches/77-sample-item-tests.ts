@@ -18,7 +18,7 @@ const LAYOUT: Record<string, [number, number]> = { actor1: [3600, 1800], Orc2: [
 
 export function register77SampleItemTests() {
   globalThis.quench.registerBatch(
-    "quench.midi-qol-content.sampleItems",
+    "quench.midi-qol.sampleItems",
     (context) => {
       const { describe, it, before, beforeEach, afterEach } = context;
       const assert: any = context.assert;

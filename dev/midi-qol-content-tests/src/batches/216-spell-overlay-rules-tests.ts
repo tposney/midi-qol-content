@@ -14,7 +14,7 @@ const STRIKE = "t216strike000000";
 
 export function register216SpellOverlayRulesTests() {
   globalThis.quench.registerBatch(
-    "quench.midi-qol-content.spellOverlayRules",
+    "quench.midi-qol.spellOverlayRules",
     (context) => {
       const { describe, it, before, afterEach } = context;
       const assert: any = context.assert;

@@ -14,7 +14,7 @@ const PHB_FEATS = "dnd-players-handbook.feats";
 
 export function register212MovementSampleTests() {
   globalThis.quench.registerBatch(
-    "quench.midi-qol-content.movementSamples",
+    "quench.midi-qol.movementSamples",
     (context) => {
       const { describe, it, before, after, beforeEach, afterEach } = context;
       const assert: any = context.assert;
