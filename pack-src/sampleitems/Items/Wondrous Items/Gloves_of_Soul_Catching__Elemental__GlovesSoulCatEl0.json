@@ -76,7 +76,7 @@
                 "is": "self"
               },
               "label": "Gloves of Soul Catching",
-              "if": "(use.item?.system.identifier === \"unarmed-strike\" || use.item?.system.type?.value === \"unarmed\" || use.item?.name === \"Unarmed Strike\") && (use.workflow?.hitTargets?.size ?? 0) > 0",
+              "if": "use.item?.system.identifier === 'unarmed-strike'",
               "choose": {
                 "kind": "option",
                 "label": "Gloves of Soul Catching",
