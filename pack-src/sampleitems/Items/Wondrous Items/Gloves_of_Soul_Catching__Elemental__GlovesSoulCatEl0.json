@@ -159,8 +159,8 @@
       "type": "base",
       "disabled": false,
       "duration": {
-        "value": 1,
-        "units": "rounds"
+        "value": null,
+        "units": "seconds"
       },
       "transfer": false,
       "origin": null,
