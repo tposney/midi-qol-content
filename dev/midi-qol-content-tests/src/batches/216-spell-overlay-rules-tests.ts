@@ -331,6 +331,9 @@ export function register216SpellOverlayRulesTests() {
           await testMessage("216.12", "Empowered Strikes");
           this.timeout(60000);
           const monk = caster(), orcToken: any = getToken(target2Name), orc = orcToken.actor;
+          // The answers are remembered on the monk (offered first next time): put back as they were
+          const rememberedWas = foundry.utils.deepClone(monk.getFlag("midi-qol", "rememberedChoices"));
+          cleanup.push(() => rememberedWas === undefined ? monk.unsetFlag("midi-qol", "rememberedChoices") : monk.setFlag("midi-qol", "rememberedChoices", rememberedWas));
           const [empowered, unarmed] = await made(monk, [
             (await fromUuid("Compendium.dnd5e.classes24.Item.phbmnkEmpoweredS") as any).toObject(),
             { name: "216 Unarmed Strike", type: "weapon", img: "icons/svg/sword.svg", system: { identifier: "unarmed-strike", type: { value: "simpleM" }, equipped: true,
