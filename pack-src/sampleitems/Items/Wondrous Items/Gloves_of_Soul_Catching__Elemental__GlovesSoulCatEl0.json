@@ -71,7 +71,7 @@
           "entries": [
             {
               "id": "soul-catching",
-              "on": "use.damageRoll",
+              "on": "use.hit",
               "who": {
                 "is": "self"
               },

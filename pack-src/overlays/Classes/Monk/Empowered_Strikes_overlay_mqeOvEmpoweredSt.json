@@ -10,7 +10,7 @@
   },
   "system": {
     "description": {
-      "value": "<p><em>Overlay (midi-qol):</em> when your Unarmed Strike deals damage, you choose Force damage or its normal damage type. With another choice of damage type at the same time (Elemental Attunement's Elemental Strikes), both are asked in one form.</p>"
+      "value": "<p><em>Overlay (midi-qol):</em> when your Unarmed Strike hits, you choose Force damage or its normal damage type. With another choice of damage type at the same time (Elemental Attunement's Elemental Strikes), both are asked in one form.</p>"
     },
     "identifier": "empowered-strikes-overlay",
     "source": {
@@ -26,12 +26,12 @@
       "overlay": {
         "identifier": "empowered-strikes",
         "rules": "2024",
-        "version": "1"
+        "version": "2"
       },
       "entries": [
         {
           "id": "empowered-strikes",
-          "on": "use.damageRolled",
+          "on": "use.hit",
           "who": {
             "is": "self"
           },
@@ -45,13 +45,22 @@
             ],
             "label": "Empowered Strikes: damage type"
           },
+          "do": []
+        },
+        {
+          "id": "empowered-strikes-type",
+          "on": "use.damageRolled",
+          "who": {
+            "is": "self"
+          },
+          "label": "Empowered Strikes: damage type",
+          "if": "w.item?.system?.identifier === 'unarmed-strike' && choices['empowered-strikes'] === 'force'",
           "do": [
             {
               "type": "change",
               "retype": {
                 "to": "force"
-              },
-              "if": "choices['empowered-strikes'] === 'force'"
+              }
             }
           ]
         }

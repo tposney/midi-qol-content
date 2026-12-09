@@ -145,7 +145,7 @@
           "entries": [
             {
               "id": "element",
-              "on": "use.damageRolled",
+              "on": "use.hit",
               "label": "Elemental Strike: damage type",
               "if": "tags.use.attack",
               "choose": {
@@ -159,6 +159,13 @@
                 ],
                 "label": "Elemental Strike: damage type"
               },
+              "do": []
+            },
+            {
+              "id": "element-type",
+              "on": "use.damageRolled",
+              "label": "Elemental Strike: damage type",
+              "if": "tags.use.attack && choices.element",
               "do": [
                 {
                   "type": "change",
