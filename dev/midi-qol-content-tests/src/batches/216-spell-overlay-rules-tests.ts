@@ -362,6 +362,38 @@ export function register216SpellOverlayRulesTests() {
           assert.include(typeOf(normal), "bludgeoning", `kept: ${typeOf(normal)}`);
           assert.notInclude(typeOf(normal), "force");
         });
+
+        it("216.13 Monk's Focus: Flurry of Blows grants two Unarmed Strikes; Patient Defense (Focus Point) Disengages and Dodges; Step of the Wind Dashes", async function () {
+          await testMessage("216.13", "Monk's Focus");
+          this.timeout(60000);
+          const monk = caster();
+          const [focus] = await made(monk, [(await fromUuid("Compendium.dnd5e.classes24.Item.phbmnkMonksFocus") as any).toObject()]);
+          await monk.items.get(focus.id).update({ "system.uses.max": "5", "system.uses.spent": 0 });
+          assert.deepEqual(midi().rules.for(monk.items.get(focus.id)), { source: "midi-qol-content", identifier: "monks-focus" }, "the overlay applies");
+          const [combat] = await Combat.createDocuments([{ scene: canvas!.scene!.id, active: true }] as any) as any[];
+          cleanup.push(() => combat.delete());
+          await combat.createEmbeddedDocuments("Combatant", [{ tokenId: getToken(actor1Name).id, sceneId: canvas!.scene!.id, actorId: monk.id, initiative: 20 }]);
+          await combat.startCombat();
+          await wait(500);
+          // Flurry of Blows at the orc; Patient Defense and Step of the Wind on the monk itself
+          const useOne = async (id: string, targeted = false) => { await midi().completeActivityUse((await fromUuid(monk.items.get(focus.id).uuid) as any).system.activities.get(id),
+            { midiOptions: { ...(targeted ? { targetUuids: [getToken(target2Name).document.uuid] } : {}), workflowOptions: { targetConfirmation: "none" } } }, { configure: false }, {}); await wait(800); };
+          const reset = async () => { for (const kind of ["action", "bonus"]) await midi().economy.reset(monk, kind); };
+          cleanup.push(reset);
+          // Before the combat goes: the Dodging, Disengaged and Dashing it gave
+          cleanup.push(async () => { for (const e of monk.effects.filter((e: any) => /Dodging|Disengaged|Dashing/.test(e.name) || ["dodging", "disengaged", "dashing"].some(id => e.statuses.has(id)))) await e.delete().catch(() => undefined); });
+          await useOne("2ghJTBhilLrFn9xT", true);
+          assert.deepEqual(midi().economy.grantedAttacks(monk).map((g: any) => [g.kind, g.filter, g.count]), [["bonus", "unarmed", 2]], "two Unarmed Strikes on the bonus action");
+          await reset();
+          await useOne("7xj7b6e8tDznDSrE");
+          assert.isTrue(midi().economy.isDisengaged(monk), "Disengaged");
+          assert.isTrue(monk.statuses.has("dodging"), "Dodging");
+          await reset();
+          const dashesBefore = midi().economy.movement(monk)?.dashes ?? 0;
+          await useOne("0MuRZ0Ur95xQTKFq");
+          assert.equal(midi().economy.movement(monk)?.dashes, dashesBefore + 1, "a Dash: another speed of movement");
+
+        });
       });
     },
     { displayName: "216. Spell Overlay Rules Tests" }

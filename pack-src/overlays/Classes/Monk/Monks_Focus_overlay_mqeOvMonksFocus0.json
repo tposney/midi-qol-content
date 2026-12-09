@@ -1,0 +1,68 @@
+{
+  "name": "Monk's Focus (overlay)",
+  "type": "feat",
+  "img": "icons/magic/control/silhouette-hold-change-blue.webp",
+  "_id": "mqeOvMonksFocus0",
+  "_key": "!items!mqeOvMonksFocus0",
+  "folder": "mqeFoldMonk00000",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p><em>Overlay (midi-qol):</em> Flurry of Blows gives two Unarmed Strikes (three Heightened) on its bonus action, used before the action's attacks. Patient Defense and Step of the Wind take the Disengage and Dash they apply (dnd5e's Disengaged and Dashing effects): no opportunity attacks this turn, another speed of movement; Patient Defense's Dodge is dnd5e's Dodging. Heightened Step of the Wind's companion moves by hand.</p>"
+    },
+    "identifier": "monks-focus-overlay",
+    "source": {
+      "rules": "2024"
+    },
+    "type": {
+      "value": "class"
+    },
+    "activities": {
+      "2ghJTBhilLrFn9xT": {
+        "_id": "2ghJTBhilLrFn9xT",
+        "type": "utility",
+        "name": "Flurry of Blows",
+        "midiEntries": [
+          {
+            "id": "flurry-of-blows",
+            "on": "use.end",
+            "label": "Flurry of Blows: two Unarmed Strikes",
+            "do": [{ "type": "grantAttacks", "count": 2, "filter": "unarmed" }]
+          }
+        ]
+      },
+      "r0ou3Al6Dn3tgUC6": {
+        "_id": "r0ou3Al6Dn3tgUC6",
+        "type": "utility",
+        "name": "Flurry of Blows (Heightened)",
+        "midiEntries": [
+          {
+            "id": "flurry-of-blows-heightened",
+            "on": "use.end",
+            "label": "Flurry of Blows (Heightened): three Unarmed Strikes",
+            "do": [{ "type": "grantAttacks", "count": 3, "filter": "unarmed" }]
+          }
+        ]
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "overlay": {
+        "identifier": "monks-focus",
+        "rules": "2024",
+        "version": "1"
+      }
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2"
+  }
+}
