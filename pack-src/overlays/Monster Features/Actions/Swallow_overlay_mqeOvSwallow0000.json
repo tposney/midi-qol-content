@@ -21,8 +21,8 @@
   },
   "effects": [
     {
-      "_id": "mqeSwallowedEf01",
-      "_key": "!items.effects!mqeOvSwallow0000.mqeSwallowedEf01",
+      "_id": "VOHv1LyO3hHolZXo",
+      "_key": "!items.effects!mqeOvSwallow0000.VOHv1LyO3hHolZXo",
       "name": "Blinded, Restrained, and Total Cover",
       "img": "icons/creatures/abilities/mouth-teeth-long-red.webp",
       "type": "base",
@@ -87,64 +87,6 @@
                 },
                 {
                   "type": "end"
-                }
-              ]
-            }
-          ],
-          "overlayRole": true
-        }
-      }
-    },
-    {
-      "_id": "mqeSwallowedEf02",
-      "_key": "!items.effects!mqeOvSwallow0000.mqeSwallowedEf02",
-      "name": "Restrained & Total Cover",
-      "img": "icons/creatures/abilities/mouth-teeth-long-red.webp",
-      "type": "base",
-      "system": {
-        "changes": []
-      },
-      "disabled": false,
-      "transfer": false,
-      "statuses": [],
-      "description": "",
-      "flags": {
-        "midi-qol": {
-          "inside": true,
-          "entries": [
-            {
-              "id": "digest-originTurnStart",
-              "on": "originTurnStart",
-              "if": "config.damageWhen === 'originTurnStart'",
-              "label": "Swallowed: damage",
-              "do": [
-                {
-                  "type": "use",
-                  "activity": "zrWNjO9mkbN28spL"
-                }
-              ]
-            },
-            {
-              "id": "digest-originTurnEnd",
-              "on": "originTurnEnd",
-              "if": "config.damageWhen === 'originTurnEnd'",
-              "label": "Swallowed: damage",
-              "do": [
-                {
-                  "type": "use",
-                  "activity": "zrWNjO9mkbN28spL"
-                }
-              ]
-            },
-            {
-              "id": "digest-turnStart",
-              "on": "turnStart",
-              "if": "config.damageWhen === 'turnStart'",
-              "label": "Swallowed: damage",
-              "do": [
-                {
-                  "type": "use",
-                  "activity": "zrWNjO9mkbN28spL"
                 }
               ]
             }

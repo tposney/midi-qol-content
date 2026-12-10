@@ -101,8 +101,8 @@
   },
   "effects": [
     {
-      "_id": "mqeEngulfedEff01",
-      "_key": "!items.effects!mqeOvEngulf00000.mqeEngulfedEff01",
+      "_id": "vsa7d6xWOAvWdOWM",
+      "_key": "!items.effects!mqeOvEngulf00000.vsa7d6xWOAvWdOWM",
       "name": "Total Cover, Suffocating & Restrained",
       "img": "icons/creatures/slimes/slime-movement-pseudopods-green.webp",
       "type": "base",
@@ -233,113 +233,6 @@
                   "activity": "PMCvyqxfUYiPzNK8",
                   "item": "ooze-cube",
                   "to": "taker"
-                }
-              ]
-            }
-          ],
-          "overlayRole": true
-        }
-      }
-    },
-    {
-      "_id": "mqeEngulfedEff02",
-      "_key": "!items.effects!mqeOvEngulf00000.mqeEngulfedEff02",
-      "name": "Grappled, Blinded & Restrained",
-      "img": "icons/creatures/slimes/slime-movement-pseudopods-green.webp",
-      "type": "base",
-      "system": {
-        "changes": []
-      },
-      "disabled": false,
-      "transfer": false,
-      "statuses": [],
-      "description": "",
-      "flags": {
-        "midi-qol": {
-          "inside": true,
-          "entries": [
-            {
-              "id": "digest-originTurnStart",
-              "on": "originTurnStart",
-              "if": "config.damageWhen === 'originTurnStart'",
-              "label": "Swallowed: damage",
-              "do": [
-                {
-                  "type": "use",
-                  "activity": "Engulfed: Damage"
-                }
-              ]
-            },
-            {
-              "id": "digest-originTurnEnd",
-              "on": "originTurnEnd",
-              "if": "config.damageWhen === 'originTurnEnd'",
-              "label": "Swallowed: damage",
-              "do": [
-                {
-                  "type": "use",
-                  "activity": "Engulfed: Damage"
-                }
-              ]
-            },
-            {
-              "id": "digest-turnStart",
-              "on": "turnStart",
-              "if": "config.damageWhen === 'turnStart'",
-              "label": "Swallowed: damage",
-              "do": [
-                {
-                  "type": "use",
-                  "activity": "Engulfed: Damage"
-                }
-              ]
-            },
-            {
-              "id": "escape",
-              "label": "Escape (Athletics)",
-              "on": "action",
-              "who": {
-                "is": "self"
-              },
-              "if": "config.escape === 'check'",
-              "do": [
-                {
-                  "type": "check",
-                  "ability": "str",
-                  "skill": [
-                    "ath"
-                  ],
-                  "dc": "@entry.origin.dc",
-                  "then": [
-                    {
-                      "type": "end"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "id": "escape-grapple",
-              "label": "Escape the grapple (Athletics or Acrobatics)",
-              "on": "action",
-              "who": {
-                "is": "self"
-              },
-              "if": "config.escape === 'grapple'",
-              "do": [
-                {
-                  "type": "check",
-                  "ability": "str",
-                  "skill": [
-                    "ath",
-                    "acr"
-                  ],
-                  "dc": "@entry.origin.actor.system.skills.ath.passive",
-                  "then": [
-                    {
-                      "type": "end"
-                    }
-                  ]
                 }
               ]
             }
