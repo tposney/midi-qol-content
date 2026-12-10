@@ -1,0 +1,62 @@
+{
+  "name": "Three Extra Attacks (overlay)",
+  "type": "feat",
+  "img": "icons/skills/melee/blade-tips-triple-steel.webp",
+  "_id": "mqeOvThreeExtrAt",
+  "_key": "!items!mqeOvThreeExtrAt",
+  "folder": "mqeFdClsFighter0",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p><em>Overlay (midi-qol):</em> the Attack action allows four attacks (the Fighter). Its effect upgrades <code>flags.midi-qol.actions.attacksMax</code> to 4, so the creature's highest such feature wins and a limit applied after it (Slow: override 1, default priority 50) still applies. It changes no item: midi applies it to any item with the identifier <code>three-extra-attacks</code> (2024 rules) that nothing else automates.</p>",
+      "chatFlavor": ""
+    },
+    "identifier": "three-extra-attacks-overlay",
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "effects": [
+    {
+      "_id": "mqeOvThreeExAtEf",
+      "_key": "!items.effects!mqeOvThreeExtrAt.mqeOvThreeExAtEf",
+      "name": "Three Extra Attacks",
+      "img": "icons/skills/melee/blade-tips-triple-steel.webp",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "flags.midi-qol.actions.attacksMax",
+            "value": "4",
+            "priority": 40,
+            "type": "upgrade"
+          }
+        ]
+      },
+      "disabled": false,
+      "transfer": true,
+      "statuses": [],
+      "description": "<p>The Attack action allows four attacks.</p>",
+      "flags": {}
+    }
+  ],
+  "flags": {
+    "midi-qol": {
+      "overlay": {
+        "identifier": "three-extra-attacks",
+        "rules": "2024",
+        "version": "1"
+      }
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "coreVersion": "14.360",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.0"
+  }
+}
