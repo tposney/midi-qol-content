@@ -1,0 +1,61 @@
+{
+  "name": "Flames (overlay)",
+  "type": "feat",
+  "img": "icons/magic/fire/orb-fireball-puzzle.webp",
+  "_id": "mqeOvFlames00000",
+  "_key": "!items!mqeOvFlames00000",
+  "folder": "mslkQGQxMppPl3jK",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p><em>Overlay (midi-qol):</em> Flaming Sphere's sphere (dnd5e's summoned creature): any creature that ends its turn within 5 feet of the sphere makes the Flames save (the caster's spell DC, damage by the spell's level). Moving the sphere into a creature is dnd5e's Roll.</p>",
+      "chatFlavor": ""
+    },
+    "identifier": "flames",
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "overlay": {
+        "identifier": "flames",
+        "rules": "2024",
+        "version": "1",
+        "itemIds": [
+          "phbftFlamingSphe"
+        ]
+      },
+      "entries": [
+        {
+          "id": "flames",
+          "on": "turnEnd",
+          "who": {
+            "is": "near",
+            "within": 5,
+            "of": "self"
+          },
+          "label": "Flaming Sphere: ends its turn beside the sphere",
+          "do": [
+            {
+              "type": "save",
+              "activity": "dnd5eactivity000",
+              "to": "event.creature"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2"
+  }
+}

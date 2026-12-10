@@ -3,7 +3,7 @@
  *
  * The SRD items pack (midiqol-srd-items): dnd5e's SRD spells with midi rules added where dnd5e's data doesn't do what
  * the spell says. Cantrips: Chill Touch, Eldritch Blast, Guidance, Resistance, Produce Flame, Shocking Grasp, Starry
- * Wisp, True Strike, Vicious Mockery, Spare the Dying. Eldritch Blast's beams are strikes (218.11–218.13). 1st level: 218.14–218.28. (Sacred Flame and Shillelagh are the sample items' rules: 77.)
+ * Wisp, True Strike, Vicious Mockery, Spare the Dying. Eldritch Blast's beams are strikes (218.11–218.13). 1st level: 218.14–218.29. 2nd level: 218.30–218.40. (Sacred Flame and Shillelagh are the sample items' rules: 77.)
  */
 import { resetActors, getActor, getToken, testMessage, waitFor, actor1Name, actor2Name, target1Name, target2Name, target3Name, TEST_SCENE_ID } from '../helpers.js';
 
@@ -591,6 +591,185 @@ export function register218SrdSpellTests() {
           const before = hp(orc2());
           await use(strike, STRIKE, [orc2()]);
           assert.isTrue(await waitFor(() => before - hp(orc2()) >= 33, 10000), `offered ${offered.join(", ")}; took ${before - hp(orc2())}: the hit's 1 and the smite's 4d8`);
+        });
+
+        // 2nd level
+        const meleeStrike = () => ({ ...strikeFeat, name: "218 Melee", system: { activities: { [STRIKE]: { ...strikeFeat.system.activities[STRIKE],
+          range: { value: "5", units: "ft" }, attack: { ability: "str", type: { value: "melee", classification: "weapon" } } } } } });
+        /** The caster's next turn, then the target's turn end */
+        async function targetTurnEnds(token: any) {
+          const combat = await combatOf(casterToken(), token);
+          await combat.nextTurn();
+          await combat.nextTurn();
+        }
+
+        it("218.30 Acid Arrow: a hit burns again at the end of the target's next turn; a miss splashes half", async function () {
+          await testMessage("218.30", "Acid Arrow");
+          this.timeout(60000);
+          const arrow = await spell("phbsplMelfsAcidA");
+          await wound(orc2(), -100);
+          rolls(false);
+          let before = hp(orc2());
+          await use(arrow, "UvDr2eESFyDiTwTX", [orc2()]);
+          assert.isTrue(await waitFor(() => hp(orc2()) < before, 5000), `a miss splashes: ${before} -> ${hp(orc2())}`);
+          rolls(true);
+          await use(arrow, "UvDr2eESFyDiTwTX", [orc2()]);
+          assert.isTrue(await waitFor(() => !!effectNamed(orc2(), "Lingering Acid"), 5000), "lingering acid on a hit");
+          before = hp(orc2());
+          await targetTurnEnds(orc2());
+          assert.isTrue(await waitFor(() => hp(orc2()) < before && !effectNamed(orc2(), "Lingering Acid"), 8000), `burns at its turn end: ${before} -> ${hp(orc2())}`);
+        });
+
+        it("218.31 Blur: attacks against the caster have Disadvantage", async function () {
+          await testMessage("218.31", "Blur");
+          this.timeout(60000);
+          const blur = await spell("phbsplBlur000000");
+          await use(blur, undefined, [casterToken()]);
+          assert.isTrue(await waitFor(() => !!effectNamed(casterToken(), "Blurred"), 5000), "Blurred");
+          const [strike] = await made(orc2().actor, [strikeFeat]);
+          const w = await use(strike, STRIKE, [casterToken()]);
+          assert.isTrue(!!w?.disadvantage, "Orc2 attacks with Disadvantage");
+        });
+
+        it("218.32 Heat Metal: the burned holder fails its save and has Disadvantage on attacks and checks", async function () {
+          await testMessage("218.32", "Heat Metal");
+          this.timeout(60000);
+          rolls(false);
+          const heat = await spell("phbsplHeatMetal0");
+          await use(heat, "2jWlvr2titPfBMEm", [orc2()]);
+          assert.isTrue(await waitFor(() => !!effectNamed(orc2(), "Heated Metal"), 8000), "Heated Metal on a failed save");
+          const [strike] = await made(orc2().actor, [strikeFeat]);
+          const w = await use(strike, STRIKE, [casterToken()]);
+          assert.isTrue(!!w?.disadvantage, "its attack has Disadvantage");
+        });
+
+        it("218.33 Hold Person: the target repeats the save at its turn end; a success ends it", async function () {
+          await testMessage("218.33", "Hold Person");
+          this.timeout(60000);
+          rolls(false);
+          const hold = await spell("phbsplHoldPerson");
+          await use(hold, undefined, [orc2()]);
+          assert.isTrue(await waitFor(() => orc2().actor.statuses.has("paralyzed"), 5000), "Paralyzed");
+          rolls(true);
+          await targetTurnEnds(orc2());
+          assert.isTrue(await waitFor(() => !orc2().actor.statuses.has("paralyzed"), 8000), "the save at its turn end ends it");
+        });
+
+        it("218.34 Protection from Poison: the Poisoned condition ends", async function () {
+          await testMessage("218.34", "Protection from Poison");
+          this.timeout(60000);
+          await orc2().actor.toggleStatusEffect("poisoned", { active: true });
+          const protection = await spell("phbsplProtection");
+          await use(protection, undefined, [orc2()]);
+          assert.isTrue(await waitFor(() => !orc2().actor.statuses.has("poisoned"), 5000), "no longer Poisoned");
+          assert.ok(effectNamed(orc2(), "Poison Protection"), "protected");
+        });
+
+        it("218.35 Ray of Enfeeblement: a success gives Disadvantage on the target's next attack, then it ends", async function () {
+          await testMessage("218.35", "Ray of Enfeeblement");
+          this.timeout(60000);
+          rolls(true);
+          const ray = await spell("phbsplRayofEnfee");
+          await use(ray, undefined, [orc2()]);
+          assert.isTrue(await waitFor(() => !!effectNamed(orc2(), "Brief Enfeeblement"), 5000), "Brief Enfeeblement on a success");
+          assert.notOk(effectNamed(orc2(), "Enervated"), "not Enervated");
+          const [strike] = await made(orc2().actor, [strikeFeat]);
+          const w = await use(strike, STRIKE, [casterToken()]);
+          assert.isTrue(!!w?.disadvantage, "its next attack has Disadvantage");
+          assert.isTrue(await waitFor(() => !effectNamed(orc2(), "Brief Enfeeblement"), 5000), "then it ends");
+        });
+
+        it("218.36 Scorching Ray: three rays at one creature, each its own attack", async function () {
+          await testMessage("218.36", "Scorching Ray");
+          this.timeout(60000);
+          rolls();
+          const ray = await spell("phbsplScorchingR");
+          await wound(orc2(), -100);
+          const names = struck();
+          await use(ray, undefined, [orc2()]);
+          assert.isTrue(await waitFor(() => names.length >= 3, 10000), `three rays: ${names.join(", ")}`);
+          assert.deepEqual(names, [target2Name, target2Name, target2Name]);
+        });
+
+        it("218.37 Shining Smite: offered on a melee hit, its dice doubled by the critical", async function () {
+          await testMessage("218.37", "Shining Smite offered on a hit");
+          this.timeout(60000);
+          rolls();
+          await spell("phbsplShiningSmi");
+          const slots = caster().system.spells.spell2.value;
+          await caster().update({ "system.spells.spell2.value": Math.max(1, slots) });
+          cleanup.push(() => caster().update({ "system.spells.spell2.value": slots }));
+          const skip = Hooks.on("dnd5e.preUseActivity", (activity: any, _usage: any, dialog: any) => { if (activity.item?.system?.identifier === "shining-smite") dialog.configure = false; });
+          cleanup.push(() => Hooks.off("dnd5e.preUseActivity", skip));
+          answering(app => {
+            const offers: HTMLElement | null = app.element?.querySelector(".midi-qol-entry-offers");
+            if (!offers) return false;
+            const box = Array.from(offers.querySelectorAll("label")).find((l: any) => l.textContent.includes("Shining Smite"))?.querySelector("input") as HTMLInputElement | undefined;
+            if (box) box.checked = true;
+            (app.element.querySelector('button[data-action="use"]') as HTMLButtonElement)?.click();
+            return true;
+          });
+          const [strike] = await made(caster(), [meleeStrike()]);
+          await wound(orc2(), -100);
+          const before = hp(orc2());
+          await use(strike, STRIKE, [orc2()]);
+          assert.isTrue(await waitFor(() => before - hp(orc2()) >= 25, 10000), `took ${before - hp(orc2())}: the hit's 1 and the smite's 4d6`);
+          assert.ok(effectNamed(orc2(), "Shining"), "Shining");
+        });
+
+        it("218.38 Suggestion: the Charmed condition ends when the caster damages the target", async function () {
+          await testMessage("218.38", "Suggestion");
+          this.timeout(60000);
+          rolls(false);
+          const suggestion = await spell("phbsplSuggestion");
+          const [hurt] = await made(caster(), [damageFeat("1", "bludgeoning")]);
+          await use(suggestion, undefined, [orc2()]);
+          assert.ok(orc2().actor.statuses.has("charmed"), "Charmed on a failed save");
+          await use(hurt, DAMAGE, [orc2()]);
+          assert.isTrue(await waitFor(() => !orc2().actor.statuses.has("charmed"), 5000), "the caster's damage ends it");
+        });
+
+        it("218.39 See Invisibility: the caster's token sees invisible creatures, so attacking one has no Disadvantage", async function () {
+          await testMessage("218.39", "See Invisibility");
+          this.timeout(60000);
+          // midi's 2024 invisibility rule for this test (the world has it off)
+          const rules = midi().configSettings();
+          const saved = rules.optionalRules.invisAdvantage;
+          rules.optionalRules.invisAdvantage = "RAW2024";
+          cleanup.push(() => { rules.optionalRules.invisAdvantage = saved; });
+          const [strike] = await made(caster(), [strikeFeat]);
+          await orc2().actor.toggleStatusEffect("invisible", { active: true });
+          cleanup.push(() => orc2().actor.toggleStatusEffect("invisible", { active: false }));
+          const before = await use(strike, STRIKE, [orc2()]);
+          assert.isTrue(!!before?.disadvantage, "without the spell: Disadvantage against the invisible Orc2");
+          const see = await spell("phbsplSeeInvisib");
+          await use(see, undefined, [casterToken()]);
+          assert.isTrue(await waitFor(() => !!casterToken().document.detectionModes?.seeInvisibility?.enabled, 5000),
+            `See Invisibility detection: ${JSON.stringify(casterToken().document.detectionModes)}`);
+          const after = await use(strike, STRIKE, [orc2()]);
+          assert.isFalse(!!after?.disadvantage, "with the spell: no Disadvantage");
+        });
+
+        it("218.40 Flaming Sphere: a creature that ends its turn beside the sphere takes its fire", async function () {
+          await testMessage("218.40", "Flaming Sphere");
+          this.timeout(60000);
+          rolls(false);
+          const sphereSpell = await spell("phbsplFlamingSph");
+          const fresh: any = await fromUuid(sphereSpell.uuid);
+          const summon = fresh.system.activities.find((a: any) => a.type === "summon");
+          const before = new Set(canvas!.scene!.tokens.map((t: any) => t.id));
+          // The sphere placed beside Orc2 (east of it)
+          await midi().completeActivityUse(summon, { consume: { spellSlot: false }, create: { summons: true },
+            summons: { placements: [{ x: orc2().document.x + 100, y: orc2().document.y, elevation: 0 }] },
+            midiOptions: { workflowOptions: { targetConfirmation: "none" } } }, { configure: false }, {});
+          assert.isTrue(await waitFor(() => canvas!.scene!.tokens.some((t: any) => !before.has(t.id)), 8000), "the sphere appears");
+          const sphere: any = canvas!.scene!.tokens.find((t: any) => !before.has(t.id));
+          cleanup.push(async () => { const a = sphere.actor; await canvas!.scene!.deleteEmbeddedDocuments("Token", [sphere.id]).catch(() => 0); if (a && !a.isToken) await a.delete().catch(() => 0); });
+          await wound(orc2(), -100);
+          const hpBefore = hp(orc2());
+          const combat = await combatOf(orc2(), casterToken());
+          await combat.nextTurn();
+          assert.isTrue(await waitFor(() => hp(orc2()) < hpBefore, 10000), `Orc2 burned at its turn end: ${hpBefore} -> ${hp(orc2())}`);
         });
       });
     },

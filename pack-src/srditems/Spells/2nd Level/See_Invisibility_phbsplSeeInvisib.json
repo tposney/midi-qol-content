@@ -1,0 +1,250 @@
+{
+  "name": "See Invisibility",
+  "system": {
+    "description": {
+      "value": "<p>For the duration, you see creatures and objects that have the &amp;Reference[invisible apply=false] condition as if they were visible, and you can see into the Ethereal Plane. Creatures and objects there appear ghostly.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: your token gains Foundry's See Invisibility detection: Invisible creatures are seen as if visible wherever you can see, so they gain no Advantage on attacks against you and you have no Disadvantage attacking them.</p></div>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "",
+      "rules": "2024",
+      "revision": 2,
+      "book": "",
+      "page": "",
+      "license": "CC-BY-4.0"
+    },
+    "activation": {
+      "type": "action",
+      "condition": "",
+      "value": null
+    },
+    "duration": {
+      "value": "1",
+      "units": "hour",
+      "expiry": null
+    },
+    "target": {
+      "affects": {
+        "choice": false,
+        "count": "",
+        "type": "self",
+        "special": ""
+      },
+      "template": {
+        "units": "ft",
+        "contiguous": false,
+        "type": "",
+        "stationary": false
+      }
+    },
+    "range": {
+      "units": "self",
+      "special": ""
+    },
+    "uses": {
+      "max": "",
+      "recovery": [],
+      "spent": 0
+    },
+    "level": 2,
+    "school": "div",
+    "properties": [
+      "vocal",
+      "somatic",
+      "material"
+    ],
+    "materials": {
+      "value": "a pinch of talc",
+      "consumed": false,
+      "cost": 0,
+      "supply": 0
+    },
+    "activities": {
+      "dnd5eactivity000": {
+        "_id": "dnd5eactivity000",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": null,
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "description": {
+          "chatFlavor": "",
+          "value": ""
+        },
+        "duration": {
+          "units": "inst",
+          "override": false,
+          "concentration": false,
+          "expiry": null
+        },
+        "effects": [
+          {
+            "_id": "BRwB0T8buWhJAuDx",
+            "uuid": null,
+            "level": {}
+          }
+        ],
+        "range": {
+          "override": false,
+          "units": "self"
+        },
+        "target": {
+          "prompt": true,
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "stationary": false
+          },
+          "affects": {
+            "choice": false
+          },
+          "override": false
+        },
+        "roll": {
+          "formula": "",
+          "name": "",
+          "prompt": false,
+          "visible": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "sort": 0,
+        "img": null,
+        "behaviors": [],
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        }
+      }
+    },
+    "identifier": "see-invisibility",
+    "method": "spell",
+    "prepared": 0
+  },
+  "_id": "phbsplSeeInvisib",
+  "type": "spell",
+  "img": "icons/magic/perception/orb-eye-scrying.webp",
+  "effects": [
+    {
+      "name": "See Invisibility",
+      "origin": null,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "disabled": false,
+      "flags": {},
+      "img": "icons/magic/perception/orb-eye-scrying.webp",
+      "_id": "BRwB0T8buWhJAuDx",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.attributes.senses.special",
+            "value": ";Invisible creatures",
+            "priority": null,
+            "type": "add",
+            "phase": "initial",
+            "_id": "akHZ20rYvjGPu3cy",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "system.attributes.senses.special",
+            "value": ";Ethereal Plane",
+            "priority": null,
+            "type": "add",
+            "phase": "initial",
+            "_id": "oNaunbfekUcinM3m",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.detectionModes.seeInvisibility.enabled",
+            "type": "override",
+            "value": "true",
+            "phase": "final"
+          },
+          {
+            "key": "token.detectionModes.seeInvisibility.range",
+            "type": "upgrade",
+            "value": "9999",
+            "phase": "final"
+          }
+        ],
+        "magical": true,
+        "rider": {
+          "statuses": []
+        },
+        "origin": {
+          "item": "Compendium.dnd5e.spells24.Item.phbsplSeeInvisib",
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "message": null
+        },
+        "conditions": "{}"
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "transfer": false,
+      "statuses": [],
+      "sort": 0,
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.0",
+        "createdTime": 1793666157794,
+        "modifiedTime": 1793666157794,
+        "lastModifiedBy": "dnd5ebuilder0000",
+        "exportSource": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!phbsplSeeInvisib.BRwB0T8buWhJAuDx"
+    }
+  ],
+  "folder": "srdFolderLevel02",
+  "sort": 800000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "cat": {
+      "automation": {
+        "version": "14.20.0"
+      }
+    }
+  },
+  "_stats": {
+    "duplicateSource": null,
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.0",
+    "createdTime": 1793666157794,
+    "modifiedTime": 1793666157794,
+    "lastModifiedBy": "dnd5ebuilder0000",
+    "exportSource": null,
+    "compendiumSource": "Compendium.dnd5e.spells24.Item.phbsplSeeInvisib"
+  },
+  "_key": "!items!phbsplSeeInvisib"
+}
