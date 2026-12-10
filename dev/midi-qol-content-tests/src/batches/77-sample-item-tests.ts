@@ -1218,6 +1218,63 @@ export function register77SampleItemTests() {
             assert.notOk(advantage(), "and uses it up");
           });
 
+          // Shillelagh on a held club: the club's enchantments, the caster's Shillelagh effect they depend on
+          async function shillelaghClub() {
+            const spell = await add(a1, "mqsShillelagh000");
+            const club = await addData(a1, foundry.utils.mergeObject((await fromUuid("Compendium.dnd5e.equipment24.Item.phbwepClub000000") as any).toObject(), { system: { equipped: true, proficient: 1 } }));
+            const enchantments = () => a1.items.get(club.id)?.effects.filter((e: any) => e.isAppliedEnchantment) ?? [];
+            const markers = () => a1.effects.filter((e: any) => e.name === "Shillelagh");
+            return { spell, club, enchantments, markers };
+          }
+
+          it("77.105 Shillelagh: the held club is enchanted while the caster's Shillelagh lasts; cast again, the earlier one goes; let go, it ends", async function () {
+            await testMessage("77.105", "Shillelagh");
+            this.timeout(60000);
+            const { spell, club, enchantments, markers } = await shillelaghClub();
+            await use(spell, undefined, []);
+            assert.isTrue(await waitFor(() => enchantments().length === 1 && markers().length === 1, 8000), `the club enchanted (${enchantments().length}), the caster's Shillelagh (${markers().length})`);
+            assert.include([6, 8, 10, 12], a1.items.get(club.id).system.damage.base.denomination, "the club's die is Shillelagh's");
+            assert.equal(enchantments()[0].getFlag("dnd5e", "dependentOn"), markers()[0].uuid, "the enchantment ends with the caster's Shillelagh");
+            const first = markers()[0].id;
+            await use(spell, undefined, []);
+            assert.isTrue(await waitFor(() => markers().length === 1 && markers()[0].id !== first && enchantments().length === 1, 8000),
+              `cast again: one Shillelagh (${markers().length}), one enchantment (${enchantments().length})`);
+            assert.equal(enchantments()[0].getFlag("dnd5e", "dependentOn"), markers()[0].uuid, "on the new one");
+            await a1.items.get(club.id).update({ "system.equipped": false });
+            assert.isTrue(await waitFor(() => enchantments().length === 0, 8000), "let go: the enchantment ends");
+          });
+
+          it("77.106 Shillelagh: a hit with the club asks Force or its normal type, and deals the type chosen", async function () {
+            await testMessage("77.106", "Shillelagh damage type");
+            this.timeout(60000);
+            const { spell, club, enchantments } = await shillelaghClub();
+            await use(spell, undefined, []);
+            assert.isTrue(await waitFor(() => enchantments().length === 1, 8000), "the club is enchanted");
+            await hard(orc);
+            const rememberedWas = foundry.utils.deepClone(a1.getFlag("midi-qol", "rememberedChoices"));
+            const answer = (value: string) => Hooks.on("renderDialogV2", (app: any) => {
+              const select = app.element?.querySelector('select[name="choice-0"]') as HTMLSelectElement | null;
+              if (!select || !Array.from(select.options).some(o => o.value === "force")) return;
+              setTimeout(() => { select.value = value; app.element.querySelector('button[data-action="ok"]')?.click(); }, 200);
+            });
+            const typeOf = (w: any) => (w.damageRolls ?? []).map((r: any) => r.options?.type);
+            const strikeWith = () => completeActivityUseNoFumble(a1.items.get(club.id).system.activities.find((a: any) => a.type === "attack"),
+              { midiOptions: { targetUuids: [orcToken.document.uuid], workflowOptions } }, { configure: false }, {});
+            let hook = answer("force");
+            try {
+              const forced = await strikeWith();
+              assert.include(typeOf(forced), "force", `Force chosen: ${typeOf(forced)}`);
+              Hooks.off("renderDialogV2", hook);
+              hook = answer("normal");
+              const normal = await strikeWith();
+              assert.include(typeOf(normal), "bludgeoning", `its normal type: ${typeOf(normal)}`);
+              assert.notInclude(typeOf(normal), "force");
+            } finally {
+              Hooks.off("renderDialogV2", hook);
+              await (rememberedWas === undefined ? a1.unsetFlag("midi-qol", "rememberedChoices") : a1.setFlag("midi-qol", "rememberedChoices", rememberedWas));
+            }
+          });
+
           it("77.78 Dragonhide Belt, +2: +2 to the save DCs of the wearer's Monk features (Focus), not its spell save DC", async function () {
             await testMessage("77.78", "Dragonhide Belt");
             this.timeout(40000);

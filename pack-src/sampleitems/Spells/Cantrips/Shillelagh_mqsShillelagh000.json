@@ -1,0 +1,794 @@
+{
+  "name": "Shillelagh",
+  "type": "spell",
+  "img": "icons/magic/nature/root-vine-coiled-crook.webp",
+  "_id": "mqsShillelagh000",
+  "system": {
+    "description": {
+      "value": "<p>A Club or Quarterstaff you are holding is imbued with nature's power. For the duration, you can use your spellcasting ability instead of Strength for the attack and damage rolls of melee attacks using that weapon, and the weapon's damage die becomes a d8. If the attack deals damage, it can be Force damage or the weapon's normal damage type (your choice).</p><p>The spell ends early if you cast it again or if you let go of the weapon.</p><p><strong>Cantrip Upgrade.</strong> The damage die changes when you reach levels 5 (d10), 11 (d12), and 17 (2d6).</p>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "",
+      "rules": "2024",
+      "book": "",
+      "page": "",
+      "license": "CC-BY-4.0",
+      "revision": 2
+    },
+    "activation": {
+      "type": "bonus",
+      "condition": "",
+      "value": null
+    },
+    "duration": {
+      "value": "1",
+      "units": "minute",
+      "expiry": null
+    },
+    "target": {
+      "affects": {
+        "choice": false,
+        "count": "1",
+        "type": "object",
+        "special": "held Club or Quarterstaff"
+      },
+      "template": {
+        "units": "ft",
+        "contiguous": false,
+        "type": "",
+        "stationary": false
+      }
+    },
+    "range": {
+      "units": "self",
+      "special": ""
+    },
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": []
+    },
+    "level": 0,
+    "school": "trs",
+    "properties": [
+      "vocal",
+      "somatic",
+      "material"
+    ],
+    "materials": {
+      "value": "mistletoe",
+      "consumed": false,
+      "cost": 0,
+      "supply": 0
+    },
+    "activities": {
+      "B4nxtIzrCEGEzq1T": {
+        "type": "enchant",
+        "_id": "B4nxtIzrCEGEzq1T",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": null,
+          "override": false
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": true,
+          "targets": []
+        },
+        "description": {
+          "chatFlavor": "",
+          "value": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false,
+          "expiry": null
+        },
+        "effects": [
+          {
+            "_id": "QPsqj6jfS0iXSrTs",
+            "level": {
+              "min": null,
+              "max": 4
+            },
+            "riders": {
+              "activity": [],
+              "effect": [],
+              "item": []
+            },
+            "uuid": null
+          },
+          {
+            "_id": "Oy8fnNNzPmehxXio",
+            "level": {
+              "min": 5,
+              "max": 10
+            },
+            "riders": {
+              "activity": [],
+              "effect": [],
+              "item": []
+            },
+            "uuid": null
+          },
+          {
+            "_id": "advnpQaBnsbuv02y",
+            "level": {
+              "min": 11,
+              "max": 16
+            },
+            "riders": {
+              "activity": [],
+              "effect": [],
+              "item": []
+            },
+            "uuid": null
+          },
+          {
+            "_id": "X9xoN8qHUiCc4SZR",
+            "level": {
+              "min": 17,
+              "max": null
+            },
+            "riders": {
+              "activity": [],
+              "effect": [],
+              "item": []
+            },
+            "uuid": null
+          }
+        ],
+        "range": {
+          "override": false,
+          "units": "self"
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "stationary": false
+          },
+          "affects": {
+            "choice": false
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "enchant": {
+          "self": false
+        },
+        "restrictions": {
+          "allowMagical": true,
+          "categories": [
+            "simpleM"
+          ],
+          "properties": [],
+          "type": "weapon"
+        },
+        "name": "Imbue Weapon",
+        "img": "",
+        "behaviors": [],
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "midiProperties": {
+          "enchantItem": "club, quarterstaff"
+        }
+      }
+    },
+    "identifier": "shillelagh",
+    "method": "spell",
+    "prepared": 2
+  },
+  "effects": [
+    {
+      "_id": "Oy8fnNNzPmehxXio",
+      "name": "Shillelagh (1d10)",
+      "img": "icons/magic/nature/root-vine-coiled-crook.webp",
+      "type": "enchantment",
+      "disabled": false,
+      "transfer": false,
+      "duration": {
+        "value": 60,
+        "units": "seconds",
+        "expiry": "turnStart",
+        "expired": false
+      },
+      "description": "",
+      "system": {
+        "changes": [
+          {
+            "key": "system.damage.base.denomination",
+            "value": 10,
+            "priority": null,
+            "type": "override",
+            "phase": "initial"
+          },
+          {
+            "key": "system.damage.base.number",
+            "value": 1,
+            "priority": null,
+            "type": "override",
+            "phase": "initial"
+          },
+          {
+            "key": "name",
+            "value": "{} (Shillelagh)",
+            "priority": null,
+            "type": "override",
+            "phase": "initial"
+          },
+          {
+            "key": "system.damage.base.custom.enabled",
+            "value": 0,
+            "priority": null,
+            "type": "override",
+            "phase": "initial"
+          },
+          {
+            "key": "activities[attack].attack.ability",
+            "value": "none",
+            "priority": null,
+            "type": "override",
+            "phase": "initial"
+          },
+          {
+            "key": "activities[attack].attack.bonus",
+            "value": "max(@abilities.str.mod, @attributes.spell.mod)",
+            "priority": null,
+            "type": "add",
+            "phase": "initial"
+          },
+          {
+            "key": "system.damage.base.bonus",
+            "value": "max(@abilities.str.mod, @attributes.spell.mod)",
+            "priority": null,
+            "type": "add",
+            "phase": "initial"
+          },
+          {
+            "key": "system.damage.versatile.denomination",
+            "value": 10,
+            "priority": null,
+            "type": "override",
+            "phase": "initial"
+          },
+          {
+            "key": "system.damage.versatile.number",
+            "value": 1,
+            "priority": null,
+            "type": "override",
+            "phase": "initial"
+          },
+          {
+            "key": "system.damage.versatile.bonus",
+            "value": "max(@abilities.str.mod, @attributes.spell.mod)",
+            "priority": null,
+            "type": "add",
+            "phase": "initial"
+          }
+        ]
+      },
+      "flags": {
+        "dae": {
+          "specialDuration": [
+            "unequipped"
+          ]
+        },
+        "midi-qol": {
+          "entries": [
+            {
+              "id": "shillelagh",
+              "on": "use.hit",
+              "label": "Shillelagh: damage type",
+              "if": "tags.use.attack",
+              "choose": {
+                "kind": "damageType",
+                "label": "Shillelagh: damage type",
+                "options": [
+                  {
+                    "value": "normal",
+                    "label": "Its normal type"
+                  },
+                  "force"
+                ]
+              },
+              "do": []
+            },
+            {
+              "id": "shillelagh-type",
+              "on": "use.damageRolled",
+              "label": "Shillelagh: damage type",
+              "if": "tags.use.attack && choices.shillelagh === 'force'",
+              "do": [
+                {
+                  "type": "change",
+                  "retype": {
+                    "to": "force"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "_key": "!items.effects!mqsShillelagh000.Oy8fnNNzPmehxXio"
+    },
+    {
+      "_id": "QPsqj6jfS0iXSrTs",
+      "name": "Shillelagh (1d8)",
+      "img": "icons/magic/nature/root-vine-coiled-crook.webp",
+      "type": "enchantment",
+      "disabled": false,
+      "transfer": false,
+      "duration": {
+        "value": 60,
+        "units": "seconds",
+        "expiry": "turnStart",
+        "expired": false
+      },
+      "description": "",
+      "system": {
+        "changes": [
+          {
+            "key": "system.damage.base.denomination",
+            "value": 8,
+            "priority": null,
+            "type": "override",
+            "phase": "initial"
+          },
+          {
+            "key": "system.damage.base.number",
+            "value": 1,
+            "priority": null,
+            "type": "override",
+            "phase": "initial"
+          },
+          {
+            "key": "name",
+            "value": "{} Shillelagh",
+            "priority": null,
+            "type": "override",
+            "phase": "initial"
+          },
+          {
+            "key": "system.damage.base.custom.enabled",
+            "value": 0,
+            "priority": null,
+            "type": "override",
+            "phase": "initial"
+          },
+          {
+            "key": "activities[attack].attack.ability",
+            "value": "none",
+            "priority": null,
+            "type": "override",
+            "phase": "initial"
+          },
+          {
+            "key": "activities[attack].attack.bonus",
+            "value": "max(@abilities.str.mod, @attributes.spell.mod)",
+            "priority": null,
+            "type": "add",
+            "phase": "initial"
+          },
+          {
+            "key": "system.damage.base.bonus",
+            "value": "max(@abilities.str.mod, @attributes.spell.mod)",
+            "priority": null,
+            "type": "add",
+            "phase": "initial"
+          },
+          {
+            "key": "system.damage.versatile.denomination",
+            "value": 8,
+            "priority": null,
+            "type": "override",
+            "phase": "initial"
+          },
+          {
+            "key": "system.damage.versatile.number",
+            "value": 1,
+            "priority": null,
+            "type": "override",
+            "phase": "initial"
+          },
+          {
+            "key": "system.damage.versatile.bonus",
+            "value": "max(@abilities.str.mod, @attributes.spell.mod)",
+            "priority": null,
+            "type": "add",
+            "phase": "initial"
+          }
+        ]
+      },
+      "flags": {
+        "dae": {
+          "specialDuration": [
+            "unequipped"
+          ]
+        },
+        "midi-qol": {
+          "entries": [
+            {
+              "id": "shillelagh",
+              "on": "use.hit",
+              "label": "Shillelagh: damage type",
+              "if": "tags.use.attack",
+              "choose": {
+                "kind": "damageType",
+                "label": "Shillelagh: damage type",
+                "options": [
+                  {
+                    "value": "normal",
+                    "label": "Its normal type"
+                  },
+                  "force"
+                ]
+              },
+              "do": []
+            },
+            {
+              "id": "shillelagh-type",
+              "on": "use.damageRolled",
+              "label": "Shillelagh: damage type",
+              "if": "tags.use.attack && choices.shillelagh === 'force'",
+              "do": [
+                {
+                  "type": "change",
+                  "retype": {
+                    "to": "force"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "_key": "!items.effects!mqsShillelagh000.QPsqj6jfS0iXSrTs"
+    },
+    {
+      "_id": "X9xoN8qHUiCc4SZR",
+      "name": "Shillelagh (2d6)",
+      "img": "icons/magic/nature/root-vine-coiled-crook.webp",
+      "type": "enchantment",
+      "disabled": false,
+      "transfer": false,
+      "duration": {
+        "value": 60,
+        "units": "seconds",
+        "expiry": "turnStart",
+        "expired": false
+      },
+      "description": "",
+      "system": {
+        "changes": [
+          {
+            "key": "system.damage.base.denomination",
+            "value": 6,
+            "priority": null,
+            "type": "override",
+            "phase": "initial"
+          },
+          {
+            "key": "system.damage.base.number",
+            "value": 2,
+            "priority": null,
+            "type": "override",
+            "phase": "initial"
+          },
+          {
+            "key": "name",
+            "value": "{} (Shillelagh)",
+            "priority": null,
+            "type": "override",
+            "phase": "initial"
+          },
+          {
+            "key": "system.damage.base.custom.enabled",
+            "value": 0,
+            "priority": null,
+            "type": "override",
+            "phase": "initial"
+          },
+          {
+            "key": "activities[attack].attack.ability",
+            "value": "none",
+            "priority": null,
+            "type": "override",
+            "phase": "initial"
+          },
+          {
+            "key": "activities[attack].attack.bonus",
+            "value": "max(@abilities.str.mod, @attributes.spell.mod)",
+            "priority": null,
+            "type": "add",
+            "phase": "initial"
+          },
+          {
+            "key": "system.damage.base.bonus",
+            "value": "max(@abilities.str.mod, @attributes.spell.mod)",
+            "priority": null,
+            "type": "add",
+            "phase": "initial"
+          },
+          {
+            "key": "system.damage.versatile.denomination",
+            "value": 6,
+            "priority": null,
+            "type": "override",
+            "phase": "initial"
+          },
+          {
+            "key": "system.damage.versatile.number",
+            "value": 2,
+            "priority": null,
+            "type": "override",
+            "phase": "initial"
+          },
+          {
+            "key": "system.damage.versatile.bonus",
+            "value": "max(@abilities.str.mod, @attributes.spell.mod)",
+            "priority": null,
+            "type": "add",
+            "phase": "initial"
+          }
+        ]
+      },
+      "flags": {
+        "dae": {
+          "specialDuration": [
+            "unequipped"
+          ]
+        },
+        "midi-qol": {
+          "entries": [
+            {
+              "id": "shillelagh",
+              "on": "use.hit",
+              "label": "Shillelagh: damage type",
+              "if": "tags.use.attack",
+              "choose": {
+                "kind": "damageType",
+                "label": "Shillelagh: damage type",
+                "options": [
+                  {
+                    "value": "normal",
+                    "label": "Its normal type"
+                  },
+                  "force"
+                ]
+              },
+              "do": []
+            },
+            {
+              "id": "shillelagh-type",
+              "on": "use.damageRolled",
+              "label": "Shillelagh: damage type",
+              "if": "tags.use.attack && choices.shillelagh === 'force'",
+              "do": [
+                {
+                  "type": "change",
+                  "retype": {
+                    "to": "force"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "_key": "!items.effects!mqsShillelagh000.X9xoN8qHUiCc4SZR"
+    },
+    {
+      "_id": "advnpQaBnsbuv02y",
+      "name": "Shillelagh (1d12)",
+      "img": "icons/magic/nature/root-vine-coiled-crook.webp",
+      "type": "enchantment",
+      "disabled": false,
+      "transfer": false,
+      "duration": {
+        "value": 60,
+        "units": "seconds",
+        "expiry": "turnStart",
+        "expired": false
+      },
+      "description": "",
+      "system": {
+        "changes": [
+          {
+            "key": "system.damage.base.denomination",
+            "value": 12,
+            "priority": null,
+            "type": "override",
+            "phase": "initial"
+          },
+          {
+            "key": "system.damage.base.number",
+            "value": 1,
+            "priority": null,
+            "type": "override",
+            "phase": "initial"
+          },
+          {
+            "key": "name",
+            "value": "{} (Shillelagh)",
+            "priority": null,
+            "type": "override",
+            "phase": "initial"
+          },
+          {
+            "key": "system.damage.base.custom.enabled",
+            "value": 0,
+            "priority": null,
+            "type": "override",
+            "phase": "initial"
+          },
+          {
+            "key": "activities[attack].attack.ability",
+            "value": "none",
+            "priority": null,
+            "type": "override",
+            "phase": "initial"
+          },
+          {
+            "key": "activities[attack].attack.bonus",
+            "value": "max(@abilities.str.mod, @attributes.spell.mod)",
+            "priority": null,
+            "type": "add",
+            "phase": "initial"
+          },
+          {
+            "key": "system.damage.base.bonus",
+            "value": "max(@abilities.str.mod, @attributes.spell.mod)",
+            "priority": null,
+            "type": "add",
+            "phase": "initial"
+          },
+          {
+            "key": "system.damage.versatile.denomination",
+            "value": 12,
+            "priority": null,
+            "type": "override",
+            "phase": "initial"
+          },
+          {
+            "key": "system.damage.versatile.number",
+            "value": 1,
+            "priority": null,
+            "type": "override",
+            "phase": "initial"
+          },
+          {
+            "key": "system.damage.versatile.bonus",
+            "value": "max(@abilities.str.mod, @attributes.spell.mod)",
+            "priority": null,
+            "type": "add",
+            "phase": "initial"
+          }
+        ]
+      },
+      "flags": {
+        "dae": {
+          "specialDuration": [
+            "unequipped"
+          ]
+        },
+        "midi-qol": {
+          "entries": [
+            {
+              "id": "shillelagh",
+              "on": "use.hit",
+              "label": "Shillelagh: damage type",
+              "if": "tags.use.attack",
+              "choose": {
+                "kind": "damageType",
+                "label": "Shillelagh: damage type",
+                "options": [
+                  {
+                    "value": "normal",
+                    "label": "Its normal type"
+                  },
+                  "force"
+                ]
+              },
+              "do": []
+            },
+            {
+              "id": "shillelagh-type",
+              "on": "use.damageRolled",
+              "label": "Shillelagh: damage type",
+              "if": "tags.use.attack && choices.shillelagh === 'force'",
+              "do": [
+                {
+                  "type": "change",
+                  "retype": {
+                    "to": "force"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "_key": "!items.effects!mqsShillelagh000.advnpQaBnsbuv02y"
+    },
+    {
+      "_id": "mqsShillelaghMrk",
+      "name": "Shillelagh",
+      "img": "icons/magic/nature/root-vine-coiled-crook.webp",
+      "type": "base",
+      "disabled": false,
+      "transfer": false,
+      "duration": {
+        "value": 60,
+        "units": "seconds"
+      },
+      "description": "<p>The weapon's Shillelagh lasts while this does: casting it again replaces both.</p>",
+      "system": {
+        "changes": []
+      },
+      "flags": {
+        "dae": {
+          "stackable": "noneName"
+        }
+      },
+      "_key": "!items.effects!mqsShillelagh000.mqsShillelaghMrk"
+    }
+  ],
+  "folder": "SpellFldrCantrip",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "midi-qol": {
+      "entries": [
+        {
+          "id": "shillelagh-cast",
+          "on": "use.effects",
+          "label": "Shillelagh",
+          "do": [
+            {
+              "type": "effect",
+              "mode": "apply",
+              "what": "mqsShillelaghMrk",
+              "to": "self"
+            }
+          ]
+        }
+      ]
+    },
+    "cat": {
+      "automation": {
+        "version": "14.20.0"
+      }
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "coreVersion": null,
+    "systemId": null,
+    "systemVersion": null,
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "exportSource": null
+  },
+  "_key": "!items!mqsShillelagh000"
+}
