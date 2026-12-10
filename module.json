@@ -49,6 +49,13 @@
       "system": "dnd5e"
     },
     {
+      "name": "midiqol-srd-items",
+      "label": "MidiQOL SRD Items",
+      "path": "./packs/srditems",
+      "type": "Item",
+      "system": "dnd5e"
+    },
+    {
       "name": "midiqol-overlays",
       "label": "MidiQOL Overlays",
       "path": "./packs/overlays",
@@ -69,6 +76,7 @@
       "name": "Midi Samples",
       "packs": [
         "midiqol-sample-items",
+        "midiqol-srd-items",
         "midiqol-overlays",
         "midiqol-active-effects"
       ]

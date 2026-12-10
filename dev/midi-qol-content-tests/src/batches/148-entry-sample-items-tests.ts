@@ -12,6 +12,7 @@ import { resetActors, getActor, getToken, updateUserTargets, testMessage, actor1
 const PACK = "Compendium.midi-qol-content.midiqol-sample-items.Item";
 /** The Metamagic options are overlays (of dnd5e's features): midi's overlays pack */
 const OVERLAYS = "Compendium.midi-qol-content.midiqol-overlays.Item";
+const SRD = "Compendium.midi-qol-content.midiqol-srd-items.Item";
 const MQ = () => (globalThis as any).MidiQOL;
 const FAST = { autoRollAttack: true, autoRollDamage: "always", fastForwardAttack: true, fastForwardDamage: true };
 
@@ -27,7 +28,7 @@ export function register148EntrySampleItemsTests() {
       const until = async (test: () => unknown, ms = 5000) => { for (let t = 0; t < ms && !test(); t += 100) await wait(100); };
 
       async function add(id: string, owner: any = a1, changes: any = {}) {
-        const data = foundry.utils.mergeObject(((await fromUuid(`${PACK}.${id}`)) ?? (await fromUuid(`${OVERLAYS}.${id}`)) as any).toObject(), changes);
+        const data = foundry.utils.mergeObject(((await fromUuid(`${PACK}.${id}`)) ?? (await fromUuid(`${SRD}.${id}`)) ?? (await fromUuid(`${OVERLAYS}.${id}`)) as any).toObject(), changes);
         const [item] = await owner.createEmbeddedDocuments("Item", [data]);
         cleanup.push(async () => { if (owner.items.get(item.id)) await item.delete(); });
         return item;
@@ -786,7 +787,7 @@ export function register148EntrySampleItemsTests() {
           await effectOn(orc, { ...data, _id: undefined, transfer: false, origin: shroud.uuid });
           const plain = await spell("Plain Flame", saveSpell("plainFlame000000", "dex", 30, ["radiant"]));
           const covered = saveRollOf(await use(plain))?.total;
-          const sacred = await add("mqeSacredFlame00");
+          const sacred = await add("phbsplSacredFlam");
           const ignored = saveRollOf(await use(sacred))?.total;
           assert.equal(covered - ignored, 2, `save ${covered} with cover, ${ignored} with Sacred Flame`);
         });

@@ -2,10 +2,10 @@
   "name": "Shillelagh",
   "type": "spell",
   "img": "icons/magic/nature/root-vine-coiled-crook.webp",
-  "_id": "mqsShillelagh000",
+  "_id": "phbsplShillelagh",
   "system": {
     "description": {
-      "value": "<p>A Club or Quarterstaff you are holding is imbued with nature's power. For the duration, you can use your spellcasting ability instead of Strength for the attack and damage rolls of melee attacks using that weapon, and the weapon's damage die becomes a d8. If the attack deals damage, it can be Force damage or the weapon's normal damage type (your choice).</p><p>The spell ends early if you cast it again or if you let go of the weapon.</p><p><strong>Cantrip Upgrade.</strong> The damage die changes when you reach levels 5 (d10), 11 (d12), and 17 (2d6).</p>",
+      "value": "<p>A Club or Quarterstaff you are holding is imbued with nature's power. For the duration, you can use your spellcasting ability instead of Strength for the attack and damage rolls of melee attacks using that weapon, and the weapon's damage die becomes a d8. If the attack deals damage, it can be Force damage or the weapon's normal damage type (your choice).</p><p>The spell ends early if you cast it again or if you let go of the weapon.</p><p><strong>Cantrip Upgrade.</strong> The damage die changes when you reach levels 5 (d10), 11 (d12), and 17 (2d6).</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: Imbue Weapon puts the enchantment on your Club or Quarterstaff (you pick when you have both). It lasts while the spell's Shillelagh effect on you does (casting again replaces both) and ends when the weapon is unequipped or let go. On a hit you choose Force or the weapon's own damage type.</p></div>",
       "chat": ""
     },
     "source": {
@@ -326,7 +326,7 @@
           ]
         }
       },
-      "_key": "!items.effects!mqsShillelagh000.Oy8fnNNzPmehxXio"
+      "_key": "!items.effects!phbsplShillelagh.Oy8fnNNzPmehxXio"
     },
     {
       "_id": "QPsqj6jfS0iXSrTs",
@@ -459,7 +459,7 @@
           ]
         }
       },
-      "_key": "!items.effects!mqsShillelagh000.QPsqj6jfS0iXSrTs"
+      "_key": "!items.effects!phbsplShillelagh.QPsqj6jfS0iXSrTs"
     },
     {
       "_id": "X9xoN8qHUiCc4SZR",
@@ -592,7 +592,7 @@
           ]
         }
       },
-      "_key": "!items.effects!mqsShillelagh000.X9xoN8qHUiCc4SZR"
+      "_key": "!items.effects!phbsplShillelagh.X9xoN8qHUiCc4SZR"
     },
     {
       "_id": "advnpQaBnsbuv02y",
@@ -725,7 +725,7 @@
           ]
         }
       },
-      "_key": "!items.effects!mqsShillelagh000.advnpQaBnsbuv02y"
+      "_key": "!items.effects!phbsplShillelagh.advnpQaBnsbuv02y"
     },
     {
       "_id": "mqsShillelaghMrk",
@@ -747,11 +747,10 @@
           "stackable": "noneName"
         }
       },
-      "_key": "!items.effects!mqsShillelagh000.mqsShillelaghMrk"
+      "_key": "!items.effects!phbsplShillelagh.mqsShillelaghMrk"
     }
   ],
-  "folder": "SpellFldrCantrip",
-  "sort": 0,
+  "sort": 112500,
   "ownership": {
     "default": 0
   },
@@ -780,15 +779,16 @@
     }
   },
   "_stats": {
-    "compendiumSource": null,
     "duplicateSource": null,
-    "coreVersion": null,
-    "systemId": null,
-    "systemVersion": null,
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null,
-    "exportSource": null
+    "coreVersion": "14.370",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.0",
+    "createdTime": 1794260500215,
+    "modifiedTime": 1794260500215,
+    "lastModifiedBy": "dnd5ebuilder0000",
+    "exportSource": null,
+    "compendiumSource": "Compendium.dnd5e.spells24.Item.phbsplShillelagh"
   },
-  "_key": "!items!mqsShillelagh000"
+  "_key": "!items!phbsplShillelagh",
+  "folder": "jkmBtVqDBuuYRYWA"
 }

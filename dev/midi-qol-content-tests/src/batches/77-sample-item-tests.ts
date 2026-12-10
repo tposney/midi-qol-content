@@ -13,6 +13,7 @@ import { resetActors, getActor, getToken, completeActivityUse, completeActivityU
 
 const PACK = "Compendium.midi-qol-content.midiqol-sample-items.Item";
 const OVERLAYS = "Compendium.midi-qol-content.midiqol-overlays.Item";
+const SRD = "Compendium.midi-qol-content.midiqol-srd-items.Item";
 const SCENE = "Ha0MAUFx9RWCQmui";
 const LAYOUT: Record<string, [number, number]> = { actor1: [3600, 1800], Orc2: [3600, 1900], actor2: [3600, 2000], actor3: [3600, 2300], Orc1: [3200, 1900], Orc3: [3600, 2500], Skeleton1: [3700, 1900], Orc4: [4000, 2400] };
 
@@ -33,7 +34,7 @@ export function register77SampleItemTests() {
       const sceneActors = () => [...new Map(scene().tokens.filter((t: any) => t.actor && t.object).map((t: any) => [t.actor.uuid, t.actor])).values()] as any[];
       const hp = (actor: any) => actor.system.attributes.hp;
       async function add(owner: any, id: string, changes: any = {}) {
-        const data = ((await fromUuid(`${PACK}.${id}`)) ?? (await fromUuid(`${OVERLAYS}.${id}`)) as any).toObject();
+        const data = ((await fromUuid(`${PACK}.${id}`)) ?? (await fromUuid(`${SRD}.${id}`)) ?? (await fromUuid(`${OVERLAYS}.${id}`)) as any).toObject();
         foundry.utils.mergeObject(data, changes);
         const [item] = await owner.createEmbeddedDocuments("Item", [data]);
         created.push({ actor: owner, id: item.id });
@@ -370,7 +371,7 @@ export function register77SampleItemTests() {
           it("77.17 Spare the Dying: a creature at 0 hit points becomes Stable and its death saves reset", async function () {
             await testMessage("77.17", "Spare the Dying");
             this.timeout(30000);
-            const item = await add(a1, "mqsSparetheDying");
+            const item = await add(a1, "phbsplSparetheDy");
             await downed(a2);
             await use(item, undefined, [a2Token]);
             await waitFor(() => a2.statuses.has("stable"), 5000);
@@ -1220,7 +1221,7 @@ export function register77SampleItemTests() {
 
           // Shillelagh on a held club: the club's enchantments, the caster's Shillelagh effect they depend on
           async function shillelaghClub() {
-            const spell = await add(a1, "mqsShillelagh000");
+            const spell = await add(a1, "phbsplShillelagh");
             const club = await addData(a1, foundry.utils.mergeObject((await fromUuid("Compendium.dnd5e.equipment24.Item.phbwepClub000000") as any).toObject(), { system: { equipped: true, proficient: 1 } }));
             const enchantments = () => a1.items.get(club.id)?.effects.filter((e: any) => e.isAppliedEnchantment) ?? [];
             const markers = () => a1.effects.filter((e: any) => e.name === "Shillelagh");

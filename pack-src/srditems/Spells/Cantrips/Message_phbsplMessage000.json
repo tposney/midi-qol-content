@@ -1,8 +1,8 @@
 {
-  "name": "Sacred Flame",
+  "name": "Message",
   "system": {
     "description": {
-      "value": "<p>Flame-like radiance descends on a creature that you can see within range. The target must succeed on a Dexterity saving throw or take 1d8 Radiant damage. The target gains no benefit from Half Cover or Three-Quarters Cover for this save.</p><p><strong>Cantrip Upgrade.</strong> The damage increases by 1d8 when you reach levels 5 (2d8), 11 (3d8), and 17 (4d8).</p><p><em>Automation (midi-qol entries):</em> the target gains no benefit from Half or Three-Quarters Cover for this save.</p>",
+      "value": "<p>You point toward a creature within range and whisper a message. The target (and only the target) hears the message and can reply in a whisper that only you can hear.</p><p>You can cast this spell through solid objects if you are familiar with the target and know it is beyond the barrier. Magical silence; 1 foot of stone, metal, or wood; or a thin sheet of lead blocks the spell.</p>",
       "chat": ""
     },
     "source": {
@@ -17,8 +17,8 @@
       "value": null
     },
     "duration": {
-      "value": "",
-      "units": "inst"
+      "value": "1",
+      "units": "round"
     },
     "target": {
       "affects": {
@@ -36,7 +36,7 @@
     "range": {
       "units": "ft",
       "special": "",
-      "value": "60"
+      "value": "120"
     },
     "uses": {
       "max": "",
@@ -44,13 +44,13 @@
       "recovery": []
     },
     "level": 0,
-    "school": "evo",
+    "school": "trs",
     "properties": [
-      "vocal",
-      "somatic"
+      "somatic",
+      "material"
     ],
     "materials": {
-      "value": "",
+      "value": "a copper wire",
       "consumed": false,
       "cost": 0,
       "supply": 0
@@ -60,10 +60,9 @@
       "prepared": false
     },
     "activities": {
-      "dTJW1b6fCd5TyMEa": {
-        "type": "save",
-        "name": "",
-        "_id": "dTJW1b6fCd5TyMEa",
+      "j0gd96TwtJYUr0EE": {
+        "type": "utility",
+        "_id": "j0gd96TwtJYUr0EE",
         "sort": 0,
         "activation": {
           "type": "action",
@@ -105,59 +104,24 @@
           "recovery": [],
           "max": ""
         },
-        "damage": {
-          "parts": [
-            {
-              "custom": {
-                "enabled": false,
-                "formula": ""
-              },
-              "number": 1,
-              "denomination": "8",
-              "bonus": "",
-              "types": [
-                "radiant"
-              ],
-              "scaling": {
-                "mode": "whole"
-              }
-            }
-          ],
-          "onSave": "none"
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
         },
-        "save": {
-          "ability": "dex",
-          "dc": {
-            "calculation": "spellcasting",
-            "formula": ""
-          }
-        },
+        "name": "",
         "img": "",
-        "appliedEffects": [],
-        "midiEntries": [
-          {
-            "id": "sacred",
-            "on": "cover",
-            "do": [
-              {
-                "type": "cover",
-                "ignore": [
-                  "half",
-                  "threeQuarters"
-                ]
-              }
-            ]
-          }
-        ]
+        "appliedEffects": []
       }
     },
-    "identifier": "sacred-flame"
+    "identifier": "message"
   },
-  "_id": "mqeSacredFlame00",
+  "_id": "phbsplMessage000",
   "type": "spell",
-  "img": "icons/magic/fire/projectile-embers-orange.webp",
+  "img": "icons/sundries/documents/envelope-sealed-red-brown.webp",
   "effects": [],
-  "folder": "mqsEntryFolder00",
+  "sort": 800000,
   "ownership": {
     "default": 0
   },
@@ -170,11 +134,16 @@
     }
   },
   "_stats": {
-    "compendiumSource": null,
     "duplicateSource": null,
-    "coreVersion": "14.360",
+    "coreVersion": "13.344",
     "systemId": "dnd5e",
-    "systemVersion": "6.1.0"
+    "systemVersion": "4.4.0",
+    "createdTime": 1724425963519,
+    "modifiedTime": 1745256796131,
+    "lastModifiedBy": "dnd5ebuilder0000",
+    "exportSource": null,
+    "compendiumSource": "Compendium.dnd5e.spells24.Item.phbsplMessage000"
   },
-  "_key": "!items!mqeSacredFlame00"
+  "_key": "!items!phbsplMessage000",
+  "folder": "jkmBtVqDBuuYRYWA"
 }

@@ -10,7 +10,7 @@ process.chdir(path.join(import.meta.dirname, ".."));
 const PACKAGE = JSON.parse(fs.readFileSync("package.json", "utf8"));
 const plog = message => console.log(message);
 // name: [pack-src and packs directory, document type]
-const PACKS = { sampleitems: "Item", overlays: "Item", activeeffects: "ActiveEffect" };
+const PACKS = { sampleitems: "Item", srditems: "Item", overlays: "Item", activeeffects: "ActiveEffect" };
 
 /**
  * Strip ID suffixes from folder directory names created by extractPack.
