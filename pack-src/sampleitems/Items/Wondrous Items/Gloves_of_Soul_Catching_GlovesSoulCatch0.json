@@ -108,7 +108,6 @@
                 "is": "self"
               },
               "label": "Gloves of Soul Catching",
-              "if": "choices['soul-catching']",
               "do": [
                 {
                   "type": "heal",
