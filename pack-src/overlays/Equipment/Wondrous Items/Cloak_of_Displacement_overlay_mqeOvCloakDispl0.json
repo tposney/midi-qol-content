@@ -34,7 +34,7 @@
           "id": "displaced",
           "on": "attacked",
           "label": "Cloak of Displacement",
-          "if": "['walk', 'fly', 'swim', 'climb', 'burrow'].some(k => (bearer.system.attributes.movement[k] ?? 0) > 0) && !bearer.appliedEffects.some(e => e.name === 'Displacement Suppressed')",
+          "if": "['walk', 'fly', 'swim', 'climb', 'burrow'].some(k => (bearer.system.attributes.movement[k] ?? 0) > 0) && !hasEffect(bearer, { effect: 'LeHRRFBeh8gH0Us8' })",
           "do": [
             {
               "type": "bonus",
@@ -49,14 +49,27 @@
           "id": "suppress",
           "on": "damaged",
           "label": "Cloak of Displacement: suppressed",
-          "if": "!bearer.appliedEffects.some(e => e.name === 'Displacement Suppressed')",
+          "if": "!hasEffect(bearer, { effect: 'LeHRRFBeh8gH0Us8' })",
           "do": [
             {
               "type": "effect",
               "mode": "apply",
-              "what": "Displacement Suppressed",
+              "what": "LeHRRFBeh8gH0Us8",
               "to": "self",
               "expiry": "turnStart"
+            }
+          ]
+        },
+        {
+          "id": "restore",
+          "on": "turnStart",
+          "label": "Cloak of Displacement: works again",
+          "do": [
+            {
+              "type": "effect",
+              "mode": "remove",
+              "what": "LeHRRFBeh8gH0Us8",
+              "to": "self"
             }
           ]
         }

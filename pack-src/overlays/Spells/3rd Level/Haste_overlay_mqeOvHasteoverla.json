@@ -21,7 +21,7 @@
   },
   "effects": [
     {
-      "_id": "mqeOvHasted00000",
+      "_id": "NEFWcyysYgsE6de3",
       "name": "Hasted",
       "img": "icons/magic/time/clock-stopwatch-white-blue.webp",
       "type": "base",
@@ -42,7 +42,7 @@
                 {
                   "type": "effect",
                   "mode": "apply",
-                  "what": "Lethargy",
+                  "what": "S5XcFawnnNHO8bUr",
                   "to": "self"
                 }
               ]
@@ -51,7 +51,7 @@
         }
       },
       "description": "",
-      "_key": "!items.effects!mqeOvHasteoverla.mqeOvHasted00000"
+      "_key": "!items.effects!mqeOvHasteoverla.NEFWcyysYgsE6de3"
     }
   ],
   "flags": {

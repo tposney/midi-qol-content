@@ -34,14 +34,14 @@
               {
                 "type": "effect",
                 "mode": "apply",
-                "what": "Slowed",
+                "what": "cj9HhBNKtF6iOsH4",
                 "to": "target",
                 "expiry": "sourceStart"
               },
               {
                 "type": "effect",
                 "mode": "apply",
-                "what": "Stunning Strike: Off Guard",
+                "what": "mqeStunOffGuard0",
                 "to": "target",
                 "expiry": "sourceStart"
               }

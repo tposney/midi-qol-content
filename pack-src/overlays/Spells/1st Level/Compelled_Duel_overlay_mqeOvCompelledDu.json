@@ -121,7 +121,7 @@
               "id": "compelled-duel.attack-other",
               "on": "attacks",
               "label": "Compelled Duel ends: an attack against another creature",
-              "if": "use.targets.some(t => !t.actor?.appliedEffects?.some(e => e.name === 'Compelled Duel: Compelled' && e.origin === entry.origin?.uuid))",
+              "if": "use.targets.some(t => !hasEffect(t, { effect: 'mqeCdCompelled00', origin: entry.origin?.uuid }))",
               "do": [
                 {
                   "type": "effect",
@@ -135,7 +135,7 @@
               "id": "compelled-duel.spell-other",
               "on": "casts",
               "label": "Compelled Duel ends: a spell at another enemy",
-              "if": "use.targets.some(t => t.disposition * (use.token?.disposition ?? 0) < 0 && !t.actor?.appliedEffects?.some(e => e.name === 'Compelled Duel: Compelled' && e.origin === entry.origin?.uuid))",
+              "if": "use.targets.some(t => t.disposition * (use.token?.disposition ?? 0) < 0 && !hasEffect(t, { effect: 'mqeCdCompelled00', origin: entry.origin?.uuid }))",
               "do": [
                 {
                   "type": "effect",
@@ -167,14 +167,14 @@
             {
               "type": "effect",
               "mode": "apply",
-              "what": "Compelled Duel: Dueling",
+              "what": "mqeCdDueling0000",
               "to": "self",
               "dependsOn": "concentration"
             },
             {
               "type": "effect",
               "mode": "apply",
-              "what": "Compelled Duel: Compelled",
+              "what": "mqeCdCompelled00",
               "to": "target",
               "dependsOn": "concentration"
             }

@@ -61,7 +61,7 @@
             ],
             "label": "midi-qol.Metamagic.SorceryPoints"
           },
-          "groupLimit": "bearer.items.some(i => i.identifier === 'sorcery-incarnate') && bearer.appliedEffects.some(e => e.name === bearer.items.find(i => i.identifier === 'innate-sorcery')?.name) ? 2 : 1",
+          "groupLimit": "bearer.items.some(i => i.identifier === 'sorcery-incarnate') && hasEffect(bearer, 'innate-sorcery') ? 2 : 1",
           "on": "use.configure",
           "if": "tags.use.kind === 'spell' && (use.activity.range.units === 'touch' || (use.activity.range.units === 'ft' && use.activity.range.value >= 5))",
           "do": [

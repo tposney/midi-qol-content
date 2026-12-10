@@ -3,9 +3,9 @@
  *
  * The SRD items pack (midiqol-srd-items): dnd5e's SRD spells with midi rules added where dnd5e's data doesn't do what
  * the spell says. Cantrips: Chill Touch, Eldritch Blast, Guidance, Resistance, Produce Flame, Shocking Grasp, Starry
- * Wisp, True Strike, Vicious Mockery, Spare the Dying. Eldritch Blast's beams are strikes (218.11–218.13). (Sacred Flame and Shillelagh are the sample items' rules: 77.)
+ * Wisp, True Strike, Vicious Mockery, Spare the Dying. Eldritch Blast's beams are strikes (218.11–218.13). 1st level: 218.14–218.28. (Sacred Flame and Shillelagh are the sample items' rules: 77.)
  */
-import { resetActors, getActor, getToken, testMessage, waitFor, actor1Name, actor2Name, target1Name, target2Name } from '../helpers.js';
+import { resetActors, getActor, getToken, testMessage, waitFor, actor1Name, actor2Name, target1Name, target2Name, target3Name, TEST_SCENE_ID } from '../helpers.js';
 
 const PACK = "Compendium.midi-qol-content.midiqol-srd-items.Item";
 const DAMAGE = "t218damage000000";
@@ -89,6 +89,44 @@ export function register218SrdSpellTests() {
         }, { on: "all" }));
         return names;
       }
+      const skeleton = () => getToken(target3Name) as any;
+      const casterToken = () => getToken(actor1Name) as any;
+      /** Feet between two tokens' corners on the grid */
+      const feet = (a: any, b: any) => Math.round(Math.hypot(a.document.x - b.document.x, a.document.y - b.document.y) / canvas!.grid!.size * canvas!.grid!.distance);
+      /** The token goes back where it was after the test */
+      function keepPlace(token: any) {
+        const { x, y } = token.document;
+        cleanup.push(() => token.document.update({ x, y, elevation: 0 }, { animate: false, teleport: true, isUndo: true }));
+      }
+      // The next template placement is confirmed centred on `at` (what a player's click does)
+      function placeAt(token: any) {
+        const regions: any = canvas!.regions;
+        regions.placeRegions = async (data: any[], options: any = {}) => {
+          delete regions.placeRegions;
+          const proposed = data[0].shapes[0];
+          const [cx, cy] = [token.document.x + 50, token.document.y + 50];
+          // A rectangle is placed by its corner, a circle by its centre
+          const shape = proposed.type === "rectangle" ? { ...proposed, x: cx - proposed.width / 2, y: cy - proposed.height / 2 } : { ...proposed, x: cx, y: cy };
+          options.preConfirm?.({ document: { toObject: () => ({ shapes: [shape], attachment: {} }) } });
+          return [];
+        };
+        const before = new Set(canvas!.scene!.regions.map((r: any) => r.id));
+        cleanup.push(async () => {
+          delete regions.placeRegions;
+          const made = canvas!.scene!.regions.filter((r: any) => !before.has(r.id)).map((r: any) => r.id);
+          if (made.length) await canvas!.scene!.deleteEmbeddedDocuments("Region", made);
+        });
+      }
+      async function combatOf(...tokens: any[]) {
+        const Combat: any = getDocumentClass("Combat");
+        const combat = await Combat.create({ scene: TEST_SCENE_ID, active: true });
+        cleanup.push(() => combat.delete());
+        await combat.createEmbeddedDocuments("Combatant", tokens.map((t, i) => ({ tokenId: t.id, sceneId: TEST_SCENE_ID, actorId: t.document.actorId, initiative: 30 - i })));
+        await combat.startCombat();
+        return combat;
+      }
+      const damageOf = (w: any) => [...(w?.damageRolls ?? []), ...(w?.bonusDamageRolls ?? [])].reduce((sum: number, r: any) => sum + (r.total ?? 0), 0);
+      const effectNamed = (token: any, name: string) => token.actor.effects.find((e: any) => e.name === name);
       /** Answers each strike share form: `set` sees its rows (creature name: share input) and may change them, then OK */
       function sharing(set: (rows: Record<string, HTMLInputElement>) => void) {
         answering(app => {
@@ -339,6 +377,220 @@ export function register218SrdSpellTests() {
           await use(blast, undefined, [orc1()]);
           assert.isTrue(await waitFor(() => names.length >= 3, 10000), `three beams: ${names.join(", ")}`);
           assert.deepEqual(names, [target1Name, target2Name, target2Name], "Orc2, not targeted, took the two beams left");
+        });
+
+        it("218.14 Charm Person: Advantage in combat; Charmed ends when the caster damages it", async function () {
+          await testMessage("218.14", "Charm Person");
+          this.timeout(60000);
+          rolls(false);
+          const charm = await spell("phbsplCharmPerso");
+          const [hurt] = await made(caster(), [damageFeat("1", "bludgeoning")]);
+          await use(charm, undefined, [orc2()]);
+          assert.ok(orc2().actor.statuses.has("charmed"), "Charmed on a failed save");
+          await use(hurt, DAMAGE, [orc2()]);
+          assert.isTrue(await waitFor(() => !orc2().actor.statuses.has("charmed"), 5000), "the caster's damage ends it");
+        });
+
+        it("218.15 Command: Grovel knocks a target that fails Prone", async function () {
+          await testMessage("218.15", "Command");
+          this.timeout(60000);
+          rolls(false);
+          const cmd = await spell("phbsplCommand000");
+          await use(cmd, undefined, [orc2()], { choices: { command: "grovel" } });
+          assert.isTrue(await waitFor(() => orc2().actor.statuses.has("prone"), 5000), "Prone");
+        });
+
+        it("218.16 Dissonant Whispers: a target that fails moves its Speed away", async function () {
+          await testMessage("218.16", "Dissonant Whispers");
+          this.timeout(60000);
+          rolls(false);
+          keepPlace(orc2());
+          const whispers = await spell("phbsplDissonantW");
+          const before = feet(casterToken(), orc2());
+          await use(whispers, undefined, [orc2()]);
+          assert.isTrue(await waitFor(() => feet(casterToken(), orc2()) >= before + 20, 8000), `moved away: ${before} -> ${feet(casterToken(), orc2())} ft`);
+        });
+
+        it("218.17 Divine Smite: 1d8 more against an Undead, none against an Orc", async function () {
+          await testMessage("218.17", "Divine Smite");
+          this.timeout(60000);
+          rolls();
+          const smite = await spell("phbsplDivineSmit");
+          const orc = await use(smite, "dnd5eactivity200", [orc1()]);
+          const undead = await use(smite, "dnd5eactivity200", [skeleton()]);
+          assert.equal(damageOf(orc), 16, "2d8 against the Orc");
+          assert.equal(damageOf(undead), 24, "3d8 against the Skeleton");
+        });
+
+        it("218.18 Faerie Fire: an outlined creature sheds light and attacks against it have Advantage", async function () {
+          await testMessage("218.18", "Faerie Fire");
+          this.timeout(60000);
+          rolls(false);
+          const fire = await spell("phbsplFaerieFire");
+          placeAt(orc2());
+          await use(fire, undefined, [orc2()]);
+          assert.isTrue(await waitFor(() => !!effectNamed(orc2(), "Outlined"), 5000), "Outlined");
+          assert.isAtLeast(orc2().document.light.dim, 10, "Dim Light");
+          const [strike] = await made(caster(), [strikeFeat]);
+          const w = await use(strike, STRIKE, [orc2()]);
+          assert.isTrue(!!w?.advantage, "the attack has Advantage");
+        });
+
+        it("218.19 Grease: a creature in the square that fails falls Prone", async function () {
+          await testMessage("218.19", "Grease");
+          this.timeout(60000);
+          rolls(false);
+          const grease = await spell("phbsplGrease0000");
+          placeAt(orc1());
+          await use(grease, undefined, [orc1()]);
+          assert.isTrue(await waitFor(() => orc1().actor.statuses.has("prone"), 5000), "Prone");
+        });
+
+        it("218.20 Guiding Bolt: the next attack against the target has Advantage, then the effect ends", async function () {
+          await testMessage("218.20", "Guiding Bolt");
+          this.timeout(60000);
+          rolls();
+          const bolt = await spell("phbsplGuidingBol");
+          const [strike] = await made(caster(), [strikeFeat]);
+          await wound(orc1(), -100);
+          await use(bolt, undefined, [orc1()]);
+          assert.ok(effectNamed(orc1(), "Guiding Bolt"), "Guiding Bolt on the target");
+          const first = await use(strike, STRIKE, [orc1()]);
+          assert.isTrue(!!first?.advantage, "the next attack has Advantage");
+          assert.isTrue(await waitFor(() => !effectNamed(orc1(), "Guiding Bolt"), 5000), "used up");
+        });
+
+        it("218.21 Heroism: Temporary Hit Points equal to the caster's spellcasting modifier at the target's turn start", async function () {
+          await testMessage("218.21", "Heroism");
+          this.timeout(60000);
+          const heroism = await spell("phbsplHeroism000");
+          const ally: any = getToken(actor2Name);
+          await use(heroism, undefined, [ally]);
+          await ally.actor.update({ "system.attributes.hp.temp": 0 });
+          const mod = caster().system.attributes.spell.mod;
+          const combat = await combatOf(casterToken(), ally);
+          await combat.nextTurn();
+          assert.isTrue(await waitFor(() => ally.actor.system.attributes.hp.temp === mod, 8000), `temp ${ally.actor.system.attributes.hp.temp}, mod ${mod}`);
+          cleanup.push(() => ally.actor.update({ "system.attributes.hp.temp": 0 }));
+        });
+
+        it("218.22 Hideous Laughter: damage brings a save, which ends it on a success", async function () {
+          await testMessage("218.22", "Hideous Laughter");
+          this.timeout(60000);
+          rolls(false);
+          const laughter = await spell("phbsplTashasHide");
+          const [hurt] = await made(caster(), [damageFeat("1", "bludgeoning")]);
+          await use(laughter, undefined, [orc2()]);
+          assert.ok(effectNamed(orc2(), "Uncontrollable Laughter"), "laughing");
+          rolls(true);
+          await use(hurt, DAMAGE, [orc2()]);
+          assert.isTrue(await waitFor(() => !effectNamed(orc2(), "Uncontrollable Laughter"), 8000), "the save ends it");
+        });
+
+        it("218.23 Hunter's Mark: the caster's hits on the marked creature deal 1d6 Force more", async function () {
+          await testMessage("218.23", "Hunter's Mark");
+          this.timeout(60000);
+          rolls();
+          const mark = await spell("phbsplHuntersMar");
+          const [strike] = await made(caster(), [strikeFeat]);
+          await wound(orc1(), -100);
+          await use(mark, "vxr2JKuQ3jyMDTwb", [orc1()]);
+          assert.ok(effectNamed(orc1(), "Hunter's Mark"), "marked");
+          const before = hp(orc1());
+          await use(strike, STRIKE, [orc1()]);
+          assert.isTrue(await waitFor(() => before - hp(orc1()) >= 7, 5000), `took ${before - hp(orc1())}: 1 and the mark's d6`);
+        });
+
+        it("218.24 Ice Knife: the shard explodes on the target and each creature within 5 feet of it", async function () {
+          await testMessage("218.24", "Ice Knife");
+          this.timeout(60000);
+          rolls(false);
+          const knife = await spell("phbsplIceKnife00");
+          const near = [orc2(), ...canvas!.tokens!.placeables.filter((t: any) => t !== orc2() && t.actor && t !== casterToken() && feet(t, orc2()) <= 5)];
+          const was = near.map(hp);
+          await use(knife, undefined, [orc2()]);
+          assert.isTrue(await waitFor(() => near.every((t, i) => hp(t) < was[i]), 8000), `cold damage on ${near.map((t: any) => t.name).join(", ")}`);
+        });
+
+        it("218.25 Protection from Evil and Good: an Undead attacks the protected creature with Disadvantage", async function () {
+          await testMessage("218.25", "Protection from Evil and Good");
+          this.timeout(60000);
+          const protection = await spell("phbEvilAndGoodPr");
+          await use(protection, undefined, [casterToken()]);
+          const [strike] = await made(skeleton().actor, [strikeFeat]);
+          const w = await use(strike, STRIKE, [casterToken()]);
+          assert.isTrue(!!w?.disadvantage, "the Skeleton's attack has Disadvantage");
+        });
+
+        it("218.26 Searing Smite: fire damage at the target's turn start, then a save that ends it", async function () {
+          await testMessage("218.26", "Searing Smite");
+          this.timeout(60000);
+          const smite = await spell("phbsplSearingSmi");
+          await wound(orc2(), -100);
+          rolls();
+          await use(smite, "M4KS57lcf4K6fUMU", [orc2()]);
+          assert.ok(effectNamed(orc2(), "Seared"), "Seared");
+          const before = hp(orc2());
+          const combat = await combatOf(casterToken(), orc2());
+          await combat.nextTurn();
+          assert.isTrue(await waitFor(() => hp(orc2()) < before && !effectNamed(orc2(), "Seared"), 8000), `burned ${before - hp(orc2())}, then saved`);
+        });
+
+        it("218.27 Shield: Magic Missile deals no damage", async function () {
+          await testMessage("218.27", "Shield");
+          this.timeout(60000);
+          const shieldSpell = await spell("phbsplShield0000", getActor(actor2Name) as any);
+          const ally: any = getToken(actor2Name);
+          await use(shieldSpell, undefined, [ally]);
+          const missile = await spell("phbsplMagicMissi");
+          const before = hp(ally);
+          await use(missile, undefined, [ally], { choices: { darts: { [ally.document.uuid]: 3 } } });
+          await wait(1000);
+          assert.equal(hp(ally), before, "no damage");
+        });
+
+        it("218.28 Thunderwave: a creature that fails is pushed 10 feet away", async function () {
+          await testMessage("218.28", "Thunderwave");
+          this.timeout(60000);
+          rolls(false);
+          keepPlace(orc1());
+          const wave = await spell("phbsplThunderwav");
+          const before = feet(casterToken(), orc1());
+          placeAt(orc1());
+          await use(wave, undefined, [orc1()]);
+          assert.isTrue(await waitFor(() => feet(casterToken(), orc1()) >= before + 10, 8000), `pushed: ${before} -> ${feet(casterToken(), orc1())} ft`);
+        });
+
+        it("218.29 Divine Smite: offered on a melee hit, cast as part of that hit, its dice doubled by the critical", async function () {
+          await testMessage("218.29", "Divine Smite offered on a hit");
+          this.timeout(60000);
+          rolls();
+          await spell("phbsplDivineSmit");
+          const slots = caster().system.spells.spell1.value;
+          await caster().update({ "system.spells.spell1.value": Math.max(1, slots) });
+          cleanup.push(() => caster().update({ "system.spells.spell1.value": slots }));
+          // The slot is the lowest: no usage dialog
+          const skip = Hooks.on("dnd5e.preUseActivity", (activity: any, _usage: any, dialog: any) => { if (activity.item?.system?.identifier === "divine-smite") dialog.configure = false; });
+          cleanup.push(() => Hooks.off("dnd5e.preUseActivity", skip));
+          let offered: string[] = [];
+          const hook = Hooks.on("renderDialogV2", (app: any) => {
+            const offers: HTMLElement | null = app.element?.querySelector(".midi-qol-entry-offers");
+            if (!offers) return;
+            Hooks.off("renderDialogV2", hook);
+            setTimeout(() => {
+              offered = Array.from(offers.querySelectorAll("label")).map((l: any) => l.textContent.trim());
+              const box = Array.from(offers.querySelectorAll("label")).find((l: any) => l.textContent.includes("Divine Smite"))?.querySelector("input") as HTMLInputElement | undefined;
+              if (box) box.checked = true;
+              (app.element.querySelector('button[data-action="use"]') as HTMLButtonElement)?.click();
+            }, 200);
+          });
+          cleanup.push(() => Hooks.off("renderDialogV2", hook));
+          const [strike] = await made(caster(), [{ ...strikeFeat, name: "218 Melee", system: { activities: { [STRIKE]: { ...strikeFeat.system.activities[STRIKE],
+            range: { value: "5", units: "ft" }, attack: { ability: "str", type: { value: "melee", classification: "weapon" } } } } } }]);
+          await wound(orc2(), -100);
+          const before = hp(orc2());
+          await use(strike, STRIKE, [orc2()]);
+          assert.isTrue(await waitFor(() => before - hp(orc2()) >= 33, 10000), `offered ${offered.join(", ")}; took ${before - hp(orc2())}: the hit's 1 and the smite's 4d8`);
         });
       });
     },

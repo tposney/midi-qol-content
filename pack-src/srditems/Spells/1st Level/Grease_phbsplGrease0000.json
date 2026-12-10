@@ -1,0 +1,252 @@
+{
+  "name": "Grease",
+  "system": {
+    "description": {
+      "value": "<p>Nonflammable grease covers the ground in a 10-foot square centered on a point within range and turns it into &amp;Reference[difficultterrain] for the duration.</p><p>When the grease appears, each creature standing in its area must succeed on a Dexterity saving throw or have the &amp;Reference[prone] condition. A creature that enters the area or ends its turn there must also succeed on that save or fall Prone.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: creatures in the square that fail the save fall Prone; a creature entering the grease or ending its turn there saves again (once a turn). The square is not made Difficult Terrain.</p></div>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "",
+      "rules": "2024",
+      "license": "CC-BY-4.0",
+      "book": ""
+    },
+    "activation": {
+      "type": "action",
+      "condition": "",
+      "value": null
+    },
+    "duration": {
+      "value": "1",
+      "units": "minute"
+    },
+    "target": {
+      "affects": {
+        "choice": false
+      },
+      "template": {
+        "units": "ft",
+        "type": "square",
+        "size": "10",
+        "contiguous": false
+      }
+    },
+    "range": {
+      "value": "60",
+      "units": "ft"
+    },
+    "uses": {
+      "max": "",
+      "recovery": [],
+      "spent": 0
+    },
+    "level": 1,
+    "school": "con",
+    "properties": [
+      "vocal",
+      "somatic",
+      "material"
+    ],
+    "materials": {
+      "value": "a bit of pork rind or butter",
+      "consumed": false,
+      "cost": 0,
+      "supply": 0
+    },
+    "preparation": {
+      "mode": "prepared",
+      "prepared": false
+    },
+    "activities": {
+      "dnd5eactivity000": {
+        "_id": "dnd5eactivity000",
+        "type": "save",
+        "activation": {
+          "type": "action",
+          "value": null,
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          }
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "override": false
+        },
+        "target": {
+          "prompt": true,
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "affects": {
+            "choice": false
+          },
+          "override": false
+        },
+        "damage": {
+          "onSave": "half",
+          "parts": []
+        },
+        "save": {
+          "ability": "dex",
+          "dc": {
+            "calculation": "spellcasting",
+            "formula": ""
+          }
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "sort": 0,
+        "midiEntries": [
+          {
+            "id": "prone",
+            "on": "use.target.saveFailed",
+            "label": "Grease: falls Prone",
+            "do": [
+              {
+                "type": "effect",
+                "mode": "apply",
+                "what": "prone",
+                "to": "target"
+              }
+            ]
+          }
+        ],
+        "regionBehavior": {
+          "enabled": true,
+          "dispositionFilter": 0,
+          "excludeSource": false,
+          "rules": "[{\"trigger\": \"entry\", \"action\": \"useActivity\", \"targetId\": \"mqsGreaseSlip000\"}, {\"trigger\": \"turnEnd\", \"action\": \"useActivity\", \"targetId\": \"mqsGreaseSlip000\"}]"
+        }
+      },
+      "mqsGreaseSlip000": {
+        "_id": "mqsGreaseSlip000",
+        "type": "save",
+        "activation": {
+          "type": "",
+          "value": null,
+          "override": true
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": false
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "override": true,
+          "units": "any"
+        },
+        "target": {
+          "template": {
+            "type": "",
+            "size": "",
+            "units": "ft"
+          },
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          },
+          "override": true,
+          "prompt": false
+        },
+        "damage": {
+          "onSave": "half",
+          "parts": []
+        },
+        "save": {
+          "ability": "dex",
+          "dc": {
+            "calculation": "spellcasting",
+            "formula": ""
+          }
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "sort": 0,
+        "midiEntries": [
+          {
+            "id": "prone",
+            "on": "use.target.saveFailed",
+            "label": "Grease: falls Prone",
+            "do": [
+              {
+                "type": "effect",
+                "mode": "apply",
+                "what": "prone",
+                "to": "target"
+              }
+            ]
+          }
+        ],
+        "regionBehavior": {
+          "enabled": false
+        },
+        "name": "Slip",
+        "midiProperties": {
+          "automationOnly": true
+        }
+      }
+    },
+    "identifier": "grease"
+  },
+  "_id": "phbsplGrease0000",
+  "type": "spell",
+  "img": "icons/commodities/materials/liquid-purple.webp",
+  "effects": [],
+  "folder": "srdFolderLevel01",
+  "sort": 2600000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "dnd5e": {
+      "riders": {
+        "activity": [],
+        "effect": []
+      }
+    },
+    "cat": {
+      "automation": {
+        "version": "14.20.0"
+      }
+    }
+  },
+  "_stats": {
+    "duplicateSource": null,
+    "coreVersion": "13.344",
+    "systemId": "dnd5e",
+    "systemVersion": "4.4.0",
+    "createdTime": 1724425956945,
+    "modifiedTime": 1745256793931,
+    "lastModifiedBy": "dnd5ebuilder0000",
+    "exportSource": null,
+    "compendiumSource": "Compendium.dnd5e.spells24.Item.phbsplGrease0000"
+  },
+  "_key": "!items!phbsplGrease0000"
+}

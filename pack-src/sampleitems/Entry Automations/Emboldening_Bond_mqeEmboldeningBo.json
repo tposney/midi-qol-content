@@ -118,7 +118,7 @@
                 "per": "turn"
               },
               "label": "Emboldening Bond (1d4)",
-              "if": "['attack', 'check', 'save'].includes(event.kind) && nearby({ within: 30, filter: a => a.effects.some(e => e.name === 'Bonded' && e.origin === entry.origin.uuid) }).length > 0",
+              "if": "['attack', 'check', 'save'].includes(event.kind) && nearby({ within: 30, filter: a => hasEffect(a, { effect: 'mqeBonded0000000', origin: entry.origin.uuid }) }).length > 0",
               "do": [
                 {
                   "type": "bonus",

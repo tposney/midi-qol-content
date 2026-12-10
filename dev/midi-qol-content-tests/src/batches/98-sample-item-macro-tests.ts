@@ -522,19 +522,23 @@ export function register98SampleItemMacroTests() {
         describe("Equipment", function () {
           const sight = () => { const s = a1Token.document._source.sight; return { visionMode: s.visionMode, range: s.range }; };
 
-          it("98.5 Cloak of Displacement: attacks on the wearer have disadvantage until it is damaged, and again from its next turn", async function () {
+          it("98.5 Cloak of Displacement (rules): attacks on the wearer have Disadvantage until it is damaged, and again from its next turn", async function () {
             await testMessage("98.5", "Cloak of Displacement");
             this.timeout(60000);
             await add(a1, "CloakDisplace000", { system: { equipped: true, attuned: true } });
-            assert.isTrue(await waitFor(() => named(a1, "Displaced"), 10000), "actor1 is Displaced");
+            // dnd5e's Displacement Suppressed effect, applied by the rule when the wearer is damaged
+            const suppressed = () => a1.effects.some((e: any) => e.getFlag("midi-qol", "fromEffect") === "LeHRRFBeh8gH0Us8");
             await hard(a1); await noFumble(orc);
+            // In combat from the start: the suppression's turn-start expiry needs the combat it began in
+            await newCombat(orcToken, a1Token);
             const workflow: any = await use(orc.items.getName("Greataxe"), undefined, [a1Token]);
             assert.equal(workflow.attackRoll.options.advantageMode, -1, "Orc2 attacks with disadvantage");
             assert.isTrue(workflow.hitTargets.has(a1Token), "and hits");
-            assert.isTrue(await waitFor(() => !named(a1, "Displaced"), 10000), "the damage ends Displaced");
-            await newCombat(orcToken, a1Token);
+            assert.isTrue(await waitFor(suppressed, 10000), "the damage suppresses the cloak");
+            const again: any = await use(orc.items.getName("Greataxe"), undefined, [a1Token]);
+            assert.notEqual(again.attackRoll.options.advantageMode, -1, "no disadvantage while suppressed");
             await combat.nextTurn();
-            assert.isTrue(await waitFor(() => named(a1, "Displaced"), 10000), "actor1's turn start brings it back");
+            assert.isTrue(await waitFor(() => !suppressed(), 10000), "actor1's turn start ends the suppression");
           });
 
           it("98.11 Goggles of Night (Item Macro Light Amplification): worn, the token sees by light amplification; taken off, as before", async function () {

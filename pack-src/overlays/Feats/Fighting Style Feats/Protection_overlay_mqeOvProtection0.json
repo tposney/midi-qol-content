@@ -21,8 +21,8 @@
   },
   "effects": [
     {
-      "_id": "mqeProtectedEff0",
-      "_key": "!items.effects!mqeOvProtection0.mqeProtectedEff0",
+      "_id": "oSby0tJpvySxGrjY",
+      "_key": "!items.effects!mqeOvProtection0.oSby0tJpvySxGrjY",
       "name": "Protected",
       "img": "icons/skills/melee/shield-block-fire-orange.webp",
       "type": "base",
@@ -88,7 +88,7 @@
             {
               "type": "effect",
               "mode": "apply",
-              "what": "Protected",
+              "what": "oSby0tJpvySxGrjY",
               "to": "event.creature",
               "expiry": "sourceStart"
             }
