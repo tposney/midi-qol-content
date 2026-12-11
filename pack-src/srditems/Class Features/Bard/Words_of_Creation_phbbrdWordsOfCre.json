@@ -1,0 +1,130 @@
+{
+  "_id": "phbbrdWordsOfCre",
+  "name": "Words of Creation",
+  "type": "feat",
+  "folder": "srdFolderClsBard",
+  "img": "icons/magic/life/heart-area-circle-red-green.webp",
+  "system": {
+    "description": {
+      "value": "<p>You have mastered two of the Words of Creation: the words of life and death. You therefore always have the <em>@UUID[Compendium.dnd-players-handbook.spells.Item.phbsplPowerWordH]{Power Word Heal}</em> and <em>@UUID[Compendium.dnd-players-handbook.spells.Item.phbsplPowerWordK]{Power Word Kill}</em> spells prepared. When you cast either spell, you can target a second creature with it if that creature is within 10 feet of the first target.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: Words of Creation's overlay from Midi QOL Content, made part of the item (its overlay is off for it).</p></div>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "",
+      "rules": "2024",
+      "revision": 1,
+      "book": "",
+      "license": "CC-BY-4.0"
+    },
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": []
+    },
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "prerequisites": {
+      "level": 20,
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "Bard",
+    "activities": {},
+    "enchant": {},
+    "identifier": "words-of-creation",
+    "advancement": {
+      "tOHyKfroR3MU9nUq": {
+        "_id": "tOHyKfroR3MU9nUq",
+        "type": "ItemGrant",
+        "configuration": {
+          "items": [
+            {
+              "optional": false,
+              "uuid": "Compendium.dnd-players-handbook.spells.Item.phbsplPowerWordH",
+              "sort": 0
+            },
+            {
+              "optional": false,
+              "uuid": "Compendium.dnd-players-handbook.spells.Item.phbsplPowerWordK",
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "spell": {
+            "ability": [],
+            "uses": {
+              "max": "",
+              "per": "",
+              "requireSlot": false
+            },
+            "method": "spell",
+            "prepared": 2
+          },
+          "sorting": "m"
+        },
+        "value": {},
+        "level": 20,
+        "hint": "",
+        "name": "Words of Life and Death",
+        "flags": {}
+      }
+    },
+    "crewed": false
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "entries": [
+        {
+          "id": "second",
+          "on": "use.completed",
+          "who": {
+            "is": "self"
+          },
+          "label": "Words of Creation",
+          "if": "['power-word-heal', 'power-word-kill'].includes(use.item?.system?.identifier)",
+          "do": [
+            {
+              "type": "use",
+              "activity": "this",
+              "to": "near",
+              "near": {
+                "within": 10,
+                "max": "1",
+                "disposition": "any"
+              },
+              "chain": "1",
+              "consume": false,
+              "configure": false
+            }
+          ]
+        }
+      ],
+      "overlayMode": "disable"
+    },
+    "cat": {
+      "automation": {
+        "version": "14.20.0"
+      }
+    }
+  },
+  "_stats": {
+    "duplicateSource": null,
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.0",
+    "createdTime": 1793220715225,
+    "modifiedTime": 1793220715225,
+    "lastModifiedBy": "dnd5ebuilder0000",
+    "exportSource": null,
+    "compendiumSource": "Compendium.dnd5e.classes24.Item.phbbrdWordsOfCre"
+  },
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "_key": "!items!phbbrdWordsOfCre"
+}

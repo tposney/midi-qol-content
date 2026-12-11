@@ -131,7 +131,13 @@
           "enabled": true,
           "dispositionFilter": 0,
           "excludeSource": true,
-          "rules": "[{\"trigger\": \"turnEnd\", \"action\": \"useActivity\", \"targetId\": \"mqsGustOfWind000\"}]"
+          "rules": [
+            {
+              "trigger": "turnEnd",
+              "action": "useActivity",
+              "targetId": "mqsGustOfWind000"
+            }
+          ]
         }
       },
       "mqsGustOfWind000": {

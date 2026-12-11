@@ -2,7 +2,7 @@
   "name": "Darkness",
   "system": {
     "description": {
-      "value": "<p>For the duration, magical &amp;Reference[darkness] spreads from a point within range and fills a 15-foot-radius Sphere. Darkvision can't see through it, and nonmagical light can't illuminate it.</p><p>Alternatively, you cast the spell on an object that isn't being worn or carried, causing the Darkness to fill a 15-foot Emanation originating from that object. Covering that object with something opaque, such as a bowl or helm, blocks the Darkness.</p><p>If any of this spell's area overlaps with an area of Bright Light or Dim Light created by a spell of level 2 or lower, that other spell is dispelled.</p>",
+      "value": "<p>For the duration, magical &amp;Reference[darkness] spreads from a point within range and fills a 15-foot-radius Sphere. Darkvision can't see through it, and nonmagical light can't illuminate it.</p><p>Alternatively, you cast the spell on an object that isn't being worn or carried, causing the Darkness to fill a 15-foot Emanation originating from that object. Covering that object with something opaque, such as a bowl or helm, blocks the Darkness.</p><p>If any of this spell's area overlaps with an area of Bright Light or Dim Light created by a spell of level 2 or lower, that other spell is dispelled.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: the sphere is magical Darkness (a darkness source over the area) while it lasts. Casting it on an object, and dispelling light spells, are not automated.</p></div>",
       "chat": ""
     },
     "source": {
@@ -105,7 +105,19 @@
           "spent": 0,
           "recovery": []
         },
-        "sort": 0
+        "sort": 0,
+        "regionLight": {
+          "enabled": true,
+          "negative": true,
+          "bright": 15,
+          "dim": 15,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        }
       }
     },
     "identifier": "darkness"
@@ -124,6 +136,11 @@
       "riders": {
         "activity": [],
         "effect": []
+      }
+    },
+    "cat": {
+      "automation": {
+        "version": "14.20.0"
       }
     }
   },

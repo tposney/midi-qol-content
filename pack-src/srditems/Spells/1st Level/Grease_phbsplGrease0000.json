@@ -130,7 +130,18 @@
           "enabled": true,
           "dispositionFilter": 0,
           "excludeSource": false,
-          "rules": "[{\"trigger\": \"entry\", \"action\": \"useActivity\", \"targetId\": \"mqsGreaseSlip000\"}, {\"trigger\": \"turnEnd\", \"action\": \"useActivity\", \"targetId\": \"mqsGreaseSlip000\"}]"
+          "rules": [
+            {
+              "trigger": "entry",
+              "action": "useActivity",
+              "targetId": "mqsGreaseSlip000"
+            },
+            {
+              "trigger": "turnEnd",
+              "action": "useActivity",
+              "targetId": "mqsGreaseSlip000"
+            }
+          ]
         }
       },
       "mqsGreaseSlip000": {

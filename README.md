@@ -5,6 +5,11 @@ dnd5e 6.1). midi-qol does the work.
 
 - **MidiQOL Sample Items**: whole items. Those marked as automations are offered through CAT's medkit when CAT is
   installed.
+- **MidiQOL SRD Items**: a proof of concept, not a supported item set. SRD spells (so far cantrips to level 3)
+  automated with midi's rules only, no macros, to show what rules can do and how; look at them, copy what is useful.
+  Spells midi's overlays already automate are dnd5e's as shipped; some spells are only partly automated. Its Class
+  Features are dnd5e's 2024 features with this module's class feature overlays made part of them (whole items; the
+  overlay is switched off for them).
 - **MidiQOL Overlays**: automation added to the items they match (by identifier), without replacing the item. Turn
   this module's overlays off, or change which source wins when several match an item, in midi-qol's Authoring
   settings. This module's priority is 100, below other modules (200), compendiums the GM marked (300) and the world's

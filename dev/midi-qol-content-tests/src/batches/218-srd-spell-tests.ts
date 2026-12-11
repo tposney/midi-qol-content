@@ -3,7 +3,7 @@
  *
  * The SRD items pack (midiqol-srd-items): dnd5e's SRD spells with midi rules added where dnd5e's data doesn't do what
  * the spell says. Cantrips: Chill Touch, Eldritch Blast, Guidance, Resistance, Produce Flame, Shocking Grasp, Starry
- * Wisp, True Strike, Vicious Mockery, Spare the Dying. Eldritch Blast's beams are strikes (218.11–218.13). 1st level: 218.14–218.29. 2nd level: 218.30–218.40. (Sacred Flame and Shillelagh are the sample items' rules: 77.)
+ * Wisp, True Strike, Vicious Mockery, Spare the Dying. Eldritch Blast's beams are strikes (218.11–218.13). 1st level: 218.14–218.29. 2nd level: 218.30–218.40. 3rd level: 218.41–218.49. Darkness (2nd level): 218.50. (Sacred Flame and Shillelagh are the sample items' rules: 77.)
  */
 import { resetActors, getActor, getToken, testMessage, waitFor, actor1Name, actor2Name, target1Name, target2Name, target3Name, TEST_SCENE_ID } from '../helpers.js';
 
@@ -17,7 +17,7 @@ export function register218SrdSpellTests() {
   globalThis.quench.registerBatch(
     "quench.midi-qol.srdSpells",
     (context) => {
-      const { describe, it, before, afterEach } = context;
+      const { describe, it, before, beforeEach, afterEach } = context;
       const assert: any = context.assert;
       const midi = () => (globalThis as any).MidiQOL;
       const cleanup: (() => unknown)[] = [];
@@ -151,13 +151,21 @@ export function register218SrdSpellTests() {
 
       describe("218. SRD Spell Tests", function () {
         before(async function () { await resetActors(); });
+        // The test actors' effects before each test: any effect a test leaves (a concentration spell's copies have the
+        // caster's concentration as their origin, a status may have none) is deleted after it
+        const testActors = () => [caster(), getActor(actor2Name) as any, orc1().actor, orc2().actor, skeleton().actor];
+        let effectsBefore = new Map<string, Set<string>>();
+        beforeEach(function () {
+          effectsBefore = new Map(testActors().map((a: any) => [a.uuid, new Set(a.effects.map((e: any) => e.id))]));
+        });
         afterEach(async function () {
           // Concentration first, before its spell or a combat goes: its dependents go with it
           for (const e of caster().effects.filter((e: any) => e.statuses.has("concentrating"))) await e.delete().catch(() => undefined);
           await wait(500);
           for (const undo of cleanup.splice(0).reverse()) { try { await undo(); } catch { /* gone */ } }
-          for (const actor of [caster(), getActor(actor2Name) as any, orc1().actor, orc2().actor]) {
-            const ids = actor.effects.filter((e: any) => !e.transfer && (e.origin?.includes(".Item.") || e.statuses.has("invisible"))).map((e: any) => e.id);
+          for (const actor of testActors()) {
+            const had = effectsBefore.get(actor.uuid) ?? new Set();
+            const ids = actor.effects.filter((e: any) => !had.has(e.id) || (!e.transfer && (e.origin?.includes(".Item.") || e.statuses.has("invisible")))).map((e: any) => e.id);
             if (ids.length) await actor.deleteEmbeddedDocuments("ActiveEffect", ids).catch(() => undefined);
             await actor.update({ "system.attributes.hp.value": actor.system.attributes.hp.max, "system.attributes.death.success": 0, "system.attributes.death.failure": 0 });
           }
@@ -770,6 +778,235 @@ export function register218SrdSpellTests() {
           const combat = await combatOf(orc2(), casterToken());
           await combat.nextTurn();
           assert.isTrue(await waitFor(() => hp(orc2()) < hpBefore, 10000), `Orc2 burned at its turn end: ${hpBefore} -> ${hp(orc2())}`);
+        });
+
+        // 3rd level
+        it("218.41 Beacon of Hope: healing the creature receives is the most it can be", async function () {
+          await testMessage("218.41", "Beacon of Hope");
+          this.timeout(60000);
+          rolls(false);
+          // Orc2, beside the caster: Cure Wounds is a touch spell
+          const beacon = await spell("phbsplBeaconofHo");
+          await use(beacon, undefined, [orc2()]);
+          assert.isTrue(await waitFor(() => !!effectNamed(orc2(), "Hopeful"), 5000), "Hopeful");
+          await orc2().actor.update({ "system.attributes.hp.value": 1 });
+          const cure = await spell("phbsplCureWounds");
+          const mod = caster().system.attributes.spell.mod;
+          await use(cure, undefined, [orc2()]);
+          assert.isTrue(await waitFor(() => hp(orc2()) === 1 + 16 + mod, 5000), `healed to ${hp(orc2())}: 2d8 at most (16) + ${mod}`);
+        });
+
+        it("218.42 Bestow Curse (attacks): the target's attacks against the caster have Disadvantage, not against others", async function () {
+          await testMessage("218.42", "Bestow Curse attacks");
+          this.timeout(60000);
+          rolls(false);
+          const curse = await spell("phbsplBestowCurs");
+          await use(curse, "azVyTkiGPeIqMzxu", [orc2()]);
+          assert.isTrue(await waitFor(() => !!effectNamed(orc2(), "Cursed Attacks"), 5000), "cursed");
+          const [strike] = await made(orc2().actor, [strikeFeat]);
+          const atCaster = await use(strike, STRIKE, [casterToken()]);
+          assert.isTrue(!!atCaster?.disadvantage, "against the caster: Disadvantage");
+          const atOther = await use(strike, STRIKE, [getToken(actor2Name)]);
+          assert.isFalse(!!atOther?.disadvantage, "against actor2: none");
+        });
+
+        it("218.43 Blink: a 4-6 at the end of the caster's turn makes it Ethereal", async function () {
+          await testMessage("218.43", "Blink");
+          this.timeout(60000);
+          rolls(true);
+          const blinkSpell = await spell("phbsplBlink00000");
+          await use(blinkSpell, undefined, [casterToken()]);
+          assert.isTrue(await waitFor(() => !!effectNamed(casterToken(), "Blinking"), 5000), "Blinking");
+          const combat = await combatOf(casterToken(), orc2());
+          await combat.nextTurn();
+          assert.isTrue(await waitFor(() => caster().statuses.has("ethereal"), 8000), "Ethereal after a high roll");
+        });
+
+        it("218.44 Hypnotic Pattern: a creature that fails is Charmed and Incapacitated until damaged", async function () {
+          await testMessage("218.44", "Hypnotic Pattern");
+          this.timeout(60000);
+          rolls(false);
+          const pattern = await spell("phbsplHypnoticPa");
+          const [hurt] = await made(caster(), [damageFeat("1", "bludgeoning")]);
+          // Centred on Orc1: a caster inside the cube is hypnotized too and loses concentration, ending the spell
+          placeAt(orc1());
+          await use(pattern, undefined, [orc1()]);
+          assert.isTrue(await waitFor(() => orc1().actor.statuses.has("charmed") && orc1().actor.statuses.has("incapacitated"), 5000), "hypnotized");
+          await use(hurt, DAMAGE, [orc1()]);
+          assert.isTrue(await waitFor(() => !effectNamed(orc1(), "Hypnotized"), 5000), "damage ends it");
+        });
+
+        it("218.45 Revivify: a dead creature revives with 1 Hit Point", async function () {
+          await testMessage("218.45", "Revivify");
+          this.timeout(60000);
+          // Orc2, beside the caster: a touch spell
+          await orc2().actor.update({ "system.attributes.hp.value": 0 });
+          // midi marks a creature at 0 hit points dead itself; added only when it hasn't
+          await waitFor(() => orc2().actor.statuses.has("dead"), 2000);
+          if (!orc2().actor.statuses.has("dead")) await orc2().actor.toggleStatusEffect("dead", { active: true });
+          const revivify = await spell("phbsplRevivify00");
+          await use(revivify, undefined, [orc2()]);
+          assert.isTrue(await waitFor(() => hp(orc2()) === 1 && !orc2().actor.statuses.has("dead"), 5000), `hp ${hp(orc2())}, dead ${orc2().actor.statuses.has("dead")}`);
+        });
+
+        it("218.46 Sleet Storm: a creature in the area that fails falls Prone", async function () {
+          await testMessage("218.46", "Sleet Storm");
+          this.timeout(60000);
+          rolls(false);
+          const sleet = await spell("phbsplSleetStorm");
+          placeAt(orc1());
+          await use(sleet, undefined, [orc1()]);
+          assert.isTrue(await waitFor(() => orc1().actor.statuses.has("prone"), 5000), "Prone");
+        });
+
+        it("218.47 Slow: the target repeats the save at its turn end; a success ends it", async function () {
+          await testMessage("218.47", "Slow");
+          this.timeout(60000);
+          rolls(false);
+          const slowSpell = await spell("phbsplSlow000000");
+          placeAt(orc2());
+          await use(slowSpell, undefined, [orc2()]);
+          assert.isTrue(await waitFor(() => !!effectNamed(orc2(), "Slowed"), 5000), "Slowed");
+          rolls(true);
+          await targetTurnEnds(orc2());
+          assert.isTrue(await waitFor(() => !effectNamed(orc2(), "Slowed"), 8000), "the save ends it");
+        });
+
+        it("218.48 Stinking Cloud: a creature starting its turn in the cloud that fails is Poisoned", async function () {
+          await testMessage("218.48", "Stinking Cloud");
+          this.timeout(60000);
+          rolls(false);
+          const cloud = await spell("phbsplStinkingCl");
+          placeAt(orc2());
+          await use(cloud, "UNmK4NzLyiQsdD1S", []);
+          const combat = await combatOf(casterToken(), orc2());
+          await combat.nextTurn();
+          assert.isTrue(await waitFor(() => orc2().actor.statuses.has("poisoned"), 8000), "Poisoned at its turn start");
+        });
+
+        it("218.49 Vampiric Touch: the caster regains half the Necrotic damage dealt", async function () {
+          await testMessage("218.49", "Vampiric Touch");
+          this.timeout(60000);
+          rolls();
+          const touch = await spell("phbsplVampiricTo");
+          await wound(orc2(), -100);
+          await caster().update({ "system.attributes.hp.value": 1 });
+          const before = hp(orc2());
+          await use(touch, undefined, [orc2()]);
+          assert.isTrue(await waitFor(() => before - hp(orc2()) > 0, 5000), "Orc2 took necrotic damage");
+          const dealt = before - hp(orc2());
+          assert.isTrue(await waitFor(() => hp(casterToken()) === 1 + Math.floor(dealt / 2), 5000), `dealt ${dealt}, caster at ${hp(casterToken())}`);
+        });
+
+        it("218.50 Darkness: the area is a darkness source", async function () {
+          await testMessage("218.50", "Darkness");
+          this.timeout(60000);
+          const darknessSpell = await spell("phbsplDarkness00");
+          const before = new Set(canvas!.scene!.regions.map((r: any) => r.id));
+          placeAt(orc1());
+          await use(darknessSpell, undefined, []);
+          assert.isTrue(await waitFor(() => canvas!.scene!.regions.some((r: any) => !before.has(r.id)), 5000), "the area is placed");
+          const region: any = canvas!.scene!.regions.find((r: any) => !before.has(r.id));
+          const light = region.behaviors.find((b: any) => b.type === "midi-qol.regionLight");
+          assert.ok(light, `a region light: ${region.behaviors.map((b: any) => b.type).join(", ")}`);
+          assert.isTrue(!!light.system.negative, "darkness, not light");
+        });
+
+        it("218.51 Hypnotic Pattern: a creature that can't see the pattern is not affected", async function () {
+          await testMessage("218.51", "Hypnotic Pattern unseen");
+          this.timeout(60000);
+          rolls(false);
+          await orc1().actor.toggleStatusEffect("blinded", { active: true });
+          const pattern = await spell("phbsplHypnoticPa");
+          placeAt(orc1());
+          await use(pattern, undefined, [orc1()]);
+          await wait(1500);
+          assert.isFalse(orc1().actor.statuses.has("charmed"), "the Blinded Orc1 is not hypnotized");
+        });
+
+        it("218.52 Slow: a slowed creature's somatic spell can fail (made to: it does)", async function () {
+          await testMessage("218.52", "Slow somatic failure");
+          this.timeout(60000);
+          rolls(false);
+          const slowSpell = await spell("phbsplSlow000000");
+          placeAt(orc2());
+          await use(slowSpell, undefined, [orc2()]);
+          assert.isTrue(await waitFor(() => !!effectNamed(orc2(), "Slowed"), 5000), "Slowed");
+          const [gesture] = await made(orc2().actor, [{ name: "218 Gesture", type: "spell", img: "icons/svg/fire.svg",
+            system: { level: 0, properties: ["somatic"], activities: { [HEAL]: healFeat.system.activities[HEAL] } } }]);
+          // The one-in-four chance (Math.random in the flag's condition) made to happen
+          const random = Math.random;
+          Math.random = () => 0.1;
+          cleanup.push(() => { Math.random = random; });
+          const w = await use(gesture, HEAL, [orc2()]);
+          Math.random = random;
+          assert.isTrue(!w || !!w.aborted, "the somatic spell fails");
+        });
+
+        /** An equipped weapon for Orc2 to drop; whatever is left of it (on the ground with Midi QOL World) removed after */
+        async function orcMace(name: string) {
+          const [mace] = await made(orc2().actor, [{ name, type: "weapon", img: "icons/svg/sword.svg", system: { equipped: true, type: { value: "simpleM" }, quantity: 1 } }]);
+          cleanup.push(async () => {
+            const ground = (game.modules.get("midi-qol-world") as any)?.api?.ground;
+            for (const tile of canvas!.scene!.tiles.filter((t: any) => ground?.groundItem(t)?.name === name)) await tile.delete();
+            const piles = canvas!.scene!.tokens.filter((t: any) => t.actor?.items.some((i: any) => i.name === name) && t.actor !== orc2().actor);
+            for (const pile of piles) await pile.delete();
+          });
+          return mace;
+        }
+        const dropped = (mace: any) => !orc2().actor.items.get(mace.id)?.system.equipped;
+
+        it("218.53 Command: Drop makes a target that fails drop what it holds (the items chosen)", async function () {
+          await testMessage("218.53", "Command: Drop");
+          this.timeout(60000);
+          rolls(false);
+          const mace = await orcMace("218 Command Mace");
+          const cmd = await spell("phbsplCommand000");
+          await use(cmd, undefined, [orc2()], { choices: { command: "drop", drop: [orc2().actor.items.get(mace.id).uuid] } });
+          assert.isTrue(await waitFor(() => dropped(mace), 5000), "the mace dropped");
+        });
+
+        it("218.54 Fear: a creature that fails drops what it holds", async function () {
+          await testMessage("218.54", "Fear: drop");
+          this.timeout(60000);
+          rolls(false);
+          const mace = await orcMace("218 Fear Mace");
+          const fear = await spell("phbsplFear000000");
+          placeAt(orc2());
+          await use(fear, undefined, [orc2()], { choices: { drop: [orc2().actor.items.get(mace.id).uuid] } });
+          assert.isTrue(await waitFor(() => dropped(mace), 5000), "the mace dropped");
+          assert.isTrue(await waitFor(() => orc2().actor.statuses.has("frightened"), 5000), "Frightened");
+        });
+
+        it("218.55 Vampiric Touch: Touch Again is at the level cast, and only while the spell lasts", async function () {
+          await testMessage("218.55", "Vampiric Touch level");
+          this.timeout(60000);
+          rolls();
+          await wound(orc2(), -100);
+          const touch = await spell("phbsplVampiricTo");
+          const fresh: any = await fromUuid(touch.uuid);
+          await midi().completeActivityUse(fresh.system.activities.get("dnd5eactivity000"), { consume: { spellSlot: false }, midiOptions: { spellLevel: 5, targetUuids: [orc2().document.uuid],
+            workflowOptions: { targetConfirmation: "none", autoRollAttack: true, autoFastAttack: true, autoRollDamage: "always", fastForwardDamage: true } } }, { configure: false }, {});
+          assert.isTrue(await waitFor(() => !!effectNamed(casterToken(), "Vampiric Touch"), 5000), "the spell's effect on the caster");
+          const again = await use(touch, "mqsVampTouchAgn0", [orc2()]);
+          const dice = (again?.damageRolls ?? []).flatMap((r: any) => r.dice).reduce((n: number, d: any) => n + d.number, 0);
+          assert.equal(dice, 5, "5d6: the level cast at (5), not the base 3d6");
+          await effectNamed(casterToken(), "Vampiric Touch").delete();
+          const ended = await use(touch, "mqsVampTouchAgn0", [orc2()]);
+          assert.isTrue(!ended || !!ended.aborted, "refused once the spell has ended");
+        });
+
+        it("218.56 a class feature from the pack (Extra Attack, the overlay made part of it): two attacks, its overlay not applied again", async function () {
+          await testMessage("218.56", "baked class feature");
+          this.timeout(30000);
+          const actor = caster();
+          const pack = (await fromUuid(`${PACK}.phbftrExtraAttac`) as any).toObject();
+          const [feature] = await made(actor, [pack]);
+          await wait(800);
+          const own: any = actor.items.get(feature.id);
+          assert.equal(own.getFlag("midi-qol", "overlayMode"), "disable", "its overlay is off");
+          assert.equal(own.effects.size, pack.effects.length, "no effect added by the overlay on top");
+          assert.equal(midi().economy.attacksMax(actor), 2, "two attacks with the Attack action");
         });
       });
     },

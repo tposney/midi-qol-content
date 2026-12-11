@@ -1,0 +1,91 @@
+{
+  "_id": "phbftrThreeExtra",
+  "name": "Three Extra Attacks",
+  "type": "feat",
+  "folder": "srdFolderClsFigh",
+  "img": "icons/skills/melee/strikes-sword-scimitar.webp",
+  "system": {
+    "description": {
+      "value": "<p>You can attack four times instead of once whenever you take the &amp;Reference[Attack] action on your turn.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: Three Extra Attacks's overlay from Midi QOL Content, made part of the item (its overlay is off for it).</p></div>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "",
+      "rules": "2024",
+      "revision": 1,
+      "book": "",
+      "license": "CC-BY-4.0"
+    },
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": []
+    },
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "prerequisites": {
+      "level": 20,
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "Fighter",
+    "activities": {},
+    "enchant": {},
+    "identifier": "three-extra-attacks",
+    "advancement": {},
+    "crewed": false
+  },
+  "effects": [
+    {
+      "_id": "mqeOvThreeExAtEf",
+      "_key": "!items.effects!phbftrThreeExtra.mqeOvThreeExAtEf",
+      "name": "Three Extra Attacks",
+      "img": "icons/skills/melee/blade-tips-triple-steel.webp",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "flags.midi-qol.actions.attacksMax",
+            "value": "4",
+            "priority": 40,
+            "type": "upgrade"
+          }
+        ]
+      },
+      "disabled": false,
+      "transfer": true,
+      "statuses": [],
+      "description": "<p>The Attack action allows four attacks.</p>",
+      "flags": {}
+    }
+  ],
+  "flags": {
+    "midi-qol": {
+      "overlayMode": "disable"
+    },
+    "cat": {
+      "automation": {
+        "version": "14.20.0"
+      }
+    }
+  },
+  "_stats": {
+    "duplicateSource": null,
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.0",
+    "createdTime": 1793299626340,
+    "modifiedTime": 1793299626340,
+    "lastModifiedBy": "dnd5ebuilder0000",
+    "exportSource": null,
+    "compendiumSource": "Compendium.dnd5e.classes24.Item.phbftrThreeExtra"
+  },
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "_key": "!items!phbftrThreeExtra"
+}

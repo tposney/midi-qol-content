@@ -1,0 +1,188 @@
+{
+  "_id": "phbmmoSubtleSpel",
+  "name": "Subtle Spell",
+  "type": "feat",
+  "img": "icons/creatures/slimes/slime-movement-swirling-blue.webp",
+  "system": {
+    "description": {
+      "value": "<div class=\"item-entry-details\"><p class=\"item-entry-tag\">Cost: 1 Sorcery Point</p></div><p>When you cast a spell, you can spend 1 Sorcery Point to cast it without any Verbal, Somatic, or Material components, except Material components that are consumed by the spell or that have a cost specified in the spell.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: Subtle Spell's overlay from Midi QOL Content, made part of the item (its overlay is off for it).</p></div>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "",
+      "rules": "2024",
+      "book": "",
+      "license": "CC-BY-4.0",
+      "revision": 1
+    },
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": []
+    },
+    "type": {
+      "value": "class",
+      "subtype": "metamagic"
+    },
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "activities": {
+      "9jWUnfRzs0TqKWC2": {
+        "type": "utility",
+        "name": "Subtle Spell",
+        "_id": "9jWUnfRzs0TqKWC2",
+        "activation": {
+          "type": "",
+          "value": null,
+          "override": false,
+          "condition": "When you cast a spell"
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": true,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "feat:font-of-magic",
+              "scaling": {}
+            }
+          ]
+        },
+        "description": {
+          "chatFlavor": "",
+          "value": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false,
+          "expiry": null
+        },
+        "effects": [],
+        "range": {
+          "override": false,
+          "units": "self",
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "",
+            "stationary": false
+          },
+          "affects": {
+            "choice": false,
+            "count": "",
+            "type": ""
+          },
+          "override": false,
+          "prompt": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "sort": 0,
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        },
+        "img": "systems/dnd5e/icons/svg/action/magic.svg",
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "identifier": "",
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "behaviors": [],
+        "flags": {}
+      }
+    },
+    "enchant": {},
+    "identifier": "subtle-spell",
+    "advancement": {},
+    "crewed": false
+  },
+  "effects": [],
+  "folder": "srdFolderClsSorc",
+  "flags": {
+    "midi-qol": {
+      "entries": [
+        {
+          "id": "subtle",
+          "label": "Subtle Spell",
+          "who": {
+            "is": "self"
+          },
+          "offer": "casting",
+          "group": "metamagic",
+          "cost": {
+            "amount": 1,
+            "from": [
+              "metamagic-adept",
+              "font-of-magic"
+            ],
+            "label": "midi-qol.Metamagic.SorceryPoints"
+          },
+          "groupLimit": "bearer.items.some(i => i.identifier === 'sorcery-incarnate') && hasEffect(bearer, 'innate-sorcery') ? 2 : 1",
+          "on": "use.configure",
+          "if": "tags.use.kind === 'spell' && (['vocal', 'somatic'].some(c => tags.use.properties.has(c)) || (tags.use.properties.has('material') && !tags.use.costlyMaterial))",
+          "do": [
+            {
+              "type": "change",
+              "components": [
+                "vocal",
+                "somatic"
+              ]
+            },
+            {
+              "type": "change",
+              "components": [
+                "material"
+              ],
+              "if": "!tags.use.costlyMaterial"
+            }
+          ]
+        }
+      ],
+      "overlayMode": "disable"
+    },
+    "cat": {
+      "automation": {
+        "version": "14.20.0"
+      }
+    }
+  },
+  "_stats": {
+    "duplicateSource": null,
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6",
+    "createdTime": 1792004130666,
+    "modifiedTime": 1792004130666,
+    "lastModifiedBy": "dnd5ebuilder0000",
+    "exportSource": null,
+    "compendiumSource": "Compendium.dnd5e.classes24.Item.phbmmoSubtleSpel"
+  },
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "_key": "!items!phbmmoSubtleSpel"
+}

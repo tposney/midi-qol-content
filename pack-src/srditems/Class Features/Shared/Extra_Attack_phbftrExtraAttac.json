@@ -1,0 +1,91 @@
+{
+  "_id": "phbftrExtraAttac",
+  "name": "Extra Attack",
+  "type": "feat",
+  "folder": "srdFolderClsShar",
+  "img": "icons/skills/melee/strike-sword-gray.webp",
+  "system": {
+    "description": {
+      "value": "<p>You can attack twice instead of once whenever you take the &amp;Reference[Attack] action on your turn.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: Extra Attack's overlay from Midi QOL Content, made part of the item (its overlay is off for it).</p></div>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "",
+      "rules": "2024",
+      "revision": 1,
+      "book": "",
+      "license": "CC-BY-4.0"
+    },
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": []
+    },
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "prerequisites": {
+      "level": 5,
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "Fighter",
+    "activities": {},
+    "enchant": {},
+    "identifier": "extra-attack",
+    "advancement": {},
+    "crewed": false
+  },
+  "effects": [
+    {
+      "_id": "mqeOvExtraAtkEf0",
+      "_key": "!items.effects!phbftrExtraAttac.mqeOvExtraAtkEf0",
+      "name": "Extra Attack",
+      "img": "icons/skills/melee/blade-tips-triple-steel.webp",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "flags.midi-qol.actions.attacksMax",
+            "value": "2",
+            "priority": 40,
+            "type": "upgrade"
+          }
+        ]
+      },
+      "disabled": false,
+      "transfer": true,
+      "statuses": [],
+      "description": "<p>The Attack action allows two attacks.</p>",
+      "flags": {}
+    }
+  ],
+  "flags": {
+    "midi-qol": {
+      "overlayMode": "disable"
+    },
+    "cat": {
+      "automation": {
+        "version": "14.20.0"
+      }
+    }
+  },
+  "_stats": {
+    "duplicateSource": null,
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.0",
+    "createdTime": 1793299626339,
+    "modifiedTime": 1793299626339,
+    "lastModifiedBy": "dnd5ebuilder0000",
+    "exportSource": null,
+    "compendiumSource": "Compendium.dnd5e.classes24.Item.phbftrExtraAttac"
+  },
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "_key": "!items!phbftrExtraAttac"
+}

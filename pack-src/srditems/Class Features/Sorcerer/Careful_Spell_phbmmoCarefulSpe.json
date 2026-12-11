@@ -1,0 +1,198 @@
+{
+  "_id": "phbmmoCarefulSpe",
+  "name": "Careful Spell",
+  "type": "feat",
+  "img": "icons/magic/nature/beam-hand-leaves-green.webp",
+  "system": {
+    "description": {
+      "value": "<div class=\"item-entry-details\"><p class=\"item-entry-tag\">Cost: 1 Sorcery Point</p></div><p>When you cast a spell that forces other creatures to make a saving throw, you can protect some of those creatures from the spell's full force. To do so, spend 1 Sorcery Point and choose a number of those creatures up to your Charisma modifier (minimum of one creature). A chosen creature automatically succeeds on its saving throw against the spell, and it takes no damage if it would normally take half damage on a successful save.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: Careful Spell's overlay from Midi QOL Content, made part of the item (its overlay is off for it).</p></div>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "",
+      "rules": "2024",
+      "book": "",
+      "license": "CC-BY-4.0",
+      "revision": 1
+    },
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": []
+    },
+    "type": {
+      "value": "class",
+      "subtype": "metamagic"
+    },
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [
+      "mgc"
+    ],
+    "requirements": "",
+    "activities": {
+      "jD3THRjOL2ILRYuM": {
+        "type": "utility",
+        "name": "Careful Spell",
+        "_id": "jD3THRjOL2ILRYuM",
+        "activation": {
+          "type": "",
+          "value": null,
+          "override": false,
+          "condition": "When you cast a spell that forces other creatures to make a saving throw"
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": true,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "feat:font-of-magic",
+              "scaling": {}
+            }
+          ]
+        },
+        "description": {
+          "chatFlavor": "",
+          "value": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false,
+          "expiry": null
+        },
+        "effects": [],
+        "range": {
+          "override": false,
+          "units": "self",
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "",
+            "stationary": false
+          },
+          "affects": {
+            "choice": false,
+            "count": "max(1, @abilities.cha.mod)",
+            "type": "creature",
+            "special": ""
+          },
+          "override": false,
+          "prompt": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "sort": 0,
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        },
+        "img": "systems/dnd5e/icons/svg/action/magic.svg",
+        "visibility": {
+          "requireMagic": true,
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "identifier": "",
+          "requireAttunement": false,
+          "requireIdentification": false
+        },
+        "behaviors": [],
+        "flags": {}
+      }
+    },
+    "enchant": {},
+    "identifier": "careful-spell",
+    "advancement": {},
+    "crewed": false
+  },
+  "effects": [],
+  "folder": "srdFolderClsSorc",
+  "flags": {
+    "midi-qol": {
+      "entries": [
+        {
+          "id": "careful",
+          "label": "Careful Spell",
+          "who": {
+            "is": "self"
+          },
+          "offer": "casting",
+          "group": "metamagic",
+          "cost": {
+            "amount": 1,
+            "from": [
+              "metamagic-adept",
+              "font-of-magic"
+            ],
+            "label": "midi-qol.Metamagic.SorceryPoints"
+          },
+          "groupLimit": "bearer.items.some(i => i.identifier === 'sorcery-incarnate') && hasEffect(bearer, 'innate-sorcery') ? 2 : 1",
+          "on": "use.saves",
+          "if": "tags.use.kind === 'spell' && (use.activity.type === 'save' || !!use.activity.save?.ability?.size)",
+          "choose": {
+            "kind": "targets",
+            "max": "max(1, @abilities.cha.mod)",
+            "label": "Careful Spell: protected creatures",
+            "keep": {
+              "per": "turn"
+            }
+          },
+          "do": [
+            {
+              "type": "modifier",
+              "mode": "success",
+              "rolls": "save",
+              "for": "careful"
+            },
+            {
+              "type": "damageChange",
+              "stage": "complete",
+              "multiplier": 0,
+              "for": "careful",
+              "if": "use.activity.damage?.onSave === 'half'"
+            }
+          ]
+        }
+      ],
+      "overlayMode": "disable"
+    },
+    "cat": {
+      "automation": {
+        "version": "14.20.0"
+      }
+    }
+  },
+  "_stats": {
+    "duplicateSource": null,
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6",
+    "createdTime": 1792004130665,
+    "modifiedTime": 1792004130665,
+    "lastModifiedBy": "dnd5ebuilder0000",
+    "exportSource": null,
+    "compendiumSource": "Compendium.dnd5e.classes24.Item.phbmmoCarefulSpe"
+  },
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "_key": "!items!phbmmoCarefulSpe"
+}

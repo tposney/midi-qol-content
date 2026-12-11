@@ -1,7 +1,7 @@
 {
   "id": "midi-qol-content",
   "title": "Midi QOL Content",
-  "description": "Sample items, overlays and sample effects for midi-qol.",
+  "description": "Sample items, overlays and sample effects for midi-qol. The SRD Items compendium is a proof of concept: SRD spells automated with rules only, no macros, to look at.",
   "version": "14.20.0",
   "authors": [
     {
