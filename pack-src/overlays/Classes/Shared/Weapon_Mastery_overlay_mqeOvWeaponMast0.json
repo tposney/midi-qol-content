@@ -627,7 +627,7 @@
    "overlay": {
     "identifier": "weapon-mastery",
     "rules": "2024",
-    "version": "6",
+    "version": "8",
     "plain": {
      "_id": "mqeWeaponMastery",
      "dir": "Features"
@@ -640,8 +640,8 @@
      "who": {
       "is": "self"
      },
-     "label": "Weapon Mastery: Topple",
-     "if": "isProvider('weaponMastery', 'midi-qol') && mastery === 'topple' && outcome?.attack?.hit",
+     "label": "Topple",
+     "if": "mastery === 'topple' && tags.result.hit",
      "do": [
       {
        "type": "use",
@@ -658,8 +658,8 @@
      "who": {
       "is": "self"
      },
-     "label": "Weapon Mastery: Push",
-     "if": "isProvider('weaponMastery', 'midi-qol') && mastery === 'push' && outcome?.attack?.hit && tags.target.sizeRank <= 3",
+     "label": "Push",
+     "if": "mastery === 'push' && tags.result.hit && tags.target.sizeRank <= 3",
      "do": [
       {
        "type": "use",
@@ -676,8 +676,8 @@
      "who": {
       "is": "self"
      },
-     "label": "Weapon Mastery: Sap",
-     "if": "isProvider('weaponMastery', 'midi-qol') && mastery === 'sap' && outcome?.attack?.hit",
+     "label": "Sap",
+     "if": "mastery === 'sap' && tags.result.hit",
      "do": [
       {
        "type": "use",
@@ -694,8 +694,8 @@
      "who": {
       "is": "self"
      },
-     "label": "Weapon Mastery: Slow",
-     "if": "isProvider('weaponMastery', 'midi-qol') && mastery === 'slow' && outcome?.attack?.hit && ((outcome?.damage?.hp ?? 0) + (outcome?.damage?.temp ?? 0)) > 0",
+     "label": "Slow",
+     "if": "mastery === 'slow' && tags.result.hit && (outcome?.damage?.hp ?? 0) + (outcome?.damage?.temp ?? 0) > 0",
      "do": [
       {
        "type": "use",
@@ -712,8 +712,8 @@
      "who": {
       "is": "self"
      },
-     "label": "Weapon Mastery: Graze",
-     "if": "isProvider('weaponMastery', 'midi-qol') && mastery === 'graze' && outcome?.attack && !outcome.attack.hit && w.triggerFacts().mod > 0",
+     "label": "Graze",
+     "if": "mastery === 'graze' && tags.result.hit === false && w.triggerFacts().mod > 0",
      "do": [
       {
        "type": "use",
@@ -730,8 +730,8 @@
      "who": {
       "is": "self"
      },
-     "label": "Weapon Mastery: Vex",
-     "if": "isProvider('weaponMastery', 'midi-qol') && mastery === 'vex' && outcome?.attack?.hit && ((outcome?.damage?.hp ?? 0) + (outcome?.damage?.temp ?? 0)) > 0",
+     "label": "Vex",
+     "if": "mastery === 'vex' && tags.result.hit && (outcome?.damage?.hp ?? 0) + (outcome?.damage?.temp ?? 0) > 0",
      "do": [
       {
        "type": "use",
@@ -751,7 +751,7 @@
      "who": {
       "is": "self"
      },
-     "label": "Weapon Mastery: Vex used",
+     "label": "Vex used",
      "if": "target?.flags?.['midi-qol']?.vexedBy === actorUuid",
      "do": [
       {
@@ -768,12 +768,12 @@
      "who": {
       "is": "self"
      },
-     "label": "Weapon Mastery: Cleave",
+     "label": "Cleave",
      "offer": "ask",
      "limit": {
       "per": "turn"
      },
-     "if": "isProvider('weaponMastery', 'midi-qol') && mastery === 'cleave' && outcome?.attack?.hit && w.activity?.attack?.type?.value === 'melee' && !w.item?.flags?.['midi-qol']?.trigger",
+     "if": "mastery === 'cleave' && tags.result.hit && w.activity?.attack?.type?.value === 'melee' && !w.item?.flags?.['midi-qol']?.trigger",
      "do": [
       {
        "type": "use",
@@ -796,7 +796,7 @@
      "who": {
       "is": "self"
      },
-     "label": "Weapon Mastery: Cleave's attack adds no ability modifier",
+     "label": "Cleave's attack adds no ability modifier",
      "if": "w.item?.flags?.['midi-qol']?.trigger?.mastery === 'cleave'",
      "do": [
       {
