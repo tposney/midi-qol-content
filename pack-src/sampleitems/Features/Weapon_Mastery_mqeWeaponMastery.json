@@ -10,7 +10,7 @@
  },
  "system": {
   "description": {
-   "value": "<p><em>midi-qol:</em> Weapon masteries as activities. When you attack with a weapon whose mastery dnd5e offers you (a weapon you have mastered: the Weapon Mastery feature's choices), its mastery is used after the attack: <strong>Topple</strong> (a hit: Constitution save, DC 8 + the attack's ability modifier + your proficiency bonus, or Prone), <strong>Push</strong> (a hit on a Large or smaller creature: you may push it 10 feet away), <strong>Sap</strong> (a hit: Disadvantage on its next attack roll before your next turn), <strong>Slow</strong> (a hit that deals damage: its Speed is 10 feet lower until your next turn), <strong>Graze</strong> (a miss: damage equal to the attack's ability modifier, of the weapon's type), <strong>Vex</strong> (a hit that deals damage: Advantage on your next attack roll against it before the end of your next turn). <strong>Cleave</strong> (a melee hit, once a turn: you may attack another enemy within 5 feet of it with the same weapon, without your ability modifier to its damage). Nick is not automated yet. The masteries apply only while midi's are chosen for Weapon masteries in midi's Services tab (choosing them turns Coven's Automation Toolkit's own masteries off). The same as the overlay of this name, as an item of its own: drop it on a character (overlays are switched off for it).</p>",
+   "value": "<p><em>midi-qol:</em> Weapon masteries as activities. When you attack with a weapon whose mastery dnd5e offers you (a weapon you have mastered: the Weapon Mastery feature's choices), its mastery is used after the attack: <strong>Topple</strong> (a hit: Constitution save, DC 8 + the attack's ability modifier + your proficiency bonus, or Prone), <strong>Push</strong> (a hit on a Large or smaller creature: you may push it up to 10 feet away: 10 feet, 5 feet or 0), <strong>Sap</strong> (a hit: Disadvantage on its next attack roll before your next turn), <strong>Slow</strong> (a hit that deals damage: its Speed is 10 feet lower until your next turn), <strong>Graze</strong> (a miss: damage equal to the attack's ability modifier, of the weapon's type), <strong>Vex</strong> (a hit that deals damage: Advantage on your next attack roll against it before the end of your next turn). <strong>Cleave</strong> (a melee hit, once a turn: you may attack another enemy within 5 feet of it with the same weapon, without your ability modifier to its damage). Nick is not automated yet. The masteries apply only while midi's are chosen for Weapon masteries in midi's Services tab (choosing them turns Coven's Automation Toolkit's own masteries off). The same as the overlay of this name, as an item of its own: drop it on a character (overlays are switched off for it).</p>",
    "chatFlavor": ""
   },
   "identifier": "weapon-mastery",
@@ -155,11 +155,28 @@
      {
       "id": "push-move",
       "on": "use.target.each",
-      "label": "Push: 10 feet away",
+      "label": "Push: up to 10 feet away",
+      "choose": {
+       "label": "Push",
+       "options": [
+        {
+         "value": "10",
+         "label": "10 feet"
+        },
+        {
+         "value": "5",
+         "label": "5 feet"
+        },
+        {
+         "value": "0",
+         "label": "0 (no push)"
+        }
+       ]
+      },
       "do": [
        {
         "type": "move",
-        "push": 10,
+        "push": "@choices.push-move",
         "to": "target"
        }
       ]
@@ -642,8 +659,7 @@
        "consume": false,
        "configure": false
       }
-     ],
-     "offer": "ask"
+     ]
     },
     {
      "id": "sap",
