@@ -180,8 +180,11 @@
           "chatFlavor": ""
         },
         "duration": {
+          "value": "",
           "units": "inst",
-          "override": false
+          "special": "",
+          "override": true,
+          "concentration": false
         },
         "effects": [],
         "range": {
@@ -260,7 +263,7 @@
             "id": "lasting",
             "on": "use.configure",
             "label": "Vampiric Touch: the spell has ended",
-            "if": "!hasEffect(actor, { effect: 'mqsVampiricTouch' })",
+            "if": "!hasEffect(self, { effect: 'mqsVampiricTouch' })",
             "do": [
               {
                 "type": "abort",

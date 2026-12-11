@@ -943,15 +943,45 @@ export function register218SrdSpellTests() {
           assert.isTrue(!w || !!w.aborted, "the somatic spell fails");
         });
 
-        /** An equipped weapon for Orc2 to drop; whatever is left of it (on the ground with Midi QOL World) removed after */
+        /**
+         * Every creature's items put back after a drop test: a save every creature fails (Fear's cone) makes each one in
+         * the area drop what it holds. Recorded now; after the test what reached the ground (tiles, their world items,
+         * piles) is removed, and each creature gets back its missing items, its equipped ones re-equipped and its hand
+         * sets as they were.
+         */
+        function keepEveryonesItems() {
+          const scene: any = canvas!.scene!;
+          const creatures = scene.tokens.filter((t: any) => t.actor).map((t: any) => ({ id: t.id, items: t.actor.items.map((i: any) => i.toObject()),
+            hands: foundry.utils.deepClone(t.actor.getFlag("midi-qol", "hands") ?? null) }));
+          const tiles = new Set(scene.tiles.map((t: any) => t.id));
+          const tokens = new Set(scene.tokens.map((t: any) => t.id));
+          const worldItems = new Set(game.items!.map((i: any) => i.id));
+          cleanup.push(async () => {
+            // A ground tile's deletion deletes its world item; the creatures' copies come from what was recorded
+            for (const tile of scene.tiles.filter((t: any) => !tiles.has(t.id))) await tile.delete();
+            // Midi QOL World deletes a ground tile's item after the tile: wait for it before deleting what is left
+            await new Promise(r => setTimeout(r, 500));
+            const piles = scene.tokens.filter((t: any) => !tokens.has(t.id)).map((t: any) => t.id);
+            if (piles.length) await scene.deleteEmbeddedDocuments("Token", piles);
+            const left = game.items!.filter((i: any) => !worldItems.has(i.id)).map((i: any) => i.id);
+            if (left.length) await Item.deleteDocuments(left);
+            for (const creature of creatures) {
+              const actor: any = scene.tokens.get(creature.id)?.actor;
+              if (!actor) continue;
+              const missing = creature.items.filter((i: any) => !actor.items.get(i._id));
+              if (missing.length) await actor.createEmbeddedDocuments("Item", missing, { keepId: true });
+              const unequipped = creature.items.filter((i: any) => i.system?.equipped && actor.items.get(i._id)?.system?.equipped === false)
+                .map((i: any) => ({ _id: i._id, "system.equipped": true }));
+              if (unequipped.length) await actor.updateEmbeddedDocuments("Item", unequipped);
+              const hands = actor.getFlag("midi-qol", "hands") ?? null;
+              if (JSON.stringify(hands) !== JSON.stringify(creature.hands))
+                await (creature.hands ? actor.setFlag("midi-qol", "hands", creature.hands) : actor.unsetFlag("midi-qol", "hands"));
+            }
+          });
+        }
+        /** An equipped weapon for Orc2 to drop */
         async function orcMace(name: string) {
           const [mace] = await made(orc2().actor, [{ name, type: "weapon", img: "icons/svg/sword.svg", system: { equipped: true, type: { value: "simpleM" }, quantity: 1 } }]);
-          cleanup.push(async () => {
-            const ground = (game.modules.get("midi-qol-world") as any)?.api?.ground;
-            for (const tile of canvas!.scene!.tiles.filter((t: any) => ground?.groundItem(t)?.name === name)) await tile.delete();
-            const piles = canvas!.scene!.tokens.filter((t: any) => t.actor?.items.some((i: any) => i.name === name) && t.actor !== orc2().actor);
-            for (const pile of piles) await pile.delete();
-          });
           return mace;
         }
         const dropped = (mace: any) => !orc2().actor.items.get(mace.id)?.system.equipped;
@@ -959,6 +989,7 @@ export function register218SrdSpellTests() {
         it("218.53 Command: Drop makes a target that fails drop what it holds (the items chosen)", async function () {
           await testMessage("218.53", "Command: Drop");
           this.timeout(60000);
+          keepEveryonesItems();
           rolls(false);
           const mace = await orcMace("218 Command Mace");
           const cmd = await spell("phbsplCommand000");
@@ -969,6 +1000,7 @@ export function register218SrdSpellTests() {
         it("218.54 Fear: a creature that fails drops what it holds", async function () {
           await testMessage("218.54", "Fear: drop");
           this.timeout(60000);
+          keepEveryonesItems();
           rolls(false);
           const mace = await orcMace("218 Fear Mace");
           const fear = await spell("phbsplFear000000");
@@ -990,7 +1022,9 @@ export function register218SrdSpellTests() {
           assert.isTrue(await waitFor(() => !!effectNamed(casterToken(), "Vampiric Touch"), 5000), "the spell's effect on the caster");
           const again = await use(touch, "mqsVampTouchAgn0", [orc2()]);
           const dice = (again?.damageRolls ?? []).flatMap((r: any) => r.dice).reduce((n: number, d: any) => n + d.number, 0);
-          assert.equal(dice, 5, "5d6: the level cast at (5), not the base 3d6");
+          assert.ok(again && !again.aborted, "Touch Again made while the spell lasts");
+          // High rolls make the attack a critical hit, which doubles the dice
+          assert.equal(again.isCritical ? dice / 2 : dice, 5, "5d6: the level cast at (5), not the base 3d6");
           await effectNamed(casterToken(), "Vampiric Touch").delete();
           const ended = await use(touch, "mqsVampTouchAgn0", [orc2()]);
           assert.isTrue(!ended || !!ended.aborted, "refused once the spell has ended");
