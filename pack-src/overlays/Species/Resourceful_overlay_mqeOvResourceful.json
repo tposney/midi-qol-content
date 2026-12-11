@@ -1,0 +1,58 @@
+{
+ "name": "Resourceful (overlay)",
+ "type": "feat",
+ "img": "icons/magic/control/buff-luck-fortune-green-gold.webp",
+ "_id": "mqeOvResourceful",
+ "_key": "!items!mqeOvResourceful",
+ "folder": "mqeOvSpeciesFldr",
+ "ownership": {
+  "default": 0
+ },
+ "system": {
+  "description": {
+   "value": "<p><em>Overlay (midi-qol):</em> you gain Heroic Inspiration whenever you finish a Long Rest.</p>",
+   "chatFlavor": ""
+  },
+  "identifier": "resourceful-overlay",
+  "source": {
+   "rules": "2024"
+  },
+  "activities": {}
+ },
+ "effects": [],
+ "flags": {
+  "midi-qol": {
+   "overlay": {
+    "identifier": "resourceful",
+    "rules": "2024",
+    "version": "1"
+   },
+   "entries": [
+    {
+     "id": "heroic-inspiration",
+     "on": "fact:creature.rested",
+     "who": {
+      "is": "self"
+     },
+     "label": "Resourceful: Heroic Inspiration",
+     "if": "event.rest === 'long'",
+     "do": [
+      {
+       "type": "update",
+       "to": "self",
+       "field": "system.attributes.inspiration",
+       "value": "true"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "_stats": {
+  "compendiumSource": null,
+  "duplicateSource": null,
+  "coreVersion": "14.371",
+  "systemId": "dnd5e",
+  "systemVersion": "6.1.2"
+ }
+}
