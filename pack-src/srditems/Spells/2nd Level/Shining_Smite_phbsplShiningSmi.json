@@ -218,7 +218,7 @@
       "entries": [
         {
           "id": "smite",
-          "on": "use.target.each",
+          "on": "roll.postResult",
           "who": {
             "is": "self"
           },
@@ -227,14 +227,14 @@
             "per": "turn"
           },
           "label": "Shining Smite",
-          "if": "!!outcome?.attack?.hit && tags.use.attack === 'mwak'",
+          "activity": "dnd5eactivity000",
+          "if": "event.kind === 'damage' && tags.use.attack === 'mwak' && !!tags.result.hit",
           "do": [
             {
-              "type": "use",
-              "activity": "dnd5eactivity000",
-              "to": "target",
-              "consume": true,
-              "configure": true
+              "type": "bonus",
+              "kind": "activity",
+              "chooseSlot": true,
+              "rolls": "damage"
             }
           ]
         }

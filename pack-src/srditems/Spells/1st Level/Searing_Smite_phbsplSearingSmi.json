@@ -316,7 +316,7 @@
       "entries": [
         {
           "id": "smite",
-          "on": "use.target.each",
+          "on": "roll.postResult",
           "who": {
             "is": "self"
           },
@@ -325,14 +325,14 @@
             "per": "turn"
           },
           "label": "Searing Smite",
-          "if": "!!outcome?.attack?.hit && tags.use.attack === 'mwak'",
+          "activity": "M4KS57lcf4K6fUMU",
+          "if": "event.kind === 'damage' && tags.use.attack === 'mwak' && !!tags.result.hit",
           "do": [
             {
-              "type": "use",
-              "activity": "M4KS57lcf4K6fUMU",
-              "to": "target",
-              "consume": true,
-              "configure": true
+              "type": "bonus",
+              "kind": "activity",
+              "chooseSlot": true,
+              "rolls": "damage"
             }
           ]
         }

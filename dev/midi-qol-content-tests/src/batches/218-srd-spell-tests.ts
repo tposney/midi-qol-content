@@ -57,6 +57,25 @@ export function register218SrdSpellTests() {
         const hook = Hooks.on("renderApplicationV2", (app: any) => { setTimeout(() => answer(app), 200); });
         cleanup.push(() => Hooks.off("renderApplicationV2", hook));
       }
+      /** The next bonus prompt: the row named is ticked (its slot chosen first) and applied */
+      function takeBonus(label: string, slot?: string) {
+        const id = Hooks.on("renderBonusPromptApp" as any, (app: any) => {
+          Hooks.off("renderBonusPromptApp" as any, id);
+          setTimeout(async () => {
+            const row = () => (Array.from(app.element.querySelectorAll("li")) as HTMLElement[]).find(li => li.querySelector("input[name='bonus']") && li.textContent!.includes(label));
+            const select = (row()?.nextElementSibling as HTMLElement | null)?.querySelector<HTMLSelectElement>("select[name='usage']");
+            if (slot && select) {
+              select.value = slot;
+              select.dispatchEvent(new Event("change", { bubbles: true }));
+              await wait(300);
+            }
+            const box = row()?.querySelector<HTMLInputElement>("input[name='bonus']");
+            if (box) box.checked = true;
+            app.element.querySelector("[data-bonus-action='apply']")?.click();
+          }, 200);
+        });
+        cleanup.push(() => Hooks.off("renderBonusPromptApp" as any, id));
+      }
       const pickEffect = (name: string) => answering(app => {
         if (!app.element?.classList.contains("midi-qol-choose-effect")) return false;
         const button = [...app.element.querySelectorAll("button")].find((b: any) => b.textContent.includes(name)) as HTMLButtonElement | undefined;
@@ -577,28 +596,16 @@ export function register218SrdSpellTests() {
           const slots = caster().system.spells.spell1.value;
           await caster().update({ "system.spells.spell1.value": Math.max(1, slots) });
           cleanup.push(() => caster().update({ "system.spells.spell1.value": slots }));
-          // The slot is the lowest: no usage dialog
-          const skip = Hooks.on("dnd5e.preUseActivity", (activity: any, _usage: any, dialog: any) => { if (activity.item?.system?.identifier === "divine-smite") dialog.configure = false; });
-          cleanup.push(() => Hooks.off("dnd5e.preUseActivity", skip));
-          let offered: string[] = [];
-          const hook = Hooks.on("renderDialogV2", (app: any) => {
-            const offers: HTMLElement | null = app.element?.querySelector(".midi-qol-entry-offers");
-            if (!offers) return;
-            Hooks.off("renderDialogV2", hook);
-            setTimeout(() => {
-              offered = Array.from(offers.querySelectorAll("label")).map((l: any) => l.textContent.trim());
-              const box = Array.from(offers.querySelectorAll("label")).find((l: any) => l.textContent.includes("Divine Smite"))?.querySelector("input") as HTMLInputElement | undefined;
-              if (box) box.checked = true;
-              (app.element.querySelector('button[data-action="use"]') as HTMLButtonElement)?.click();
-            }, 200);
-          });
-          cleanup.push(() => Hooks.off("renderDialogV2", hook));
+          // Offered in the bonus prompt on the hit's damage roll; added to the hit (an added activity), not cast apart
+          takeBonus("Divine Smite");
           const [strike] = await made(caster(), [{ ...strikeFeat, name: "218 Melee", system: { activities: { [STRIKE]: { ...strikeFeat.system.activities[STRIKE],
             range: { value: "5", units: "ft" }, attack: { ability: "str", type: { value: "melee", classification: "weapon" } } } } } }]);
           await wound(orc2(), -100);
           const before = hp(orc2());
-          await use(strike, STRIKE, [orc2()]);
-          assert.isTrue(await waitFor(() => before - hp(orc2()) >= 33, 10000), `offered ${offered.join(", ")}; took ${before - hp(orc2())}: the hit's 1 and the smite's 4d8`);
+          const w = await use(strike, STRIKE, [orc2()]);
+          assert.isTrue(await waitFor(() => before - hp(orc2()) >= 33, 10000), `took ${before - hp(orc2())}: the hit's 1 and the smite's 4d8`);
+          assert.equal(w?.otherDamageTotal, 32, "the smite's damage is the hit's other damage, on its card");
+          assert.equal(caster().system.spells.spell1.value, Math.max(1, slots) - 1, "a 1st-level slot spent");
         });
 
         // 2nd level
@@ -707,22 +714,53 @@ export function register218SrdSpellTests() {
           const slots = caster().system.spells.spell2.value;
           await caster().update({ "system.spells.spell2.value": Math.max(1, slots) });
           cleanup.push(() => caster().update({ "system.spells.spell2.value": slots }));
-          const skip = Hooks.on("dnd5e.preUseActivity", (activity: any, _usage: any, dialog: any) => { if (activity.item?.system?.identifier === "shining-smite") dialog.configure = false; });
-          cleanup.push(() => Hooks.off("dnd5e.preUseActivity", skip));
-          answering(app => {
-            const offers: HTMLElement | null = app.element?.querySelector(".midi-qol-entry-offers");
-            if (!offers) return false;
-            const box = Array.from(offers.querySelectorAll("label")).find((l: any) => l.textContent.includes("Shining Smite"))?.querySelector("input") as HTMLInputElement | undefined;
-            if (box) box.checked = true;
-            (app.element.querySelector('button[data-action="use"]') as HTMLButtonElement)?.click();
-            return true;
-          });
+          takeBonus("Shining Smite");
           const [strike] = await made(caster(), [meleeStrike()]);
           await wound(orc2(), -100);
           const before = hp(orc2());
           await use(strike, STRIKE, [orc2()]);
           assert.isTrue(await waitFor(() => before - hp(orc2()) >= 25, 10000), `took ${before - hp(orc2())}: the hit's 1 and the smite's 4d6`);
           assert.ok(effectNamed(orc2(), "Shining"), "Shining");
+        });
+
+        it("218.57 Searing Smite: taken on a hit with a 2nd-level slot, the target is Seared and burns 2d6 at its turn start", async function () {
+          await testMessage("218.57", "Searing Smite on a hit, upcast");
+          this.timeout(60000);
+          rolls();
+          await spell("phbsplSearingSmi");
+          const slots = { spell1: caster().system.spells.spell1.value, spell2: caster().system.spells.spell2.value };
+          await caster().update({ "system.spells.spell1.value": 1, "system.spells.spell2.value": 1 });
+          cleanup.push(() => caster().update({ "system.spells.spell1.value": slots.spell1, "system.spells.spell2.value": slots.spell2 }));
+          takeBonus("Searing Smite", "spell2");
+          const [strike] = await made(caster(), [meleeStrike()]);
+          await wound(orc2(), -200);
+          const w = await use(strike, STRIKE, [orc2()]);
+          assert.equal(w?.otherDamageTotal, 24, "2d6 at 2nd level, doubled by the critical");
+          assert.equal(caster().system.spells.spell2.value, 0, "the 2nd-level slot spent");
+          assert.isTrue(await waitFor(() => !!effectNamed(orc2(), "Seared"), 5000), "Seared");
+          rolls(false);
+          const before = hp(orc2());
+          const combat = await combatOf(casterToken(), orc2());
+          await combat.nextTurn();
+          assert.isTrue(await waitFor(() => before - hp(orc2()) === 2, 8000), `burned ${before - hp(orc2())}: 2d6 of ones at the level it was cast`);
+        });
+
+        it("218.58 Divine Smite on a hit: 1d8 more against an Undead", async function () {
+          await testMessage("218.58", "Divine Smite on an Undead");
+          this.timeout(60000);
+          rolls();
+          await spell("phbsplDivineSmit");
+          const slots = caster().system.spells.spell1.value;
+          await caster().update({ "system.spells.spell1.value": Math.max(1, slots) });
+          cleanup.push(() => caster().update({ "system.spells.spell1.value": slots }));
+          takeBonus("Divine Smite");
+          // A melee strike with the reach for the Skeleton where it stands
+          const reach = meleeStrike();
+          reach.system.activities[STRIKE].range = { value: "60", units: "ft" };
+          const [strike] = await made(caster(), [reach]);
+          await wound(skeleton(), -200);
+          const w = await use(strike, STRIKE, [skeleton()]);
+          assert.equal(w?.otherDamageTotal, 48, "3d8 against the Skeleton, doubled by the critical");
         });
 
         it("218.38 Suggestion: the Charmed condition ends when the caster damages the target", async function () {
