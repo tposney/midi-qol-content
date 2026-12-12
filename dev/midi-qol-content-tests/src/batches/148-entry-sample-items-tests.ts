@@ -461,7 +461,8 @@ export function register148EntrySampleItemsTests() {
           const { answered, separate } = answerOfferDice("Empowered Spell", values => [values.at(-1)!]);
           const workflow = await use(bolt);
           const dice = await answered;
-          assert.isTrue(dice.hidden && dice.shown, "the dice show in Empowered Spell's row once it is ticked");
+          // The only offer comes ticked (dd00249f), its dice already showing
+          assert.isTrue(dice.shown, "the dice show in Empowered Spell's row, ticked");
           assert.equal(separate.count, 0, "no dice dialog of its own");
           assert.equal(dice.values.length, 6, "each of the six dice offered");
           assert.equal(dice.max, Math.max(1, a1.system.abilities.cha.mod), "up to the Charisma modifier");
