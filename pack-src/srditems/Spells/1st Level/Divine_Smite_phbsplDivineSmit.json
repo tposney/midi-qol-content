@@ -252,7 +252,6 @@
           "limit": {
             "per": "turn"
           },
-          "label": "Divine Smite",
           "activity": "dnd5eactivity200",
           "if": "event.kind === 'damage' && tags.use.attack === 'mwak' && !!tags.result.hit",
           "do": [

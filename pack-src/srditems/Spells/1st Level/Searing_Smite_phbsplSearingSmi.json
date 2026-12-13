@@ -324,7 +324,6 @@
           "limit": {
             "per": "turn"
           },
-          "label": "Searing Smite",
           "activity": "M4KS57lcf4K6fUMU",
           "if": "event.kind === 'damage' && tags.use.attack === 'mwak' && !!tags.result.hit",
           "do": [

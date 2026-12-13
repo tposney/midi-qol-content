@@ -226,7 +226,6 @@
           "limit": {
             "per": "turn"
           },
-          "label": "Shining Smite",
           "activity": "dnd5eactivity000",
           "if": "event.kind === 'damage' && tags.use.attack === 'mwak' && !!tags.result.hit",
           "do": [
