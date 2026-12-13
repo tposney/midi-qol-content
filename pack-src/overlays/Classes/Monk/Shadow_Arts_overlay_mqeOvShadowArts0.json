@@ -1,0 +1,86 @@
+{
+  "name": "Shadow Arts (overlay)",
+  "type": "feat",
+  "img": "icons/magic/unholy/energy-smoke-pink.webp",
+  "_id": "mqeOvShadowArts0",
+  "_key": "!items!mqeOvShadowArts0",
+  "folder": "mqeFoldMonk00000",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p><em>Overlay (midi-qol):</em> when you cast Darkness you see within magical Darkness while you concentrate on the spell: a Devil's Sight sense of 60 feet (the effect Shadow Arts: Darkness, shown on your token), so you also see within any other magical Darkness for that time. The Focus Point is the spell's own cost: give your Darkness spell's activity a consumption of 1 use of Monk's Focus, and its use dialog lists it and refuses the cast with none left (the feature's Expend Focus Point is then not needed). Moving the area at the start of your turn is not automated.</p><p><em>Automation requires Coven's Automation Toolkit (CAT)</em>: the Devil's Sight sense, and seeing through magical Darkness with it, are CAT's.</p>"
+    },
+    "identifier": "shadow-arts-overlay",
+    "source": {
+      "rules": "2024"
+    },
+    "type": {
+      "value": "class"
+    },
+    "activities": {}
+  },
+  "effects": [
+    {
+      "_id": "mqeShadowSight00",
+      "_key": "!items.effects!mqeOvShadowArts0.mqeShadowSight00",
+      "name": "Shadow Arts: Darkness",
+      "img": "icons/magic/unholy/energy-smoke-pink.webp",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.attributes.senses.ranges.devilsSight",
+            "type": "upgrade",
+            "value": "60",
+            "phase": "initial"
+          }
+        ]
+      },
+      "duration": {},
+      "disabled": false,
+      "transfer": false,
+      "statuses": [],
+      "description": "<p>You see within the Darkness you cast with Shadow Arts. Requires Coven's Automation Toolkit (CAT).</p>",
+      "flags": {},
+      "showIcon": 2
+    }
+  ],
+  "flags": {
+    "midi-qol": {
+      "overlay": {
+        "identifier": "shadow-arts",
+        "rules": "2024",
+        "version": "3"
+      },
+      "entries": [
+        {
+          "id": "shadow-arts-darkness",
+          "on": "use.end",
+          "who": {
+            "is": "self"
+          },
+          "label": "Shadow Arts: Darkness",
+          "if": "tags.use.kind === 'spell' && use.item?.system?.identifier === 'darkness'",
+          "do": [
+            {
+              "type": "effect",
+              "mode": "apply",
+              "what": "mqeShadowSight00",
+              "to": "self",
+              "dependsOn": "concentration"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2"
+  }
+}

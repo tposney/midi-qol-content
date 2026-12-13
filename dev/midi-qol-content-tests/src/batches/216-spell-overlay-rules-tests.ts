@@ -397,6 +397,47 @@ export function register216SpellOverlayRulesTests() {
           assert.equal(midi().economy.movement(monk)?.dashes, dashesBefore + 1, "a Dash: another speed of movement");
 
         });
+
+        it("216.14 Shadow Arts: casting Darkness (its own cost 1 Focus Point) gives the monk sight within magical Darkness (CAT's Devil's Sight, shown on the token) until its concentration ends; no Focus Points, no cast", async function () {
+          await testMessage("216.14", "Shadow Arts");
+          this.timeout(60000);
+          if (!game.modules.get("cat")?.active) return this.skip();
+          const monk = caster(), token: any = getToken(actor1Name);
+          const [arts, focus] = await made(monk, [
+            { name: "Shadow Arts", type: "feat", system: { identifier: "shadow-arts", source: { rules: "2024" }, type: { value: "class" } } },
+            { name: "216 Monk's Focus", type: "feat", system: { identifier: "monks-focus", uses: { max: "4", spent: 0 } } }
+          ]).then(items => ["Shadow Arts", "216 Monk's Focus"].map(name => items.find((i: any) => i.name === name)));
+          // The spell as the overlay asks for it: its cost 1 use of Monk's Focus
+          const [darkness] = await made(monk, [{ name: "216 Darkness", type: "spell", img: "icons/svg/eye.svg", system: { level: 2, school: "evo", identifier: "darkness", source: { rules: "2024" }, method: "atwill", properties: ["vocal", "concentration"],
+            duration: { value: "10", units: "minute" }, activities: { t216Darkness0000: { _id: "t216Darkness0000", type: "utility", activation: { type: "action" }, target: { affects: { type: "self" } },
+              consumption: { spellSlot: false, targets: [{ type: "itemUses", target: focus.id, value: "1" }] } } } } }]);
+          assert.deepEqual(midi().rules.for(monk.items.get(arts.id)), { source: "midi-qol-content", identifier: "shadow-arts" }, "the overlay applies");
+          assert.isTrue(await waitFor(() => monk.items.get(arts.id)?.effects.some((e: any) => e.name === "Shadow Arts: Darkness"), 5000), "the overlay's effect is on the item");
+          cleanup.push(async () => { for (const e of monk.effects.filter((e: any) => e.name === "Shadow Arts: Darkness" || e.statuses.has("concentrating"))) await e.delete().catch(() => undefined); });
+          const sight = () => monk.effects.find((e: any) => e.name === "Shadow Arts: Darkness");
+          // What the token's vision source is built from (the test scene's tokens have no live source for the GM)
+          const priority = () => token._getVisionSourceData().priority ?? 0;
+          const cast = async () => {
+            const activity = ((await fromUuid(darkness.uuid)) as any).system.activities.get("t216Darkness0000");
+            const workflow = await midi().completeActivityUse(activity, { midiOptions: { workflowOptions: { targetConfirmation: "none" } } }, { configure: false }, {});
+            await wait(800);
+            return workflow;
+          };
+          assert.equal(priority(), 0, "ordinary sight before");
+          await cast();
+          assert.isTrue(await waitFor(() => monk.items.get(focus.id).system.uses.spent === 1, 5000), "1 Focus Point spent, once (the spell's cost)");
+          assert.isTrue(await waitFor(() => !!sight(), 5000), "the sight effect is on the monk");
+          assert.equal(sight().showIcon, CONST.ACTIVE_EFFECT_SHOW_ICON.ALWAYS, "shown on the token (it has no duration of its own)");
+          assert.equal(monk.system.attributes.senses.ranges.devilsSight, 60, "Devil's Sight 60 feet");
+          assert.isTrue(await waitFor(() => priority() === 1, 5000), "its sight is above a Darkness source's priority");
+          await monk.effects.find((e: any) => e.statuses.has("concentrating"))?.delete();
+          assert.isTrue(await waitFor(() => !sight(), 8000), "ends with the concentration");
+          assert.isTrue(await waitFor(() => priority() === 0, 5000), "ordinary sight again");
+          await monk.items.get(focus.id).update({ "system.uses.spent": 4 });
+          await cast();
+          assert.isFalse(monk.effects.some((e: any) => e.statuses.has("concentrating")), "no Focus Points: dnd5e refuses the cast");
+          assert.isUndefined(sight(), "and no sight");
+        });
       });
     },
     { displayName: "216. Spell Overlay Rules Tests" }
