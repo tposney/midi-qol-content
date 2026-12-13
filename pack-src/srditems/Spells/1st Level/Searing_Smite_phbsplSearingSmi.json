@@ -321,9 +321,6 @@
             "is": "self"
           },
           "offer": "ask",
-          "limit": {
-            "per": "turn"
-          },
           "activity": "M4KS57lcf4K6fUMU",
           "if": "event.kind === 'damage' && tags.use.attack === 'mwak' && !!tags.result.hit",
           "do": [

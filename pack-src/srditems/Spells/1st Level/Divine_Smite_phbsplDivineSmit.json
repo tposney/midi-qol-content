@@ -249,9 +249,6 @@
             "is": "self"
           },
           "offer": "ask",
-          "limit": {
-            "per": "turn"
-          },
           "activity": "dnd5eactivity200",
           "if": "event.kind === 'damage' && tags.use.attack === 'mwak' && !!tags.result.hit",
           "do": [
