@@ -10,7 +10,7 @@
   },
   "system": {
     "description": {
-      "value": "<p><em>Overlay (midi-qol):</em> the Emanation follows you; any creature it moves into, or that enters it or ends its turn there, makes the save (once a turn). <strong>The creatures you target before casting are the ones you designate</strong>: they are never affected (the cast's target condition <code>!target.chosen</code>). The halved Speed is not automated. It changes no item: midi applies it to any item with the identifier <code>spirit-guardians</code> (2024 rules) that nothing else automates.</p>",
+      "value": "<p><em>Overlay (midi-qol):</em> the Emanation follows you; any creature it moves into, or that enters it or ends its turn there, makes the save (once a turn). <strong>As you cast it you choose the creatures it does not affect</strong>, by targeting them: your allies in sight and those you had targeted to start with, any creature added or removed; they are never affected while it lasts (the rule's choice sets the use's chosen creatures; the cast's target condition is <code>!target.chosen</code>). The creatures in the Emanation are not confirmed. The halved Speed is not automated. It changes no item: midi applies it to any item with the identifier <code>spirit-guardians</code> (2024 rules) that nothing else automates.</p>",
       "chatFlavor": ""
     },
     "identifier": "spirit-guardians-overlay",
@@ -25,7 +25,7 @@
       "overlay": {
         "identifier": "spirit-guardians",
         "rules": "2024",
-        "version": "1",
+        "version": "4",
         "changes": [
           {
             "key": "system.activities.tevaatMC9LZxVPLS.regionBehavior.enabled",
@@ -51,9 +51,38 @@
             "key": "system.activities.tevaatMC9LZxVPLS.midiProperties.targetCondition",
             "value": "!target.chosen",
             "type": "override"
+          },
+          {
+            "key": "system.target.affects.choice",
+            "value": "false",
+            "type": "override"
+          },
+          {
+            "key": "system.activities.dnd5eactivity000.midiProperties.automationOnly",
+            "value": "true",
+            "type": "override"
           }
         ]
-      }
+      },
+      "entries": [
+        {
+          "id": "unaffected",
+          "label": "Spirit Guardians: creatures not affected",
+          "on": "use.configure",
+          "if": "use.activity?.id === 'tevaatMC9LZxVPLS'",
+          "choose": {
+            "kind": "allies",
+            "min": 0,
+            "label": "Spirit Guardians: creatures not affected"
+          },
+          "do": [
+            {
+              "type": "designate",
+              "for": "unaffected"
+            }
+          ]
+        }
+      ]
     }
   },
   "_stats": {
