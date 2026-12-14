@@ -247,22 +247,25 @@
       "overlay": {
         "identifier": "engulf",
         "rules": "2024",
-        "version": "6",
+        "version": "7",
         "changes": [
           {
             "key": "system.activities.Exfa4q7O4SvXjGt7.midiProperties.automationOnly",
             "value": "true",
-            "type": "override"
+            "type": "override",
+            "optional": true
           },
           {
             "key": "system.activities.0sTemtp4b2QnaOMR.midiProperties.automationOnly",
             "value": "true",
-            "type": "override"
+            "type": "override",
+            "optional": true
           },
           {
             "key": "system.activities.Ps27Q3biyThByJeQ.midiProperties.automationOnly",
             "value": "true",
-            "type": "override"
+            "type": "override",
+            "optional": true
           }
         ]
       },
