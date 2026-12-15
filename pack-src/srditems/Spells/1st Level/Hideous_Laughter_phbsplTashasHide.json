@@ -2,7 +2,7 @@
   "name": "Hideous Laughter",
   "system": {
     "description": {
-      "value": "<p>One creature of your choice that you can see within range makes a Wisdom saving throw. On a failed save, it has the &amp;Reference[prone apply=false] and &amp;Reference[incapacitated apply=false] conditions for the duration. During that time, it laughs uncontrollably if it's capable of laughter, and it can't end the Prone condition on itself.</p><p>At the end of each of its turns and each time it takes damage, it makes another [[/save ability=wis dc=@attributes.spell.dc]] saving throw. The target has Advantage on the save if the save is triggered by damage. On a successful save, the spell ends.</p><p><strong>Using a Higher-Level Spell Slot.</strong> You can target one additional creature for each spell slot level about 1.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: the target repeats the save at the end of each of its turns, and with Advantage each time it takes damage; a success ends the spell. That it can't stand up from Prone is not enforced.</p></div>",
+      "value": "<p>One creature of your choice that you can see within range makes a Wisdom saving throw. On a failed save, it has the &amp;Reference[prone apply=false] and &amp;Reference[incapacitated apply=false] conditions for the duration. During that time, it laughs uncontrollably if it's capable of laughter, and it can't end the Prone condition on itself.</p><p>At the end of each of its turns and each time it takes damage, it makes another [[/save ability=wis dc=@attributes.spell.dc]] saving throw. The target has Advantage on the save if the save is triggered by damage. On a successful save, the spell ends.</p><p><strong>Using a Higher-Level Spell Slot.</strong> You can target one additional creature for each spell slot level about 1.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: the target repeats the save at the end of each of its turns, and with Advantage each time it takes damage; a success ends the spell. It can't stand up from Prone: its moves are crawls and the Stand up button refuses.</p></div>",
       "chat": ""
     },
     "source": {
@@ -194,7 +194,16 @@
       "_id": "5nrcjxzmy3FCLCkV",
       "type": "base",
       "system": {
-        "changes": [],
+        "changes": [
+          {
+            "key": "flags.midi-qol.movement.standCost",
+            "value": "none",
+            "priority": 50,
+            "type": "override",
+            "phase": "initial",
+            "_id": "mqsHLCantStand00"
+          }
+        ],
         "magical": true
       },
       "description": "<p>has the &amp;Reference[prone apply=false] and &amp;Reference[incapacitated apply=false] conditions for the duration. During that time, it laughs uncontrollably if it’s capable of laughter, and it can’t end the Prone condition on itself.</p><p>At the end of each of its turns and each time it takes damage, it makes another [[/save ability=wis dc=@attributes.spell.dc]] saving throw. The target has Advantage on the save if the save is triggered by damage. On a successful save, the spell ends.</p>",
@@ -236,11 +245,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "5d9968c11389"
+      "stamp": "86fb0396f37f"
     }
   },
   "_stats": {

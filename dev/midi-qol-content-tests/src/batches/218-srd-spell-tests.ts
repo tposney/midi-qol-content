@@ -3,7 +3,7 @@
  *
  * The SRD items pack (midiqol-srd-items): dnd5e's SRD spells with midi rules added where dnd5e's data doesn't do what
  * the spell says. Cantrips: Chill Touch, Eldritch Blast, Guidance, Resistance, Produce Flame, Shocking Grasp, Starry
- * Wisp, True Strike, Vicious Mockery, Spare the Dying. Eldritch Blast's beams are strikes (218.11–218.13). 1st level: 218.14–218.29. 2nd level: 218.30–218.40. 3rd level: 218.41–218.49. Darkness (2nd level): 218.50. Silence (2nd level): 218.59. Entangle (1st level): 218.60. Web (2nd level): 218.61. Spike Growth (2nd level): 218.62. Fog Cloud (1st level): 218.63. Pass without Trace (2nd level): 218.64. Hunter's Mark finding its quarry (1st level): 218.65. Protection from Evil and Good against charms (1st level): 218.66. (Sacred Flame and Shillelagh are the sample items' rules: 77.)
+ * Wisp, True Strike, Vicious Mockery, Spare the Dying. Eldritch Blast's beams are strikes (218.11–218.13). 1st level: 218.14–218.29. 2nd level: 218.30–218.40. 3rd level: 218.41–218.49. Darkness (2nd level): 218.50. Silence (2nd level): 218.59. Entangle (1st level): 218.60. Web (2nd level): 218.61. Spike Growth (2nd level): 218.62. Fog Cloud (1st level): 218.63. Pass without Trace (2nd level): 218.64. Hunter's Mark finding its quarry (1st level): 218.65. Protection from Evil and Good against charms (1st level): 218.66. Hideous Laughter's Prone (1st level): 218.67. (Sacred Flame and Shillelagh are the sample items' rules: 77.)
  */
 import { resetActors, getActor, getToken, testMessage, waitFor, actor1Name, actor2Name, target1Name, target2Name, target3Name, TEST_SCENE_ID } from '../helpers.js';
 
@@ -196,7 +196,8 @@ export function register218SrdSpellTests() {
           for (const undo of cleanup.splice(0).reverse()) { try { await undo(); } catch { /* gone */ } }
           for (const actor of testActors()) {
             const had = effectsBefore.get(actor.uuid) ?? new Set();
-            const ids = actor.effects.filter((e: any) => !had.has(e.id) || (!e.transfer && (e.origin?.includes(".Item.") || e.statuses.has("invisible")))).map((e: any) => e.id);
+            // Not dnd5e's turn marker: its combat's deletion removes it (deleting it too races that)
+            const ids = actor.effects.filter((e: any) => e.id !== "dnd5eturn0000000" && (!had.has(e.id) || (!e.transfer && (e.origin?.includes(".Item.") || e.statuses.has("invisible"))))).map((e: any) => e.id);
             if (ids.length) await actor.deleteEmbeddedDocuments("ActiveEffect", ids).catch(() => undefined);
             await actor.update({ "system.attributes.hp.value": actor.system.attributes.hp.max, "system.attributes.death.success": 0, "system.attributes.death.failure": 0 });
           }
@@ -1319,6 +1320,31 @@ export function register218SrdSpellTests() {
           await charm(orcCharm);
           await wait(1500);
           assert.ok(charmedBy(orcCharm), "Orc1's charm stays");
+        });
+
+        it("218.67 Hideous Laughter: the target can't stand up from Prone, by moving or the Stand up button; once it ends, it can", async function () {
+          await testMessage("218.67", "Hideous Laughter prone");
+          this.timeout(60000);
+          rolls(false);
+          keepPlace(orc2());
+          await combatOf(casterToken(), orc2());
+          const laughter = await spell("phbsplTashasHide");
+          await use(laughter, undefined, [orc2()]);
+          const actor = () => orc2().actor;
+          assert.isTrue(await waitFor(() => !!effectNamed(orc2(), "Uncontrollable Laughter") && actor().statuses.has("prone"), 5000), "laughing and Prone");
+          assert.equal(actor().flags["midi-qol"]?.movement?.standCost, "none", "standCost none");
+          assert.isFalse(await midi().economy.standUp(orc2().document), "the Stand up button refuses");
+          const doc = orc2().document;
+          await doc.move([{ x: doc.x + canvas!.grid!.size, y: doc.y }], { animate: false });
+          await wait(1000);
+          assert.isTrue(actor().statuses.has("prone"), "a move doesn't stand it up");
+          // The spell ends; Prone (a separate one) can be stood up from
+          await effectNamed(orc2(), "Uncontrollable Laughter").delete();
+          await wait(500);
+          assert.notEqual(actor().flags["midi-qol"]?.movement?.standCost, "none", "ended: standCost back");
+          await actor().toggleStatusEffect("prone", { active: true });
+          assert.isTrue(await midi().economy.standUp(orc2().document), "ended: it can stand");
+          assert.isTrue(await waitFor(() => !actor().statuses.has("prone"), 3000), "ended: stood up");
         });
       });
     },
