@@ -2,7 +2,7 @@
   "name": "Web",
   "system": {
     "description": {
-      "value": "<p>You conjure a mass of sticky webbing at a point within range. The webs fill a 20-foot Cube there for the duration. The webs are &amp;Reference[difficultterrain], and the area within them is &amp;Reference[lightlyobscured].</p><p>If the webs aren't anchored between two solid masses (such as walls or trees) or layered across a floor, wall, or ceiling, the web collapses on itself, and the spell ends at the start of your next turn. Webs layered over a flat surface have a depth of 5 feet.</p><p>The first time a creature enters the webs on a turn or starts its turn there, it must succeed on a Dexterity saving throw or have the &amp;Reference[restrained] condition while in the webs or until it breaks free.</p><p>A creature Restrained by the webs can take an action to make a [[/check ability=str skill=ath dc=@attributes.spell.dc]] check against your spell save DC. If it succeeds, it is no longer Restrained.</p><p>The webs are flammable. Any 5-foot Cube of webs exposed to fire burns away in 1 round, dealing [[/damage 2d4 type=fire]] damage to any creature that starts its turn in the fire.</p><div class=\"cat-description\"><p><em>midi-qol: Creatures that fail, or later enter or start their turn in the webs, are Restrained; on its turn a Restrained creature can use its action for an Athletics check against your spell DC. Burning Webs is the fire damage, used by hand; difficult terrain and obscurement are not automated.</em></p><p><em>Automation requires Coven's Automation Toolkit (CAT).</em></p></div>",
+      "value": "<p>You conjure a mass of sticky webbing at a point within range. The webs fill a 20-foot Cube there for the duration. The webs are &amp;Reference[difficultterrain], and the area within them is &amp;Reference[lightlyobscured].</p><p>If the webs aren't anchored between two solid masses (such as walls or trees) or layered across a floor, wall, or ceiling, the web collapses on itself, and the spell ends at the start of your next turn. Webs layered over a flat surface have a depth of 5 feet.</p><p>The first time a creature enters the webs on a turn or starts its turn there, it must succeed on a Dexterity saving throw or have the &amp;Reference[restrained] condition while in the webs or until it breaks free.</p><p>A creature Restrained by the webs can take an action to make a [[/check ability=str skill=ath dc=@attributes.spell.dc]] check against your spell save DC. If it succeeds, it is no longer Restrained.</p><p>The webs are flammable. Any 5-foot Cube of webs exposed to fire burns away in 1 round, dealing [[/damage 2d4 type=fire]] damage to any creature that starts its turn in the fire.</p><div class=\"cat-description\"><p><em>midi-qol: Creatures that fail, or later enter or start their turn in the webs, are Restrained; on its turn a Restrained creature can use its action for an Athletics check against your spell DC. Burning Webs is the fire damage, used by hand. The webs are Difficult Terrain; obscurement is not automated.</em></p><p><em>Automation requires Coven's Automation Toolkit (CAT).</em></p></div>",
       "chat": ""
     },
     "source": {
@@ -133,7 +133,22 @@
         "sort": 0,
         "name": "",
         "img": "",
-        "behaviors": [],
+        "behaviors": [
+          {
+            "name": "",
+            "_id": "mqsWebTerrain000",
+            "type": "difficultTerrain",
+            "config": {
+              "types": [
+                "web"
+              ]
+            },
+            "level": {
+              "min": null,
+              "max": null
+            }
+          }
+        ],
         "flags": {
           "cat": {
             "placed": {
@@ -509,11 +524,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "d661851a560e"
+      "stamp": "cb27194969d8"
     }
   },
   "_id": "phbsplWeb0000000",

@@ -2,7 +2,7 @@
   "name": "Pass without Trace",
   "system": {
     "description": {
-      "value": "<p>You radiate a concealing aura in a 30-foot Emanation for the duration. While in the aura, you and each creature you choose have a +10 bonus to [[/check ability=dex skill=ste]] checks and leave no tracks.</p>",
+      "value": "<p>You radiate a concealing aura in a 30-foot Emanation for the duration. While in the aura, you and each creature you choose have a +10 bonus to [[/check ability=dex skill=ste]] checks and leave no tracks.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: the creatures you target (target yourself to include you) get the +10 on Stealth checks while within 30 feet of you; it ends with the spell. Leaving no tracks is not automated.</p></div>",
       "chat": ""
     },
     "source": {
@@ -128,21 +128,31 @@
         "expired": false
       },
       "disabled": false,
-      "flags": {},
+      "flags": {
+        "midi-qol": {
+          "entries": [
+            {
+              "id": "concealed",
+              "on": "roll.preResult",
+              "label": "Pass without Trace (+10)",
+              "if": "event.kind === 'skill' && event.skill === 'ste' && (entry.owner?.uuid === entry.origin?.actor?.uuid || nearby({ within: 30 }).some(a => a.uuid === entry.origin?.actor?.uuid))",
+              "do": [
+                {
+                  "type": "bonus",
+                  "kind": "add",
+                  "formula": "10",
+                  "rolls": "skill"
+                }
+              ]
+            }
+          ]
+        }
+      },
       "img": "icons/magic/nature/stealth-hide-beast-eyes-green.webp",
       "_id": "MDdoug4Lfu8klZRO",
       "type": "base",
       "system": {
-        "changes": [
-          {
-            "key": "system.skills.ste.bonuses.check",
-            "value": 10,
-            "priority": null,
-            "type": "add",
-            "phase": "initial",
-            "_id": "YggqV9t8Xkrr9TcH"
-          }
-        ],
+        "changes": [],
         "magical": true
       },
       "description": "<p>While in the aura, you and each creature you choose have a +10 bonus to [[/check ability=dex skill=ste]] checks and leave no tracks.</p>",
@@ -178,6 +188,14 @@
         "activity": [],
         "effect": []
       }
+    },
+    "cat": {
+      "automation": {
+        "version": "14.20.0.2"
+      }
+    },
+    "midi-qol-content": {
+      "stamp": "efce709c9f5d"
     }
   },
   "_stats": {

@@ -2,7 +2,7 @@
   "name": "Hunter's Mark",
   "system": {
     "description": {
-      "value": "<p>You magically mark one creature you can see within range as your quarry. Until the spell ends, you deal an extra [[/damage]] damage to the target whenever you hit it with an attack roll. You also have Advantage on any [[/check ability=wis skill=prc]] or [[/check ability=wis skill=sur]] check you make to find it.</p><p>If the target drops to 0 Hit Points before this spell ends, you can take a Bonus Action to move the mark to a new creature you can see within range.</p><p><strong>Using a Higher-Level Spell Slot.</strong> Your Concentration can last longer with a spell slot of level 3–4 (up to 8 hours) or 5+ (up to 24 hours).</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: your attacks that hit the marked creature deal an extra 1d6 Force damage. When it drops to 0 Hit Points the mark ends; Move Mark puts it on a new creature. The Advantage on checks to find it is not applied.</p></div>",
+      "value": "<p>You magically mark one creature you can see within range as your quarry. Until the spell ends, you deal an extra [[/damage]] damage to the target whenever you hit it with an attack roll. You also have Advantage on any [[/check ability=wis skill=prc]] or [[/check ability=wis skill=sur]] check you make to find it.</p><p>If the target drops to 0 Hit Points before this spell ends, you can take a Bonus Action to move the mark to a new creature you can see within range.</p><p><strong>Using a Higher-Level Spell Slot.</strong> Your Concentration can last longer with a spell slot of level 3–4 (up to 8 hours) or 5+ (up to 24 hours).</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: your attacks that hit the marked creature deal an extra 1d6 Force damage. When it drops to 0 Hit Points the mark ends; Move Mark puts it on a new creature. While the spell lasts you are asked before each Perception or Survival check whether it is to find the marked creature: yes gives it Advantage.</p></div>",
       "chat": ""
     },
     "source": {
@@ -166,6 +166,9 @@
         "effects": [
           {
             "_id": "vPkln6UeePHnbLr4"
+          },
+          {
+            "_id": "mqsHuntersQuarry"
           }
         ],
         "range": {
@@ -344,6 +347,67 @@
       "start": null,
       "folder": null,
       "_key": "!items.effects!phbsplHuntersMar.vPkln6UeePHnbLr4"
+    },
+    {
+      "name": "Hunting",
+      "img": "icons/skills/targeting/crosshair-scope-sniper-green.webp",
+      "origin": "Compendium.dnd5e.spells24.Item.phbsplHuntersMar",
+      "transfer": false,
+      "_id": "mqsHuntersQuarry",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "magical": true
+      },
+      "disabled": false,
+      "duration": {
+        "value": 3600,
+        "units": "seconds",
+        "expiry": "turnStart",
+        "expired": false
+      },
+      "description": "<p>You have Advantage on any Wisdom (Perception or Survival) check you make to find the marked creature.</p>",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 1,
+      "flags": {
+        "dae": {
+          "selfTargetAlways": true
+        },
+        "midi-qol": {
+          "entries": [
+            {
+              "id": "find",
+              "on": "roll.preRoll",
+              "offer": "ask",
+              "label": "Hunter's Mark: Advantage (finding the marked creature)",
+              "if": "event.kind === 'skill' && ['prc', 'sur'].includes(event.skill)",
+              "do": [
+                {
+                  "type": "modifier",
+                  "mode": "advantage",
+                  "rolls": "skill"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.364",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.0",
+        "createdTime": 1755019302366,
+        "modifiedTime": 1783543975655,
+        "lastModifiedBy": "dnd5ebuilder0000"
+      },
+      "showIcon": 1,
+      "start": null,
+      "folder": null,
+      "_key": "!items.effects!phbsplHuntersMar.mqsHuntersQuarry"
     }
   ],
   "folder": "srdFolderLevel01",
@@ -360,11 +424,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "46a5b37b2a0e"
+      "stamp": "1e2cfbba83db"
     }
   },
   "_stats": {

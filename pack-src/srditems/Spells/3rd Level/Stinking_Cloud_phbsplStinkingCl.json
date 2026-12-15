@@ -2,7 +2,7 @@
   "name": "Stinking Cloud",
   "system": {
     "description": {
-      "value": "<p>You create a 20-foot-radius Sphere of yellow, nauseating gas centered on a point within range. The cloud is &amp;Reference[heavilyobscured]. The cloud lingers in the air for the duration or until a strong wind (such as the one created by <em>@UUID[Compendium.dnd-players-handbook.spells.Item.phbsplGustofWind]{Gust of Wind}</em>) disperses it.</p><p>Each creature that starts its turn in the Sphere must succeed on a Constitution saving throw or have the &amp;Reference[poisoned apply=false] condition until the end of the current turn. While Poisoned in this way, the creature can't take an action or a Bonus Action.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: a creature that starts its turn in the cloud saves or is Poisoned until the end of that turn, with no action or Bonus Action (midi's action limits). Heavy obscurement is not applied.</p></div>",
+      "value": "<p>You create a 20-foot-radius Sphere of yellow, nauseating gas centered on a point within range. The cloud is &amp;Reference[heavilyobscured]. The cloud lingers in the air for the duration or until a strong wind (such as the one created by <em>@UUID[Compendium.dnd-players-handbook.spells.Item.phbsplGustofWind]{Gust of Wind}</em>) disperses it.</p><p>Each creature that starts its turn in the Sphere must succeed on a Constitution saving throw or have the &amp;Reference[poisoned apply=false] condition until the end of the current turn. While Poisoned in this way, the creature can't take an action or a Bonus Action.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: a creature that starts its turn in the cloud saves or is Poisoned until the end of that turn, with no action or Bonus Action (midi's action limits). The cloud is Heavily Obscured: what is in it, or beyond it, can't be seen through it except by Blindsight or Tremorsense.</p></div>",
       "chat": ""
     },
     "source": {
@@ -137,6 +137,13 @@
               "action": "useActivity",
               "targetId": "pyaS54TcG7kx15V2"
             }
+          ]
+        },
+        "regionObscures": {
+          "enabled": true,
+          "seeThrough": [
+            "blindsight",
+            "feelTremor"
           ]
         }
       },
@@ -313,11 +320,11 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.3"
       }
     },
     "midi-qol-content": {
-      "stamp": "047b2f0217bf"
+      "stamp": "86f718c36f19"
     }
   },
   "_stats": {

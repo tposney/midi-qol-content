@@ -2,7 +2,7 @@
   "name": "Sleet Storm",
   "system": {
     "description": {
-      "value": "<p>Until the spell ends, sleet falls in a 40-foot-tall, 20-foot-radius Cylinder centered on a point you choose within range. The area is &amp;Reference[heavilyobscured], and exposed flames in the area are doused.</p><p>Ground in the Cylinder is &amp;Reference[difficultterrain]. When a creature enters the Cylinder for the first time on a turn or starts its turn there, it must succeed on a Dexterity saving throw or have the &amp;Reference[prone] condition and lose &amp;Reference[concentration].</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: a creature that enters the area or starts its turn there (once a turn) saves or falls Prone and loses concentration. Heavy obscurement and Difficult Terrain are not applied.</p></div>",
+      "value": "<p>Until the spell ends, sleet falls in a 40-foot-tall, 20-foot-radius Cylinder centered on a point you choose within range. The area is &amp;Reference[heavilyobscured], and exposed flames in the area are doused.</p><p>Ground in the Cylinder is &amp;Reference[difficultterrain]. When a creature enters the Cylinder for the first time on a turn or starts its turn there, it must succeed on a Dexterity saving throw or have the &amp;Reference[prone] condition and lose &amp;Reference[concentration].</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: a creature that enters the area or starts its turn there (once a turn) saves or falls Prone and loses concentration. The area is Difficult Terrain and Heavily Obscured: what is in it, or beyond it, can't be seen through it except by Blindsight or Tremorsense.</p></div>",
       "chat": ""
     },
     "source": {
@@ -191,6 +191,13 @@
               "targetId": "mqsSleetFall0000"
             }
           ]
+        },
+        "regionObscures": {
+          "enabled": true,
+          "seeThrough": [
+            "blindsight",
+            "feelTremor"
+          ]
         }
       },
       "mqsSleetFall0000": {
@@ -329,11 +336,11 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.2"
       }
     },
     "midi-qol-content": {
-      "stamp": "3493a17be8a8"
+      "stamp": "775c57f6a643"
     }
   },
   "_stats": {

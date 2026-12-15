@@ -2,7 +2,7 @@
   "name": "Spike Growth",
   "system": {
     "description": {
-      "value": "<p>The ground in a 20-foot-radius Sphere centered on a point within range sprouts hard spikes and thorns. The area becomes &amp;Reference[Difficult Terrain] for the duration. When a creature moves into or within the area, it takes [[/damage 2d4 type=piercing]] damage for every 5 feet it travels.</p><p>The transformation of the ground is camouflaged to look natural. Any creature that can't see the area when the spell is cast must take a Search action and succeed on a [[/check ability=wis skill=prc dc=@attributes.spell.dc]] or [[/check ability=wis skill=sur dc=@attributes.spell.dc]] check against your spell save DC to recognize the terrain as hazardous before entering it.</p>",
+      "value": "<p>The ground in a 20-foot-radius Sphere centered on a point within range sprouts hard spikes and thorns. The area becomes &amp;Reference[Difficult Terrain] for the duration. When a creature moves into or within the area, it takes [[/damage 2d4 type=piercing]] damage for every 5 feet it travels.</p><p>The transformation of the ground is camouflaged to look natural. Any creature that can't see the area when the spell is cast must take a Search action and succeed on a [[/check ability=wis skill=prc dc=@attributes.spell.dc]] or [[/check ability=wis skill=sur dc=@attributes.spell.dc]] check against your spell save DC to recognize the terrain as hazardous before entering it.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: a creature that moves into or within the area (you too) takes 2d4 Piercing damage for every 5 feet it travels there, forced movement included, teleporting not; the area is Difficult Terrain. Recognizing the camouflaged terrain is not automated.</p></div>",
       "chat": ""
     },
     "source": {
@@ -65,7 +65,7 @@
     "activities": {
       "dnd5eactivity000": {
         "_id": "dnd5eactivity000",
-        "type": "damage",
+        "type": "utility",
         "activation": {
           "type": "action",
           "value": null,
@@ -105,31 +105,6 @@
           },
           "override": false
         },
-        "damage": {
-          "critical": {
-            "allow": false,
-            "bonus": ""
-          },
-          "parts": [
-            {
-              "custom": {
-                "enabled": false,
-                "formula": ""
-              },
-              "number": 2,
-              "denomination": 4,
-              "bonus": "",
-              "types": [
-                "piercing"
-              ],
-              "scaling": {
-                "mode": "",
-                "number": 1
-              },
-              "modifiers": []
-            }
-          ]
-        },
         "uses": {
           "spent": 0,
           "recovery": [],
@@ -154,6 +129,26 @@
             }
           }
         ],
+        "regionBehavior": {
+          "enabled": true,
+          "dispositionFilter": 0,
+          "excludeSource": false
+        },
+        "midiEntries": [
+          {
+            "id": "spikes",
+            "on": "area.moved",
+            "label": "Spike Growth: 2d4 Piercing per 5 feet moved",
+            "do": [
+              {
+                "type": "damage",
+                "formula": "(2 * floor(@event.distance / 5))d4",
+                "damageType": "piercing",
+                "to": "event.creature"
+              }
+            ]
+          }
+        ],
         "flags": {},
         "visibility": {
           "level": {
@@ -163,6 +158,12 @@
           "requireAttunement": false,
           "requireIdentification": false,
           "requireMagic": false
+        },
+        "roll": {
+          "formula": "",
+          "name": "",
+          "prompt": false,
+          "visible": false
         }
       }
     },
@@ -179,7 +180,16 @@
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "cat": {
+      "automation": {
+        "version": "14.20.0.1"
+      }
+    },
+    "midi-qol-content": {
+      "stamp": "be3adff3e19f"
+    }
+  },
   "_stats": {
     "duplicateSource": null,
     "coreVersion": "14.365",

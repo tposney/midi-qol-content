@@ -2,7 +2,7 @@
   "name": "Grease",
   "system": {
     "description": {
-      "value": "<p>Nonflammable grease covers the ground in a 10-foot square centered on a point within range and turns it into &amp;Reference[difficultterrain] for the duration.</p><p>When the grease appears, each creature standing in its area must succeed on a Dexterity saving throw or have the &amp;Reference[prone] condition. A creature that enters the area or ends its turn there must also succeed on that save or fall Prone.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: creatures in the square that fail the save fall Prone; a creature entering the grease or ending its turn there saves again (once a turn). The square is not made Difficult Terrain.</p></div>",
+      "value": "<p>Nonflammable grease covers the ground in a 10-foot square centered on a point within range and turns it into &amp;Reference[difficultterrain] for the duration.</p><p>When the grease appears, each creature standing in its area must succeed on a Dexterity saving throw or have the &amp;Reference[prone] condition. A creature that enters the area or ends its turn there must also succeed on that save or fall Prone.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: creatures in the square that fail the save fall Prone; a creature entering the grease or ending its turn there saves again (once a turn). The square is Difficult Terrain.</p></div>",
       "chat": ""
     },
     "source": {
@@ -126,6 +126,22 @@
             ]
           }
         ],
+        "behaviors": [
+          {
+            "name": "",
+            "_id": "mqsGreaseTerr000",
+            "type": "difficultTerrain",
+            "config": {
+              "types": [
+                "liquid"
+              ]
+            },
+            "level": {
+              "min": null,
+              "max": null
+            }
+          }
+        ],
         "regionBehavior": {
           "enabled": true,
           "dispositionFilter": 0,
@@ -244,11 +260,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "7f82454cde3d"
+      "stamp": "c2f9021363ca"
     }
   },
   "_stats": {

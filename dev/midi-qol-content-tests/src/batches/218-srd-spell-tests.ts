@@ -3,7 +3,7 @@
  *
  * The SRD items pack (midiqol-srd-items): dnd5e's SRD spells with midi rules added where dnd5e's data doesn't do what
  * the spell says. Cantrips: Chill Touch, Eldritch Blast, Guidance, Resistance, Produce Flame, Shocking Grasp, Starry
- * Wisp, True Strike, Vicious Mockery, Spare the Dying. Eldritch Blast's beams are strikes (218.11–218.13). 1st level: 218.14–218.29. 2nd level: 218.30–218.40. 3rd level: 218.41–218.49. Darkness (2nd level): 218.50. Silence (2nd level): 218.57. (Sacred Flame and Shillelagh are the sample items' rules: 77.)
+ * Wisp, True Strike, Vicious Mockery, Spare the Dying. Eldritch Blast's beams are strikes (218.11–218.13). 1st level: 218.14–218.29. 2nd level: 218.30–218.40. 3rd level: 218.41–218.49. Darkness (2nd level): 218.50. Silence (2nd level): 218.59. Entangle (1st level): 218.60. Web (2nd level): 218.61. Spike Growth (2nd level): 218.62. Fog Cloud (1st level): 218.63. Pass without Trace (2nd level): 218.64. Hunter's Mark finding its quarry (1st level): 218.65. (Sacred Flame and Shillelagh are the sample items' rules: 77.)
  */
 import { resetActors, getActor, getToken, testMessage, waitFor, actor1Name, actor2Name, target1Name, target2Name, target3Name, TEST_SCENE_ID } from '../helpers.js';
 
@@ -162,6 +162,18 @@ export function register218SrdSpellTests() {
         const blast = await spell("phbsplEldritchBl");
         await blast.update({ "system.activities.bs1cjAs0zaHB959h.target.affects.count": "1 + 2" });
         return blast;
+      }
+      /** Call before casting; the returned check asserts the spell's new area is difficult terrain for `token` */
+      function difficultTerrainOnPlacing() {
+        const before = new Set(canvas!.scene!.regions.map((r: any) => r.id));
+        return (token: any) => {
+          const region: any = canvas!.scene!.regions.find((r: any) => !before.has(r.id));
+          assert.ok(region, "the spell's area");
+          const terrain: any = region.behaviors.find((b: any) => b.type === "dnd5e.difficultTerrain");
+          assert.ok(terrain && !terrain.disabled, `a difficult terrain behaviour: ${region.behaviors.map((b: any) => b.type)}`);
+          assert.deepEqual(terrain.system._getTerrainEffects(token.document, {}), [{ name: "difficultTerrain" }], "difficult terrain for creatures moving in it");
+          return region;
+        };
       }
       async function wound(token: any, by = 20) {
         const actor = token.actor;
@@ -468,9 +480,11 @@ export function register218SrdSpellTests() {
           this.timeout(60000);
           rolls(false);
           const grease = await spell("phbsplGrease0000");
+          const terrain = difficultTerrainOnPlacing();
           placeAt(orc1());
           await use(grease, undefined, [orc1()]);
           assert.isTrue(await waitFor(() => orc1().actor.statuses.has("prone"), 5000), "Prone");
+          terrain(orc1());
         });
 
         it("218.20 Guiding Bolt: the next attack against the target has Advantage, then the effect ends", async function () {
@@ -1081,8 +1095,8 @@ export function register218SrdSpellTests() {
           assert.equal(midi().economy.attacksMax(actor), 2, "two attacks with the Attack action");
         });
 
-        it("218.57 Silence: a creature inside (the caster too) is Deafened and Silenced, its verbal spell fails, Thunder does nothing; leaving or the spell ending removes it", async function () {
-          await testMessage("218.57", "Silence");
+        it("218.59 Silence: a creature inside (the caster too) is Deafened and Silenced, its verbal spell fails, Thunder does nothing; leaving or the spell ending removes it", async function () {
+          await testMessage("218.59", "Silence");
           this.timeout(60000);
           // The verbal failure is the effect's own flag, not midi's condition rule for the Silenced status
           const optional = midi().configSettings().optionalRules;
@@ -1116,6 +1130,161 @@ export function register218SrdSpellTests() {
           // The spell ending (concentration) removes the area and its effect
           await caster().endConcentration();
           assert.isTrue(await waitFor(() => !silenced(casterToken()), 5000), "ended: the caster no longer Silenced");
+        });
+
+        it("218.60 Entangle: the area is difficult terrain, a creature in it that fails is Restrained (not the caster), breaks free with Athletics, and the spell ending removes both", async function () {
+          await testMessage("218.60", "Entangle");
+          this.timeout(60000);
+          rolls(false);
+          const entangle = await spell("phbsplEntangle00");
+          const terrain = difficultTerrainOnPlacing();
+          keepPlace(orc2());
+          // The 20-foot square centred on Orc2 covers the caster, 5 feet away
+          placeAt(orc2());
+          await use(entangle, undefined, []);
+          const restrained = (token: any) => token.actor.effects.find((e: any) => e.statuses.has("restrained") && !e.disabled);
+          assert.isTrue(await waitFor(() => !!restrained(orc2()), 5000), "Orc2 fails its save and is Restrained");
+          assert.isFalse(!!restrained(casterToken()), "the caster, inside the area, is not");
+          const region = terrain(orc1());
+          // Break free: an action, a Strength (Athletics) check against the spell save DC
+          const effect = restrained(orc2());
+          const feature = () => orc2().actor.items.find((i: any) => i.flags?.["midi-qol"]?.actionFeature?.effect === effect.uuid);
+          assert.isTrue(await waitFor(() => !!feature(), 5000), "Orc2 has a Break free feature");
+          const check = feature().system.activities.contents[0];
+          assert.equal(check.type, "check");
+          assert.sameMembers([...check.check.associated], ["ath"], "Athletics");
+          assert.equal(Number(check.check.dc.value ?? check.check.dc.formula), caster().system.attributes.spell.dc, "against the spell save DC");
+          rolls(true);
+          await midi().completeActivityUse(check, {}, { configure: false }, {});
+          assert.isTrue(await waitFor(() => !restrained(orc2()), 8000), "the check made: free");
+          assert.ok(canvas!.scene!.regions.get(region.id), "the area stays");
+          // The spell ending (concentration) removes the area
+          await caster().endConcentration();
+          assert.isTrue(await waitFor(() => !canvas!.scene!.regions.get(region.id), 5000), "ended: the area is gone");
+        });
+
+        it("218.61 Web: the webs are difficult terrain", async function () {
+          await testMessage("218.61", "Web terrain");
+          this.timeout(60000);
+          rolls(false);
+          const web = await spell("phbsplWeb0000000");
+          const terrain = difficultTerrainOnPlacing();
+          placeAt(orc1());
+          await use(web, undefined, [orc1()]);
+          terrain(orc1());
+        });
+
+        it("218.62 Spike Growth: casting deals nothing; moving 10 feet within the area deals 4d4 Piercing; a teleport within it deals none", async function () {
+          await testMessage("218.62", "Spike Growth");
+          this.timeout(60000);
+          rolls(true);
+          const spikes = await spell("phbsplSpikeGrowt");
+          await wound(orc2(), -100);
+          const start = hp(orc2());
+          keepPlace(orc2());
+          const terrain = difficultTerrainOnPlacing();
+          placeAt(orc2());
+          await use(spikes, undefined, []);
+          const region = terrain(orc2());
+          await wait(500);
+          assert.equal(hp(orc2()), start, "casting deals no damage");
+          assert.isTrue(region.behaviors.some((b: any) => b.type === "midi-qol.regionActivity"), `midi's area behaviour: ${region.behaviors.map((b: any) => b.type)}`);
+          // Two squares east (clear on the test scene), still inside the 20-foot sphere
+          const size = canvas!.grid!.size;
+          const doc = orc2().document;
+          const step = { x: size, y: 0 };
+          assert.isTrue(!!(await doc.move([{ x: doc.x + 2 * step.x, y: doc.y }], { animate: false })), "Orc2 moved");
+          assert.isTrue(await waitFor(() => hp(orc2()) === start - 16, 8000), `10 feet: 4d4 (16 with the dice high): ${start - hp(orc2())}, in the area: ${doc.regions?.has(region)}`);
+          // A teleport back: no travel through the spikes
+          const after = hp(orc2());
+          assert.isTrue(!!(await doc.move([{ x: doc.x - 2 * step.x, y: doc.y, action: "displace" }], { animate: false })), "Orc2 teleported back");
+          await wait(1500);
+          assert.equal(hp(orc2()), after, "a teleport deals none");
+        });
+
+        it("218.63 Fog Cloud: a creature in the sphere can't be seen or see out, on the map and in midi's rules; Blindsight sees through; the spell ending clears it", async function () {
+          await testMessage("218.63", "Fog Cloud");
+          this.timeout(60000);
+          const sees = (a: any, b: any) => midi().canSee(a, b, { forceVision: true });
+          assert.isTrue(sees(casterToken(), orc1()) && sees(orc1(), casterToken()), "they see each other before");
+          const fog = await spell("phbsplFogCloud00");
+          const before = new Set(canvas!.scene!.regions.map((r: any) => r.id));
+          placeAt(orc1());
+          await use(fog, undefined, []);
+          const region: any = canvas!.scene!.regions.find((r: any) => !before.has(r.id));
+          assert.deepEqual(region?.getFlag("midi-qol", "obscures")?.seeThrough, ["blindsight", "feelTremor"], "the area obscures");
+          assert.isFalse(sees(casterToken(), orc1()), "the caster can't see Orc1 in the fog");
+          assert.isFalse(sees(orc1(), casterToken()), "Orc1 can't see out");
+          // On the map: with the caster's token selected, Orc1 is hidden
+          casterToken().control({ releaseOthers: true });
+          cleanup.push(() => casterToken().release());
+          assert.isTrue(await waitFor(() => !orc1().isVisible, 3000), "hidden on the map from the caster's view");
+          // Blindsight sees through
+          const [sight] = await caster().createEmbeddedDocuments("ActiveEffect", [{ name: "218 Blindsight", img: "icons/svg/eye.svg",
+            system: { changes: [{ key: "system.attributes.senses.ranges.blindsight", type: "upgrade", value: "60" }] } }]);
+          cleanup.push(() => caster().effects.get(sight.id)?.delete());
+          assert.isTrue(await waitFor(() => sees(casterToken(), orc1()), 3000), "Blindsight sees Orc1 in the fog");
+          await sight.delete();
+          // The spell ending removes the fog
+          await caster().endConcentration();
+          assert.isTrue(await waitFor(() => !canvas!.scene!.regions.get(region.id) && sees(casterToken(), orc1()), 5000), "ended: seen again");
+        });
+
+        it("218.64 Pass without Trace: +10 Stealth for the creatures targeted (the caster among them) within 30 feet of the caster, none farther away or once the spell ends", async function () {
+          await testMessage("218.64", "Pass without Trace");
+          this.timeout(60000);
+          rolls(true);
+          const stealth = async (actor: any) => (await actor.rollSkill({ skill: "ste" }, { configure: false }, { create: false }))?.[0]?.total;
+          const base = { caster: await stealth(caster()), near: await stealth(orc2().actor), far: await stealth(orc1().actor) };
+          const pass = await spell("phbsplPasswithou");
+          await use(pass, undefined, [casterToken(), orc1(), orc2()]);
+          assert.ok(effectNamed(orc2(), "Concealed") && effectNamed(orc1(), "Concealed") && effectNamed(casterToken(), "Concealed"), "the caster and both Orcs targeted have it");
+          // Orc1 taken 40 feet farther from the caster: 60 feet away
+          keepPlace(orc1());
+          const size = canvas!.grid!.size;
+          const dx = Math.sign(orc1().document.x - casterToken().document.x) || 1;
+          await orc1().document.move([{ x: orc1().document.x + dx * 8 * size, y: orc1().document.y, action: "displace" }], { animate: false });
+          assert.isAbove(feet(casterToken(), orc1()), 30, "Orc1 is beyond 30 feet");
+          assert.equal(await stealth(caster()), base.caster + 10, "the caster: +10");
+          assert.equal(await stealth(orc2().actor), base.near + 10, "Orc2, 5 feet away: +10");
+          assert.equal(await stealth(orc1().actor), base.far, "Orc1, beyond 30 feet: no bonus");
+          await caster().endConcentration();
+          assert.isTrue(await waitFor(() => !effectNamed(orc2(), "Concealed"), 5000), "ended: Concealed gone");
+          assert.equal(await stealth(orc2().actor), base.near, "ended: no bonus");
+        });
+
+        it("218.65 Hunter's Mark: before a Perception or Survival check the caster is asked whether it is to find the marked creature; taken, Advantage", async function () {
+          await testMessage("218.65", "Hunter's Mark finding");
+          this.timeout(60000);
+          // Each entry offer dialog: its labels recorded, then `take` decides whether its offer is ticked
+          const asked: string[][] = [];
+          let take = false;
+          const hook = Hooks.on("renderDialogV2", (app: any) => {
+            const offers = app.element?.querySelector(".midi-qol-entry-offers");
+            if (!offers) return;
+            setTimeout(() => {
+              asked.push(Array.from(offers.querySelectorAll("label")).map((l: any) => l.textContent.trim()));
+              // A single offer comes ticked: declining unticks it
+              offers.querySelectorAll("input").forEach((i: any) => { i.checked = take; });
+              (app.element.querySelector('button[data-action="use"]') as HTMLButtonElement)?.click();
+            }, 200);
+          });
+          cleanup.push(() => Hooks.off("renderDialogV2", hook));
+          const check = async (skill: string, takeIt = false) => {
+            take = takeIt;
+            const roll = (await caster().rollSkill({ skill }, { configure: false }, { create: false }))?.[0];
+            return { advantage: !!roll?.hasAdvantage, asked: asked.splice(0).length };
+          };
+          const mark = await spell("phbsplHuntersMar");
+          await use(mark, "vxr2JKuQ3jyMDTwb", [orc1()]);
+          assert.ok(effectNamed(orc1(), "Hunter's Mark"), "Orc1 marked");
+          assert.ok(effectNamed(casterToken(), "Hunting"), "the caster is Hunting");
+          assert.deepEqual(await check("prc", true), { advantage: true, asked: 1 }, "Perception: asked, taken, Advantage");
+          assert.deepEqual(await check("sur", false), { advantage: false, asked: 1 }, "Survival: asked, declined, no Advantage");
+          assert.deepEqual(await check("ath", true), { advantage: false, asked: 0 }, "Athletics: not asked");
+          await caster().endConcentration();
+          assert.isTrue(await waitFor(() => !effectNamed(casterToken(), "Hunting"), 5000), "ended: Hunting gone");
+          assert.deepEqual(await check("prc", true), { advantage: false, asked: 0 }, "ended: Perception not asked");
         });
       });
     },
