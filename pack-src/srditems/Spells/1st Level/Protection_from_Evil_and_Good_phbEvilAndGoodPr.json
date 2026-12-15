@@ -5,7 +5,7 @@
   "img": "icons/magic/symbols/fleur-de-lis-yellow.webp",
   "system": {
     "description": {
-      "value": "<div><p>Until the spell ends, one willing creature you touch is protected against creatures that are Aberrations, Celestials, Elementals, Fey, Fiends, or Undead. The protection grants several benefits. Creatures of those types have Disadvantage on attack rolls against the target. The target also can't be possessed by or gain the &amp;Reference[Charmed apply=false] or &amp;Reference[Frightened apply=false] conditions from them. If the target is already possessed, Charmed, or Frightened by such a creature, the target has Advantage on any new saving throw against the relevant effect.</p></div><div class=\"cat-description\"><p><strong>midi-qol</strong>: Aberrations, Celestials, Elementals, Fey, Fiends and Undead have Disadvantage on attack rolls against the target. The protection against their charms, frights and possession is not applied.</p></div>",
+      "value": "<div><p>Until the spell ends, one willing creature you touch is protected against creatures that are Aberrations, Celestials, Elementals, Fey, Fiends, or Undead. The protection grants several benefits. Creatures of those types have Disadvantage on attack rolls against the target. The target also can't be possessed by or gain the &amp;Reference[Charmed apply=false] or &amp;Reference[Frightened apply=false] conditions from them. If the target is already possessed, Charmed, or Frightened by such a creature, the target has Advantage on any new saving throw against the relevant effect.</p></div><div class=\"cat-description\"><p><strong>midi-qol</strong>: Aberrations, Celestials, Elementals, Fey, Fiends and Undead have Disadvantage on attack rolls against the target. The target can't be Charmed or Frightened by them: such an effect is removed as it lands. Against such an effect it already had, its saves that the effect's rules ask for have Advantage. Possession is not automated.</p></div>",
       "chat": ""
     },
     "source": {
@@ -165,6 +165,32 @@
                   "label": "Protection from Evil and Good"
                 }
               ]
+            },
+            {
+              "id": "no-charm",
+              "on": "gainsCondition",
+              "label": "Protection from Evil and Good: not Charmed or Frightened by them",
+              "if": "['charmed', 'frightened'].includes(event.status) && ['aberration', 'celestial', 'elemental', 'fey', 'fiend', 'undead'].includes(event.originType)",
+              "do": [
+                {
+                  "type": "effect",
+                  "mode": "remove",
+                  "what": "event.effect"
+                }
+              ]
+            },
+            {
+              "id": "save-advantage",
+              "on": "roll.preRoll",
+              "label": "Protection from Evil and Good",
+              "if": "event.kind === 'save' && !!event.against && ['charmed', 'frightened'].some(s => event.against.statuses.includes(s)) && ['aberration', 'celestial', 'elemental', 'fey', 'fiend', 'undead'].includes(event.against.originType)",
+              "do": [
+                {
+                  "type": "modifier",
+                  "mode": "advantage",
+                  "rolls": "save"
+                }
+              ]
             }
           ]
         }
@@ -196,11 +222,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "78f17ab68164"
+      "stamp": "db8ef02f966a"
     }
   },
   "_stats": {

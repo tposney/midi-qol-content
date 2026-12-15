@@ -3,7 +3,7 @@
  *
  * The SRD items pack (midiqol-srd-items): dnd5e's SRD spells with midi rules added where dnd5e's data doesn't do what
  * the spell says. Cantrips: Chill Touch, Eldritch Blast, Guidance, Resistance, Produce Flame, Shocking Grasp, Starry
- * Wisp, True Strike, Vicious Mockery, Spare the Dying. Eldritch Blast's beams are strikes (218.11–218.13). 1st level: 218.14–218.29. 2nd level: 218.30–218.40. 3rd level: 218.41–218.49. Darkness (2nd level): 218.50. Silence (2nd level): 218.59. Entangle (1st level): 218.60. Web (2nd level): 218.61. Spike Growth (2nd level): 218.62. Fog Cloud (1st level): 218.63. Pass without Trace (2nd level): 218.64. Hunter's Mark finding its quarry (1st level): 218.65. (Sacred Flame and Shillelagh are the sample items' rules: 77.)
+ * Wisp, True Strike, Vicious Mockery, Spare the Dying. Eldritch Blast's beams are strikes (218.11–218.13). 1st level: 218.14–218.29. 2nd level: 218.30–218.40. 3rd level: 218.41–218.49. Darkness (2nd level): 218.50. Silence (2nd level): 218.59. Entangle (1st level): 218.60. Web (2nd level): 218.61. Spike Growth (2nd level): 218.62. Fog Cloud (1st level): 218.63. Pass without Trace (2nd level): 218.64. Hunter's Mark finding its quarry (1st level): 218.65. Protection from Evil and Good against charms (1st level): 218.66. (Sacred Flame and Shillelagh are the sample items' rules: 77.)
  */
 import { resetActors, getActor, getToken, testMessage, waitFor, actor1Name, actor2Name, target1Name, target2Name, target3Name, TEST_SCENE_ID } from '../helpers.js';
 
@@ -1285,6 +1285,40 @@ export function register218SrdSpellTests() {
           await caster().endConcentration();
           assert.isTrue(await waitFor(() => !effectNamed(casterToken(), "Hunting"), 5000), "ended: Hunting gone");
           assert.deepEqual(await check("prc", true), { advantage: false, asked: 0 }, "ended: Perception not asked");
+        });
+
+        it("218.66 Protection from Evil and Good: an Undead's charm is removed as it lands, an Orc's is not; a charm it already had is saved against with Advantage", async function () {
+          await testMessage("218.66", "Protection from Evil and Good charms");
+          this.timeout(60000);
+          const types = ["aberration", "celestial", "elemental", "fey", "fiend", "undead"];
+          assert.equal(skeleton().actor.system.details.type.value, "undead", "the Skeleton is Undead");
+          assert.notInclude(types, orc1().actor.system.details.type.value, "Orc1 is none of the types");
+          const [undeadCharm] = await made(skeleton().actor, [{ name: "218 Undead Charm", type: "feat", img: "icons/svg/aura.svg" }]);
+          const [orcCharm] = await made(orc1().actor, [{ name: "218 Orc Charm", type: "feat", img: "icons/svg/aura.svg" }]);
+          // A charm made by the item's creature; the Wisdom save at the bearer's turn end (DC 30: it stays)
+          const charm = (by: any) => orc2().actor.createEmbeddedDocuments("ActiveEffect", [{ name: `218 Charmed by ${by.actor.name}`, img: "icons/svg/aura.svg",
+            statuses: ["charmed"], origin: by.uuid, flags: { "midi-qol": { entries: [{ id: "t218-save", on: "turnEnd", do: [{ type: "save", ability: ["wis"], dc: "30", to: "self" }] }] } } }]);
+          const charmedBy = (by: any) => orc2().actor.effects.find((e: any) => e.origin === by.uuid);
+          // Charmed by the Skeleton before the protection: it stays, and its save has Advantage
+          await charm(undeadCharm);
+          const protection = await spell("phbEvilAndGoodPr");
+          await use(protection, undefined, [orc2()]);
+          assert.ok(effectNamed(orc2(), "Protected"), "Orc2 protected");
+          assert.ok(charmedBy(undeadCharm), "the charm it already had stays");
+          // Orc2's Wisdom save message made after this point
+          const since = Date.now();
+          const save = () => game.messages!.contents.find((m: any) => m.timestamp >= since && m.speaker?.actor === orc2().actor.id && m.type === "save");
+          await targetTurnEnds(orc2());
+          assert.isTrue(await waitFor(() => !!save(), 8000), "the charm's save is rolled at its turn end");
+          assert.isTrue(!!(save() as any).rolls[0].hasAdvantage, "with Advantage");
+          await charmedBy(undeadCharm).delete();
+          await wait(500);
+          // New charms while protected: the Undead's removed as it lands, the Orc's kept
+          await charm(undeadCharm);
+          assert.isTrue(await waitFor(() => !charmedBy(undeadCharm), 5000), "the Skeleton's new charm is removed");
+          await charm(orcCharm);
+          await wait(1500);
+          assert.ok(charmedBy(orcCharm), "Orc1's charm stays");
         });
       });
     },
