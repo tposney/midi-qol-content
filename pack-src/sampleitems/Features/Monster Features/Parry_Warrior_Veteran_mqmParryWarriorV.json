@@ -274,6 +274,9 @@
         "version": "14.6.9",
         "monsterIdentifier": "warrior-veteran"
       }
+    },
+    "midi-qol-content": {
+      "stamp": "0d16920181fd"
     }
   },
   "_stats": {

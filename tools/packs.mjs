@@ -5,6 +5,7 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { compilePack, extractPack } from "@foundryvtt/foundryvtt-cli";
 import { writePlainItems } from "./plain-items.mjs";
+import { stampAutomation } from "./automation-version.mjs";
 
 process.chdir(path.join(import.meta.dirname, ".."));
 const PACKAGE = JSON.parse(fs.readFileSync("package.json", "utf8"));
@@ -55,39 +56,16 @@ function generateFoundryId() {
  * Also handles embedded documents (effects, activities)
  * Recursively scans subdirectories for nested folder structures.
  */
-/**
- * pack-src files that differ from the last release (the newest tag of this module's major.minor reachable from HEAD, or
- * of any earlier version when that minor has none yet), or are new. Undefined, with a warning, when git can't tell: then only missing versions are set.
- */
-const MOVED_FROM_MIDI = "f1c11cd";
-
-function changedSinceRelease(packSrcDir) {
-    const git = (...args) => execFileSync("git", args, { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).split("\n").filter(Boolean);
-  const [major, minor] = PACKAGE.version.split(".");
-  try {
-    // The first build of a minor version has no release of its own yet: compare with the last release before it.
-    let release;
-    try { [release] = git("describe", "--tags", "--abbrev=0", "--match", `v${major}.${minor}.*`); }
-    catch {
-      // No release of this module yet: the commit that moved the content out of midi-qol, as midi last released it
-      try { [release] = git("describe", "--tags", "--abbrev=0", "--match", "v*"); }
-      catch { release = MOVED_FROM_MIDI; }
-    }
-    // Paths relative to the working directory, as ensurePackIds compares them.
-    const files = [...git("diff", "--name-only", "--relative", release, "--", packSrcDir), ...git("ls-files", "--others", "--exclude-standard", "--", packSrcDir)];
-    plog(`CAT versions: ${files.length} file(s) in ${packSrcDir} changed since ${release}`);
-    return new Set(files);
-  } catch (err) {
-    console.warn(`CAT versions: no release to compare ${packSrcDir} with (${err.message.split("\n")[0]}); only missing versions are set`);
-  }
+/** A pack-src file as committed (the baseline for an automation with no fingerprint yet); none: new, or git can't tell */
+function committedItem(file) {
+  try { return JSON.parse(execFileSync("git", ["show", `HEAD:./${file}`], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 64 * 1024 * 1024 })); }
+  catch { return undefined; }
 }
 
 async function ensurePackIds(packSrcDir, { documentType = "Item" } = {}) {
   let modified = 0;
   const contentVersion = PACKAGE.version;
   const keyPrefix = { Item: "items", ActiveEffect: "effects", Actor: "actors" }[documentType];
-
-  const changedFiles = changedSinceRelease(packSrcDir);
 
   function processDirectory(dir, folderId) {
     // Check if this directory has a _Folder.json to determine its folder ID
@@ -157,17 +135,12 @@ async function ensurePackIds(packSrcDir, { documentType = "Item" } = {}) {
           }
         }
 
-        // CAT's automation version: set when missing, midi's version when the file changed since the last release
-        // (bumped when package.json is). Only items marked as automations (flags.cat.automation); demos and legacy
-        // copies carry none.
-        const automation = item.flags?.cat?.automation;
-        if (automation && typeof automation === "object") {
-          const changedSinceRelease = changedFiles?.has(path.relative(process.cwd(), fullPath)) ?? false;
-          if ((!automation.version || changedSinceRelease) && automation.version !== contentVersion) {
-            console.log(`CAT version updated for ${entry.name}: ${automation.version || "none"} -> ${contentVersion}`);
-            automation.version = contentVersion;
-            changed = true;
-          }
+        // CAT's automation version (tools/automation-version.mjs): moved whenever the item's content changed. Only
+        // items marked as automations (flags.cat.automation); demos and legacy copies carry none.
+        if (item.flags?.cat?.automation) {
+          const stamped = stampAutomation(item, contentVersion, item.flags["midi-qol-content"]?.stamp ? undefined : committedItem(fullPath));
+          if (stamped) changed = true;
+          if (typeof stamped === "object") console.log(`CAT version updated for ${entry.name}: ${stamped.from || "none"} -> ${stamped.to}`);
         }
 
         if (changed) {

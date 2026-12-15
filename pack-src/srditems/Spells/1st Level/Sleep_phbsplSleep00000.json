@@ -287,6 +287,9 @@
       "automation": {
         "version": "14.20.0"
       }
+    },
+    "midi-qol-content": {
+      "stamp": "07f0e25278b9"
     }
   },
   "_id": "phbsplSleep00000",

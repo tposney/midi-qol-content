@@ -485,7 +485,10 @@
         "version": "14.20.0"
       }
     },
-    "dnd5e": {}
+    "dnd5e": {},
+    "midi-qol-content": {
+      "stamp": "1bec898eeda7"
+    }
   },
   "_stats": {
     "compendiumSource": null,

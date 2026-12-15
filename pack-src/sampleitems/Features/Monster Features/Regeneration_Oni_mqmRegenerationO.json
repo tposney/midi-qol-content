@@ -255,6 +255,9 @@
         "version": "14.20.0",
         "monsterIdentifier": "oni"
       }
+    },
+    "midi-qol-content": {
+      "stamp": "8f0ad6d3ed6b"
     }
   },
   "_stats": {

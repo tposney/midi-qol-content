@@ -279,6 +279,9 @@
         "version": "14.20.0",
         "monsterIdentifier": "troll-limb"
       }
+    },
+    "midi-qol-content": {
+      "stamp": "e8d564a97932"
     }
   },
   "_stats": {

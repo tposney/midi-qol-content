@@ -95,6 +95,9 @@
       "automation": {
         "version": "14.20.0"
       }
+    },
+    "midi-qol-content": {
+      "stamp": "603706e5f725"
     }
   },
   "_id": "epactAttack00000",

@@ -370,7 +370,10 @@
         "version": "14.20.0"
       }
     },
-    "dae": {}
+    "dae": {},
+    "midi-qol-content": {
+      "stamp": "82b0d3384ce9"
+    }
   },
   "_stats": {
     "compendiumSource": null,

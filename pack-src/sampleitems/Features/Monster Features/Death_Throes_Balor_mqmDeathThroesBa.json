@@ -264,6 +264,9 @@
         "version": "14.6.5",
         "monsterIdentifier": "balor"
       }
+    },
+    "midi-qol-content": {
+      "stamp": "f6b0096c1b94"
     }
   },
   "_stats": {

@@ -45,6 +45,9 @@
         "version": "14.20.0",
         "npc": true
       }
+    },
+    "midi-qol-content": {
+      "stamp": "41ea0c2f8034"
     }
   },
   "img": "icons/magic/nature/stealth-hide-eyes-green.webp",

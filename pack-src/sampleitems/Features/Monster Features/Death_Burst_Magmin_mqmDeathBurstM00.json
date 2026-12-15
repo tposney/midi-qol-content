@@ -248,6 +248,9 @@
         "version": "14.6.5",
         "monsterIdentifier": "magmin"
       }
+    },
+    "midi-qol-content": {
+      "stamp": "76020c0580a1"
     }
   },
   "_stats": {

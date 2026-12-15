@@ -273,6 +273,9 @@
         "version": "14.6.9",
         "monsterIdentifier": "gladiator"
       }
+    },
+    "midi-qol-content": {
+      "stamp": "0a1ab3170666"
     }
   },
   "_stats": {

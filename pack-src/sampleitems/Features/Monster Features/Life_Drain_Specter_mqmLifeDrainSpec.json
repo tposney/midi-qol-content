@@ -261,6 +261,9 @@
         "version": "14.20.0",
         "monsterIdentifier": "specter"
       }
+    },
+    "midi-qol-content": {
+      "stamp": "76770ded274a"
     }
   },
   "_stats": {

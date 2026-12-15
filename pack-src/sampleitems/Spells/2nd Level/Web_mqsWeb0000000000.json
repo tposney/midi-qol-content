@@ -517,6 +517,9 @@
       "automation": {
         "version": "14.6.5"
       }
+    },
+    "midi-qol-content": {
+      "stamp": "3432e8f3a194"
     }
   },
   "_stats": {

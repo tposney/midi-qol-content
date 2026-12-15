@@ -440,6 +440,9 @@
       "detectMagic": {
         "vision": true
       }
+    },
+    "midi-qol-content": {
+      "stamp": "678913d698d2"
     }
   },
   "_stats": {

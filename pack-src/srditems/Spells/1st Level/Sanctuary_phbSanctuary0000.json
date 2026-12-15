@@ -275,6 +275,9 @@
       "automation": {
         "version": "14.20.0"
       }
+    },
+    "midi-qol-content": {
+      "stamp": "66961daff555"
     }
   },
   "_id": "phbSanctuary0000",

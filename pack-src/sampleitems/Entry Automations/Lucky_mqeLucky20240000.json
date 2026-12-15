@@ -149,6 +149,9 @@
       "automation": {
         "version": "14.20.0"
       }
+    },
+    "midi-qol-content": {
+      "stamp": "eda1d00b108c"
     }
   },
   "_id": "mqeLucky20240000",

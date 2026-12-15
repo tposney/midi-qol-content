@@ -183,6 +183,9 @@
       "automation": {
         "version": "14.20.0"
       }
+    },
+    "midi-qol-content": {
+      "stamp": "a2637aa686ed"
     }
   },
   "img": "icons/skills/wounds/anatomy-organ-heart-red.webp",

@@ -45,6 +45,9 @@
         "version": "14.20.0",
         "npc": true
       }
+    },
+    "midi-qol-content": {
+      "stamp": "0cbaeb51ec13"
     }
   },
   "img": "icons/commodities/bones/hooves-cloven-brown.webp",

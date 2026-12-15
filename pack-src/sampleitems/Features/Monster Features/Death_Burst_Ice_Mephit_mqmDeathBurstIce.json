@@ -248,6 +248,9 @@
         "version": "14.6.5",
         "monsterIdentifier": "ice-mephit"
       }
+    },
+    "midi-qol-content": {
+      "stamp": "323035456f8d"
     }
   },
   "_stats": {

@@ -248,6 +248,9 @@
         "version": "14.6.5",
         "monsterIdentifier": "steam-mephit"
       }
+    },
+    "midi-qol-content": {
+      "stamp": "5f47dfd6c13d"
     }
   },
   "_stats": {

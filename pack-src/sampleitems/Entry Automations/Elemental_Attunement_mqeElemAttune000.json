@@ -5,7 +5,7 @@
   "img": "icons/magic/fire/flame-burning-fist-strike.webp",
   "system": {
     "description": {
-      "value": "<p><em>Automation (midi-qol entries):</em> Imbue Elements spends 1 Focus Point and for 10 minutes enchants your Unarmed Strike: 10 feet more reach, and when it hits you may deal acid, cold, fire, lightning or thunder damage instead (close the question for no change). With an element you may then choose to push or pull the target 5 or 10 feet (close the question for no save); it resists with a Strength save against your Wisdom save DC. It ends early if you are incapacitated (the enchantment's own expiry).</p><p>No rules text (not SRD; Player's Handbook (2024)). Needs an Unarmed Strike item (identifier <code>unarmed-strike</code>) and Monk's Focus.</p>",
+      "value": "<p><em>Automation (midi-qol entries):</em> Imbue Elements spends 1 Focus Point and for 10 minutes enchants your Unarmed Strike: 10 feet more reach, and when it hits you choose its normal damage type or acid, cold, fire, lightning or thunder damage instead. With an element you may then choose to push or pull the target 5 or 10 feet, or not to move it (no save); it resists with a Strength save against your Wisdom save DC. It ends early if you are incapacitated (the enchantment's own expiry).</p><p>No rules text (not SRD; Player's Handbook (2024)). Needs an Unarmed Strike item (identifier <code>unarmed-strike</code>) and Monk's Focus.</p>",
       "chatFlavor": ""
     },
     "source": {
@@ -151,6 +151,10 @@
               "choose": {
                 "kind": "damageType",
                 "options": [
+                  {
+                    "value": "normal",
+                    "label": "Its normal type"
+                  },
                   "acid",
                   "cold",
                   "fire",
@@ -165,7 +169,7 @@
               "id": "element-type",
               "on": "use.damageRolled",
               "label": "Elemental Strike: damage type",
-              "if": "tags.use.attack && choices.element",
+              "if": "tags.use.attack && choices.element && choices.element !== 'normal'",
               "do": [
                 {
                   "type": "change",
@@ -179,10 +183,11 @@
               "id": "move",
               "on": "use.end",
               "label": "Elemental Strike: move the target",
-              "if": "tags.use.attack && choices.element",
+              "if": "tags.use.attack && choices.element && choices.element !== 'normal'",
               "choose": {
                 "kind": "option",
                 "options": [
+                  "No movement",
                   "Push 5 ft",
                   "Push 10 ft",
                   "Pull 5 ft",
@@ -193,6 +198,7 @@
               "do": [
                 {
                   "type": "save",
+                  "if": "choices.move !== 'No movement'",
                   "ability": "str",
                   "dc": "@abilities.wis.dc",
                   "to": "target",
@@ -246,8 +252,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
+    },
+    "midi-qol-content": {
+      "stamp": "59cecfa38fa8"
     }
   },
   "_stats": {

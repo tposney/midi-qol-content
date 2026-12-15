@@ -777,6 +777,9 @@
       "automation": {
         "version": "14.20.0"
       }
+    },
+    "midi-qol-content": {
+      "stamp": "ce98053e5e4d"
     }
   },
   "_stats": {

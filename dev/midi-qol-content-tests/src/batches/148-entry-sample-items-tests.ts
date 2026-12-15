@@ -916,7 +916,7 @@ export function register148EntrySampleItemsTests() {
 
         it("148.40 Elemental Attunement: imbuing enchants the Unarmed Strike for 10 minutes (15 ft reach); a hit is the chosen element, the target fails its save and is pushed 10 ft; the monk incapacitated, the enchantment ends", async function () {
           await testMessage("148.40", "Elemental Attunement");
-          this.timeout(60000);
+          this.timeout(90000);
           await restoreHp();
           await easyToHit();
           await failsSaves();
@@ -938,22 +938,54 @@ export function register148EntrySampleItemsTests() {
 
           // Asked twice: the element, then how to move the target (which starts its save)
           const asked: string[][] = [];
+          const starts: string[] = [];
+          let move = "Push 10 ft", element = "cold";
           const hook = Hooks.on("renderDialogV2", (app: any) => {
             const pick = app.element?.querySelector('select[name="choice-0"]') as HTMLSelectElement | null;
             if (!pick) return;
             const options = Array.from(pick.options).map(o => o.value);
             asked.push(options);
-            setTimeout(() => { pick.value = options.includes("cold") ? "cold" : "Push 10 ft"; (app.element.querySelector('button[data-action="ok"]') as HTMLButtonElement)?.click(); }, 200);
+            starts.push(pick.value);
+            setTimeout(() => { pick.value = options.includes("cold") ? element : move; (app.element.querySelector('button[data-action="ok"]') as HTMLButtonElement)?.click(); }, 200);
           });
           cleanup.push(async () => Hooks.off("renderDialogV2", hook));
           const workflow = await MQ().completeActivityUse(await attackOf(),
             { midiOptions: { targetUuids: [orcToken.document.uuid], workflowOptions: { ...workflowOptions, ...FAST } } }, { configure: false }, {});
-          assert.deepEqual(asked[0], ["acid", "cold", "fire", "lightning", "thunder"]);
+          assert.deepEqual(asked[0], ["normal", "acid", "cold", "fire", "lightning", "thunder"], "its normal type, or an element");
           assert.deepEqual(workflow.damageRolls.map((r: any) => r.options.type), ["cold"], "the strike's damage is the element chosen");
           assert.ok(await waitFor(() => asked.length === 2, 8000), "asked how to move it");
-          assert.deepEqual(asked[1], ["Push 5 ft", "Push 10 ft", "Pull 5 ft", "Pull 10 ft"], "then one question: up to 10 ft, either way");
+          assert.deepEqual(asked[1], ["No movement", "Push 5 ft", "Push 10 ft", "Pull 5 ft", "Pull 10 ft"], "then one question: not at all, or up to 10 ft either way");
           const feet = () => Math.hypot(orcToken.document.x - place.x, orcToken.document.y - place.y) / canvas!.grid!.size * canvas!.grid!.distance;
           assert.ok(await waitFor(() => feet() >= 10, 8000), `Orc2 failed its save and was pushed 10 ft: ${feet()}`);
+
+          // Not moving it: no save, and the target stays where it is
+          move = "No movement";
+          const before = { x: orcToken.document.x, y: orcToken.document.y };
+          let saves = 0;
+          const orc: any = orcToken.actor;
+          const rollSave = orc.rollSavingThrow;
+          orc.rollSavingThrow = function (...args: unknown[]) { saves++; return rollSave.apply(this, args); };
+          cleanup.push(async () => { delete orc.rollSavingThrow; });
+          await MQ().completeActivityUse(await attackOf(),
+            { midiOptions: { targetUuids: [orcToken.document.uuid], workflowOptions: { ...workflowOptions, ...FAST } } }, { configure: false }, {});
+          assert.ok(await waitFor(() => asked.length === 4, 8000), "asked again how to move it");
+          await new Promise(resolve => setTimeout(resolve, 1500));
+          assert.equal(saves, 0, "No movement: no save");
+          assert.deepEqual({ x: orcToken.document.x, y: orcToken.document.y }, before, "No movement: Orc2 stays");
+
+          // What was chosen last is where each question starts the next time
+          await MQ().completeActivityUse(await attackOf(),
+            { midiOptions: { targetUuids: [orcToken.document.uuid], workflowOptions: { ...workflowOptions, ...FAST } } }, { configure: false }, {});
+          assert.ok(await waitFor(() => asked.length === 6, 8000), "asked both again");
+          assert.deepEqual(starts.slice(4), ["cold", "No movement"], "each question starts at the last answer");
+
+          // Its normal type: the strike's own damage type, and no question about moving the target
+          element = "normal";
+          const plain = await MQ().completeActivityUse(await attackOf(),
+            { midiOptions: { targetUuids: [orcToken.document.uuid], workflowOptions: { ...workflowOptions, ...FAST } } }, { configure: false }, {});
+          await new Promise(resolve => setTimeout(resolve, 1500));
+          assert.equal(asked.length, 7, "normal type: only the damage type was asked");
+          assert.deepEqual(plain.damageRolls.map((r: any) => r.options.type), ["bludgeoning"], "the strike's normal damage type");
 
           // The Incapacitated special duration, on an enchantment: stunned brings incapacitated
           cleanup.push(() => a1.toggleStatusEffect("stunned", { active: false }));

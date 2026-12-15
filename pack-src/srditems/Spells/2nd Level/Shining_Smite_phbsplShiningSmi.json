@@ -240,6 +240,9 @@
       "automation": {
         "version": "14.20.0"
       }
+    },
+    "midi-qol-content": {
+      "stamp": "5411beadf12f"
     }
   },
   "_id": "phbsplShiningSmi",

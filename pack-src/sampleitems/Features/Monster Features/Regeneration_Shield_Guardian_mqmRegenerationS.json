@@ -255,6 +255,9 @@
         "version": "14.20.0",
         "monsterIdentifier": "shield-guardian"
       }
+    },
+    "midi-qol-content": {
+      "stamp": "4bf31748e4c3"
     }
   },
   "_stats": {

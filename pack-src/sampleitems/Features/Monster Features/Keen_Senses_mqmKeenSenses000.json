@@ -45,6 +45,9 @@
         "version": "14.20.0",
         "npc": true
       }
+    },
+    "midi-qol-content": {
+      "stamp": "d1ad2e0ace86"
     }
   },
   "img": "icons/magic/perception/eye-ringed-glow-angry-large-teal.webp",

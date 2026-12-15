@@ -511,6 +511,9 @@
       "automation": {
         "version": "14.20.0"
       }
+    },
+    "midi-qol-content": {
+      "stamp": "d661851a560e"
     }
   },
   "_id": "phbsplWeb0000000",

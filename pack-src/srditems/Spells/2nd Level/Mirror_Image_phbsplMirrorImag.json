@@ -205,6 +205,9 @@
       "automation": {
         "version": "14.20.0"
       }
+    },
+    "midi-qol-content": {
+      "stamp": "15c6b466a9dd"
     }
   },
   "_id": "phbsplMirrorImag",

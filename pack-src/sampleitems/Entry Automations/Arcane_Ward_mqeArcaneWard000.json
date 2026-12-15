@@ -53,6 +53,9 @@
       "automation": {
         "version": "14.20.0"
       }
+    },
+    "midi-qol-content": {
+      "stamp": "e937fe9d9fd1"
     }
   },
   "_id": "mqeArcaneWard000",

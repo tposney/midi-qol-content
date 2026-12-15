@@ -324,6 +324,9 @@
         "version": "14.20.0",
         "npc": true
       }
+    },
+    "midi-qol-content": {
+      "stamp": "f362b5a23924"
     }
   },
   "_stats": {

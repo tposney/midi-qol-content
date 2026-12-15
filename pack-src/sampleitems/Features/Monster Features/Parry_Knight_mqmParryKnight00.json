@@ -274,6 +274,9 @@
         "version": "14.6.9",
         "monsterIdentifier": "knight"
       }
+    },
+    "midi-qol-content": {
+      "stamp": "826e6dbf6bcf"
     }
   },
   "_stats": {

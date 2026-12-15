@@ -274,6 +274,9 @@
         "version": "14.6.9",
         "monsterIdentifier": "bandit-captain"
       }
+    },
+    "midi-qol-content": {
+      "stamp": "0666467d8d4b"
     }
   },
   "_stats": {

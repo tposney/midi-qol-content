@@ -45,6 +45,9 @@
         "version": "14.20.0",
         "npc": true
       }
+    },
+    "midi-qol-content": {
+      "stamp": "27aa29131b88"
     }
   },
   "img": "icons/magic/defensive/illusion-evasion-echo-purple.webp",

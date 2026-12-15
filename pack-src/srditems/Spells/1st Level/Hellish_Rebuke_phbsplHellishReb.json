@@ -246,6 +246,9 @@
       "automation": {
         "version": "14.20.0"
       }
+    },
+    "midi-qol-content": {
+      "stamp": "cae09b27fd40"
     }
   },
   "_id": "phbsplHellishReb",

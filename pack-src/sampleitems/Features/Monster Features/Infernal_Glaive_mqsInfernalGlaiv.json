@@ -436,6 +436,9 @@
           }
         ]
       }
+    },
+    "midi-qol-content": {
+      "stamp": "8aea9a1a542e"
     }
   },
   "_stats": {

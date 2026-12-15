@@ -338,6 +338,9 @@
       "automation": {
         "version": "14.20.0"
       }
+    },
+    "midi-qol-content": {
+      "stamp": "dcaebe4aa54e"
     }
   },
   "_stats": {

@@ -333,6 +333,9 @@
       "automation": {
         "version": "14.20.0"
       }
+    },
+    "midi-qol-content": {
+      "stamp": "9aa91614703e"
     }
   },
   "_id": "phbsplEnsnaringS",

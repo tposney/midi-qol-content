@@ -290,6 +290,9 @@
           }
         ]
       }
+    },
+    "midi-qol-content": {
+      "stamp": "f6544926b561"
     }
   },
   "_stats": {

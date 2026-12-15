@@ -521,6 +521,9 @@
           }
         ]
       }
+    },
+    "midi-qol-content": {
+      "stamp": "8cc8a5f4970d"
     }
   },
   "_stats": {

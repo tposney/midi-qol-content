@@ -261,6 +261,9 @@
         "version": "14.20.0",
         "monsterIdentifier": "wraith"
       }
+    },
+    "midi-qol-content": {
+      "stamp": "bd2caaddf9e7"
     }
   },
   "_stats": {

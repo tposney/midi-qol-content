@@ -532,6 +532,9 @@
           }
         ]
       }
+    },
+    "midi-qol-content": {
+      "stamp": "048d8045dee3"
     }
   },
   "_stats": {

@@ -87,6 +87,9 @@
         "version": "14.6.5",
         "npc": true
       }
+    },
+    "midi-qol-content": {
+      "stamp": "81397e6e8752"
     }
   },
   "_stats": {

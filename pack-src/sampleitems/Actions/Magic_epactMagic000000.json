@@ -144,6 +144,9 @@
       "automation": {
         "version": "14.20.0"
       }
+    },
+    "midi-qol-content": {
+      "stamp": "e6dd42a7ba62"
     }
   },
   "_id": "epactMagic000000",

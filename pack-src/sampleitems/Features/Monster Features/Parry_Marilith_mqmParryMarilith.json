@@ -274,6 +274,9 @@
         "version": "14.6.9",
         "monsterIdentifier": "marilith"
       }
+    },
+    "midi-qol-content": {
+      "stamp": "5dc17162b72b"
     }
   },
   "_stats": {

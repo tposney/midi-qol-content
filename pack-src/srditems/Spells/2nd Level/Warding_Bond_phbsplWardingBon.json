@@ -273,6 +273,9 @@
       "automation": {
         "version": "14.20.0"
       }
+    },
+    "midi-qol-content": {
+      "stamp": "d79fe41fb1a1"
     }
   },
   "_id": "phbsplWardingBon",
