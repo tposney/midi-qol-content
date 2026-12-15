@@ -2,7 +2,7 @@
   "name": "Detect Evil and Good",
   "system": {
     "description": {
-      "value": "<p>For the duration, you sense the location of any Aberration, Celestial, Elemental, Fey, Fiend, or Undead within 30 feet of yourself. You also sense whether the <em>@UUID[Compendium.dnd5e.spells24.Item.phbsplHallow0000]{Hallow}</em> spell is active there and, if so, where.</p><p>The spell is blocked by 1 foot of stone, dirt, or wood; 1 inch of metal; or a thin sheet of lead.</p>",
+      "value": "<p>For the duration, you sense the location of any Aberration, Celestial, Elemental, Fey, Fiend, or Undead within 30 feet of yourself. You also sense whether the <em>@UUID[Compendium.dnd5e.spells24.Item.phbsplHallow0000]{Hallow}</em> spell is active there and, if so, where.</p><p>The spell is blocked by 1 foot of stone, dirt, or wood; 1 inch of metal; or a thin sheet of lead.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: only you get the effect. When you cast it, at the start of each of your turns, and whenever you use Sense (no action), you are whispered each Aberration, Celestial, Elemental, Fey, Fiend or Undead within 30 feet that a wall doesn't separate from you: its type, distance and direction, \"unseen\" when you can't see it. The types sensed are the item's setting (automation config). Sensing <em>Hallow</em> is not automated.</p></div>",
       "chat": ""
     },
     "source": {
@@ -94,15 +94,19 @@
           "override": false
         },
         "target": {
+          "override": true,
           "prompt": false,
           "template": {
+            "type": "",
+            "count": "",
             "contiguous": false,
-            "units": "ft"
+            "units": "ft",
+            "stationary": false
           },
           "affects": {
+            "type": "self",
             "choice": false
-          },
-          "override": false
+          }
         },
         "roll": {
           "formula": "",
@@ -121,6 +125,83 @@
         "appliedEffects": [
           "pOgbtXbKVGdbwjjE"
         ]
+      },
+      "mqsDEGSense00000": {
+        "_id": "mqsDEGSense00000",
+        "type": "utility",
+        "activation": {
+          "type": "",
+          "value": null,
+          "override": true
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": false
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "override": true,
+          "concentration": false
+        },
+        "effects": [],
+        "range": {
+          "override": false,
+          "units": "self"
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "template": {
+            "type": "",
+            "count": "",
+            "contiguous": false,
+            "units": "ft"
+          },
+          "affects": {
+            "type": "self",
+            "choice": false
+          }
+        },
+        "roll": {
+          "formula": "",
+          "name": "",
+          "prompt": false,
+          "visible": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "sort": 1,
+        "name": "Sense",
+        "img": "",
+        "appliedEffects": [],
+        "midiEntries": [
+          {
+            "id": "sense",
+            "on": "use.end",
+            "label": "Detect Evil and Good",
+            "do": [
+              {
+                "type": "whisper",
+                "text": "You sense:\n{{value}}",
+                "value": "nearby({ within: 30, wallsBlock: true, filter: a => [config.types ?? []].flat().includes(a.system.details?.type?.value) }).map(a => (canSee(entry.owner, a) ? '' : 'unseen ') + a.system.details.type.value + ' ' + bearing(entry.owner, a)).join('\\n') || 'nothing'"
+              }
+            ]
+          }
+        ],
+        "midiProperties": {
+          "forceConsumeDialog": "never",
+          "identifier": "sense-evil-and-good",
+          "otherActivityCompatible": false
+        }
       }
     },
     "identifier": "detect-evil-and-good"
@@ -139,7 +220,32 @@
         "expired": false
       },
       "disabled": false,
-      "flags": {},
+      "flags": {
+        "dae": {
+          "selfTargetAlways": true
+        },
+        "midi-qol": {
+          "entries": [
+            {
+              "id": "sense",
+              "on": [
+                "started",
+                "turnStart"
+              ],
+              "label": "Detect Evil and Good",
+              "do": [
+                {
+                  "type": "use",
+                  "activity": "mqsDEGSense00000",
+                  "to": "self",
+                  "consume": false,
+                  "configure": false
+                }
+              ]
+            }
+          ]
+        }
+      },
       "img": "icons/magic/perception/eye-ringed-green.webp",
       "_id": "pOgbtXbKVGdbwjjE",
       "type": "base",
@@ -180,6 +286,36 @@
         "activity": [],
         "effect": []
       }
+    },
+    "cat": {
+      "automation": {
+        "version": "14.20.0.4"
+      }
+    },
+    "midi-qol-content": {
+      "stamp": "5c3c81ab2b7d"
+    },
+    "midi-qol": {
+      "configSpec": [
+        {
+          "key": "types",
+          "label": "Creature types sensed",
+          "hint": "The creature types the spell senses within 30 feet",
+          "type": "select",
+          "multiple": true,
+          "options": {
+            "list": "creatureTypes"
+          },
+          "default": [
+            "aberration",
+            "celestial",
+            "elemental",
+            "fey",
+            "fiend",
+            "undead"
+          ]
+        }
+      ]
     }
   },
   "_stats": {

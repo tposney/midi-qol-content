@@ -3,7 +3,7 @@
  *
  * The SRD items pack (midiqol-srd-items): dnd5e's SRD spells with midi rules added where dnd5e's data doesn't do what
  * the spell says. Cantrips: Chill Touch, Eldritch Blast, Guidance, Resistance, Produce Flame, Shocking Grasp, Starry
- * Wisp, True Strike, Vicious Mockery, Spare the Dying. Eldritch Blast's beams are strikes (218.11–218.13). 1st level: 218.14–218.29. 2nd level: 218.30–218.40. 3rd level: 218.41–218.49. Darkness (2nd level): 218.50. Silence (2nd level): 218.59. Entangle (1st level): 218.60. Web (2nd level): 218.61. Spike Growth (2nd level): 218.62. Fog Cloud (1st level): 218.63. Pass without Trace (2nd level): 218.64. Hunter's Mark finding its quarry (1st level): 218.65. Protection from Evil and Good against charms (1st level): 218.66. Hideous Laughter's Prone (1st level): 218.67. (Sacred Flame and Shillelagh are the sample items' rules: 77.)
+ * Wisp, True Strike, Vicious Mockery, Spare the Dying. Eldritch Blast's beams are strikes (218.11–218.13). 1st level: 218.14–218.29. 2nd level: 218.30–218.40. 3rd level: 218.41–218.49. Darkness (2nd level): 218.50. Silence (2nd level): 218.59. Entangle (1st level): 218.60. Web (2nd level): 218.61. Spike Growth (2nd level): 218.62. Fog Cloud (1st level): 218.63. Pass without Trace (2nd level): 218.64. Hunter's Mark finding its quarry (1st level): 218.65. Protection from Evil and Good against charms (1st level): 218.66. Hideous Laughter's Prone (1st level): 218.67. Detect Evil and Good (1st level): 218.68. (Sacred Flame and Shillelagh are the sample items' rules: 77.)
  */
 import { resetActors, getActor, getToken, testMessage, waitFor, actor1Name, actor2Name, target1Name, target2Name, target3Name, TEST_SCENE_ID } from '../helpers.js';
 
@@ -1345,6 +1345,56 @@ export function register218SrdSpellTests() {
           await actor().toggleStatusEffect("prone", { active: true });
           assert.isTrue(await midi().economy.standUp(orc2().document), "ended: it can stand");
           assert.isTrue(await waitFor(() => !actor().statuses.has("prone"), 3000), "ended: stood up");
+        });
+
+        it("218.68 Detect Evil and Good: the cast, the turn start and Sense whisper the Undead within 30 feet with where it is; unseen when invisible; the types its setting names; nothing through a wall", async function () {
+          await testMessage("218.68", "Detect Evil and Good");
+          this.timeout(60000);
+          keepPlace(skeleton());
+          const size = canvas!.grid!.size;
+          const at = casterToken().document;
+          await skeleton().document.move([{ x: at.x + 2 * size, y: at.y, action: "displace" }], { animate: false });
+          assert.equal(feet(casterToken(), skeleton()), 10, "the Skeleton 10 feet east");
+          /** The next whisper of the spell, after `act` */
+          const whispered = async (act: () => Promise<unknown>) => {
+            const since = Date.now();
+            await act();
+            const found = () => game.messages!.contents.filter((m: any) => m.timestamp >= since && m.content.includes("You sense")).pop() as any;
+            assert.isTrue(await waitFor(() => !!found(), 8000), "a whisper");
+            return found();
+          };
+          const detect = await spell("phbsplDetectEvil");
+          // As a player casts it: dnd5e's use, its targets as midi finds them
+          for (const t of [...game.user!.targets]) t.setTarget(false, { releaseOthers: false });
+          let message = await whispered(() => midi().completeActivityUse(caster().items.get(detect.id).system.activities.get("dnd5eactivity000"), { consume: { spellSlot: false } }, { configure: false }, {}));
+          assert.include(message.content, "You sense:<br>undead 10 ft east", message.content);
+          assert.notInclude(message.content, "humanoid", "the Orcs aren't sensed");
+          assert.include(message.whisper, game.user!.id, "whispered to the GM");
+          assert.ok(effectNamed(casterToken(), "Detect Evil and Good"), "the caster has the effect");
+          assert.equal(game.user!.targets.size, 0, `the cast targets nobody: ${[...game.user!.targets].map((t: any) => t.name)}`);
+          // Invisible: sensed, unseen
+          await skeleton().actor.toggleStatusEffect("invisible", { active: true });
+          cleanup.push(() => skeleton().actor.toggleStatusEffect("invisible", { active: false }));
+          message = await whispered(() => use(detect, "mqsDEGSense00000", []));
+          assert.include(message.content, "unseen undead 10 ft east", message.content);
+          // The caster's turn start (round 2) senses again
+          const combat = await combatOf(casterToken(), orc2());
+          message = await whispered(async () => { await combat.nextTurn(); await combat.nextTurn(); });
+          assert.include(message.content, "unseen undead 10 ft east", `at its turn start: ${message.content}`);
+          // The item's setting: Humanoids instead, so the Orcs and not the Skeleton
+          await caster().items.get(detect.id).setFlag("midi-qol", "config", { types: ["humanoid"] });
+          message = await whispered(() => use(detect, "mqsDEGSense00000", []));
+          assert.include(message.content, "humanoid", `the setting's types: ${message.content}`);
+          assert.notInclude(message.content, "undead", "not the Skeleton");
+          await caster().items.get(detect.id).unsetFlag("midi-qol", "config");
+          // A wall between them: nothing
+          const a = casterToken().center, t = skeleton().center;
+          const mx = (a.x + t.x) / 2;
+          const [wall]: any[] = await canvas!.scene!.createEmbeddedDocuments("Wall", [{ c: [mx, a.y - 300, mx, a.y + 300].map(Math.round), move: 20, sight: 20, light: 0, sound: 0 }] as any);
+          cleanup.push(() => wall.delete());
+          await wait(300);
+          message = await whispered(() => use(detect, "mqsDEGSense00000", []));
+          assert.include(message.content, "You sense:<br>nothing", message.content);
         });
       });
     },
