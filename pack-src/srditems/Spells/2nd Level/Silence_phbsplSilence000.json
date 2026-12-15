@@ -2,7 +2,7 @@
   "name": "Silence",
   "system": {
     "description": {
-      "value": "<p>For the duration, no sound can be created within or pass through a 20-foot-radius Sphere centered on a point you choose within range. Any creature or object entirely inside the Sphere has Immunity to Thunder damage, and creatures have the &amp;Reference[deafened apply=false] condition while entirely inside it. Casting a spell that includes a Verbal component is impossible there.</p>",
+      "value": "<p>For the duration, no sound can be created within or pass through a 20-foot-radius Sphere centered on a point you choose within range. Any creature or object entirely inside the Sphere has Immunity to Thunder damage, and creatures have the &amp;Reference[deafened apply=false] condition while entirely inside it. Casting a spell that includes a Verbal component is impossible there.</p><p><strong>midi-qol</strong>: a creature entirely inside the Sphere (the caster too) is Deafened and Silenced, can't cast a spell with a Verbal component and has Immunity to Thunder damage; leaving the Sphere, or the spell ending, removes it. Sound not passing through is not automated.</p>",
       "chat": ""
     },
     "source": {
@@ -112,24 +112,7 @@
         },
         "sort": 0,
         "img": "",
-        "behaviors": [
-          {
-            "name": "",
-            "_id": "p5aDVXeBpxvl5JRe",
-            "type": "applyActiveEffect",
-            "config": {
-              "effects": [
-                "Compendium.dnd5e.effects.ActiveEffect.phbeffSilenced00"
-              ],
-              "sizes": [],
-              "types": []
-            },
-            "level": {
-              "min": null,
-              "max": null
-            }
-          }
-        ],
+        "behaviors": [],
         "flags": {},
         "visibility": {
           "level": {
@@ -140,7 +123,27 @@
           "requireIdentification": false,
           "requireMagic": false
         },
-        "name": "Cast"
+        "name": "Cast",
+        "regionBehavior": {
+          "enabled": true,
+          "dispositionFilter": 0,
+          "excludeSource": false
+        },
+        "midiEntries": [
+          {
+            "id": "silenced",
+            "on": "area.entered",
+            "label": "Silence: Silenced while inside",
+            "do": [
+              {
+                "type": "effect",
+                "mode": "apply",
+                "what": "mqsSilenceZone00",
+                "to": "event.creature"
+              }
+            ]
+          }
+        ]
       }
     },
     "identifier": "silence",
@@ -150,13 +153,77 @@
   "_id": "phbsplSilence000",
   "type": "spell",
   "img": "icons/magic/control/debuff-chains-orb-movement-blue.webp",
-  "effects": [],
+  "effects": [
+    {
+      "name": "Silenced",
+      "_id": "mqsSilenceZone00",
+      "img": "icons/magic/control/encase-creature-humanoid-hold.webp",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.traits.di.value",
+            "type": "add",
+            "value": "thunder",
+            "phase": "initial"
+          },
+          {
+            "key": "flags.midi-qol.fail.spell.vocal",
+            "type": "override",
+            "value": "1",
+            "phase": "final"
+          }
+        ],
+        "magical": true,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "start": null,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Any creature or object entirely inside the Sphere has Immunity to Thunder damage, and creatures have the Deafened condition while entirely inside it. Casting a spell that includes a Verbal component is impossible there.</p>",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": false,
+      "statuses": [
+        "deafened",
+        "silenced"
+      ],
+      "showIcon": 1,
+      "sort": 0,
+      "flags": {},
+      "_key": "!items.effects!phbsplSilence000.mqsSilenceZone00",
+      "_stats": {
+        "compendiumSource": "Compendium.dnd5e.effects.ActiveEffect.phbeffSilenced00",
+        "duplicateSource": null,
+        "coreVersion": "14.365",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.0",
+        "exportSource": null
+      }
+    }
+  ],
   "folder": "srdFolderLevel02",
   "sort": 500000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "cat": {
+      "automation": {
+        "version": "14.20.0"
+      }
+    },
+    "midi-qol-content": {
+      "stamp": "e63d18cf4c67"
+    }
+  },
   "_stats": {
     "duplicateSource": null,
     "coreVersion": "14.365",

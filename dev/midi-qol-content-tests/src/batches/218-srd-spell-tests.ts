@@ -3,7 +3,7 @@
  *
  * The SRD items pack (midiqol-srd-items): dnd5e's SRD spells with midi rules added where dnd5e's data doesn't do what
  * the spell says. Cantrips: Chill Touch, Eldritch Blast, Guidance, Resistance, Produce Flame, Shocking Grasp, Starry
- * Wisp, True Strike, Vicious Mockery, Spare the Dying. Eldritch Blast's beams are strikes (218.11–218.13). 1st level: 218.14–218.29. 2nd level: 218.30–218.40. 3rd level: 218.41–218.49. Darkness (2nd level): 218.50. (Sacred Flame and Shillelagh are the sample items' rules: 77.)
+ * Wisp, True Strike, Vicious Mockery, Spare the Dying. Eldritch Blast's beams are strikes (218.11–218.13). 1st level: 218.14–218.29. 2nd level: 218.30–218.40. 3rd level: 218.41–218.49. Darkness (2nd level): 218.50. Silence (2nd level): 218.57. (Sacred Flame and Shillelagh are the sample items' rules: 77.)
  */
 import { resetActors, getActor, getToken, testMessage, waitFor, actor1Name, actor2Name, target1Name, target2Name, target3Name, TEST_SCENE_ID } from '../helpers.js';
 
@@ -1079,6 +1079,43 @@ export function register218SrdSpellTests() {
           assert.equal(own.getFlag("midi-qol", "overlayMode"), "disable", "its overlay is off");
           assert.equal(own.effects.size, pack.effects.length, "no effect added by the overlay on top");
           assert.equal(midi().economy.attacksMax(actor), 2, "two attacks with the Attack action");
+        });
+
+        it("218.57 Silence: a creature inside (the caster too) is Deafened and Silenced, its verbal spell fails, Thunder does nothing; leaving or the spell ending removes it", async function () {
+          await testMessage("218.57", "Silence");
+          this.timeout(60000);
+          // The verbal failure is the effect's own flag, not midi's condition rule for the Silenced status
+          const optional = midi().configSettings().optionalRules;
+          const rulesWere = optional.conditionRules;
+          optional.conditionRules = false;
+          cleanup.push(() => { optional.conditionRules = rulesWere; });
+          const silence = await spell("phbsplSilence000");
+          keepPlace(orc2());
+          placeAt(orc2());
+          await use(silence, undefined, []);
+          const silenced = (token: any) => effectNamed(token, "Silenced");
+          assert.isTrue(await waitFor(() => !!silenced(orc2()), 5000), "Orc2, inside, has the item's Silenced effect");
+          assert.isTrue(orc2().actor.statuses.has("silenced") && orc2().actor.statuses.has("deafened"), `Silenced and Deafened: ${[...orc2().actor.statuses]}`);
+          assert.include(silenced(orc2()).system.changes.map((c: any) => c.key), "flags.midi-qol.fail.spell.vocal", "the item's effect, with the verbal failure flag");
+          assert.isTrue(!!silenced(casterToken()), "the caster, 5 feet away inside its own Silence, too");
+          // A spell with a Verbal component fails
+          const [word] = await made(orc2().actor, [{ name: "218 Word", type: "spell", img: "icons/svg/fire.svg",
+            system: { level: 0, properties: ["vocal"], activities: { [HEAL]: healFeat.system.activities[HEAL] } } }]);
+          const w = await use(word, HEAL, [orc2()]);
+          assert.isTrue(!w || !!w.aborted, "the verbal spell fails");
+          // Thunder damage does nothing
+          const [thunder] = await made(caster(), [damageFeat("10", "thunder", "218 Thunder")]);
+          await wound(orc2());
+          const before = hp(orc2());
+          await use(thunder, DAMAGE, [orc2()]);
+          assert.equal(hp(orc2()), before, "no Thunder damage");
+          // Leaving the Sphere: 40 feet away
+          await orc2().document.update({ x: orc2().document.x + 8 * canvas!.grid!.size }, { animate: false });
+          assert.isTrue(await waitFor(() => !silenced(orc2()), 5000), "left: no longer Silenced");
+          assert.isTrue(!!silenced(casterToken()), "the caster still inside");
+          // The spell ending (concentration) removes the area and its effect
+          await caster().endConcentration();
+          assert.isTrue(await waitFor(() => !silenced(casterToken()), 5000), "ended: the caster no longer Silenced");
         });
       });
     },
