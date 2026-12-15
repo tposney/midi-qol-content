@@ -3,7 +3,7 @@
  *
  * The SRD items pack (midiqol-srd-items): dnd5e's SRD spells with midi rules added where dnd5e's data doesn't do what
  * the spell says. Cantrips: Chill Touch, Eldritch Blast, Guidance, Resistance, Produce Flame, Shocking Grasp, Starry
- * Wisp, True Strike, Vicious Mockery, Spare the Dying. Eldritch Blast's beams are strikes (218.11–218.13). 1st level: 218.14–218.29. 2nd level: 218.30–218.40. 3rd level: 218.41–218.49. Darkness (2nd level): 218.50. Silence (2nd level): 218.59. Entangle (1st level): 218.60. Web (2nd level): 218.61. Spike Growth (2nd level): 218.62. Fog Cloud (1st level): 218.63. Pass without Trace (2nd level): 218.64. Hunter's Mark finding its quarry (1st level): 218.65. Protection from Evil and Good against charms (1st level): 218.66. Hideous Laughter's Prone (1st level): 218.67. Detect Evil and Good (1st level): 218.68. (Sacred Flame and Shillelagh are the sample items' rules: 77.)
+ * Wisp, True Strike, Vicious Mockery, Spare the Dying. Eldritch Blast's beams are strikes (218.11–218.13). 1st level: 218.14–218.29. 2nd level: 218.30–218.40. 3rd level: 218.41–218.49. Darkness (2nd level): 218.50. Silence (2nd level): 218.59. Entangle (1st level): 218.60. Web (2nd level): 218.61. Spike Growth (2nd level): 218.62. Fog Cloud (1st level): 218.63. Pass without Trace (2nd level): 218.64. Hunter's Mark finding its quarry (1st level): 218.65. Protection from Evil and Good against charms (1st level): 218.66. Hideous Laughter's Prone (1st level): 218.67. Detect Evil and Good (1st level): 218.68. Wind Wall (3rd level): 218.69. (Sacred Flame and Shillelagh are the sample items' rules: 77.)
  */
 import { resetActors, getActor, getToken, testMessage, waitFor, actor1Name, actor2Name, target1Name, target2Name, target3Name, TEST_SCENE_ID } from '../helpers.js';
 
@@ -1395,6 +1395,52 @@ export function register218SrdSpellTests() {
           await wait(300);
           message = await whispered(() => use(detect, "mqsDEGSense00000", []));
           assert.include(message.content, "You sense:<br>nothing", message.content);
+        });
+
+        it("218.69 Wind Wall: arrows and thrown weapons across the wall miss, either way; a giant's boulder and a creature's own ranged attack get through", async function () {
+          await testMessage("218.69", "Wind Wall");
+          this.timeout(60000);
+          rolls(true);
+          const wind = await spell("phbsplWindWall00");
+          for (const id of ["dnd5eactivity000", "H2KvnEEAgoE3YeK5"]) {
+            const rule = (caster().items.get(wind.id).system.activities.get(id)._source.midiEntries ?? []).find((e: any) => e.on === "area.cover");
+            assert.equal(rule?.if, "tags.use.projectile", `${id}: the wall's projectile rule`);
+          }
+          const weapon = (name: string, id: string, type: string, properties: string[], attack: string) => ({ name, type: "weapon", img: "icons/svg/target.svg",
+            system: { type: { value: type }, properties, quantity: 5, range: { value: 60, long: 120, units: "ft" }, activities: { [id]: {
+              _id: id, type: "attack", activation: { type: "action" }, range: { override: true, value: "60", units: "ft" }, target: { affects: { type: "creature" } },
+              attack: { ability: "str", type: { value: attack, classification: "weapon" } }, damage: { includeBase: false, parts: [{ custom: { enabled: true, formula: "1" }, types: ["bludgeoning"] }] } } } } });
+          const [javelin, boulder] = await made(caster(), [
+            weapon("218 Javelin", "t218javelin00000", "simpleM", ["thr"], "melee"),
+            weapon("218 Boulder", "t218boulder00000", "natural", [], "ranged")]);
+          const [strike] = await made(caster(), [strikeFeat]);
+          const hit = (w: any) => !!w?.attackRoll && w.hitTargets?.size === 1;
+          const control = await use(javelin, "t218javelin00000", [orc1()], { attackMode: "thrown" });
+          assert.isTrue(hit(control), `without the wall, the thrown javelin hits: ${JSON.stringify({ use: !!control, aborted: control?.aborted, attack: control?.attackRoll?.total,
+            hits: control?.hitTargets?.size, targets: control?.targets?.size, at: String(control?.currentAction?.name ?? control?.currentAction) })}`);
+          // The wall's area as the cast makes it: a thin strip between the caster and Orc1, placed by the single wall activity
+          const a = casterToken().center, t = orc1().center;
+          const dx = t.x - a.x, dy = t.y - a.y, length = Math.hypot(dx, dy);
+          const ux = dx / length, uy = dy / length, px = -uy * 300, py = ux * 300, mx = (a.x + t.x) / 2, my = (a.y + t.y) / 2;
+          const points = [mx + px - ux * 5, my + py - uy * 5, mx + px + ux * 5, my + py + uy * 5, mx - px + ux * 5, my - py + uy * 5, mx - px - ux * 5, my - py - uy * 5].map(Math.round);
+          const placing = caster().items.get(wind.id).system.activities.get("dnd5eactivity000");
+          const [region]: any[] = await canvas!.scene!.createEmbeddedDocuments("Region", [{ name: "218 Wind Wall", shapes: [{ type: "polygon", points }],
+            flags: { dnd5e: { activity: placing.uuid } } }] as any);
+          cleanup.push(() => region.delete());
+          await wait(300);
+          const blocked = await use(javelin, "t218javelin00000", [orc1()], { attackMode: "thrown" });
+          assert.isFalse(hit(blocked), "a thrown javelin across the wall misses");
+          // A natural 20 (the dice high) that total cover stopped: shown as a miss, not a critical
+          const shown: any = Object.values(blocked?.hitDisplayData ?? {})[0];
+          assert.deepEqual({ symbol: shown?.hitSymbol, isHit: shown?.isHit, ac: shown?.acDisplay }, { symbol: "fa-xmark", isHit: false, ac: "∞" }, "the card: a miss against total cover");
+          // The other way: Orc1 throws at the caster across it
+          const [orcJavelin] = await made(orc1().actor, [weapon("218 Javelin", "t218javelin00000", "simpleM", ["thr"], "melee")]);
+          assert.isFalse(hit(await use(orcJavelin, "t218javelin00000", [casterToken()], { attackMode: "thrown" })), "Orc1's javelin thrown back across the wall misses");
+          assert.isTrue(hit(await use(boulder, "t218boulder00000", [orc1()])), "a natural boulder gets through");
+          assert.isTrue(hit(await use(strike, STRIKE, [orc1()])), "a creature's own ranged attack (not a weapon item) gets through");
+          // An item's own say: the boulder marked a projectile is stopped
+          await caster().items.get(boulder.id).setFlag("midi-qol", "projectile", true);
+          assert.isFalse(hit(await use(boulder, "t218boulder00000", [orc1()])), "flags.midi-qol.projectile true: stopped");
         });
       });
     },

@@ -2,7 +2,7 @@
   "name": "Wind Wall",
   "system": {
     "description": {
-      "value": "<p>A wall of strong wind rises from the ground at a point you choose within range. You can make the wall up to 50 feet long, 15 feet high, and 1 foot thick. You can shape the wall in any way you choose so long as it makes one continuous path along the ground. The wall lasts for the duration.</p><p>When the wall appears, each creature in its area makes a Strength saving throw, taking 4d8 Bludgeoning damage on a failed save or half as much damage on a successful one.</p><p>The strong wind keeps fog, smoke, and other gases at bay. Small or smaller flying creatures or objects can't pass through the wall. Loose, lightweight materials brought into the wall fly upward. Arrows, bolts, and other ordinary projectiles launched at targets behind the wall are deflected upward and miss automatically. Boulders hurled by Giants or siege engines, and similar projectiles, are unaffected. Creatures in gaseous form can't pass through it.</p>",
+      "value": "<p>A wall of strong wind rises from the ground at a point you choose within range. You can make the wall up to 50 feet long, 15 feet high, and 1 foot thick. You can shape the wall in any way you choose so long as it makes one continuous path along the ground. The wall lasts for the duration.</p><p>When the wall appears, each creature in its area makes a Strength saving throw, taking 4d8 Bludgeoning damage on a failed save or half as much damage on a successful one.</p><p>The strong wind keeps fog, smoke, and other gases at bay. Small or smaller flying creatures or objects can't pass through the wall. Loose, lightweight materials brought into the wall fly upward. Arrows, bolts, and other ordinary projectiles launched at targets behind the wall are deflected upward and miss automatically. Boulders hurled by Giants or siege engines, and similar projectiles, are unaffected. Creatures in gaseous form can't pass through it.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: creatures in the wall's area save when it appears; the wall's area is shown to everyone. Ordinary projectiles whose line crosses the wall miss automatically (total cover, the wall's rule): ranged weapon attacks with an Ammunition weapon, or a Thrown one that isn't natural, improvised or siege (a giant's boulder passes). An item's <code>flags.midi-qol.projectile</code> (true or false) decides for it. Stopping Small flying and gaseous creatures, and keeping gases at bay, is not automated.</p></div>",
       "chat": ""
     },
     "source": {
@@ -146,7 +146,27 @@
         "sort": 0,
         "name": "Create Single Wall",
         "img": "",
-        "appliedEffects": []
+        "appliedEffects": [],
+        "midiEntries": [
+          {
+            "id": "projectiles",
+            "on": "area.cover",
+            "label": "Wind Wall: ordinary projectiles miss",
+            "if": "tags.use.projectile",
+            "do": [
+              {
+                "type": "cover",
+                "level": "total"
+              }
+            ]
+          }
+        ],
+        "regionBehavior": {
+          "enabled": true,
+          "regionVisibility": 2,
+          "dispositionFilter": 0,
+          "excludeSource": false
+        }
       },
       "H2KvnEEAgoE3YeK5": {
         "type": "save",
@@ -230,7 +250,27 @@
         "name": "Create Segmented Wall",
         "_id": "H2KvnEEAgoE3YeK5",
         "img": "",
-        "appliedEffects": []
+        "appliedEffects": [],
+        "midiEntries": [
+          {
+            "id": "projectiles",
+            "on": "area.cover",
+            "label": "Wind Wall: ordinary projectiles miss",
+            "if": "tags.use.projectile",
+            "do": [
+              {
+                "type": "cover",
+                "level": "total"
+              }
+            ]
+          }
+        ],
+        "regionBehavior": {
+          "enabled": true,
+          "regionVisibility": 2,
+          "dispositionFilter": 0,
+          "excludeSource": false
+        }
       }
     },
     "identifier": "wind-wall"
@@ -250,6 +290,14 @@
         "activity": [],
         "effect": []
       }
+    },
+    "cat": {
+      "automation": {
+        "version": "14.20.0.3"
+      }
+    },
+    "midi-qol-content": {
+      "stamp": "133bb4924ad3"
     }
   },
   "_stats": {
