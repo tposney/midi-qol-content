@@ -2,7 +2,7 @@
   "name": "Silence",
   "system": {
     "description": {
-      "value": "<p>For the duration, no sound can be created within or pass through a 20-foot-radius Sphere centered on a point you choose within range. Any creature or object entirely inside the Sphere has Immunity to Thunder damage, and creatures have the &amp;Reference[deafened apply=false] condition while entirely inside it. Casting a spell that includes a Verbal component is impossible there.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: a creature entirely inside the Sphere (the caster too) is Deafened and Silenced, can't cast a spell with a Verbal component and has Immunity to Thunder damage; leaving the Sphere, or the spell ending, removes it. Sound not passing through is not automated.</p></div>",
+      "value": "<p>For the duration, no sound can be created within or pass through a 20-foot-radius Sphere centered on a point you choose within range. Any creature or object entirely inside the Sphere has Immunity to Thunder damage, and creatures have the &amp;Reference[deafened apply=false] condition while entirely inside it. Casting a spell that includes a Verbal component is impossible there.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: a creature entirely inside the Sphere (the caster too) is Deafened and Silenced, can't cast a spell with a Verbal component and has Immunity to Thunder damage; leaving the Sphere, or the spell ending, removes it. It also has the inaudible status, which Vision 5e's hearing reads (it cannot be heard); sound not passing through is otherwise not automated.</p></div>",
       "chat": ""
     },
     "source": {
@@ -193,7 +193,8 @@
       "transfer": false,
       "statuses": [
         "deafened",
-        "silenced"
+        "silenced",
+        "inaudible"
       ],
       "showIcon": 1,
       "sort": 0,
@@ -217,11 +218,11 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "14.20.0.2"
+        "version": "14.20.0.3"
       }
     },
     "midi-qol-content": {
-      "stamp": "0c5903c370db"
+      "stamp": "790fdf62dbd7"
     }
   },
   "_stats": {

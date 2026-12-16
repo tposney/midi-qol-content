@@ -1111,6 +1111,7 @@ export function register218SrdSpellTests() {
           const silenced = (token: any) => effectNamed(token, "Silenced");
           assert.isTrue(await waitFor(() => !!silenced(orc2()), 5000), "Orc2, inside, has the item's Silenced effect");
           assert.isTrue(orc2().actor.statuses.has("silenced") && orc2().actor.statuses.has("deafened"), `Silenced and Deafened: ${[...orc2().actor.statuses]}`);
+          assert.isTrue(orc2().actor.statuses.has("inaudible") && midi().hasCondition(orc2().actor, "silent") === 1, "and inaudible (Vision 5e's hearing)");
           assert.include(silenced(orc2()).system.changes.map((c: any) => c.key), "flags.midi-qol.fail.spell.vocal", "the item's effect, with the verbal failure flag");
           assert.isTrue(!!silenced(casterToken()), "the caster, 5 feet away inside its own Silence, too");
           // A spell with a Verbal component fails
