@@ -195,8 +195,11 @@
               "to": "target"
             },
             {
-              "type": "save",
-              "activity": "mqeMenaceSave000"
+              "type": "use",
+              "activity": "mqeMenaceSave000",
+              "to": "hitTargets",
+              "consume": false,
+              "configure": false
             }
           ]
         }

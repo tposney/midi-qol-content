@@ -65,7 +65,7 @@
           "if": "!inside(event.creatureToken) && fitsInside(event.creatureToken, self.actor)",
           "do": [
             {
-              "type": "save",
+              "type": "use",
               "activity": "5o0Bh8PQaojx5XMx",
               "item": "engulf",
               "rollModifier": "disadvantage",

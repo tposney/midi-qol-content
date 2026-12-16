@@ -27,11 +27,10 @@
               "label": "Delayed Blast Fireball: the bead charges",
               "do": [
                 {
-                  "type": "state",
-                  "where": "area",
-                  "values": {
-                    "charge": "+1"
-                  }
+                  "type": "counter",
+                  "name": "charge",
+                  "add": "1",
+                  "where": "area"
                 }
               ]
             }
@@ -90,11 +89,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.2"
       }
     },
     "midi-qol-content": {
-      "stamp": "427e3d10b543"
+      "stamp": "82e1368c1536"
     }
   },
   "system": {

@@ -42,7 +42,7 @@
           "label": "Flaming Sphere: ends its turn beside the sphere",
           "do": [
             {
-              "type": "save",
+              "type": "use",
               "activity": "dnd5eactivity000",
               "to": "event.creature"
             }

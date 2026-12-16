@@ -226,30 +226,28 @@
               "label": "Regeneration",
               "do": [
                 {
-                  "type": "state",
-                  "values": {
-                    "stopped": 1
-                  },
+                  "type": "counter",
+                  "name": "stopped",
+                  "set": 1,
                   "if": "!!event.damage && ((taken?.acid ?? 0) > 0 || (taken?.fire ?? 0) > 0)"
                 },
                 {
                   "type": "use",
                   "activity": "5cGvjZJIJVicjJ3d",
                   "to": "self",
-                  "if": "!event.damage && !entry.counts?.stopped && attributes.hp.value >= 0 && attributes.hp.value < attributes.hp.effectiveMax"
+                  "if": "!event.damage && !counts.stopped && attributes.hp.value >= 0 && attributes.hp.value < attributes.hp.effectiveMax"
                 },
                 {
                   "type": "effect",
                   "mode": "remove",
                   "what": "dead",
                   "to": "self",
-                  "if": "!event.damage && !entry.counts?.stopped && attributes.hp.value >= 0 && attributes.hp.value < attributes.hp.effectiveMax"
+                  "if": "!event.damage && !counts.stopped && attributes.hp.value >= 0 && attributes.hp.value < attributes.hp.effectiveMax"
                 },
                 {
-                  "type": "state",
-                  "values": {
-                    "stopped": 0
-                  },
+                  "type": "counter",
+                  "name": "stopped",
+                  "set": 0,
                   "if": "!event.damage"
                 }
               ]
@@ -276,12 +274,12 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0",
+        "version": "14.20.0.1",
         "monsterIdentifier": "troll"
       }
     },
     "midi-qol-content": {
-      "stamp": "ac62623bc7ff"
+      "stamp": "810c10d33855"
     }
   },
   "_stats": {

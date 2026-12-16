@@ -332,7 +332,7 @@
               },
               "do": [
                 {
-                  "type": "save",
+                  "type": "use",
                   "activity": "F1PtXI8qWCDVPDGz",
                   "then": [
                     {

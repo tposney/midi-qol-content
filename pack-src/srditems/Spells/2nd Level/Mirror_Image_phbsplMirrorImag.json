@@ -143,7 +143,7 @@
                 {
                   "type": "table",
                   "id": "duplicates",
-                  "formula": "(3 - @entry.counts.destroyed)d6kh",
+                  "formula": "(3 - @counts.destroyed)d6kh",
                   "rows": [
                     {
                       "range": [
@@ -158,14 +158,13 @@
                           "label": "Mirror Image"
                         },
                         {
-                          "type": "state",
-                          "values": {
-                            "destroyed": "+1"
-                          }
+                          "type": "counter",
+                          "name": "destroyed",
+                          "add": "1"
                         },
                         {
                           "type": "end",
-                          "if": "(entry.counts.destroyed ?? 0) >= 3"
+                          "if": "(counts.destroyed ?? 0) >= 3"
                         }
                       ]
                     }
@@ -203,11 +202,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "15c6b466a9dd"
+      "stamp": "c441a6f1df7d"
     }
   },
   "_id": "phbsplMirrorImag",

@@ -262,15 +262,16 @@
           "label": "Regurgitation",
           "do": [
             {
-              "type": "tally",
+              "type": "counter",
               "name": "swallowedDamage",
-              "add": "@event.damage.totalDamage"
+              "add": "@event.damage.totalDamage",
+              "where": "creature"
             },
             {
               "type": "save",
               "ability": "con",
               "dc": "@config.regurgitateDC",
-              "if": "(tallies.swallowedDamage ?? 0) >= config.regurgitate",
+              "if": "(counts.swallowedDamage ?? 0) >= config.regurgitate",
               "by": "self",
               "label": "Regurgitation",
               "else": [

@@ -38,7 +38,7 @@
                   "place": "target"
                 },
                 {
-                  "type": "hideToken"
+                  "type": "show"
                 },
                 {
                   "type": "end"
@@ -57,7 +57,7 @@
                   "place": "target"
                 },
                 {
-                  "type": "hideToken"
+                  "type": "show"
                 },
                 {
                   "type": "end"
@@ -83,11 +83,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "bbe961fb6d30"
+      "stamp": "d31abd7f1474"
     }
   },
   "system": {
