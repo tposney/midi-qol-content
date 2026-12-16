@@ -3,7 +3,7 @@
  *
  * The SRD items pack (midiqol-srd-items): dnd5e's SRD spells with midi rules added where dnd5e's data doesn't do what
  * the spell says. Cantrips: Chill Touch, Eldritch Blast, Guidance, Resistance, Produce Flame, Shocking Grasp, Starry
- * Wisp, True Strike, Vicious Mockery, Spare the Dying. Eldritch Blast's beams are strikes (218.11–218.13). 1st level: 218.14–218.29. 2nd level: 218.30–218.40. 3rd level: 218.41–218.49. Darkness (2nd level): 218.50. Silence (2nd level): 218.59. Entangle (1st level): 218.60. Web (2nd level): 218.61. Spike Growth (2nd level): 218.62. Fog Cloud (1st level): 218.63. Pass without Trace (2nd level): 218.64. Hunter's Mark finding its quarry (1st level): 218.65. Protection from Evil and Good against charms (1st level): 218.66. Hideous Laughter's Prone (1st level): 218.67. Detect Evil and Good (1st level): 218.68. Wind Wall (3rd level): 218.69. (Sacred Flame and Shillelagh are the sample items' rules: 77.)
+ * Wisp, True Strike, Vicious Mockery, Spare the Dying. Eldritch Blast's beams are strikes (218.11–218.13). 1st level: 218.14–218.29. 2nd level: 218.30–218.40. 3rd level: 218.41–218.49. Darkness (2nd level): 218.50. Silence (2nd level): 218.59. Entangle (1st level): 218.60. Web (2nd level): 218.61. Spike Growth (2nd level): 218.62. Fog Cloud (1st level): 218.63. Pass without Trace (2nd level): 218.64. Hunter's Mark finding its quarry (1st level): 218.65. Protection from Evil and Good against charms (1st level): 218.66. Hideous Laughter's Prone (1st level): 218.67. Detect Evil and Good (1st level): 218.68. Wind Wall (3rd level): 218.69. Glyph of Warding (3rd level): 218.70. (Sacred Flame and Shillelagh are the sample items' rules: 77.)
  */
 import { resetActors, getActor, getToken, testMessage, waitFor, actor1Name, actor2Name, target1Name, target2Name, target3Name, TEST_SCENE_ID } from '../helpers.js';
 
@@ -1441,6 +1441,49 @@ export function register218SrdSpellTests() {
           // An item's own say: the boulder marked a projectile is stopped
           await caster().items.get(boulder.id).setFlag("midi-qol", "projectile", true);
           assert.isFalse(hit(await use(boulder, "t218boulder00000", [orc1()])), "flags.midi-qol.projectile true: stopped");
+        });
+
+        it("218.70 Glyph of Warding: the explosive rune is hidden, ignores creature types not chosen, and on a chosen one entering bursts in a 20-foot sphere of the cast's damage type, then ends", async function () {
+          await testMessage("218.70", "Glyph of Warding");
+          this.timeout(60000);
+          rolls(true);
+          const glyph = await spell("phbsplGlyphofWar");
+          await wound(orc2(), -100);
+          await wound(skeleton(), -100);
+          const start = hp(orc2());
+          keepPlace(orc2());
+          keepPlace(skeleton());
+          // The glyph two squares east of Orc2, next to Skeleton1: a creature there as it is inscribed doesn't set it off
+          const size = canvas!.grid!.size;
+          const spot = { x: orc2().document.x + 2 * size, y: orc2().document.y };
+          const before = new Set(canvas!.scene!.regions.map((r: any) => r.id));
+          placeAt({ document: spot });
+          await use(glyph, "mqsGlyphRuneCast", [], { damageTypeChoice: "fire", choices: { creatures: ["humanoid"] } });
+          const region: any = canvas!.scene!.regions.find((r: any) => !before.has(r.id));
+          assert.ok(region, "the glyph's area is placed");
+          assert.equal(region.visibility, CONST.REGION_VISIBILITY.GAMEMASTER, "shown only to the GM");
+          assert.deepEqual(region.getFlag("midi-qol", "choices")?.creatures, ["humanoid"], "the cast's choices kept on the area");
+          await wait(1500);
+          assert.ok(canvas!.scene!.regions.get(region.id), "not set off by a creature already in it");
+          // An undead stepping on it: not a chosen type
+          const skeletonStart = hp(skeleton());
+          const sk = skeleton().document;
+          await sk.update({ x: sk.x, y: sk.y - 2 * size }, { animate: false, teleport: true });
+          await wait(500);
+          assert.isTrue(!!(await sk.move([spot], { animate: false })), "Skeleton1 moved onto the glyph");
+          await wait(2000);
+          assert.ok(canvas!.scene!.regions.get(region.id), "the glyph is still there");
+          assert.equal(hp(skeleton()), skeletonStart, "no explosion for an undead");
+          // Orc2, a humanoid resisting fire, steps on it: 5d8 fire (40 with the dice high), saved (the d20 high): half, then
+          // halved again (the cast's damage type)
+          const [resist] = await orc2().actor.createEmbeddedDocuments("ActiveEffect", [{ name: "218 Fire Resistance", img: "icons/svg/fire.svg",
+            system: { changes: [{ key: "system.traits.dr.value", type: "add", value: "fire" }] } }]);
+          cleanup.push(() => orc2().actor.effects.get(resist.id)?.delete());
+          const doc = orc2().document;
+          assert.isTrue(!!(await doc.move([{ x: doc.x + 2 * size, y: doc.y }], { animate: false })), "Orc2 moved onto the glyph");
+          assert.isTrue(await waitFor(() => hp(orc2()) === start - 10, 10000), `the rune bursts, fire: ${start - hp(orc2())} damage`);
+          assert.isBelow(hp(skeleton()), skeletonStart, "Skeleton1, in the sphere, is caught too");
+          assert.isTrue(await waitFor(() => !canvas!.scene!.regions.get(region.id), 5000), "the glyph ends once triggered");
         });
       });
     },
