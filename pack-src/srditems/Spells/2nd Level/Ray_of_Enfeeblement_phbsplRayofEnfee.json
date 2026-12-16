@@ -251,7 +251,7 @@
                   "dc": "@entry.origin.dc",
                   "to": "self",
                   "label": "Ray of Enfeeblement",
-                  "then": [
+                  "ifSaved": [
                     {
                       "type": "end"
                     }
@@ -376,11 +376,11 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "f47eb7b53fbf"
+      "stamp": "4ff83af2f00a"
     }
   },
   "_stats": {

@@ -169,7 +169,7 @@
                     "ath"
                   ],
                   "dc": "@entry.origin.dc",
-                  "then": [
+                  "ifPassed": [
                     {
                       "type": "end"
                     }
@@ -194,7 +194,7 @@
                     "acr"
                   ],
                   "dc": "@entry.origin.actor.system.skills.ath.passive",
-                  "then": [
+                  "ifPassed": [
                     {
                       "type": "end"
                     }
@@ -222,7 +222,7 @@
                     "ath"
                   ],
                   "dc": 12,
-                  "then": [
+                  "ifPassed": [
                     {
                       "type": "end"
                     }
@@ -347,7 +347,7 @@
             {
               "type": "use",
               "activity": "5o0Bh8PQaojx5XMx",
-              "then": [
+              "ifSaved": [
                 {
                   "type": "move",
                   "place": "beside",

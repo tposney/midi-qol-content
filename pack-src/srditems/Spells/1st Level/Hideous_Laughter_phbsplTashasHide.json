@@ -156,7 +156,7 @@
                   "dc": "@entry.origin.dc",
                   "to": "self",
                   "label": "Hideous Laughter",
-                  "then": [
+                  "ifSaved": [
                     {
                       "type": "end"
                     }
@@ -177,7 +177,7 @@
                   "dc": "@entry.origin.dc",
                   "to": "self",
                   "label": "Hideous Laughter",
-                  "then": [
+                  "ifSaved": [
                     {
                       "type": "end"
                     }
@@ -245,11 +245,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.1"
+        "version": "14.20.0.2"
       }
     },
     "midi-qol-content": {
-      "stamp": "86fb0396f37f"
+      "stamp": "e5344eae0a7a"
     }
   },
   "_stats": {

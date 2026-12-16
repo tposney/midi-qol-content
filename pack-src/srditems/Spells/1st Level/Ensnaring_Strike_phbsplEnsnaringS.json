@@ -285,7 +285,7 @@
                     "ath"
                   ],
                   "dc": "@entry.origin.dc",
-                  "then": [
+                  "ifPassed": [
                     {
                       "type": "end"
                     }
@@ -331,11 +331,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "9aa91614703e"
+      "stamp": "97e5dd85b043"
     }
   },
   "_id": "phbsplEnsnaringS",

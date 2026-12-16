@@ -816,7 +816,7 @@
                   "dc": "@entry.origin.dc",
                   "to": "self",
                   "label": "Bestow Curse",
-                  "else": [
+                  "ifFailed": [
                     {
                       "type": "effect",
                       "mode": "apply",
@@ -917,11 +917,11 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "871a83d53ae4"
+      "stamp": "0323a11245d9"
     }
   },
   "_stats": {

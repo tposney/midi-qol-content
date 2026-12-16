@@ -224,7 +224,7 @@
                   "dc": "@entry.origin.dc",
                   "by": "source",
                   "label": "Sanctuary",
-                  "else": [
+                  "ifFailed": [
                     {
                       "type": "retarget",
                       "to": "choose",

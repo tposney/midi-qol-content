@@ -172,7 +172,7 @@
                   "dc": "@entry.origin.dc",
                   "to": "self",
                   "label": "Fear",
-                  "then": [
+                  "ifSaved": [
                     {
                       "type": "end"
                     }
@@ -228,11 +228,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "4037305414a2"
+      "stamp": "8073b42c83ba"
     }
   },
   "_stats": {

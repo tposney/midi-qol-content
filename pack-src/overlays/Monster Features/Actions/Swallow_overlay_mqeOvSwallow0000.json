@@ -274,7 +274,7 @@
               "if": "(counts.swallowedDamage ?? 0) >= config.regurgitate",
               "by": "self",
               "label": "Regurgitation",
-              "else": [
+              "ifFailed": [
                 {
                   "type": "effect",
                   "mode": "apply",

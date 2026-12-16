@@ -223,7 +223,7 @@
                   "dc": "@entry.origin.dc",
                   "by": "source",
                   "label": "Sanctuary",
-                  "else": [
+                  "ifFailed": [
                     {
                       "type": "retarget",
                       "to": "choose",
@@ -273,11 +273,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "66961daff555"
+      "stamp": "ed9cdff6a523"
     }
   },
   "_id": "phbSanctuary0000",

@@ -203,7 +203,7 @@
                   "dc": "@abilities.wis.dc",
                   "to": "target",
                   "label": "Elemental Strike",
-                  "else": [
+                  "ifFailed": [
                     {
                       "type": "move",
                       "push": 5,
@@ -252,11 +252,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.1"
+        "version": "14.20.0.2"
       }
     },
     "midi-qol-content": {
-      "stamp": "59cecfa38fa8"
+      "stamp": "766cd8443679"
     }
   },
   "_stats": {

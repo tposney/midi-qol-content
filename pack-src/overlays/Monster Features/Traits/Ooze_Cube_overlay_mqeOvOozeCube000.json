@@ -70,7 +70,7 @@
               "item": "engulf",
               "rollModifier": "disadvantage",
               "rolls": "save",
-              "then": [
+              "ifSaved": [
                 {
                   "type": "move",
                   "place": "beside",

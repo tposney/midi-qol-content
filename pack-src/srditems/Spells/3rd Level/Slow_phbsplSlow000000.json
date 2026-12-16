@@ -184,7 +184,7 @@
                   "dc": "@entry.origin.dc",
                   "to": "self",
                   "label": "Slow",
-                  "then": [
+                  "ifSaved": [
                     {
                       "type": "end"
                     }
@@ -293,11 +293,11 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "5cf0e04fba9f"
+      "stamp": "fcb19ec57f26"
     }
   },
   "_stats": {

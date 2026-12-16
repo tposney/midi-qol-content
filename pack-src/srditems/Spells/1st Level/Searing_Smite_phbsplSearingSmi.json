@@ -260,7 +260,7 @@
                   "dc": "@entry.origin.dc",
                   "to": "self",
                   "label": "Searing Smite",
-                  "then": [
+                  "ifSaved": [
                     {
                       "type": "end"
                     }
@@ -336,11 +336,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "fc29c38babcc"
+      "stamp": "a194182691f9"
     }
   },
   "_stats": {

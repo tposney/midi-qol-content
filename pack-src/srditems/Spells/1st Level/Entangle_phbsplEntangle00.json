@@ -202,7 +202,7 @@
                     "ath"
                   ],
                   "dc": "@entry.origin.dc",
-                  "then": [
+                  "ifPassed": [
                     {
                       "type": "end"
                     }
@@ -256,11 +256,11 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "14.20.0.1"
+        "version": "14.20.0.2"
       }
     },
     "midi-qol-content": {
-      "stamp": "eef1a8644738"
+      "stamp": "b5f6e559c24f"
     }
   },
   "_stats": {

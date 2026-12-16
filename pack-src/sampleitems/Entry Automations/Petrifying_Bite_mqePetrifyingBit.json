@@ -334,12 +334,12 @@
                 {
                   "type": "use",
                   "activity": "F1PtXI8qWCDVPDGz",
-                  "then": [
+                  "ifSaved": [
                     {
                       "type": "end"
                     }
                   ],
-                  "else": [
+                  "ifFailed": [
                     {
                       "type": "end"
                     }

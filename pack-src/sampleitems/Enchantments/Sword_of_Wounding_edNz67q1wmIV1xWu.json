@@ -373,7 +373,7 @@
                   ],
                   "dc": "15",
                   "label": "Sword of Wounding",
-                  "then": [
+                  "ifSaved": [
                     {
                       "type": "end"
                     }
@@ -429,11 +429,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "d855005b59ec"
+      "stamp": "c393a0173333"
     }
   },
   "_stats": {

@@ -286,7 +286,7 @@
                     "ath"
                   ],
                   "dc": "@entry.origin.dc",
-                  "then": [
+                  "ifPassed": [
                     {
                       "type": "end"
                     }
@@ -336,11 +336,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "dcaebe4aa54e"
+      "stamp": "e1f06ac937e0"
     }
   },
   "_stats": {

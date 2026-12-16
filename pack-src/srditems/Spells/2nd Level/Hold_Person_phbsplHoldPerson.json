@@ -151,7 +151,7 @@
                   "dc": "@entry.origin.dc",
                   "to": "self",
                   "label": "Hold Person",
-                  "then": [
+                  "ifSaved": [
                     {
                       "type": "end"
                     }
@@ -207,11 +207,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "6fbd2ce4c277"
+      "stamp": "d1cf1f0b1307"
     }
   },
   "_stats": {
