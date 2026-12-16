@@ -133,7 +133,7 @@
             {
               "type": "fails",
               "which": "triggering",
-              "for": [
+              "to": [
                 "targets",
                 "self"
               ]

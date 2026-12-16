@@ -35,7 +35,7 @@
             "is": "near",
             "within": 5,
             "of": "self",
-            "filter": "event.creature?.uuid !== self.actor?.uuid"
+            "filter": "creature?.actor?.uuid !== self.actor?.uuid"
           },
           "offer": "reaction",
           "activity": "Hjm3PZRt6NdVXiFa",

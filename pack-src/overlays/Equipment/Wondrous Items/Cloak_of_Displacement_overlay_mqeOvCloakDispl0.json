@@ -34,7 +34,7 @@
           "id": "displaced",
           "on": "attacked",
           "label": "Cloak of Displacement",
-          "if": "['walk', 'fly', 'swim', 'climb', 'burrow'].some(k => (bearer.system.attributes.movement[k] ?? 0) > 0) && !hasEffect(bearer, { effect: 'LeHRRFBeh8gH0Us8' })",
+          "if": "['walk', 'fly', 'swim', 'climb', 'burrow'].some(k => (self.actor.system.attributes.movement[k] ?? 0) > 0) && !hasEffect(self.actor, { effect: 'LeHRRFBeh8gH0Us8' })",
           "do": [
             {
               "type": "bonus",
@@ -49,7 +49,7 @@
           "id": "suppress",
           "on": "damaged",
           "label": "Cloak of Displacement: suppressed",
-          "if": "!hasEffect(bearer, { effect: 'LeHRRFBeh8gH0Us8' })",
+          "if": "!hasEffect(self.actor, { effect: 'LeHRRFBeh8gH0Us8' })",
           "do": [
             {
               "type": "effect",

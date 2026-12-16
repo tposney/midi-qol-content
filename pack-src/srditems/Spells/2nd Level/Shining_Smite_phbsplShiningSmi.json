@@ -156,8 +156,8 @@
                   "type": "modifier",
                   "mode": "advantage",
                   "rolls": "attack",
-                  "for": "source",
-                  "label": "Shining Smite"
+                  "label": "Shining Smite",
+                  "to": "source"
                 }
               ]
             },
@@ -238,11 +238,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "5411beadf12f"
+      "stamp": "372a8a538a07"
     }
   },
   "_id": "phbsplShiningSmi",

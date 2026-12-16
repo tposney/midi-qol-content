@@ -126,9 +126,9 @@
                 "type": "modifier",
                 "mode": "success",
                 "rolls": "save",
-                "for": "target",
                 "if": "!!combat && !target.isAlly",
-                "label": "Enthrall: fighting"
+                "label": "Enthrall: fighting",
+                "to": "targets"
               }
             ]
           }
@@ -204,11 +204,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "90d78f4fec14"
+      "stamp": "bd120b836ad4"
     }
   },
   "_stats": {

@@ -144,9 +144,9 @@
                 "type": "modifier",
                 "mode": "advantage",
                 "rolls": "save",
-                "for": "target",
                 "if": "tags.target.sizeRank >= 3",
-                "label": "Ensnaring Strike: Large or larger"
+                "label": "Ensnaring Strike: Large or larger",
+                "to": "targets"
               }
             ]
           }
@@ -336,11 +336,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.1"
+        "version": "14.20.0.2"
       }
     },
     "midi-qol-content": {
-      "stamp": "e1f06ac937e0"
+      "stamp": "a5adcb9f3739"
     }
   },
   "_stats": {

@@ -150,7 +150,7 @@
               "type": "effect",
               "mode": "remove",
               "what": "@choices.restore",
-              "to": "target"
+              "to": "targets"
             }
           ]
         }
@@ -159,11 +159,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "6110b912ce2e"
+      "stamp": "d2ccdd98bbed"
     }
   },
   "_stats": {

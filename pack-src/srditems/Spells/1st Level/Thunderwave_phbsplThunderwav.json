@@ -140,7 +140,7 @@
               {
                 "type": "move",
                 "push": 10,
-                "from": "user",
+                "from": "source",
                 "to": "target"
               }
             ]
@@ -168,11 +168,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "986ff7dc8f8b"
+      "stamp": "ad4e21fe64ea"
     }
   },
   "_stats": {

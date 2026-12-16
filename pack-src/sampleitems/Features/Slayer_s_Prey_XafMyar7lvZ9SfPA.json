@@ -125,7 +125,7 @@
               "type": "effect",
               "mode": "apply",
               "what": "4YzIMnzXG4F9fNLa",
-              "to": "target",
+              "to": "targets",
               "dependsOn": "slayersPreyRngr0"
             }
           ]
@@ -154,11 +154,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "f201086aa922"
+      "stamp": "967004608c21"
     }
   },
   "system": {

@@ -74,7 +74,7 @@
                 {
                   "type": "move",
                   "place": "beside",
-                  "from": "bearer"
+                  "from": "self"
                 }
               ]
             }

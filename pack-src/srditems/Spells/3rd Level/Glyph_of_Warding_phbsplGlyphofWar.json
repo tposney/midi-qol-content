@@ -282,7 +282,7 @@
             "id": "explode",
             "on": "area.entered",
             "label": "Glyph of Warding: the rune explodes",
-            "if": "event.moved && (!choices.creatures?.length || choices.creatures.includes(event.creature.system.details?.type?.value))",
+            "if": "event.moved && (!choices.creatures?.length || choices.creatures.includes(creature.actor.system.details?.type?.value))",
             "do": [
               {
                 "type": "use",
@@ -317,11 +317,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.5"
+        "version": "14.20.0.6"
       }
     },
     "midi-qol-content": {
-      "stamp": "975d57f932d4"
+      "stamp": "435009103b83"
     }
   },
   "_stats": {

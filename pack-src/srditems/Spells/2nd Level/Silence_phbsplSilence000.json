@@ -139,7 +139,7 @@
                 "type": "effect",
                 "mode": "apply",
                 "what": "mqsSilenceZone00",
-                "to": "event.creature"
+                "to": "creature"
               }
             ]
           }
@@ -217,11 +217,11 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "14.20.0.1"
+        "version": "14.20.0.2"
       }
     },
     "midi-qol-content": {
-      "stamp": "93cc626d581e"
+      "stamp": "0c5903c370db"
     }
   },
   "_stats": {

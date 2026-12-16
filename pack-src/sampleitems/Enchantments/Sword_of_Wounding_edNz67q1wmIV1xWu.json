@@ -292,7 +292,7 @@
           },
           {
             "key": "flags.midi-qol.entries",
-            "value": "[{\"id\": \"wounding\", \"on\": \"use.target.hit\", \"label\": \"Sword of Wounding\", \"do\": [{\"type\": \"save\", \"ability\": [\"con\"], \"dc\": \"15\", \"to\": \"target\", \"label\": \"Sword of Wounding\", \"else\": [{\"type\": \"effect\", \"mode\": \"apply\", \"what\": \"MpSL19PAvrQTJZTG\", \"to\": \"target\"}]}]}]",
+            "value": "[{\"id\": \"wounding\", \"on\": \"use.target.hit\", \"label\": \"Sword of Wounding\", \"do\": [{\"type\": \"save\", \"ability\": [\"con\"], \"dc\": \"15\", \"to\": \"target\", \"label\": \"Sword of Wounding\", \"ifFailed\": [{\"type\": \"effect\", \"mode\": \"apply\", \"what\": \"MpSL19PAvrQTJZTG\", \"to\": \"target\"}]}]}]",
             "priority": 20,
             "type": "add"
           }
@@ -429,11 +429,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.1"
+        "version": "14.20.0.2"
       }
     },
     "midi-qol-content": {
-      "stamp": "c393a0173333"
+      "stamp": "82032613e7ec"
     }
   },
   "_stats": {

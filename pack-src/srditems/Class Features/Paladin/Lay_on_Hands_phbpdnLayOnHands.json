@@ -228,7 +228,7 @@
               "type": "effect",
               "mode": "remove",
               "what": "poisoned",
-              "to": "target"
+              "to": "targets"
             }
           ]
         }
@@ -237,11 +237,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "bfaf8215ca4b"
+      "stamp": "32183bf6c15e"
     }
   },
   "_stats": {

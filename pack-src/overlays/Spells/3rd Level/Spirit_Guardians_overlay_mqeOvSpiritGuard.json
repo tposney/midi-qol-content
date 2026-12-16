@@ -78,7 +78,7 @@
           "do": [
             {
               "type": "designate",
-              "for": "unaffected"
+              "to": "choices.unaffected"
             }
           ]
         }

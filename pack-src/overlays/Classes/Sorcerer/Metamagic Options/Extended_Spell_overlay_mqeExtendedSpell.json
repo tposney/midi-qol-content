@@ -85,7 +85,7 @@
             ],
             "label": "midi-qol.Metamagic.SorceryPoints"
           },
-          "groupLimit": "bearer.items.some(i => i.identifier === 'sorcery-incarnate') && hasEffect(bearer, 'innate-sorcery') ? 2 : 1",
+          "groupLimit": "self.actor.items.some(i => i.identifier === 'sorcery-incarnate') && hasEffect(self.actor, 'innate-sorcery') ? 2 : 1",
           "on": [
             "use.configure",
             "use.end"

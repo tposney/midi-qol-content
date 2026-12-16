@@ -61,7 +61,7 @@
             ],
             "label": "midi-qol.Metamagic.SorceryPoints"
           },
-          "groupLimit": "bearer.items.some(i => i.identifier === 'sorcery-incarnate') && hasEffect(bearer, 'innate-sorcery') ? 2 : 1",
+          "groupLimit": "self.actor.items.some(i => i.identifier === 'sorcery-incarnate') && hasEffect(self.actor, 'innate-sorcery') ? 2 : 1",
           "on": "use.saves",
           "if": "tags.use.kind === 'spell' && (use.activity.type === 'save' || !!use.activity.save?.ability?.size)",
           "choose": {
@@ -74,7 +74,7 @@
               "type": "modifier",
               "mode": "disadvantage",
               "rolls": "save",
-              "for": "heightened"
+              "to": "choices.heightened"
             }
           ]
         }

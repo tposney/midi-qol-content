@@ -41,7 +41,7 @@
                 "deafened",
                 "poisoned"
               ],
-              "to": "target"
+              "to": "targets"
             }
           ]
         }

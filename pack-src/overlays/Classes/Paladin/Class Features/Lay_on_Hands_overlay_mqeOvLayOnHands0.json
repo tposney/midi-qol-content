@@ -38,7 +38,7 @@
               "type": "effect",
               "mode": "remove",
               "what": "poisoned",
-              "to": "target"
+              "to": "targets"
             }
           ]
         }

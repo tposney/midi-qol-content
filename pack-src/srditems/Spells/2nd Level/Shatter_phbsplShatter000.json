@@ -139,9 +139,9 @@
                 "type": "modifier",
                 "mode": "disadvantage",
                 "rolls": "save",
-                "for": "target",
                 "if": "isA(target, 'construct')",
-                "label": "Shatter: Construct"
+                "label": "Shatter: Construct",
+                "to": "targets"
               }
             ]
           }
@@ -168,11 +168,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "63232082a7d2"
+      "stamp": "a77dc75fc929"
     }
   },
   "_stats": {

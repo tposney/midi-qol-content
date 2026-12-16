@@ -43,7 +43,7 @@
                 "poisoned",
                 "stunned"
               ],
-              "to": "target"
+              "to": "targets"
             }
           ]
         }

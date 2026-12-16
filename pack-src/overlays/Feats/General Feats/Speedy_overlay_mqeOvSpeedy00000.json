@@ -41,8 +41,8 @@
               "type": "modifier",
               "mode": "disadvantage",
               "rolls": "attack",
-              "for": "source",
-              "label": "Speedy"
+              "label": "Speedy",
+              "to": "source"
             }
           ]
         }

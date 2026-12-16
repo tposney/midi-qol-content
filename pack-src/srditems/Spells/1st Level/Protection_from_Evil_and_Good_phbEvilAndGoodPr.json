@@ -161,8 +161,8 @@
                   "type": "modifier",
                   "mode": "disadvantage",
                   "rolls": "attack",
-                  "for": "attacker",
-                  "label": "Protection from Evil and Good"
+                  "label": "Protection from Evil and Good",
+                  "to": "source"
                 }
               ]
             },
@@ -222,11 +222,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.1"
+        "version": "14.20.0.2"
       }
     },
     "midi-qol-content": {
-      "stamp": "db8ef02f966a"
+      "stamp": "339644a3ac9e"
     }
   },
   "_stats": {

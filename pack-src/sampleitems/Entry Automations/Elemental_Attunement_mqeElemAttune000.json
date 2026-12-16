@@ -201,7 +201,7 @@
                   "if": "choices.move !== 'No movement'",
                   "ability": "str",
                   "dc": "@abilities.wis.dc",
-                  "to": "target",
+                  "to": "targets",
                   "label": "Elemental Strike",
                   "ifFailed": [
                     {
@@ -252,11 +252,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.2"
+        "version": "14.20.0.3"
       }
     },
     "midi-qol-content": {
-      "stamp": "766cd8443679"
+      "stamp": "f412b69709c4"
     }
   },
   "_stats": {

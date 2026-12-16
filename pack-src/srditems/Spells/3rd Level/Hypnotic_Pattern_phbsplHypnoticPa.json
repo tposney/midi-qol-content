@@ -184,7 +184,7 @@
                 "is": "near",
                 "within": 5,
                 "of": "self",
-                "filter": "event.creature?.uuid !== self.actor?.uuid"
+                "filter": "creature?.actor?.uuid !== self.actor?.uuid"
               },
               "do": [
                 {
@@ -249,11 +249,11 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "1b4d7f27a240"
+      "stamp": "f313db69c8dd"
     }
   },
   "_stats": {

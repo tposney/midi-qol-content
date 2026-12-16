@@ -161,8 +161,8 @@
                   "type": "modifier",
                   "mode": "disadvantage",
                   "rolls": "attack",
-                  "for": "attacker",
-                  "label": "Blur"
+                  "label": "Blur",
+                  "to": "source"
                 }
               ]
             }
@@ -200,11 +200,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "b910bbe0fa00"
+      "stamp": "03647c29adb4"
     }
   },
   "_stats": {

@@ -128,9 +128,9 @@
                 "type": "modifier",
                 "mode": "advantage",
                 "rolls": "save",
-                "for": "target",
                 "if": "!!combat",
-                "label": "Charm Person: fighting it"
+                "label": "Charm Person: fighting it",
+                "to": "targets"
               }
             ]
           }
@@ -215,11 +215,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "f5786e459029"
+      "stamp": "792bd55c6fcb"
     }
   },
   "_stats": {

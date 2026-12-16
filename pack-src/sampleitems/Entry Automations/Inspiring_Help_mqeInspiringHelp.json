@@ -123,7 +123,7 @@
                 {
                   "type": "damage",
                   "formula": "1d6",
-                  "to": "target",
+                  "to": "targets",
                   "label": "Inspiring Help"
                 },
                 {

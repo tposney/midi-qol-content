@@ -168,7 +168,7 @@
               "type": "effect",
               "mode": "apply",
               "what": "abjBreakerSupp00",
-              "to": "target",
+              "to": "targets",
               "expiry": "useEnd"
             }
           ]
@@ -202,11 +202,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "66e835cda956"
+      "stamp": "e1465b2b4eee"
     }
   },
   "system": {
