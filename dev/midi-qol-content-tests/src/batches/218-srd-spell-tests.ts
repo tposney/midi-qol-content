@@ -27,9 +27,11 @@ export function register218SrdSpellTests() {
       const orc2 = () => getToken(target2Name) as any;
 
       async function made(actor: any, data: object[]): Promise<any[]> {
-        const items = await actor.createEmbeddedDocuments("Item", data);
-        for (const item of items) cleanup.push(() => actor.items.get(item.id)?.delete());
-        return items;
+        const created: any[] = await actor.createEmbeddedDocuments("Item", data);
+        for (const item of created) cleanup.push(() => actor.items.get(item.id)?.delete());
+        // In the order asked for: Foundry returns created documents in no fixed order
+        const left = [...created];
+        return data.map((d: any) => left.splice(Math.max(0, left.findIndex(item => item.name === d.name)), 1)[0]);
       }
       /** The pack's spell on the caster */
       async function spell(id: string, actor = caster()): Promise<any> {

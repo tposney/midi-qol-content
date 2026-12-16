@@ -26,9 +26,11 @@ export function register216SpellOverlayRulesTests() {
 
       /** Items made for the test, removed after it */
       async function made(actor: any, data: object[], keepId = false): Promise<any[]> {
-        const items = await actor.createEmbeddedDocuments("Item", data, { keepId });
-        for (const item of items) cleanup.push(() => actor.items.get(item.id)?.delete());
-        return items;
+        const created: any[] = await actor.createEmbeddedDocuments("Item", data, { keepId });
+        for (const item of created) cleanup.push(() => actor.items.get(item.id)?.delete());
+        // In the order asked for: Foundry returns created documents in no fixed order
+        const left = [...created];
+        return data.map((d: any) => left.splice(Math.max(0, left.findIndex(item => item.name === d.name)), 1)[0]);
       }
       async function use(item: any, activityId: string, target: any): Promise<any> {
         const activity = ((await fromUuid(item.uuid)) as any).system.activities.get(activityId);
