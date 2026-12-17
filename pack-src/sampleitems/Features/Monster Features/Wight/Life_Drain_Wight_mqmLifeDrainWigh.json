@@ -401,7 +401,7 @@
     "cover": null,
     "crewed": false
   },
-  "folder": "MonsterFeatFldr0",
+  "folder": "mqmFldrWight0000",
   "img": "icons/skills/wounds/injury-pain-body-orange.webp",
   "effects": [],
   "flags": {
@@ -432,12 +432,12 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0",
+        "version": "14.20.0.1",
         "monsterIdentifier": "wight"
       }
     },
     "midi-qol-content": {
-      "stamp": "4de509aa3db6"
+      "stamp": "094f7663a59b"
     }
   },
   "_stats": {

@@ -227,7 +227,7 @@
     "cover": null,
     "crewed": false
   },
-  "folder": "MonsterFeatFldr0",
+  "folder": "mqmFldrWraith000",
   "img": "icons/skills/wounds/injury-pain-body-orange.webp",
   "effects": [],
   "flags": {
@@ -258,12 +258,12 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0",
+        "version": "14.20.0.1",
         "monsterIdentifier": "wraith"
       }
     },
     "midi-qol-content": {
-      "stamp": "bd2caaddf9e7"
+      "stamp": "4ef4d97cdc63"
     }
   },
   "_stats": {

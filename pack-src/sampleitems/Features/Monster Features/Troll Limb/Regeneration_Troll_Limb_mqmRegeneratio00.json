@@ -200,7 +200,7 @@
     "cover": null,
     "crewed": false
   },
-  "folder": "MonsterFeatFldr0",
+  "folder": "mqmFldrTrollLimb",
   "img": "icons/skills/wounds/injury-stitched-flesh-red.webp",
   "effects": [
     {
@@ -274,12 +274,12 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.1",
+        "version": "14.20.0.2",
         "monsterIdentifier": "troll-limb"
       }
     },
     "midi-qol-content": {
-      "stamp": "a86121c71dad"
+      "stamp": "a643800a39ca"
     }
   },
   "_stats": {

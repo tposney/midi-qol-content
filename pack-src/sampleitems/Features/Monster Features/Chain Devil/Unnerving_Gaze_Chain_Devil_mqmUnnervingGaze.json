@@ -214,7 +214,7 @@
     "cover": null,
     "crewed": false
   },
-  "folder": "MonsterFeatFldr0",
+  "folder": "mqmFldrChainDevi",
   "img": "icons/magic/perception/eye-slit-red-orange.webp",
   "effects": [
     {
@@ -301,7 +301,7 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0",
+        "version": "14.20.0.1",
         "monsterIdentifier": "chain-devil"
       },
       "macros": {
@@ -315,7 +315,7 @@
       }
     },
     "midi-qol-content": {
-      "stamp": "aba27f9ed7af"
+      "stamp": "6643985848e8"
     }
   },
   "_stats": {

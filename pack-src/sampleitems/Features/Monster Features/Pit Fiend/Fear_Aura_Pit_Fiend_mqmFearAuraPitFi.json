@@ -214,7 +214,7 @@
     "cover": null,
     "crewed": false
   },
-  "folder": "MonsterFeatFldr0",
+  "folder": "mqmFldrPitFiend0",
   "img": "icons/creatures/unholy/demon-horned-winged-laughing.webp",
   "effects": [
     {
@@ -278,7 +278,7 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0",
+        "version": "14.20.0.1",
         "monsterIdentifier": "pit-fiend"
       },
       "macros": {
@@ -292,7 +292,7 @@
       }
     },
     "midi-qol-content": {
-      "stamp": "f6544926b561"
+      "stamp": "6daf57c28e58"
     }
   },
   "_stats": {

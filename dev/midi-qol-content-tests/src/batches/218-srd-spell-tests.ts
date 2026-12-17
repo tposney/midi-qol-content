@@ -1488,6 +1488,107 @@ export function register218SrdSpellTests() {
           assert.isBelow(hp(skeleton()), skeletonStart, "Skeleton1, in the sphere, is caught too");
           assert.isTrue(await waitFor(() => !canvas!.scene!.regions.get(region.id), 5000), "the glyph ends once triggered");
         });
+
+        it("218.71 Call Lightning: the cast strikes the first bolt at the level cast and marks the caster; Lightning Strike spends no slot and is at that level; refused once the spell ends; the storm casts strike harder", async function () {
+          await testMessage("218.71", "Call Lightning");
+          this.timeout(60000);
+          rolls(false);
+          const call = await spell("phbsplCallLightn");
+          await wound(orc1(), -100);
+          const start = hp(orc1());
+          const activity = (id: string) => caster().items.get(call.id).system.activities.get(id);
+          // Cast at 4th level: the save fails (the d20 low), 4d10 of 1s
+          placeAt(orc1());
+          await midi().completeActivityUse(activity("sPDfCSoPWxrz2niL"), { consume: { spellSlot: false }, midiOptions: { spellLevel: 4,
+            workflowOptions: { targetConfirmation: "none", autoRollDamage: "always", fastForwardDamage: true } } }, { configure: false }, {});
+          await wait(800);
+          assert.equal(start - hp(orc1()), 4, "the first bolt: 4d10 at 4th level");
+          assert.ok(effectNamed(casterToken(), "Call Lightning"), "the caster marked");
+          assert.ok(caster().effects.find((e: any) => e.statuses.has("concentrating")), "concentrating");
+          // A later bolt: no slot, the cast's level
+          const slots = caster().system.spells.spell3.value;
+          placeAt(orc1());
+          await use(call, "dnd5eactivity000", []);
+          assert.equal(start - hp(orc1()), 8, "Lightning Strike: 4d10 again");
+          assert.equal(caster().system.spells.spell3.value, slots, "no slot spent");
+          // The spell ends with concentration: refused
+          for (const e of caster().effects.filter((e: any) => e.statuses.has("concentrating"))) await e.delete();
+          assert.isTrue(await waitFor(() => !effectNamed(casterToken(), "Call Lightning"), 5000), "the mark goes with concentration");
+          placeAt(orc1());
+          const late = await use(call, "dnd5eactivity000", []);
+          assert.isTrue(!late || !!late.aborted, "a strike after the spell ended is refused");
+          assert.equal(start - hp(orc1()), 8, "no more damage");
+          // In a storm, at 3rd level: 4d10, and the storm's strike too; the plain strike is refused
+          placeAt(orc1());
+          await use(call, "8DvTC5lYcdKn1Q3r", []);
+          assert.equal(start - hp(orc1()), 12, "the storm cast: 4d10");
+          assert.ok(effectNamed(casterToken(), "Call Lightning (Storm)"), "the storm mark");
+          placeAt(orc1());
+          await use(call, "mqsCallLightStrm", []);
+          assert.equal(start - hp(orc1()), 16, "the storm's strike: 4d10");
+          placeAt(orc1());
+          const plain = await use(call, "dnd5eactivity000", []);
+          assert.isTrue(!plain || !!plain.aborted, "the plain strike needs the plain cast");
+        });
+
+        it("218.72 Plant Growth: Overgrowth leaves an area where each foot of movement costs 4, lasting after the cast", async function () {
+          await testMessage("218.72", "Plant Growth");
+          this.timeout(30000);
+          const growth = await spell("phbsplPlantGrowt");
+          const before = new Set(canvas!.scene!.regions.map((r: any) => r.id));
+          placeAt(skeleton());
+          await use(growth, "dnd5eactivity000", []);
+          await wait(1000);
+          const region: any = canvas!.scene!.regions.find((r: any) => !before.has(r.id));
+          assert.ok(region, "the overgrowth's area stays");
+          const cost: any = region.behaviors.find((b: any) => b.type === "modifyMovementCost");
+          assert.equal(cost?.system.difficulties.walk, 4, "Foundry's movement cost behaviour, walking at 4");
+          const size = canvas!.grid!.size, doc = skeleton().document;
+          // Core's measure of a walked path over its terrain (the canvas token's cost function)
+          const path = skeleton().createTerrainMovementPath([{ x: doc.x, y: doc.y, elevation: 0, action: "walk" }, { x: doc.x + size, y: doc.y, elevation: 0, action: "walk" }]);
+          const measured: any = skeleton().measureMovementPath(path);
+          assert.equal(measured.cost, 4 * canvas!.grid!.distance, `one square costs 20 feet: ${measured.cost}`);
+        });
+
+        it("218.73 Magic Circle: a creature of a chosen type can't move in, another can; inside, the chosen types attack with Disadvantage; reversed, they can't move out", async function () {
+          await testMessage("218.73", "Magic Circle");
+          this.timeout(60000);
+          const circle = await spell("phbsplMagicCircl");
+          keepPlace(skeleton());
+          keepPlace(orc2());
+          const size = canvas!.grid!.size;
+          const sk = skeleton().document;
+          // The circle (10-foot radius) three squares east of Skeleton1, against Undead
+          const centre = { document: { x: sk.x + 3 * size, y: sk.y } };
+          placeAt(centre);
+          await use(circle, "dnd5eactivity000", [], { choices: { types: ["undead"] } });
+          await wait(1000);
+          const inCircle = { x: sk.x + 2 * size, y: sk.y };
+          await sk.move([inCircle], { animate: false });
+          await wait(1500);
+          assert.equal(skeleton().document.x, centre.document.x - 3 * size, `Skeleton1 turned back at the edge: x ${skeleton().document.x}`);
+          const o2 = orc2().document;
+          await o2.update({ x: sk.x, y: sk.y + size }, { animate: false, teleport: true });
+          await wait(300);
+          await o2.move([{ x: sk.x + 2 * size, y: sk.y + size }], { animate: false });
+          assert.isTrue(await waitFor(() => !!effectNamed(orc2(), "Magic Circle"), 5000), "Orc2, a Humanoid, walks in and is warded");
+          assert.equal(orc2().document.x, sk.x + 2 * size, "Orc2 inside");
+          // Skeleton1 shoots Orc2 inside: Disadvantage
+          const [bow] = await made(skeleton().actor, [{ name: "218 Bow", type: "weapon", img: "icons/svg/target.svg", system: { type: { value: "simpleR" }, activities: { t218bow000000000: {
+            _id: "t218bow000000000", type: "attack", activation: { type: "action" }, range: { override: true, value: "60", units: "ft" }, target: { affects: { type: "creature" } },
+            attack: { ability: "dex", type: { value: "ranged", classification: "weapon" } }, damage: { includeBase: false, parts: [{ custom: { enabled: true, formula: "1" }, types: ["piercing"] }] } } } } }]);
+          const shot = await use(bow, "t218bow000000000", [orc2()]);
+          assert.isTrue(!!shot?.attackRoll?.hasDisadvantage, "the Undead's attack has Disadvantage");
+          // Reversed around Skeleton1: it can't walk out
+          placeAt(skeleton());
+          await use(circle, "mqsMagicCircRevr", [], { choices: { types: ["undead"] } });
+          await wait(1000);
+          const here = skeleton().document.x;
+          await skeleton().document.move([{ x: here, y: skeleton().document.y - 3 * size }], { animate: false });
+          await wait(1500);
+          assert.equal(skeleton().document.x, here, "Skeleton1 can't leave the reversed circle");
+          assert.equal(skeleton().document.y, sk.y, "back where it was");
+        });
       });
     },
     { displayName: "218. SRD Spell Tests" }

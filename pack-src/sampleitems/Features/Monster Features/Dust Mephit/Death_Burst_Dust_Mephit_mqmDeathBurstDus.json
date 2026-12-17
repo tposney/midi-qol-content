@@ -224,7 +224,7 @@
     "cover": null,
     "crewed": false
   },
-  "folder": "MonsterFeatFldr0",
+  "folder": "mqmFldrDustMephi",
   "img": "icons/magic/death/skull-humanoid-white-blue.webp",
   "effects": [],
   "flags": {
@@ -245,12 +245,12 @@
     },
     "cat": {
       "automation": {
-        "version": "14.6.5",
+        "version": "14.20.0",
         "monsterIdentifier": "dust-mephit"
       }
     },
     "midi-qol-content": {
-      "stamp": "ef5c35823c94"
+      "stamp": "2a7b9a1b0bd4"
     }
   },
   "_stats": {

@@ -513,7 +513,7 @@
     "cover": null,
     "crewed": false
   },
-  "folder": "MonsterFeatFldr0",
+  "folder": "mqmFldrGiantToad",
   "img": "icons/creatures/abilities/mouth-teeth-rows-needles-purple.webp",
   "effects": [
     {
@@ -648,7 +648,7 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0",
+        "version": "14.20.0.1",
         "monsterIdentifier": "giant-toad"
       },
       "macros": {
@@ -669,7 +669,7 @@
       }
     },
     "midi-qol-content": {
-      "stamp": "6a7d793ba19a"
+      "stamp": "32ea9cf48f88"
     }
   },
   "_stats": {

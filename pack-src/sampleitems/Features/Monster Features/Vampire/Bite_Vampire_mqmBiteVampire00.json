@@ -474,7 +474,7 @@
     },
     "rarities": []
   },
-  "folder": "MonsterFeatFldr0",
+  "folder": "mqmFldrVampire00",
   "img": "icons/creatures/abilities/fangs-teeth-bite.webp",
   "effects": [],
   "flags": {
@@ -520,7 +520,7 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0",
+        "version": "14.20.0.1",
         "monsterIdentifier": "vampire"
       },
       "macros": {
@@ -534,7 +534,7 @@
       }
     },
     "midi-qol-content": {
-      "stamp": "048d8045dee3"
+      "stamp": "a85c7db9bedf"
     }
   },
   "_stats": {

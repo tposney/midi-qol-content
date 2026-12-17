@@ -214,7 +214,7 @@
     "cover": null,
     "crewed": false
   },
-  "folder": "MonsterFeatFldr0",
+  "folder": "mqmFldrHezrou000",
   "img": "icons/magic/air/fog-gas-smoke-swirling-orange.webp",
   "effects": [
     {
@@ -290,7 +290,7 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0",
+        "version": "14.20.0.1",
         "monsterIdentifier": "hezrou"
       },
       "macros": {
@@ -304,7 +304,7 @@
       }
     },
     "midi-qol-content": {
-      "stamp": "3aa8d3dd2f24"
+      "stamp": "2b2976d4e1d6"
     }
   },
   "_stats": {

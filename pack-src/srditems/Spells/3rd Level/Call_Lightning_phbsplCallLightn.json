@@ -2,7 +2,7 @@
   "name": "Call Lightning",
   "system": {
     "description": {
-      "value": "<p>A storm cloud appears at a point within range that you can see above yourself. It takes the shape of a Cylinder that is 10 feet tall with a 60-foot radius.</p><p>When you cast the spell, choose a point you can see under the cloud. A lightning bolt shoots from the cloud to that point. Each creature within 5 feet of that point makes a Dexterity saving throw, taking 3d10 Lightning damage on a failed save or half as much damage on a successful one.</p><p>Until the spell ends, you can take a Magic action to call down lightning in that way again, targeting the same point or a different one.</p><p>If you're outdoors in a storm when you cast this spell, the spell gives you control over that storm instead of creating a new one. Under such conditions, the spell's damage increases by 1d10.</p><p><strong>Using a Higher-Level Spell Slot.</strong> The damage increases by 1d10 for each spell slot level above 3.</p><section id=\"secret-UISNs3WQbYOUh9Zp\" class=\"secret hide-in-embed\"><p><strong>Foundry Note</strong></p><p>For later lightning strikes, select the spell level used for the original casting. The strike activities do not consume another spell slot.</p></section>",
+      "value": "<p>A storm cloud appears at a point within range that you can see above yourself. It takes the shape of a Cylinder that is 10 feet tall with a 60-foot radius.</p><p>When you cast the spell, choose a point you can see under the cloud. A lightning bolt shoots from the cloud to that point. Each creature within 5 feet of that point makes a Dexterity saving throw, taking 3d10 Lightning damage on a failed save or half as much damage on a successful one.</p><p>Until the spell ends, you can take a Magic action to call down lightning in that way again, targeting the same point or a different one.</p><p>If you're outdoors in a storm when you cast this spell, the spell gives you control over that storm instead of creating a new one. Under such conditions, the spell's damage increases by 1d10.</p><p><strong>Using a Higher-Level Spell Slot.</strong> The damage increases by 1d10 for each spell slot level above 3.</p><section id=\"secret-UISNs3WQbYOUh9Zp\" class=\"secret hide-in-embed\"><p><strong>Foundry Note</strong></p><p>Casting the spell (Call Lightning, or Call Lightning (Storm) outdoors in a storm) strikes the first bolt. Later bolts are the Lightning Strike activities: they spend no slot, are at the level the spell was cast, and are refused once the spell has ended.</p></section>",
       "chat": ""
     },
     "source": {
@@ -63,6 +63,226 @@
       "supply": 0
     },
     "activities": {
+      "sPDfCSoPWxrz2niL": {
+        "_id": "sPDfCSoPWxrz2niL",
+        "type": "save",
+        "activation": {
+          "type": "action",
+          "value": null,
+          "override": false,
+          "condition": ""
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "description": {
+          "value": "<p>Cast the spell: the storm cloud forms and the first bolt strikes the point you choose.</p>",
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "expiry": null,
+          "concentration": false,
+          "override": false
+        },
+        "effects": [
+          {
+            "_id": "mqsCallLightning"
+          }
+        ],
+        "range": {
+          "override": true,
+          "units": "spec",
+          "special": "Under the storm cloud",
+          "value": ""
+        },
+        "target": {
+          "prompt": true,
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "stationary": false,
+            "type": "sphere",
+            "size": "5",
+            "count": ""
+          },
+          "affects": {
+            "choice": false,
+            "type": "creature",
+            "count": "",
+            "special": ""
+          },
+          "override": true
+        },
+        "damage": {
+          "onSave": "half",
+          "parts": [
+            {
+              "number": 3,
+              "denomination": 10,
+              "bonus": "",
+              "types": [
+                "lightning"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "mode": "whole",
+                "number": 1,
+                "formula": ""
+              },
+              "modifiers": []
+            }
+          ]
+        },
+        "save": {
+          "ability": [
+            "dex"
+          ],
+          "dc": {
+            "calculation": "spellcasting",
+            "formula": ""
+          },
+          "visible": true,
+          "bonus": ""
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "sort": 100000,
+        "name": "Call Lightning",
+        "img": "systems/dnd5e/icons/svg/action/magic.svg",
+        "behaviors": [],
+        "flags": {},
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        }
+      },
+      "8DvTC5lYcdKn1Q3r": {
+        "type": "save",
+        "name": "Call Lightning (Storm)",
+        "_id": "8DvTC5lYcdKn1Q3r",
+        "img": "",
+        "sort": 200000,
+        "activation": {
+          "type": "action",
+          "value": null,
+          "override": false,
+          "condition": ""
+        },
+        "behaviors": [],
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "description": {
+          "value": "<p>Cast the spell outdoors in a storm: you control the storm, and each bolt deals 1d10 more damage.</p>",
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "expiry": null,
+          "concentration": false,
+          "override": false
+        },
+        "effects": [
+          {
+            "_id": "mqsCallLightStor"
+          }
+        ],
+        "flags": {},
+        "range": {
+          "units": "spec",
+          "override": true,
+          "special": "Under the storm cloud",
+          "value": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "stationary": false,
+            "units": "ft",
+            "type": "sphere",
+            "size": "5",
+            "count": ""
+          },
+          "affects": {
+            "choice": false,
+            "type": "creature",
+            "count": "",
+            "special": ""
+          },
+          "override": true,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "damage": {
+          "onSave": "half",
+          "parts": [
+            {
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "number": 4,
+              "denomination": 10,
+              "bonus": "",
+              "modifiers": [],
+              "types": [
+                "lightning"
+              ],
+              "scaling": {
+                "mode": "whole",
+                "number": 1,
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "save": {
+          "ability": [
+            "dex"
+          ],
+          "dc": {
+            "calculation": "spellcasting",
+            "formula": ""
+          },
+          "visible": true,
+          "bonus": ""
+        }
+      },
       "dnd5eactivity000": {
         "_id": "dnd5eactivity000",
         "type": "save",
@@ -154,7 +374,7 @@
           "recovery": [],
           "max": ""
         },
-        "sort": 200000,
+        "sort": 300000,
         "name": "Lightning Strike",
         "img": "",
         "behaviors": [],
@@ -167,93 +387,41 @@
           "requireAttunement": false,
           "requireIdentification": false,
           "requireMagic": false
-        }
+        },
+        "midiEntries": [
+          {
+            "id": "lasting",
+            "on": "use.configure",
+            "label": "Call Lightning: the spell has ended",
+            "if": "!hasEffect(self, { effect: 'mqsCallLightning' })",
+            "do": [
+              {
+                "type": "abort",
+                "reason": "Call Lightning has ended"
+              }
+            ]
+          }
+        ]
       },
-      "sPDfCSoPWxrz2niL": {
-        "type": "utility",
-        "name": "Cast Spell",
-        "_id": "sPDfCSoPWxrz2niL",
-        "img": "systems/dnd5e/icons/svg/action/magic.svg",
-        "sort": 100000,
-        "activation": {
-          "type": "action",
-          "override": false
-        },
-        "behaviors": [],
-        "consumption": {
-          "scaling": {
-            "allowed": false
-          },
-          "spellSlot": true,
-          "targets": []
-        },
-        "description": {
-          "value": "<p>Summon a towering storm cloud overhead, gathering thunder and lightning above the battlefield as you take control of the storm.</p>",
-          "chatFlavor": ""
-        },
-        "duration": {
-          "units": "inst",
-          "expiry": null,
-          "concentration": false,
-          "override": false
-        },
-        "effects": [],
-        "flags": {},
-        "range": {
-          "units": "self",
-          "override": false
-        },
-        "target": {
-          "template": {
-            "contiguous": false,
-            "stationary": false,
-            "units": "ft"
-          },
-          "affects": {
-            "choice": false
-          },
-          "override": false,
-          "prompt": true
-        },
-        "uses": {
-          "spent": 0,
-          "recovery": [],
-          "max": ""
-        },
-        "visibility": {
-          "level": {
-            "min": null,
-            "max": null
-          },
-          "requireAttunement": false,
-          "requireIdentification": false,
-          "requireMagic": false
-        },
-        "roll": {
-          "prompt": false,
-          "visible": false,
-          "name": "",
-          "formula": ""
-        }
-      },
-      "8DvTC5lYcdKn1Q3r": {
+      "mqsCallLightStrm": {
         "type": "save",
         "name": "Lightning Strike (Storm)",
-        "_id": "8DvTC5lYcdKn1Q3r",
+        "_id": "mqsCallLightStrm",
         "img": "",
-        "sort": 300000,
+        "sort": 400000,
         "activation": {
           "type": "action",
+          "value": null,
           "override": true,
           "condition": ""
         },
         "behaviors": [],
         "consumption": {
+          "targets": [],
           "scaling": {
             "allowed": false
           },
-          "spellSlot": false,
-          "targets": []
+          "spellSlot": false
         },
         "description": {
           "value": "<p>Use this activity for a strike from a storm-enhanced casting. Creatures within 5 feet of the chosen point make the spell's Dexterity saving throw against 4d10 Lightning damage.</p>",
@@ -261,9 +429,9 @@
         },
         "duration": {
           "units": "inst",
-          "expiry": null,
+          "override": true,
           "concentration": false,
-          "override": true
+          "expiry": null
         },
         "effects": [],
         "flags": {},
@@ -338,7 +506,21 @@
           },
           "visible": true,
           "bonus": ""
-        }
+        },
+        "midiEntries": [
+          {
+            "id": "lasting",
+            "on": "use.configure",
+            "label": "Call Lightning: the spell has ended",
+            "if": "!hasEffect(self, { effect: 'mqsCallLightStor' })",
+            "do": [
+              {
+                "type": "abort",
+                "reason": "Call Lightning has ended"
+              }
+            ]
+          }
+        ]
       }
     },
     "identifier": "call-lightning",
@@ -348,13 +530,103 @@
   "_id": "phbsplCallLightn",
   "type": "spell",
   "img": "icons/magic/lightning/bolt-strike-cloud-gray.webp",
-  "effects": [],
+  "effects": [
+    {
+      "_id": "mqsCallLightning",
+      "name": "Call Lightning",
+      "img": "icons/magic/lightning/bolt-strike-cloud-gray.webp",
+      "type": "base",
+      "disabled": false,
+      "transfer": false,
+      "duration": {
+        "value": 600,
+        "units": "seconds"
+      },
+      "description": "<p>You can call down another bolt as a Magic action (Lightning Strike), at the level you cast the spell.</p>",
+      "system": {
+        "changes": []
+      },
+      "flags": {
+        "dae": {
+          "selfTarget": true,
+          "selfTargetAlways": true,
+          "stackable": "noneName"
+        },
+        "midi-qol": {
+          "entries": [
+            {
+              "id": "cast-level",
+              "on": "use.configure",
+              "label": "Call Lightning: at the level cast",
+              "if": "use.activity?.id === 'dnd5eactivity000'",
+              "do": [
+                {
+                  "type": "change",
+                  "spellLevel": "@entry.origin.spellLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "_key": "!items.effects!phbsplCallLightn.mqsCallLightning"
+    },
+    {
+      "_id": "mqsCallLightStor",
+      "name": "Call Lightning (Storm)",
+      "img": "icons/magic/lightning/bolt-strike-cloud-gray.webp",
+      "type": "base",
+      "disabled": false,
+      "transfer": false,
+      "duration": {
+        "value": 600,
+        "units": "seconds"
+      },
+      "description": "<p>You control the storm: you can call down another bolt as a Magic action (Lightning Strike (Storm)), at the level you cast the spell, with 1d10 more damage.</p>",
+      "system": {
+        "changes": []
+      },
+      "flags": {
+        "dae": {
+          "selfTarget": true,
+          "selfTargetAlways": true,
+          "stackable": "noneName"
+        },
+        "midi-qol": {
+          "entries": [
+            {
+              "id": "cast-level",
+              "on": "use.configure",
+              "label": "Call Lightning: at the level cast",
+              "if": "use.activity?.id === 'mqsCallLightStrm'",
+              "do": [
+                {
+                  "type": "change",
+                  "spellLevel": "@entry.origin.spellLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "_key": "!items.effects!phbsplCallLightn.mqsCallLightStor"
+    }
+  ],
   "folder": "srdFolderLevel03",
   "sort": 3300000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "cat": {
+      "automation": {
+        "version": "14.20.0.1"
+      }
+    },
+    "midi-qol-content": {
+      "stamp": "36c5932dfcf7"
+    }
+  },
   "_stats": {
     "duplicateSource": null,
     "coreVersion": "14.370",

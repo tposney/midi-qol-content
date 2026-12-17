@@ -189,7 +189,7 @@
     "advancement": {},
     "crewed": false
   },
-  "folder": "MonsterFeatFldr0",
+  "folder": "mqmFldrGladiator",
   "img": "icons/skills/melee/swords-parry-block-blue.webp",
   "effects": [
     {
@@ -270,12 +270,12 @@
     },
     "cat": {
       "automation": {
-        "version": "14.6.9",
+        "version": "14.20.0",
         "monsterIdentifier": "gladiator"
       }
     },
     "midi-qol-content": {
-      "stamp": "0a1ab3170666"
+      "stamp": "86403cc0c92f"
     }
   },
   "_stats": {

@@ -190,7 +190,7 @@
     "cover": null,
     "crewed": false
   },
-  "folder": "MonsterFeatFldr0",
+  "folder": "mqmFldrBanditCap",
   "img": "icons/skills/melee/swords-parry-block-blue.webp",
   "effects": [
     {
@@ -271,12 +271,12 @@
     },
     "cat": {
       "automation": {
-        "version": "14.6.9",
+        "version": "14.20.0",
         "monsterIdentifier": "bandit-captain"
       }
     },
     "midi-qol-content": {
-      "stamp": "0666467d8d4b"
+      "stamp": "27d187ab44ca"
     }
   },
   "_stats": {

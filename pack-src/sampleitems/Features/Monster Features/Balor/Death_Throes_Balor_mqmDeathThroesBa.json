@@ -240,7 +240,7 @@
     "cover": null,
     "crewed": false
   },
-  "folder": "MonsterFeatFldr0",
+  "folder": "mqmFldrBalor0000",
   "img": "icons/magic/death/skeleton-skull-soul-blue.webp",
   "effects": [],
   "flags": {
@@ -261,12 +261,12 @@
     },
     "cat": {
       "automation": {
-        "version": "14.6.5",
+        "version": "14.20.0",
         "monsterIdentifier": "balor"
       }
     },
     "midi-qol-content": {
-      "stamp": "f6b0096c1b94"
+      "stamp": "c8e5cc9b04a3"
     }
   },
   "_stats": {

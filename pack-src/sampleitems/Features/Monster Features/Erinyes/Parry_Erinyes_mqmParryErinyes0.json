@@ -190,7 +190,7 @@
     "cover": null,
     "crewed": false
   },
-  "folder": "MonsterFeatFldr0",
+  "folder": "mqmFldrErinyes00",
   "img": "icons/skills/melee/swords-parry-block-blue.webp",
   "effects": [
     {
@@ -271,12 +271,12 @@
     },
     "cat": {
       "automation": {
-        "version": "14.6.9",
+        "version": "14.20.0",
         "monsterIdentifier": "erinyes"
       }
     },
     "midi-qol-content": {
-      "stamp": "baed15635682"
+      "stamp": "46dc87169d68"
     }
   },
   "_stats": {

@@ -190,7 +190,7 @@
     "cover": null,
     "crewed": false
   },
-  "folder": "MonsterFeatFldr0",
+  "folder": "mqmFldrWarriorVe",
   "img": "icons/skills/melee/swords-parry-block-blue.webp",
   "effects": [
     {
@@ -271,12 +271,12 @@
     },
     "cat": {
       "automation": {
-        "version": "14.6.9",
+        "version": "14.20.0",
         "monsterIdentifier": "warrior-veteran"
       }
     },
     "midi-qol-content": {
-      "stamp": "0d16920181fd"
+      "stamp": "f39fcc612df4"
     }
   },
   "_stats": {

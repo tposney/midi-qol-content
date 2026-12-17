@@ -190,7 +190,7 @@
     "cover": null,
     "crewed": false
   },
-  "folder": "MonsterFeatFldr0",
+  "folder": "mqmFldrKnight000",
   "img": "icons/skills/melee/swords-parry-block-blue.webp",
   "effects": [
     {
@@ -271,12 +271,12 @@
     },
     "cat": {
       "automation": {
-        "version": "14.6.9",
+        "version": "14.20.0",
         "monsterIdentifier": "knight"
       }
     },
     "midi-qol-content": {
-      "stamp": "826e6dbf6bcf"
+      "stamp": "841324aa60b8"
     }
   },
   "_stats": {
