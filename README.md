@@ -13,7 +13,12 @@ same.
 
 ## Installing
 
-Install by the manifest of its release on [GitHub](https://github.com/tposney/midi-qol-content/releases).
+In Foundry, *Install Module* and paste the manifest URL:
+
+    https://github.com/tposney/midi-qol-content/releases/download/latest-next-beta/module.json
+
+It is published on the same beta line as midi-qol 14.20 (`latest-next-beta`): Foundry offers its later releases to
+those who installed from this URL.
 
 ## What it supplies
 
@@ -63,6 +68,15 @@ The [Midi QOL wiki](https://github.com/tposney/midi-qol/wiki):
 
 The version in `module.json` and `package.json` is also the version CAT compares automations by: a sample item that
 changed since the last release tag gets it when the packs are compiled.
+
+
+## Releasing
+
+As midi-qol: raise `version` in `package.json` (and `module.json`'s), add the changelog entry, then
+`npm run release` (writes `package/module.json` and `package/midi-qol-content-v<version>.zip`), commit `package/`, and
+`npm run tag`. The tag starts `.github/workflows/release.yml`: the GitHub release for the version and the
+`latest-next-beta` manifest. A line that isn't a beta is also published to foundryvtt.com (the `foundry`
+environment's `FOUNDRY_API_TOKEN`).
 
 ## Licence
 

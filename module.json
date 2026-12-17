@@ -39,7 +39,9 @@
       }
     ]
   },
-  "esmodules": ["scripts/midi-qol-content.mjs"],
+  "esmodules": [
+    "scripts/midi-qol-content.mjs"
+  ],
   "packs": [
     {
       "name": "midiqol-sample-items",
@@ -61,7 +63,13 @@
       "path": "./packs/overlays",
       "type": "Item",
       "system": "dnd5e",
-      "flags": { "midi-qol": { "overlays": { "priority": 100 } } }
+      "flags": {
+        "midi-qol": {
+          "overlays": {
+            "priority": 100
+          }
+        }
+      }
     },
     {
       "name": "midiqol-recipes",
@@ -69,7 +77,13 @@
       "path": "./packs/recipes",
       "type": "Item",
       "system": "dnd5e",
-      "flags": { "midi-qol": { "recipes": { "priority": 100 } } }
+      "flags": {
+        "midi-qol": {
+          "recipes": {
+            "priority": 100
+          }
+        }
+      }
     },
     {
       "name": "midiqol-active-effects",
@@ -90,5 +104,12 @@
         "midiqol-active-effects"
       ]
     }
-  ]
+  ],
+  "url": "https://github.com/tposney/midi-qol-content",
+  "bugs": "https://github.com/tposney/midi-qol-content/issues",
+  "readme": "https://github.com/tposney/midi-qol-content/blob/main/README.md",
+  "changelog": "https://github.com/tposney/midi-qol-content/blob/main/CHANGELOG.md",
+  "license": "LICENSE",
+  "manifest": "https://github.com/tposney/midi-qol-content/releases/download/latest-next-beta/module.json",
+  "download": "https://github.com/tposney/midi-qol-content/releases/download/v{{version}}/midi-qol-content-v{{version}}.zip"
 }

@@ -9,7 +9,9 @@
     "extractPacks": "node tools/packs.mjs extract",
     "plans:multiattack": "node tools/multiattack-plans.mjs",
     "build:tests": "tsc --noEmit -p . && node tools/build-tests.mjs",
-    "test": "node --test"
+    "test": "node --test",
+    "release": "node tools/release.mjs",
+    "tag": "git remote get-url origin | grep -q github.com || { echo 'origin is not GitHub'; exit 1; }; git tag -a v$npm_package_version -m \"version $npm_package_version release tag\" && git push origin v$npm_package_version"
   },
   "devDependencies": {
     "@foundryvtt/foundryvtt-cli": "^1.0.3"
