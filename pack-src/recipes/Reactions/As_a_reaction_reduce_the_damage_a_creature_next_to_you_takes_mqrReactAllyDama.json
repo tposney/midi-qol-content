@@ -1,0 +1,82 @@
+{
+  "name": "As a reaction, reduce the damage a creature next to you takes",
+  "type": "feat",
+  "img": "icons/svg/shield.svg",
+  "_id": "mqrReactAllyDama",
+  "_key": "!items!mqrReactAllyDama",
+  "folder": "mqrFReactions000",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p>When another creature within 5 feet of the owner is damaged by an attack the owner can see, the owner is offered their reaction to reduce the damage (an interception).</p><table><tbody><tr><th>Attaches to</th><td>the item</td></tr><tr><th>Needs</th><td>a reaction activity (or the recipe's own)</td></tr><tr><th>Settings</th><td>Which activity is the reaction; the change to the damage, a formula (default -(1d10 + @prof))</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
+      "chat": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {
+      "mqrReactAlly0000": {
+        "_id": "mqrReactAlly0000",
+        "type": "utility",
+        "name": "Intercept",
+        "activation": {
+          "type": "reaction"
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          }
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "recipe": {
+        "id": "react-ally-damage",
+        "version": "1",
+        "attach": "item"
+      },
+      "configSpec": [
+        {
+          "key": "reaction",
+          "label": "The reaction",
+          "type": "activity",
+          "bring": "mqrReactAlly0000"
+        },
+        {
+          "key": "amount",
+          "label": "Change to the damage",
+          "type": "text",
+          "default": "-(1d10 + @prof)"
+        }
+      ],
+      "entries": [
+        {
+          "id": "intercept",
+          "on": "damaging",
+          "who": {
+            "is": "near",
+            "within": 5,
+            "of": "self",
+            "filter": "creature?.actor?.uuid !== self.actor?.uuid"
+          },
+          "offer": "reaction",
+          "activity": "@config.reaction",
+          "label": "Reduce the damage",
+          "if": "!!tags.use.attack && canSee(self.actor, use.token)",
+          "do": [
+            {
+              "type": "damageChange",
+              "stage": "flatReduction",
+              "amount": "@config.amount"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

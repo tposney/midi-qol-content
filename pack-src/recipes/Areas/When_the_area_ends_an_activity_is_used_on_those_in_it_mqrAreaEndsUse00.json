@@ -1,0 +1,52 @@
+{
+  "name": "When the area ends, an activity is used on those in it",
+  "type": "feat",
+  "img": "icons/svg/explosion.svg",
+  "_id": "mqrAreaEndsUse00",
+  "_key": "!items!mqrAreaEndsUse00",
+  "folder": "mqrFAreas0000000",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p>When the area the item placed ends, one of the item's activities is used on every creature still in it (a delayed blast).</p><table><tbody><tr><th>Attaches to</th><td>the item</td></tr><tr><th>Needs</th><td>an item that places a lasting area, and the activity used when it ends</td></tr><tr><th>Settings</th><td>Which activity</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
+      "chat": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "recipe": {
+        "id": "area-ends-use",
+        "version": "1",
+        "attach": "item"
+      },
+      "configSpec": [
+        {
+          "key": "activity",
+          "label": "The activity used when the area ends",
+          "type": "activity"
+        }
+      ],
+      "entries": [
+        {
+          "id": "ended",
+          "on": "area.ended",
+          "label": "The area ends",
+          "do": [
+            {
+              "type": "use",
+              "activity": "@config.activity",
+              "to": "area"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

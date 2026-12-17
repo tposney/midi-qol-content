@@ -1,0 +1,11 @@
+{
+  "name": "Damage taken",
+  "sorting": "a",
+  "folder": null,
+  "type": "Item",
+  "description": "Less damage for the item's owner, or for a creature that has the item's effect.",
+  "color": null,
+  "sort": 620000,
+  "_id": "mqrFDamagetaken0",
+  "_key": "!folders!mqrFDamagetaken0"
+}

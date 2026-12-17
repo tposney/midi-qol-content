@@ -1,0 +1,90 @@
+{
+  "name": "Extra damage the player may add on a hit",
+  "type": "feat",
+  "img": "icons/svg/upgrade.svg",
+  "_id": "mqrOfferedExtraD",
+  "_key": "!items!mqrOfferedExtraD",
+  "folder": "mqrFOnahit000000",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p>When the owner hits with an attack they are asked whether to add extra damage, once on each turn. With an activity chosen as its cost, taking it spends that activity's uses (a maneuver, a limited-use strike).</p><table><tbody><tr><th>Attaches to</th><td>the item</td></tr><tr><th>Needs</th><td>nothing</td></tr><tr><th>Settings</th><td>The damage, a formula (default 1d8); its type (default: the attack's own); which attacks</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
+      "chat": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "recipe": {
+        "id": "offered-extra-damage",
+        "version": "1",
+        "attach": "item"
+      },
+      "configSpec": [
+        {
+          "key": "formula",
+          "label": "Damage",
+          "type": "text",
+          "default": "1d8"
+        },
+        {
+          "key": "type",
+          "label": "Damage type (none: the attack's own)",
+          "type": "select",
+          "options": {
+            "list": "damageTypes"
+          }
+        },
+        {
+          "key": "with",
+          "label": "With",
+          "type": "select",
+          "default": "any",
+          "options": [
+            {
+              "value": "any",
+              "label": "Any attack"
+            },
+            {
+              "value": "weapon",
+              "label": "Weapon attacks"
+            },
+            {
+              "value": "spell",
+              "label": "Spell attacks"
+            }
+          ]
+        }
+      ],
+      "entries": [
+        {
+          "id": "offer",
+          "on": "use.hit",
+          "who": {
+            "is": "self"
+          },
+          "offer": "ask",
+          "limit": {
+            "per": "turn"
+          },
+          "label": "Add the extra damage?",
+          "if": "!!tags.use.attack && (config.with === 'any' || use.item?.type === config.with)",
+          "do": [
+            {
+              "type": "damage",
+              "formula": "@config.formula",
+              "damageType": "@config.type",
+              "to": "targets"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

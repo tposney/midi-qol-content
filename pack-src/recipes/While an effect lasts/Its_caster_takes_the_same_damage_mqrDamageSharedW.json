@@ -1,0 +1,47 @@
+{
+  "name": "Its caster takes the same damage",
+  "type": "feat",
+  "img": "icons/svg/aura.svg",
+  "_id": "mqrDamageSharedW",
+  "_key": "!items!mqrDamageSharedW",
+  "folder": "mqrFWhileaneffec",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p>Each time a creature with the effect takes damage, the one who applied the effect takes the same amount (a warding bond).</p><table><tbody><tr><th>Attaches to</th><td>one of the item's effects</td></tr><tr><th>Needs</th><td>nothing</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
+      "chat": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "recipe": {
+        "id": "damage-shared-with-caster",
+        "version": "1",
+        "attach": "effect",
+        "host": "!enchantment"
+      },
+      "entries": [
+        {
+          "id": "bond",
+          "on": "damaging",
+          "label": "Shared damage",
+          "do": [
+            {
+              "type": "transfer",
+              "to": "origin",
+              "keep": true,
+              "damageType": "none"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

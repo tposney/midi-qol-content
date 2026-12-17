@@ -1,0 +1,63 @@
+{
+  "name": "Damage for moving through the area",
+  "type": "feat",
+  "img": "icons/svg/ruins.svg",
+  "_id": "mqrAreaDamagePer",
+  "_key": "!items!mqrAreaDamagePer",
+  "folder": "mqrFAreas0000000",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p>A creature takes damage for the distance it moves within the area the activity places (spikes, thorns, broken ground).</p><table><tbody><tr><th>Attaches to</th><td>one of the item's activities</td></tr><tr><th>Needs</th><td>an activity that places a lasting area</td></tr><tr><th>Settings</th><td>The damage, a formula that may read @event.distance, the feet moved (default 2d4 for each 5 feet); its type (default piercing)</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
+      "chat": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "recipe": {
+        "id": "area-damage-per-distance",
+        "version": "1",
+        "attach": "activity"
+      },
+      "configSpec": [
+        {
+          "key": "formula",
+          "label": "Damage",
+          "type": "text",
+          "default": "(2 * floor(@event.distance / 5))d4"
+        },
+        {
+          "key": "type",
+          "label": "Damage type",
+          "type": "select",
+          "options": {
+            "list": "damageTypes"
+          },
+          "default": "piercing"
+        }
+      ],
+      "entries": [
+        {
+          "id": "moved",
+          "on": "area.moved",
+          "label": "Moving through the area",
+          "do": [
+            {
+              "type": "damage",
+              "formula": "@config.formula",
+              "damageType": "@config.type",
+              "to": "creature"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "name": "Can't regain hit points",
+  "type": "feat",
+  "img": "icons/svg/blood.svg",
+  "_id": "mqrNoHealing0000",
+  "_key": "!items!mqrNoHealing0000",
+  "folder": "mqrFWhileaneffec",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p>While a creature has the effect, healing does nothing for it.</p><table><tbody><tr><th>Attaches to</th><td>one of the item's effects</td></tr><tr><th>Needs</th><td>nothing</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
+      "chat": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "recipe": {
+        "id": "no-healing",
+        "version": "1",
+        "attach": "effect",
+        "host": "!enchantment"
+      },
+      "entries": [
+        {
+          "id": "blocked",
+          "on": "healing",
+          "label": "Can't regain hit points",
+          "do": [
+            {
+              "type": "damageChange",
+              "stage": "complete",
+              "multiplier": 0,
+              "damageTypes": [
+                "healing"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

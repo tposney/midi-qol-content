@@ -1,0 +1,95 @@
+{
+  "name": "Attackers must save or choose another target",
+  "type": "feat",
+  "img": "icons/svg/shield.svg",
+  "_id": "mqrAttackersMust",
+  "_key": "!items!mqrAttackersMust",
+  "folder": "mqrFWhileaneffec",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p>A creature that attacks the one with the effect, or targets it with a damaging spell, must first make a save. On a failure it must choose another target or lose the attack (a sanctuary). Pair it with \"Ends when the creature attacks or casts\".</p><table><tbody><tr><th>Attaches to</th><td>one of the item's effects</td></tr><tr><th>Needs</th><td>nothing</td></tr><tr><th>Settings</th><td>The save's ability (default Wisdom); the DC, a formula (default: the DC of what applied the effect)</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
+      "chat": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "recipe": {
+        "id": "attackers-must-save",
+        "version": "1",
+        "attach": "effect",
+        "host": "!enchantment"
+      },
+      "configSpec": [
+        {
+          "key": "ability",
+          "label": "The attacker's save",
+          "type": "select",
+          "options": [
+            {
+              "value": "str",
+              "label": "Strength"
+            },
+            {
+              "value": "dex",
+              "label": "Dexterity"
+            },
+            {
+              "value": "con",
+              "label": "Constitution"
+            },
+            {
+              "value": "int",
+              "label": "Intelligence"
+            },
+            {
+              "value": "wis",
+              "label": "Wisdom"
+            },
+            {
+              "value": "cha",
+              "label": "Charisma"
+            }
+          ],
+          "default": "wis"
+        },
+        {
+          "key": "dc",
+          "label": "DC",
+          "type": "text",
+          "default": "@entry.origin.dc"
+        }
+      ],
+      "entries": [
+        {
+          "id": "ward",
+          "on": "targeted",
+          "label": "Warded",
+          "if": "(!!tags.use.attack || (tags.use.kind === 'spell' && !!event.use?.activity?.hasDamage)) && !tags.use.area",
+          "do": [
+            {
+              "type": "save",
+              "ability": "@config.ability",
+              "dc": "@config.dc",
+              "by": "source",
+              "ifFailed": [
+                {
+                  "type": "retarget",
+                  "to": "choose",
+                  "orLose": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

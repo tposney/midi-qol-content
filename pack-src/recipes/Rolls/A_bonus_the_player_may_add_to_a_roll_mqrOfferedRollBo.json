@@ -1,0 +1,118 @@
+{
+  "name": "A bonus the player may add to a roll",
+  "type": "feat",
+  "img": "icons/svg/upgrade.svg",
+  "_id": "mqrOfferedRollBo",
+  "_key": "!items!mqrOfferedRollBo",
+  "folder": "mqrFRolls0000000",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p>While a creature has the effect, after it rolls it is asked whether to add a bonus to that roll: every time, or once on each turn (an emboldening bond, inspired help).</p><table><tbody><tr><th>Attaches to</th><td>one of the item's effects</td></tr><tr><th>Needs</th><td>nothing</td></tr><tr><th>Settings</th><td>The bonus, a formula (default 1d4); which rolls (default attack rolls, saving throws and ability checks); once a turn (default) or every roll</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
+      "chat": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "recipe": {
+        "id": "offered-roll-bonus",
+        "version": "1",
+        "attach": "effect",
+        "host": "!enchantment"
+      },
+      "configSpec": [
+        {
+          "key": "formula",
+          "label": "Bonus",
+          "type": "text",
+          "default": "1d4"
+        },
+        {
+          "key": "rolls",
+          "label": "Which rolls",
+          "type": "select",
+          "multiple": true,
+          "options": [
+            {
+              "value": "attack",
+              "label": "Attack rolls"
+            },
+            {
+              "value": "save",
+              "label": "Saving throws"
+            },
+            {
+              "value": "check",
+              "label": "Ability checks"
+            },
+            {
+              "value": "skill",
+              "label": "Skill checks"
+            }
+          ],
+          "default": [
+            "attack",
+            "save",
+            "check"
+          ]
+        },
+        {
+          "key": "often",
+          "label": "How often",
+          "type": "select",
+          "default": "turn",
+          "options": [
+            {
+              "value": "turn",
+              "label": "Once on each turn"
+            },
+            {
+              "value": "always",
+              "label": "Every roll"
+            }
+          ]
+        }
+      ],
+      "entries": [
+        {
+          "id": "turn",
+          "on": "roll.postResult",
+          "offer": "ask",
+          "limit": {
+            "per": "turn"
+          },
+          "label": "Add the bonus?",
+          "if": "config.often !== 'always' && [config.rolls ?? []].flat().includes(event.kind)",
+          "do": [
+            {
+              "type": "bonus",
+              "kind": "add",
+              "formula": "@config.formula"
+            }
+          ]
+        },
+        {
+          "id": "always",
+          "on": "roll.postResult",
+          "offer": "ask",
+          "label": "Add the bonus?",
+          "if": "config.often === 'always' && [config.rolls ?? []].flat().includes(event.kind)",
+          "do": [
+            {
+              "type": "bonus",
+              "kind": "add",
+              "formula": "@config.formula"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

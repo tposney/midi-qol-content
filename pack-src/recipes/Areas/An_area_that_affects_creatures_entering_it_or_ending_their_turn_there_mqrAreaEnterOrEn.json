@@ -1,0 +1,84 @@
+{
+  "name": "An area that affects creatures entering it or ending their turn there",
+  "type": "feat",
+  "img": "icons/svg/hazard.svg",
+  "_id": "mqrAreaEnterOrEn",
+  "_key": "!items!mqrAreaEnterOrEn",
+  "folder": "mqrFAreas0000000",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p>A creature that enters the area the activity places, or ends its turn there, has another of the item's activities used on it: a save for damage, a condition (guardian spirits, a cloud of blades).</p><table><tbody><tr><th>Attaches to</th><td>one of the item's activities</td></tr><tr><th>Needs</th><td>an activity that places a lasting area, and the activity used on creatures in it</td></tr><tr><th>Settings</th><td>Which activity is used on a creature; on entering, at the end of its turn there, or both (default)</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
+      "chat": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "recipe": {
+        "id": "area-enter-or-end-turn",
+        "version": "1",
+        "attach": "activity"
+      },
+      "configSpec": [
+        {
+          "key": "activity",
+          "label": "The activity used on a creature in the area",
+          "type": "activity"
+        },
+        {
+          "key": "when",
+          "label": "When",
+          "type": "select",
+          "default": "both",
+          "options": [
+            {
+              "value": "both",
+              "label": "On entering and at the end of its turn there"
+            },
+            {
+              "value": "enter",
+              "label": "On entering"
+            },
+            {
+              "value": "turn",
+              "label": "At the end of its turn there"
+            }
+          ]
+        }
+      ],
+      "entries": [
+        {
+          "id": "entered",
+          "on": "area.entered",
+          "label": "Entering the area",
+          "if": "config.when !== 'turn'",
+          "do": [
+            {
+              "type": "use",
+              "activity": "@config.activity"
+            }
+          ]
+        },
+        {
+          "id": "turn",
+          "on": "area.turnEnd",
+          "label": "Ending its turn in the area",
+          "if": "config.when !== 'enter'",
+          "do": [
+            {
+              "type": "use",
+              "activity": "@config.activity"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

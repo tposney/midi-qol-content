@@ -1,0 +1,65 @@
+{
+  "name": "Damage on a miss",
+  "type": "feat",
+  "img": "icons/svg/explosion.svg",
+  "_id": "mqrDamageOnMiss0",
+  "_key": "!items!mqrDamageOnMiss0",
+  "folder": "mqrFOnamissorama",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p>A target the activity's attack misses still takes some damage (a splash).</p><table><tbody><tr><th>Attaches to</th><td>one of the item's activities</td></tr><tr><th>Needs</th><td>an attack activity</td></tr><tr><th>Settings</th><td>The damage, a formula (default 1d4); its type (default acid)</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
+      "chat": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "recipe": {
+        "id": "damage-on-miss",
+        "version": "1",
+        "attach": "activity",
+        "host": "type === 'attack'"
+      },
+      "configSpec": [
+        {
+          "key": "formula",
+          "label": "Damage",
+          "type": "text",
+          "default": "1d4"
+        },
+        {
+          "key": "type",
+          "label": "Damage type",
+          "type": "select",
+          "options": {
+            "list": "damageTypes"
+          },
+          "default": "acid"
+        }
+      ],
+      "entries": [
+        {
+          "id": "splash",
+          "on": "use.target.each",
+          "label": "Damage on a miss",
+          "if": "!!outcome?.attack && !outcome.attack.hit",
+          "do": [
+            {
+              "type": "damage",
+              "formula": "@config.formula",
+              "damageType": "@config.type",
+              "to": "target"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "name": "A lesser effect on a successful save",
+  "type": "feat",
+  "img": "icons/svg/downgrade.svg",
+  "_id": "mqrEffectOnMadeS",
+  "_key": "!items!mqrEffectOnMadeS",
+  "folder": "mqrFOnamissorama",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p>A creature that succeeds on the activity's save gets one of the item's effects all the same (a brief, weaker version of what a failure gives).</p><table><tbody><tr><th>Attaches to</th><td>one of the item's activities</td></tr><tr><th>Needs</th><td>a save activity, and the effect a success gives</td></tr><tr><th>Settings</th><td>Which effect</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
+      "chat": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "recipe": {
+        "id": "effect-on-made-save",
+        "version": "1",
+        "attach": "activity",
+        "host": "type === 'save'"
+      },
+      "configSpec": [
+        {
+          "key": "effect",
+          "label": "The effect on a successful save",
+          "type": "effect",
+          "filter": "!transfer"
+        }
+      ],
+      "entries": [
+        {
+          "id": "brief",
+          "on": "use.target.saveSucceeded",
+          "label": "On a successful save",
+          "do": [
+            {
+              "type": "effect",
+              "mode": "apply",
+              "what": "@config.effect",
+              "to": "target"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

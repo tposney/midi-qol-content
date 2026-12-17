@@ -1,0 +1,45 @@
+{
+  "name": "Can't benefit from being invisible",
+  "type": "feat",
+  "img": "icons/svg/sun.svg",
+  "_id": "mqrCantBeInvisib",
+  "_key": "!items!mqrCantBeInvisib",
+  "folder": "mqrFWhileaneffec",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p>While a creature has the effect it gains nothing from being Invisible: it is outlined, glowing, marked.</p><table><tbody><tr><th>Attaches to</th><td>one of the item's effects</td></tr><tr><th>Needs</th><td>nothing</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
+      "chat": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "recipe": {
+        "id": "cant-be-invisible",
+        "version": "1",
+        "attach": "effect",
+        "host": "!enchantment"
+      },
+      "entries": [
+        {
+          "id": "outlined",
+          "on": "perception",
+          "label": "Can't benefit from Invisible",
+          "do": [
+            {
+              "type": "perception",
+              "invisible": false
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

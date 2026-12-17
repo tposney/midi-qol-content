@@ -256,16 +256,7 @@
               "type": "bonus",
               "kind": "activity",
               "chooseSlot": true,
-              "rolls": "damage",
-              "if": "!['fiend', 'undead'].includes(tags.target.type)"
-            },
-            {
-              "type": "bonus",
-              "kind": "activity",
-              "activity": "dnd5eactivity000",
-              "chooseSlot": true,
-              "rolls": "damage",
-              "if": "['fiend', 'undead'].includes(tags.target.type)"
+              "rolls": "damage"
             }
           ]
         }
@@ -273,11 +264,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "48f2a2ba24a8"
+      "stamp": "0ca5655fe557"
     }
   },
   "_stats": {

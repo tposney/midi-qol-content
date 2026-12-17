@@ -1,0 +1,63 @@
+{
+  "name": "Extra damage when this item hits",
+  "type": "feat",
+  "img": "icons/svg/sword.svg",
+  "_id": "mqrExtraDamageOn",
+  "_key": "!items!mqrExtraDamageOn",
+  "folder": "mqrFOnahit000000",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p>Each time an attack made with this item hits, it deals extra damage.</p><table><tbody><tr><th>Attaches to</th><td>the item</td></tr><tr><th>Needs</th><td>nothing</td></tr><tr><th>Settings</th><td>The damage, a formula (default 1d6); its type (default: the attack's own)</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
+      "chat": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "recipe": {
+        "id": "extra-damage-on-hit",
+        "version": "1",
+        "attach": "item"
+      },
+      "configSpec": [
+        {
+          "key": "formula",
+          "label": "Damage",
+          "type": "text",
+          "default": "1d6"
+        },
+        {
+          "key": "type",
+          "label": "Damage type (none: the attack's own)",
+          "type": "select",
+          "options": {
+            "list": "damageTypes"
+          }
+        }
+      ],
+      "entries": [
+        {
+          "id": "extra",
+          "on": "use.hit",
+          "label": "Extra damage",
+          "if": "!!tags.use.attack",
+          "do": [
+            {
+              "type": "damage",
+              "formula": "@config.formula",
+              "damageType": "@config.type",
+              "to": "targets"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -625,7 +625,7 @@ export function register218SrdSpellTests() {
           assert.equal(caster().system.spells.spell1.value, Math.max(1, slots) - 1, "a 1st-level slot spent");
         });
 
-        it("218.75 Divine Smite offered on a hit against an Undead: the Cast activity's own rule adds its 1d8, as when the spell is cast by itself", async function () {
+        it("218.75 Divine Smite offered on a hit against an Undead: one die more than against another creature", async function () {
           await testMessage("218.75", "Divine Smite on a hit, against an Undead");
           this.timeout(60000);
           rolls();
@@ -640,8 +640,8 @@ export function register218SrdSpellTests() {
           await wound(skeleton(), -100);
           const before = hp(skeleton());
           const w = await use(strike, STRIKE, [skeleton()]);
-          // The hit's 1, the smite's 2d8 and the Undead's 1d8, every die an 8 and doubled by the critical
-          assert.isTrue(await waitFor(() => before - hp(skeleton()) >= 49, 10000), `took ${before - hp(skeleton())}: other damage ${w?.otherDamageTotal}, rolls ${JSON.stringify((w?.otherDamageRolls ?? []).map((r: any) => r.formula))}`);
+          assert.isTrue(await waitFor(() => before - hp(skeleton()) >= 49, 10000), `took ${before - hp(skeleton())}: the hit's 1 and the smite's 6d8`);
+          assert.equal(w?.otherDamageTotal, 48, "3d8 against an Undead, doubled by the critical: one die more than against the Orc");
         });
 
         // 2nd level

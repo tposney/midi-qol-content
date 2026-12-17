@@ -1,0 +1,77 @@
+{
+  "name": "As a reaction, an attack on a creature next to you has disadvantage",
+  "type": "feat",
+  "img": "icons/svg/shield.svg",
+  "_id": "mqrReactDisadvan",
+  "_key": "!items!mqrReactDisadvan",
+  "folder": "mqrFReactions000",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p>When another creature within 5 feet of the owner is attacked by a creature the owner can see, the owner is offered their reaction to give the attack disadvantage (protection).</p><table><tbody><tr><th>Attaches to</th><td>the item</td></tr><tr><th>Needs</th><td>a reaction activity (or the recipe's own)</td></tr><tr><th>Settings</th><td>Which activity is the reaction</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
+      "chat": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {
+      "mqrReactProtect0": {
+        "_id": "mqrReactProtect0",
+        "type": "utility",
+        "name": "Protect",
+        "activation": {
+          "type": "reaction"
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          }
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "recipe": {
+        "id": "react-disadvantage",
+        "version": "1",
+        "attach": "item"
+      },
+      "configSpec": [
+        {
+          "key": "reaction",
+          "label": "The reaction",
+          "type": "activity",
+          "bring": "mqrReactProtect0"
+        }
+      ],
+      "entries": [
+        {
+          "id": "protect",
+          "on": "attacked",
+          "who": {
+            "is": "near",
+            "within": 5,
+            "of": "self",
+            "filter": "creature?.actor?.uuid !== self.actor?.uuid"
+          },
+          "offer": "reaction",
+          "activity": "@config.reaction",
+          "label": "Give the attack disadvantage",
+          "if": "canSee(self.actor, use.token)",
+          "do": [
+            {
+              "type": "bonus",
+              "kind": "mode",
+              "mode": "disadvantage",
+              "rolls": "attack"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

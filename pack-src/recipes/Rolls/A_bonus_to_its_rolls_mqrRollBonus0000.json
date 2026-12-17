@@ -1,0 +1,85 @@
+{
+  "name": "A bonus to its rolls",
+  "type": "feat",
+  "img": "icons/svg/upgrade.svg",
+  "_id": "mqrRollBonus0000",
+  "_key": "!items!mqrRollBonus0000",
+  "folder": "mqrFRolls0000000",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p>While a creature has the effect, the kinds of roll you choose get a bonus (or a penalty, with a negative formula).</p><table><tbody><tr><th>Attaches to</th><td>one of the item's effects</td></tr><tr><th>Needs</th><td>nothing</td></tr><tr><th>Settings</th><td>The bonus, a formula (default 1d4); which rolls (default all)</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
+      "chat": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "recipe": {
+        "id": "roll-bonus",
+        "version": "1",
+        "attach": "effect",
+        "host": "!enchantment"
+      },
+      "configSpec": [
+        {
+          "key": "formula",
+          "label": "Bonus",
+          "type": "text",
+          "default": "1d4"
+        },
+        {
+          "key": "rolls",
+          "label": "Which rolls",
+          "type": "select",
+          "multiple": true,
+          "options": [
+            {
+              "value": "attack",
+              "label": "Attack rolls"
+            },
+            {
+              "value": "save",
+              "label": "Saving throws"
+            },
+            {
+              "value": "check",
+              "label": "Ability checks"
+            },
+            {
+              "value": "skill",
+              "label": "Skill checks"
+            }
+          ],
+          "default": [
+            "attack",
+            "save",
+            "check",
+            "skill"
+          ]
+        }
+      ],
+      "entries": [
+        {
+          "id": "bonus",
+          "on": "roll.preResult",
+          "label": "Roll bonus",
+          "if": "[config.rolls ?? []].flat().includes(event.kind)",
+          "do": [
+            {
+              "type": "bonus",
+              "kind": "add",
+              "formula": "@config.formula"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "name": "As a reaction, reduce damage you take",
+  "type": "feat",
+  "img": "icons/svg/shield.svg",
+  "_id": "mqrReactReduceDa",
+  "_key": "!items!mqrReactReduceDa",
+  "folder": "mqrFReactions000",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p>When the owner takes damage they are offered their reaction to reduce it. The reaction is one of the item's activities, so its uses and cost are that activity's.</p><table><tbody><tr><th>Attaches to</th><td>the item</td></tr><tr><th>Needs</th><td>a reaction activity (or the recipe's own)</td></tr><tr><th>Settings</th><td>Which activity is the reaction; the change to the damage, a formula (default -5; negative reduces)</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
+      "chat": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {
+      "mqrReactReduce00": {
+        "_id": "mqrReactReduce00",
+        "type": "utility",
+        "name": "Reduce the damage",
+        "activation": {
+          "type": "reaction"
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          }
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "recipe": {
+        "id": "react-reduce-damage",
+        "version": "1",
+        "attach": "item"
+      },
+      "configSpec": [
+        {
+          "key": "reaction",
+          "label": "The reaction",
+          "type": "activity",
+          "bring": "mqrReactReduce00"
+        },
+        {
+          "key": "amount",
+          "label": "Change to the damage",
+          "type": "text",
+          "default": "-5"
+        }
+      ],
+      "entries": [
+        {
+          "id": "reduce",
+          "on": "damaging",
+          "offer": "reaction",
+          "activity": "@config.reaction",
+          "label": "Reduce the damage",
+          "do": [
+            {
+              "type": "damageChange",
+              "stage": "flatReduction",
+              "amount": "@config.amount"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

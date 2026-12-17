@@ -1,0 +1,122 @@
+{
+  "name": "Extra damage when the owner hits",
+  "type": "feat",
+  "img": "icons/svg/sword.svg",
+  "_id": "mqrOwnerExtraDam",
+  "_key": "!items!mqrOwnerExtraDam",
+  "folder": "mqrFOnahit000000",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p>Each time the item's owner hits with an attack (any, only with weapons, or only with spells), the attack deals extra damage: always, or once on each turn (a sneak attack, a colossus slayer).</p><table><tbody><tr><th>Attaches to</th><td>the item</td></tr><tr><th>Needs</th><td>nothing</td></tr><tr><th>Settings</th><td>The damage, a formula (default 1d6); its type (default: the attack's own); which attacks; every hit (default) or once on each turn</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
+      "chat": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "recipe": {
+        "id": "owner-extra-damage",
+        "version": "1",
+        "attach": "item"
+      },
+      "configSpec": [
+        {
+          "key": "formula",
+          "label": "Damage",
+          "type": "text",
+          "default": "1d6"
+        },
+        {
+          "key": "type",
+          "label": "Damage type (none: the attack's own)",
+          "type": "select",
+          "options": {
+            "list": "damageTypes"
+          }
+        },
+        {
+          "key": "with",
+          "label": "With",
+          "type": "select",
+          "default": "any",
+          "options": [
+            {
+              "value": "any",
+              "label": "Any attack"
+            },
+            {
+              "value": "weapon",
+              "label": "Weapon attacks"
+            },
+            {
+              "value": "spell",
+              "label": "Spell attacks"
+            }
+          ]
+        },
+        {
+          "key": "often",
+          "label": "How often",
+          "type": "select",
+          "default": "always",
+          "options": [
+            {
+              "value": "always",
+              "label": "Every hit"
+            },
+            {
+              "value": "turn",
+              "label": "Once on each turn"
+            }
+          ]
+        }
+      ],
+      "entries": [
+        {
+          "id": "always",
+          "on": "use.hit",
+          "who": {
+            "is": "self"
+          },
+          "label": "Extra damage",
+          "if": "!!tags.use.attack && config.often !== 'turn' && (config.with === 'any' || use.item?.type === config.with)",
+          "do": [
+            {
+              "type": "damage",
+              "formula": "@config.formula",
+              "damageType": "@config.type",
+              "to": "targets"
+            }
+          ]
+        },
+        {
+          "id": "turn",
+          "on": "use.hit",
+          "who": {
+            "is": "self"
+          },
+          "limit": {
+            "per": "turn"
+          },
+          "label": "Extra damage",
+          "if": "!!tags.use.attack && config.often === 'turn' && (config.with === 'any' || use.item?.type === config.with)",
+          "do": [
+            {
+              "type": "damage",
+              "formula": "@config.formula",
+              "damageType": "@config.type",
+              "to": "targets"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

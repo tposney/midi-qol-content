@@ -1,0 +1,11 @@
+{
+  "name": "Rolls",
+  "sorting": "a",
+  "folder": null,
+  "type": "Item",
+  "description": "Bonuses, advantage and disadvantage on the rolls of a creature that has the item's effect.",
+  "color": null,
+  "sort": 650000,
+  "_id": "mqrFRolls0000000",
+  "_key": "!folders!mqrFRolls0000000"
+}

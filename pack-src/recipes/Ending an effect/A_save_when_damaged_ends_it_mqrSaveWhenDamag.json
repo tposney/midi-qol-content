@@ -1,0 +1,71 @@
+{
+  "name": "A save when damaged ends it",
+  "type": "feat",
+  "img": "icons/svg/terror.svg",
+  "_id": "mqrSaveWhenDamag",
+  "_key": "!items!mqrSaveWhenDamag",
+  "folder": "mqrFEndinganeffe",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p>Each time the creature with the effect takes damage it repeats the save that gave it the effect, with advantage if you choose. A success ends the effect (a fit of laughter, a trance).</p><table><tbody><tr><th>Attaches to</th><td>one of the item's effects</td></tr><tr><th>Needs</th><td>an effect applied by a save</td></tr><tr><th>Settings</th><td>Whether the save has advantage (default: yes)</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
+      "chat": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "recipe": {
+        "id": "save-when-damaged",
+        "version": "1",
+        "attach": "effect",
+        "host": "!enchantment"
+      },
+      "configSpec": [
+        {
+          "key": "roll",
+          "label": "The save is rolled",
+          "type": "select",
+          "default": "advantage",
+          "options": [
+            {
+              "value": "",
+              "label": "Normally"
+            },
+            {
+              "value": "advantage",
+              "label": "With advantage"
+            }
+          ]
+        }
+      ],
+      "entries": [
+        {
+          "id": "damaged",
+          "on": "damaged",
+          "label": "Save when damaged",
+          "do": [
+            {
+              "type": "save",
+              "applying": true,
+              "to": "self",
+              "ifSaved": [
+                {
+                  "type": "end"
+                }
+              ],
+              "rollModifier": "@config.roll",
+              "rolls": "save"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

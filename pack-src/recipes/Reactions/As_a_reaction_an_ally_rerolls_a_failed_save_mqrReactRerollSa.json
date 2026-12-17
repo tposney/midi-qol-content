@@ -1,0 +1,76 @@
+{
+  "name": "As a reaction, an ally rerolls a failed save",
+  "type": "feat",
+  "img": "icons/svg/regen.svg",
+  "_id": "mqrReactRerollSa",
+  "_key": "!items!mqrReactRerollSa",
+  "folder": "mqrFReactions000",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p>When an ally within 60 feet that the owner can see fails a saving throw, the owner is offered their reaction to have it rerolled; the new roll stands.</p><table><tbody><tr><th>Attaches to</th><td>the item</td></tr><tr><th>Needs</th><td>a reaction activity (or the recipe's own)</td></tr><tr><th>Settings</th><td>Which activity is the reaction</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
+      "chat": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {
+      "mqrReactReroll00": {
+        "_id": "mqrReactReroll00",
+        "type": "utility",
+        "name": "Reroll the save",
+        "activation": {
+          "type": "reaction"
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          }
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "recipe": {
+        "id": "react-reroll-save",
+        "version": "1",
+        "attach": "item"
+      },
+      "configSpec": [
+        {
+          "key": "reaction",
+          "label": "The reaction",
+          "type": "activity",
+          "bring": "mqrReactReroll00"
+        }
+      ],
+      "entries": [
+        {
+          "id": "reroll",
+          "on": "saveFailed",
+          "who": {
+            "is": "near",
+            "within": 60,
+            "of": "self",
+            "filter": "creature?.actor?.uuid !== self.actor?.uuid && near.ally && canSee(self.actor, near.token)"
+          },
+          "offer": "reaction",
+          "activity": "@config.reaction",
+          "label": "Reroll the failed save",
+          "do": [
+            {
+              "type": "bonus",
+              "kind": "reroll",
+              "keep": "new",
+              "rolls": "save"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

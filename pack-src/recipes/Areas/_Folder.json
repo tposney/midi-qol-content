@@ -1,0 +1,11 @@
+{
+  "name": "Areas",
+  "sorting": "a",
+  "folder": null,
+  "type": "Item",
+  "description": "What an area the item places does to the creatures in it. For an activity that places an area that stays (its area settings switched on).",
+  "color": null,
+  "sort": 800000,
+  "_id": "mqrFAreas0000000",
+  "_key": "!folders!mqrFAreas0000000"
+}

@@ -1,0 +1,76 @@
+{
+  "name": "On a hit, add an activity's damage (a smite)",
+  "type": "feat",
+  "img": "icons/svg/sun.svg",
+  "_id": "mqrActivityDamag",
+  "_key": "!items!mqrActivityDamag",
+  "folder": "mqrFOnahit000000",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p>After the owner rolls damage for a melee weapon hit they are asked whether to add the damage of one of this item's activities to that roll. Taking it pays for the activity: its uses, its action and, for a spell, a spell slot chosen in the prompt, at whose level the damage scales. Nothing is cast separately.</p><table><tbody><tr><th>Attaches to</th><td>the item</td></tr><tr><th>Needs</th><td>a damage activity whose damage is added</td></tr><tr><th>Settings</th><td>Which activity; melee weapon hits only (default) or any attack that hits</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
+      "chat": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "recipe": {
+        "id": "activity-damage-on-hit",
+        "version": "1",
+        "attach": "item"
+      },
+      "configSpec": [
+        {
+          "key": "activity",
+          "label": "The activity whose damage is added",
+          "type": "activity",
+          "filter": "type === 'damage'"
+        },
+        {
+          "key": "on",
+          "label": "Offered on",
+          "type": "select",
+          "default": "mwak",
+          "options": [
+            {
+              "value": "mwak",
+              "label": "Melee weapon hits"
+            },
+            {
+              "value": "any",
+              "label": "Any attack that hits"
+            }
+          ]
+        }
+      ],
+      "entries": [
+        {
+          "id": "smite",
+          "on": "roll.postResult",
+          "who": {
+            "is": "self"
+          },
+          "offer": "ask",
+          "activity": "@config.activity",
+          "label": "Add its damage?",
+          "if": "event.kind === 'damage' && !!tags.result.hit && (config.on === 'any' ? !!tags.use.attack : tags.use.attack === 'mwak')",
+          "do": [
+            {
+              "type": "bonus",
+              "kind": "activity",
+              "chooseSlot": true,
+              "rolls": "damage"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

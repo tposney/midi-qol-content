@@ -1,0 +1,66 @@
+{
+  "name": "Damage at the end of its turn, then it ends",
+  "type": "feat",
+  "img": "icons/svg/degen.svg",
+  "_id": "mqrDamageThenEnd",
+  "_key": "!items!mqrDamageThenEnd",
+  "folder": "mqrFEndinganeffe",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p>At the end of the creature's next turn it takes damage once more, and the effect ends (lingering acid, a delayed burn).</p><table><tbody><tr><th>Attaches to</th><td>one of the item's effects</td></tr><tr><th>Needs</th><td>nothing</td></tr><tr><th>Settings</th><td>The damage, a formula (default 2d4); its type (default acid)</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
+      "chat": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "recipe": {
+        "id": "damage-then-ends",
+        "version": "1",
+        "attach": "effect",
+        "host": "!enchantment"
+      },
+      "configSpec": [
+        {
+          "key": "formula",
+          "label": "Damage",
+          "type": "text",
+          "default": "2d4"
+        },
+        {
+          "key": "type",
+          "label": "Damage type",
+          "type": "select",
+          "options": {
+            "list": "damageTypes"
+          },
+          "default": "acid"
+        }
+      ],
+      "entries": [
+        {
+          "id": "linger",
+          "on": "turnEnd",
+          "label": "Lingering damage",
+          "do": [
+            {
+              "type": "damage",
+              "formula": "@config.formula",
+              "damageType": "@config.type"
+            },
+            {
+              "type": "end"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

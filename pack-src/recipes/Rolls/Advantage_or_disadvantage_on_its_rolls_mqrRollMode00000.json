@@ -1,0 +1,92 @@
+{
+  "name": "Advantage or disadvantage on its rolls",
+  "type": "feat",
+  "img": "icons/svg/daze.svg",
+  "_id": "mqrRollMode00000",
+  "_key": "!items!mqrRollMode00000",
+  "folder": "mqrFRolls0000000",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p>While a creature has the effect, the kinds of roll you choose are made with advantage or with disadvantage (enfeebled, emboldened).</p><table><tbody><tr><th>Attaches to</th><td>one of the item's effects</td></tr><tr><th>Needs</th><td>nothing</td></tr><tr><th>Settings</th><td>Advantage (default) or disadvantage; which rolls (default attack rolls)</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
+      "chat": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "recipe": {
+        "id": "roll-mode",
+        "version": "1",
+        "attach": "effect",
+        "host": "!enchantment"
+      },
+      "configSpec": [
+        {
+          "key": "mode",
+          "label": "Rolled with",
+          "type": "select",
+          "default": "advantage",
+          "options": [
+            {
+              "value": "advantage",
+              "label": "Advantage"
+            },
+            {
+              "value": "disadvantage",
+              "label": "Disadvantage"
+            }
+          ]
+        },
+        {
+          "key": "rolls",
+          "label": "Which rolls",
+          "type": "select",
+          "multiple": true,
+          "options": [
+            {
+              "value": "attack",
+              "label": "Attack rolls"
+            },
+            {
+              "value": "save",
+              "label": "Saving throws"
+            },
+            {
+              "value": "check",
+              "label": "Ability checks"
+            },
+            {
+              "value": "skill",
+              "label": "Skill checks"
+            }
+          ],
+          "default": [
+            "attack"
+          ]
+        }
+      ],
+      "entries": [
+        {
+          "id": "mode",
+          "on": "roll.preRoll",
+          "label": "Roll modifier",
+          "if": "[config.rolls ?? []].flat().includes(event.kind)",
+          "do": [
+            {
+              "type": "modifier",
+              "mode": "@config.mode",
+              "rolls": "@config.rolls"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

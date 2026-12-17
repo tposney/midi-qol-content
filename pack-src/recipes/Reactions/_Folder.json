@@ -1,0 +1,11 @@
+{
+  "name": "Reactions",
+  "sorting": "a",
+  "folder": null,
+  "type": "Item",
+  "description": "What the item's owner can do with its reaction.",
+  "color": null,
+  "sort": 700000,
+  "_id": "mqrFReactions000",
+  "_key": "!folders!mqrFReactions000"
+}

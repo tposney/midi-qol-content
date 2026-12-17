@@ -1,0 +1,64 @@
+{
+  "name": "A creature with the effect takes less damage",
+  "type": "feat",
+  "img": "icons/svg/shield.svg",
+  "_id": "mqrBearerTakesLe",
+  "_key": "!items!mqrBearerTakesLe",
+  "folder": "mqrFDamagetaken0",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p>While a creature has the effect, damage it takes is reduced by an amount: all damage, or only the types you choose.</p><table><tbody><tr><th>Attaches to</th><td>one of the item's effects</td></tr><tr><th>Needs</th><td>nothing</td></tr><tr><th>Settings</th><td>The change to the damage, a formula (default -3; negative reduces); the damage types it applies to (default all)</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
+      "chat": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "recipe": {
+        "id": "bearer-takes-less",
+        "version": "1",
+        "attach": "effect",
+        "host": "!enchantment"
+      },
+      "configSpec": [
+        {
+          "key": "amount",
+          "label": "Change to the damage",
+          "type": "text",
+          "default": "-3"
+        },
+        {
+          "key": "types",
+          "label": "Only these damage types (none: all)",
+          "type": "select",
+          "multiple": true,
+          "options": {
+            "list": "damageTypes"
+          }
+        }
+      ],
+      "entries": [
+        {
+          "id": "less",
+          "on": "damaging",
+          "label": "Less damage",
+          "do": [
+            {
+              "type": "damageChange",
+              "stage": "flatReduction",
+              "amount": "@config.amount",
+              "damageTypes": "@config.types"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
