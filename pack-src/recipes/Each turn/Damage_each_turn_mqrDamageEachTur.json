@@ -1,0 +1,93 @@
+{
+  "name": "Damage each turn",
+  "type": "feat",
+  "img": "icons/svg/hazard.svg",
+  "_id": "mqrDamageEachTur",
+  "_key": "!items!mqrDamageEachTur",
+  "folder": "mqrFEachturn0000",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p>The creature with the effect takes damage at the start or the end of each of its turns, with no activity needed.</p><table><tbody><tr><th>Attaches to</th><td>one of the item's effects</td></tr><tr><th>Needs</th><td>nothing</td></tr><tr><th>Settings</th><td>The damage, a formula (default 1d6); its type (default fire); the start (default) or the end of its turn</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
+      "chat": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "recipe": {
+        "id": "damage-each-turn",
+        "version": "1",
+        "attach": "effect",
+        "host": "!enchantment"
+      },
+      "configSpec": [
+        {
+          "key": "formula",
+          "label": "Damage",
+          "type": "text",
+          "default": "1d6"
+        },
+        {
+          "key": "type",
+          "label": "Damage type",
+          "type": "select",
+          "options": {
+            "list": "damageTypes"
+          },
+          "default": "fire"
+        },
+        {
+          "key": "when",
+          "label": "When",
+          "type": "select",
+          "default": "start",
+          "options": [
+            {
+              "value": "end",
+              "label": "The end of its turn"
+            },
+            {
+              "value": "start",
+              "label": "The start of its turn"
+            }
+          ]
+        }
+      ],
+      "entries": [
+        {
+          "id": "start",
+          "on": "turnStart",
+          "label": "Damage each turn",
+          "if": "config.when !== 'end'",
+          "do": [
+            {
+              "type": "damage",
+              "formula": "@config.formula",
+              "damageType": "@config.type"
+            }
+          ]
+        },
+        {
+          "id": "end",
+          "on": "turnEnd",
+          "label": "Damage each turn",
+          "if": "config.when === 'end'",
+          "do": [
+            {
+              "type": "damage",
+              "formula": "@config.formula",
+              "damageType": "@config.type"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "name": "Advantage or disadvantage on the save",
+  "type": "feat",
+  "img": "icons/svg/sun.svg",
+  "_id": "mqrSaveAdvantage",
+  "_key": "!items!mqrSaveAdvantage",
+  "folder": "mqrFWhenasavefai",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p>Creatures roll the activity's save with advantage or disadvantage: always, or only while in combat (a charm resisted by a creature being fought).</p><table><tbody><tr><th>Attaches to</th><td>one of the item's activities</td></tr><tr><th>Needs</th><td>a save activity</td></tr><tr><th>Settings</th><td>Advantage (default) or disadvantage; always, or only in combat (default)</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
+      "chat": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "recipe": {
+        "id": "save-advantage",
+        "version": "1",
+        "attach": "activity",
+        "host": "type === 'save'"
+      },
+      "configSpec": [
+        {
+          "key": "mode",
+          "label": "The save is rolled with",
+          "type": "select",
+          "default": "advantage",
+          "options": [
+            {
+              "value": "advantage",
+              "label": "Advantage"
+            },
+            {
+              "value": "disadvantage",
+              "label": "Disadvantage"
+            }
+          ]
+        },
+        {
+          "key": "when",
+          "label": "When",
+          "type": "select",
+          "default": "combat",
+          "options": [
+            {
+              "value": "combat",
+              "label": "Only in combat"
+            },
+            {
+              "value": "always",
+              "label": "Always"
+            }
+          ]
+        }
+      ],
+      "entries": [
+        {
+          "id": "mode",
+          "on": "use.saves",
+          "label": "Save modifier",
+          "do": [
+            {
+              "type": "modifier",
+              "mode": "@config.mode",
+              "rolls": "save",
+              "if": "config.when !== 'combat' || !!combat",
+              "to": "targets"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

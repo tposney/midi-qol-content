@@ -1,0 +1,11 @@
+{
+  "name": "While an effect lasts",
+  "sorting": "a",
+  "folder": null,
+  "type": "Item",
+  "description": "What an effect changes for as long as a creature has it.",
+  "color": null,
+  "sort": 300000,
+  "_id": "mqrFWhileaneffec",
+  "_key": "!folders!mqrFWhileaneffec"
+}

@@ -1,0 +1,50 @@
+{
+  "name": "A nearby creature can end it as an action",
+  "type": "feat",
+  "img": "icons/svg/wing.svg",
+  "_id": "mqrShakenAwake00",
+  "_key": "!items!mqrShakenAwake00",
+  "folder": "mqrFEndinganeffe",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p>Another creature within 5 feet can use its action to end the effect (shaking a sleeper awake, snapping someone out of a stupor).</p><table><tbody><tr><th>Attaches to</th><td>one of the item's effects</td></tr><tr><th>Needs</th><td>nothing</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
+      "chat": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "recipe": {
+        "id": "shaken-awake",
+        "version": "1",
+        "attach": "effect",
+        "host": "!enchantment"
+      },
+      "entries": [
+        {
+          "id": "shake",
+          "on": "action",
+          "label": "End it for the creature",
+          "who": {
+            "is": "near",
+            "within": 5,
+            "of": "self",
+            "filter": "creature?.actor?.uuid !== self.actor?.uuid"
+          },
+          "do": [
+            {
+              "type": "end"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

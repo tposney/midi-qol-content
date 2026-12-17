@@ -1,0 +1,80 @@
+{
+  "name": "Attacks against it have advantage or disadvantage",
+  "type": "feat",
+  "img": "icons/svg/target.svg",
+  "_id": "mqrAttacksAgains",
+  "_key": "!items!mqrAttacksAgains",
+  "folder": "mqrFWhileaneffec",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p>While a creature has the effect, attack rolls against it have disadvantage (it is blurred, displaced, hard to hit) or advantage (it is outlined, off guard).</p><table><tbody><tr><th>Attaches to</th><td>one of the item's effects</td></tr><tr><th>Needs</th><td>nothing</td></tr><tr><th>Settings</th><td>Disadvantage (default) or advantage</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
+      "chat": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "recipe": {
+        "id": "attacks-against-it",
+        "version": "1",
+        "attach": "effect",
+        "host": "!enchantment"
+      },
+      "configSpec": [
+        {
+          "key": "mode",
+          "label": "Attacks against it have",
+          "type": "select",
+          "default": "disadvantage",
+          "options": [
+            {
+              "value": "disadvantage",
+              "label": "Disadvantage"
+            },
+            {
+              "value": "advantage",
+              "label": "Advantage"
+            }
+          ]
+        }
+      ],
+      "entries": [
+        {
+          "id": "disadvantage",
+          "on": "targeted",
+          "label": "Attacks against it: disadvantage",
+          "if": "!!tags.use.attack && config.mode !== 'advantage'",
+          "do": [
+            {
+              "type": "modifier",
+              "mode": "disadvantage",
+              "rolls": "attack",
+              "to": "source"
+            }
+          ]
+        },
+        {
+          "id": "advantage",
+          "on": "targeted",
+          "label": "Attacks against it: advantage",
+          "if": "!!tags.use.attack && config.mode === 'advantage'",
+          "do": [
+            {
+              "type": "modifier",
+              "mode": "advantage",
+              "rolls": "attack",
+              "to": "source"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "name": "Pushed away on a failed save",
+  "type": "feat",
+  "img": "icons/svg/explosion.svg",
+  "_id": "mqrPushOnFailedS",
+  "_key": "!items!mqrPushOnFailedS",
+  "folder": "mqrFWhenasavefai",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p>A creature that fails the activity's save is pushed straight away from the one using it.</p><table><tbody><tr><th>Attaches to</th><td>one of the item's activities</td></tr><tr><th>Needs</th><td>a save activity</td></tr><tr><th>Settings</th><td>How far, in feet (default 10); a formula is allowed</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
+      "chat": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "recipe": {
+        "id": "push-on-failed-save",
+        "version": "1",
+        "attach": "activity",
+        "host": "type === 'save'"
+      },
+      "configSpec": [
+        {
+          "key": "distance",
+          "label": "Distance pushed (feet)",
+          "type": "text",
+          "default": "10"
+        }
+      ],
+      "entries": [
+        {
+          "id": "push",
+          "on": "use.target.saveFailed",
+          "label": "Pushed away",
+          "do": [
+            {
+              "type": "move",
+              "push": "@config.distance",
+              "from": "source",
+              "to": "target"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

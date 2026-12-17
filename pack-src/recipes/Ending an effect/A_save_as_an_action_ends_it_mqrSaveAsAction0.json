@@ -1,0 +1,50 @@
+{
+  "name": "A save as an action ends it",
+  "type": "feat",
+  "img": "icons/svg/net.svg",
+  "_id": "mqrSaveAsAction0",
+  "_key": "!items!mqrSaveAsAction0",
+  "folder": "mqrFEndinganeffe",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p>The creature with the effect can use its action to repeat the save that gave it the effect. A success ends the effect.</p><table><tbody><tr><th>Attaches to</th><td>one of the item's effects</td></tr><tr><th>Needs</th><td>an effect applied by a save</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
+      "chat": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "recipe": {
+        "id": "save-as-action",
+        "version": "1",
+        "attach": "effect",
+        "host": "!enchantment"
+      },
+      "entries": [
+        {
+          "id": "free",
+          "on": "action",
+          "label": "Break free",
+          "do": [
+            {
+              "type": "save",
+              "applying": true,
+              "ifSaved": [
+                {
+                  "type": "end"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

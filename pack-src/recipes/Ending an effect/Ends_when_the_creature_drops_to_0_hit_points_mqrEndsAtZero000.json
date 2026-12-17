@@ -1,0 +1,44 @@
+{
+  "name": "Ends when the creature drops to 0 hit points",
+  "type": "feat",
+  "img": "icons/svg/falling.svg",
+  "_id": "mqrEndsAtZero000",
+  "_key": "!items!mqrEndsAtZero000",
+  "folder": "mqrFEndinganeffe",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p>The effect ends when the creature that has it drops to 0 hit points.</p><table><tbody><tr><th>Attaches to</th><td>one of the item's effects</td></tr><tr><th>Needs</th><td>nothing</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
+      "chat": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "recipe": {
+        "id": "ends-at-zero",
+        "version": "1",
+        "attach": "effect",
+        "host": "!enchantment"
+      },
+      "entries": [
+        {
+          "id": "drop",
+          "on": "droppedToZero",
+          "label": "Ends at 0 hit points",
+          "do": [
+            {
+              "type": "end"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

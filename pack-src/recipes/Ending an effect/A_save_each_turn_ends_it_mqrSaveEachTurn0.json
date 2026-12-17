@@ -1,0 +1,86 @@
+{
+  "name": "A save each turn ends it",
+  "type": "feat",
+  "img": "icons/svg/daze.svg",
+  "_id": "mqrSaveEachTurn0",
+  "_key": "!items!mqrSaveEachTurn0",
+  "folder": "mqrFEndinganeffe",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p>The creature with the effect repeats the save that gave it the effect, at the start or the end of each of its turns. A success ends the effect.</p><table><tbody><tr><th>Attaches to</th><td>one of the item's effects</td></tr><tr><th>Needs</th><td>an effect applied by a save</td></tr><tr><th>Settings</th><td>When the save is repeated: the end (default) or the start of its turn</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
+      "chat": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "recipe": {
+        "id": "save-each-turn",
+        "version": "1",
+        "attach": "effect",
+        "host": "!enchantment"
+      },
+      "configSpec": [
+        {
+          "key": "when",
+          "label": "When",
+          "type": "select",
+          "default": "end",
+          "options": [
+            {
+              "value": "end",
+              "label": "The end of its turn"
+            },
+            {
+              "value": "start",
+              "label": "The start of its turn"
+            }
+          ]
+        }
+      ],
+      "entries": [
+        {
+          "id": "end",
+          "on": "turnEnd",
+          "label": "Save to end it",
+          "if": "config.when !== 'start'",
+          "do": [
+            {
+              "type": "save",
+              "applying": true,
+              "ifSaved": [
+                {
+                  "type": "end"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "start",
+          "on": "turnStart",
+          "label": "Save to end it",
+          "if": "config.when === 'start'",
+          "do": [
+            {
+              "type": "save",
+              "applying": true,
+              "ifSaved": [
+                {
+                  "type": "end"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

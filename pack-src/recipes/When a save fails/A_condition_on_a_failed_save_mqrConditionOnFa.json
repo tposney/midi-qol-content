@@ -1,0 +1,61 @@
+{
+  "name": "A condition on a failed save",
+  "type": "feat",
+  "img": "icons/svg/paralysis.svg",
+  "_id": "mqrConditionOnFa",
+  "_key": "!items!mqrConditionOnFa",
+  "folder": "mqrFWhenasavefai",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p>A creature that fails the activity's save gets one or more conditions (falls Prone, is Poisoned), with no effect needed on the item.</p><table><tbody><tr><th>Attaches to</th><td>one of the item's activities</td></tr><tr><th>Needs</th><td>a save activity</td></tr><tr><th>Settings</th><td>Which conditions (default Prone)</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
+      "chat": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "recipe": {
+        "id": "condition-on-failed-save",
+        "version": "1",
+        "attach": "activity",
+        "host": "type === 'save'"
+      },
+      "configSpec": [
+        {
+          "key": "conditions",
+          "label": "Conditions given",
+          "type": "select",
+          "multiple": true,
+          "options": {
+            "list": "statuses"
+          },
+          "default": [
+            "prone"
+          ]
+        }
+      ],
+      "entries": [
+        {
+          "id": "give",
+          "on": "use.target.saveFailed",
+          "label": "Condition on a failed save",
+          "do": [
+            {
+              "type": "effect",
+              "mode": "apply",
+              "what": "@config.conditions",
+              "to": "target"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

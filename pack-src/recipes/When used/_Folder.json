@@ -1,0 +1,11 @@
+{
+  "name": "When used",
+  "sorting": "a",
+  "folder": null,
+  "type": "Item",
+  "description": "What using the item does to its targets beyond its own activities.",
+  "color": null,
+  "sort": 600000,
+  "_id": "mqrFWhenused0000",
+  "_key": "!folders!mqrFWhenused0000"
+}

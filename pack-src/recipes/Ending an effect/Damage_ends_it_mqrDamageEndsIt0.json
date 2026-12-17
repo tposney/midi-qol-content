@@ -1,0 +1,67 @@
+{
+  "name": "Damage ends it",
+  "type": "feat",
+  "img": "icons/svg/blood.svg",
+  "_id": "mqrDamageEndsIt0",
+  "_key": "!items!mqrDamageEndsIt0",
+  "folder": "mqrFEndinganeffe",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p>The effect ends when the creature takes damage: from anyone, only from the one who applied it, or from that creature and its side.</p><table><tbody><tr><th>Attaches to</th><td>one of the item's effects</td></tr><tr><th>Needs</th><td>nothing</td></tr><tr><th>Settings</th><td>Whose damage ends it: anyone's (default), its caster's, or its caster's and the caster's side</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
+      "chat": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "recipe": {
+        "id": "damage-ends-it",
+        "version": "1",
+        "attach": "effect",
+        "host": "!enchantment"
+      },
+      "configSpec": [
+        {
+          "key": "from",
+          "label": "Whose damage ends it",
+          "type": "select",
+          "default": "any",
+          "options": [
+            {
+              "value": "any",
+              "label": "Anyone's"
+            },
+            {
+              "value": "caster",
+              "label": "Its caster's"
+            },
+            {
+              "value": "side",
+              "label": "Its caster's and the caster's side"
+            }
+          ]
+        }
+      ],
+      "entries": [
+        {
+          "id": "harmed",
+          "on": "damaged",
+          "label": "Damage ends it",
+          "if": "config.from === 'any' || (!!source.actor && (source.actor.uuid === origin?.actor?.uuid || (config.from === 'side' && source.token?.disposition === origin?.token?.disposition)))",
+          "do": [
+            {
+              "type": "end"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

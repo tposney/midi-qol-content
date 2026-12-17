@@ -1,0 +1,48 @@
+{
+  "name": "Ends when the creature attacks or casts",
+  "type": "feat",
+  "img": "icons/svg/sword.svg",
+  "_id": "mqrEndsWhenActin",
+  "_key": "!items!mqrEndsWhenActin",
+  "folder": "mqrFEndinganeffe",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p>The effect ends when the creature that has it makes an attack, casts a spell or deals damage.</p><table><tbody><tr><th>Attaches to</th><td>one of the item's effects</td></tr><tr><th>Needs</th><td>nothing</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
+      "chat": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "recipe": {
+        "id": "ends-when-acting",
+        "version": "1",
+        "attach": "effect",
+        "host": "!enchantment"
+      },
+      "entries": [
+        {
+          "id": "acted",
+          "on": [
+            "attacks",
+            "casts",
+            "dealsDamage"
+          ],
+          "label": "Acting ends it",
+          "do": [
+            {
+              "type": "end"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

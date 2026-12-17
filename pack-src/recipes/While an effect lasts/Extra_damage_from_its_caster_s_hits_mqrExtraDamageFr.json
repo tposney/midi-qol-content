@@ -1,0 +1,65 @@
+{
+  "name": "Extra damage from its caster's hits",
+  "type": "feat",
+  "img": "icons/svg/degen.svg",
+  "_id": "mqrExtraDamageFr",
+  "_key": "!items!mqrExtraDamageFr",
+  "folder": "mqrFWhileaneffec",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p>While a creature has the effect, each attack by the one who applied it that hits the creature deals extra damage (a hex, a hunter's mark).</p><table><tbody><tr><th>Attaches to</th><td>one of the item's effects</td></tr><tr><th>Needs</th><td>nothing</td></tr><tr><th>Settings</th><td>The damage, a formula (default 1d6); its type (default necrotic)</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
+      "chat": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "recipe": {
+        "id": "extra-damage-from-caster",
+        "version": "1",
+        "attach": "effect",
+        "host": "!enchantment"
+      },
+      "configSpec": [
+        {
+          "key": "formula",
+          "label": "Damage",
+          "type": "text",
+          "default": "1d6"
+        },
+        {
+          "key": "type",
+          "label": "Damage type",
+          "type": "select",
+          "options": {
+            "list": "damageTypes"
+          },
+          "default": "necrotic"
+        }
+      ],
+      "entries": [
+        {
+          "id": "extra",
+          "on": "hit",
+          "label": "Extra damage",
+          "if": "source.actor?.uuid === origin.actor?.uuid",
+          "do": [
+            {
+              "type": "damage",
+              "formula": "@config.formula",
+              "damageType": "@config.type",
+              "to": "target"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

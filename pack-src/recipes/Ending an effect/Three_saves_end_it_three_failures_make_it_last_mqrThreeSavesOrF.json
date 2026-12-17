@@ -1,0 +1,61 @@
+{
+  "name": "Three saves end it, three failures make it last",
+  "type": "feat",
+  "img": "icons/svg/stoned.svg",
+  "_id": "mqrThreeSavesOrF",
+  "_key": "!items!mqrThreeSavesOrF",
+  "folder": "mqrFEndinganeffe",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p>The creature repeats the save at the end of each of its turns. On its third success the effect ends; on its third failure the effect no longer ends by this save.</p><table><tbody><tr><th>Attaches to</th><td>one of the item's effects</td></tr><tr><th>Needs</th><td>an effect applied by a save</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
+      "chat": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "recipe": {
+        "id": "three-saves-or-fails",
+        "version": "1",
+        "attach": "effect",
+        "host": "!enchantment"
+      },
+      "entries": [
+        {
+          "id": "count",
+          "on": "turnEnd",
+          "label": "Save: three decide it",
+          "do": [
+            {
+              "type": "save",
+              "applying": true,
+              "ifSaved": [
+                {
+                  "type": "count",
+                  "counts": "saves",
+                  "max": 3,
+                  "mode": "remove"
+                }
+              ],
+              "ifFailed": [
+                {
+                  "type": "count",
+                  "counts": "fails",
+                  "max": 3,
+                  "mode": "permanent"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

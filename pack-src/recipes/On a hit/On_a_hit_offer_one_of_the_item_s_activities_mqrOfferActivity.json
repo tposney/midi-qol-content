@@ -1,0 +1,58 @@
+{
+  "name": "On a hit, offer one of the item's activities",
+  "type": "feat",
+  "img": "icons/svg/upgrade.svg",
+  "_id": "mqrOfferActivity",
+  "_key": "!items!mqrOfferActivity",
+  "folder": "mqrFOnahit000000",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p>When the owner hits with an attack, they are asked whether to use one of this item's activities on the target (a stunning blow, a smite's save, a rider).</p><table><tbody><tr><th>Attaches to</th><td>the item</td></tr><tr><th>Needs</th><td>the activity to offer</td></tr><tr><th>Settings</th><td>Which activity</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
+      "chat": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "recipe": {
+        "id": "offer-activity-on-hit",
+        "version": "1",
+        "attach": "item"
+      },
+      "configSpec": [
+        {
+          "key": "activity",
+          "label": "The activity offered on a hit",
+          "type": "activity"
+        }
+      ],
+      "entries": [
+        {
+          "id": "offer",
+          "on": "use.target.each",
+          "who": {
+            "is": "self"
+          },
+          "offer": "ask",
+          "label": "Use it on the target?",
+          "if": "!!outcome?.attack?.hit",
+          "do": [
+            {
+              "type": "use",
+              "activity": "@config.activity",
+              "to": "target",
+              "configure": false
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

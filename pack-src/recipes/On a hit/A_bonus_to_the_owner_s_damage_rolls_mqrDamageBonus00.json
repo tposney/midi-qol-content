@@ -1,0 +1,77 @@
+{
+  "name": "A bonus to the owner's damage rolls",
+  "type": "feat",
+  "img": "icons/svg/aura.svg",
+  "_id": "mqrDamageBonus00",
+  "_key": "!items!mqrDamageBonus00",
+  "folder": "mqrFOnahit000000",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p>The owner's damage rolls get a bonus: with every attack, only with weapons, or only with spells.</p><table><tbody><tr><th>Attaches to</th><td>the item</td></tr><tr><th>Needs</th><td>nothing</td></tr><tr><th>Settings</th><td>The bonus, a formula (default 1d4); what it applies to</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
+      "chat": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "recipe": {
+        "id": "damage-bonus",
+        "version": "1",
+        "attach": "item"
+      },
+      "configSpec": [
+        {
+          "key": "formula",
+          "label": "Bonus",
+          "type": "text",
+          "default": "1d4"
+        },
+        {
+          "key": "with",
+          "label": "Applies to",
+          "type": "select",
+          "default": "any",
+          "options": [
+            {
+              "value": "any",
+              "label": "Any damage roll"
+            },
+            {
+              "value": "weapon",
+              "label": "Weapons"
+            },
+            {
+              "value": "spell",
+              "label": "Spells"
+            }
+          ]
+        }
+      ],
+      "entries": [
+        {
+          "id": "bonus",
+          "on": "use.damageRolled",
+          "who": {
+            "is": "self"
+          },
+          "label": "Damage bonus",
+          "if": "config.with === 'any' || use.item?.type === config.with",
+          "do": [
+            {
+              "type": "bonus",
+              "kind": "add",
+              "formula": "@config.formula"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

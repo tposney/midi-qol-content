@@ -1,0 +1,11 @@
+{
+  "name": "When a save fails",
+  "sorting": "a",
+  "folder": null,
+  "type": "Item",
+  "description": "What else happens to a creature that fails an activity's save.",
+  "color": null,
+  "sort": 400000,
+  "_id": "mqrFWhenasavefai",
+  "_key": "!folders!mqrFWhenasavefai"
+}

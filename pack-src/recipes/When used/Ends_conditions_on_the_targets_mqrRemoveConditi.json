@@ -1,0 +1,60 @@
+{
+  "name": "Ends conditions on the targets",
+  "type": "feat",
+  "img": "icons/svg/heal.svg",
+  "_id": "mqrRemoveConditi",
+  "_key": "!items!mqrRemoveConditi",
+  "folder": "mqrFWhenused0000",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p>When the item is used, the chosen conditions end on each of its targets (a cure, a restoring touch).</p><table><tbody><tr><th>Attaches to</th><td>the item</td></tr><tr><th>Needs</th><td>nothing</td></tr><tr><th>Settings</th><td>Which conditions (default Poisoned)</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
+      "chat": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "recipe": {
+        "id": "remove-conditions",
+        "version": "1",
+        "attach": "item"
+      },
+      "configSpec": [
+        {
+          "key": "conditions",
+          "label": "Conditions ended",
+          "type": "select",
+          "multiple": true,
+          "options": {
+            "list": "statuses"
+          },
+          "default": [
+            "poisoned"
+          ]
+        }
+      ],
+      "entries": [
+        {
+          "id": "cure",
+          "on": "use.end",
+          "label": "Conditions ended",
+          "do": [
+            {
+              "type": "effect",
+              "mode": "remove",
+              "what": "@config.conditions",
+              "to": "targets"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

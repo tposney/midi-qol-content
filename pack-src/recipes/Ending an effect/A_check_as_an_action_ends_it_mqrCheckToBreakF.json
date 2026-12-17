@@ -1,0 +1,182 @@
+{
+  "name": "A check as an action ends it",
+  "type": "feat",
+  "img": "icons/svg/ruins.svg",
+  "_id": "mqrCheckToBreakF",
+  "_key": "!items!mqrCheckToBreakF",
+  "folder": "mqrFEndinganeffe",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p>The creature with the effect, or a creature within reach of it, can use its action to make an ability check. A success ends the effect (breaking free of vines, a web, a grapple).</p><table><tbody><tr><th>Attaches to</th><td>one of the item's effects</td></tr><tr><th>Needs</th><td>nothing</td></tr><tr><th>Settings</th><td>The ability (default Strength); a skill, if any (default Athletics); the DC, a formula (default: the DC of what applied the effect)</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
+      "chat": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "recipe": {
+        "id": "check-to-break-free",
+        "version": "1",
+        "attach": "effect",
+        "host": "!enchantment"
+      },
+      "configSpec": [
+        {
+          "key": "ability",
+          "label": "Ability",
+          "type": "select",
+          "options": [
+            {
+              "value": "str",
+              "label": "Strength"
+            },
+            {
+              "value": "dex",
+              "label": "Dexterity"
+            },
+            {
+              "value": "con",
+              "label": "Constitution"
+            },
+            {
+              "value": "int",
+              "label": "Intelligence"
+            },
+            {
+              "value": "wis",
+              "label": "Wisdom"
+            },
+            {
+              "value": "cha",
+              "label": "Charisma"
+            }
+          ],
+          "default": "str"
+        },
+        {
+          "key": "skill",
+          "label": "Skill (none: an ability check)",
+          "type": "select",
+          "options": [
+            {
+              "value": "acr",
+              "label": "Acrobatics"
+            },
+            {
+              "value": "ani",
+              "label": "Animal Handling"
+            },
+            {
+              "value": "arc",
+              "label": "Arcana"
+            },
+            {
+              "value": "ath",
+              "label": "Athletics"
+            },
+            {
+              "value": "dec",
+              "label": "Deception"
+            },
+            {
+              "value": "his",
+              "label": "History"
+            },
+            {
+              "value": "ins",
+              "label": "Insight"
+            },
+            {
+              "value": "itm",
+              "label": "Intimidation"
+            },
+            {
+              "value": "inv",
+              "label": "Investigation"
+            },
+            {
+              "value": "med",
+              "label": "Medicine"
+            },
+            {
+              "value": "nat",
+              "label": "Nature"
+            },
+            {
+              "value": "prc",
+              "label": "Perception"
+            },
+            {
+              "value": "prf",
+              "label": "Performance"
+            },
+            {
+              "value": "per",
+              "label": "Persuasion"
+            },
+            {
+              "value": "rel",
+              "label": "Religion"
+            },
+            {
+              "value": "slt",
+              "label": "Sleight of Hand"
+            },
+            {
+              "value": "ste",
+              "label": "Stealth"
+            },
+            {
+              "value": "sur",
+              "label": "Survival"
+            }
+          ],
+          "default": "ath"
+        },
+        {
+          "key": "dc",
+          "label": "DC",
+          "type": "text",
+          "default": "@entry.origin.dc"
+        }
+      ],
+      "entries": [
+        {
+          "id": "free",
+          "on": "action",
+          "label": "Break free",
+          "who": [
+            {
+              "is": "self"
+            },
+            {
+              "is": "near",
+              "within": "reach",
+              "of": "self"
+            }
+          ],
+          "do": [
+            {
+              "type": "check",
+              "ability": "@config.ability",
+              "skill": "@config.skill",
+              "dc": "@config.dc",
+              "ifPassed": [
+                {
+                  "type": "end"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

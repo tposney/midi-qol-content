@@ -1,0 +1,11 @@
+{
+  "name": "On a hit",
+  "sorting": "a",
+  "folder": null,
+  "type": "Item",
+  "description": "What the item's owner can add when an attack hits.",
+  "color": null,
+  "sort": 500000,
+  "_id": "mqrFOnahit000000",
+  "_key": "!folders!mqrFOnahit000000"
+}

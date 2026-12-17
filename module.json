@@ -64,6 +64,14 @@
       "flags": { "midi-qol": { "overlays": { "priority": 100 } } }
     },
     {
+      "name": "midiqol-recipes",
+      "label": "MidiQOL Recipes",
+      "path": "./packs/recipes",
+      "type": "Item",
+      "system": "dnd5e",
+      "flags": { "midi-qol": { "recipes": { "priority": 100 } } }
+    },
+    {
       "name": "midiqol-active-effects",
       "label": "Midi Active Effects",
       "path": "./packs/activeeffects",
@@ -78,6 +86,7 @@
         "midiqol-sample-items",
         "midiqol-srd-items",
         "midiqol-overlays",
+        "midiqol-recipes",
         "midiqol-active-effects"
       ]
     }

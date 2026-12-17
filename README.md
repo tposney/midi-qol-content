@@ -14,6 +14,10 @@ dnd5e 6.1). midi-qol does the work.
   this module's overlays off, or change which source wins when several match an item, in midi-qol's Authoring
   settings. This module's priority is 100, below other modules (200), compendiums the GM marked (300) and the world's
   own overlay items (400).
+- **MidiQOL Recipes**: ready-made pieces of automation (a save each turn that ends an effect, a push on a failed save,
+  a condition cured) to attach to a homebrew item from Midi QOL Editor's item view. In folders by what they do; each
+  recipe's description says what it needs and its settings. Priority 100, below other modules' recipes (200),
+  compendiums the GM marked (300) and the world's own recipe items (400): set in the editor's Recipe sources.
 - **Midi Active Effects**: sample effects.
 
 The module also carries the CAT macros of its sample items (`scripts/cat/`), registered with CAT under the source

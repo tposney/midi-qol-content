@@ -1,0 +1,110 @@
+{
+  "name": "An activity used on the creature each turn",
+  "type": "feat",
+  "img": "icons/svg/clockwork.svg",
+  "_id": "mqrUseEachTurn00",
+  "_key": "!items!mqrUseEachTurn00",
+  "folder": "mqrFEachturn0000",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p>At the start or the end of each of its turns, one of the item's activities is used on the creature with the effect: damage each turn, healing each turn, a further save. The recipe can add a damage activity of its own for you to edit.</p><table><tbody><tr><th>Attaches to</th><td>one of the item's effects</td></tr><tr><th>Needs</th><td>an activity to use (or the recipe's own damage activity)</td></tr><tr><th>Settings</th><td>Which activity; when: the start (default) or the end of its turn</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
+      "chat": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {
+      "mqrEachTurnDmg00": {
+        "_id": "mqrEachTurnDmg00",
+        "type": "damage",
+        "name": "Each turn",
+        "activation": {
+          "type": "special"
+        },
+        "damage": {
+          "parts": [
+            {
+              "number": 1,
+              "denomination": 6,
+              "types": [
+                "fire"
+              ]
+            }
+          ]
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          }
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "recipe": {
+        "id": "use-each-turn",
+        "version": "1",
+        "attach": "effect",
+        "host": "!enchantment"
+      },
+      "configSpec": [
+        {
+          "key": "activity",
+          "label": "The activity used each turn",
+          "type": "activity",
+          "bring": "mqrEachTurnDmg00"
+        },
+        {
+          "key": "when",
+          "label": "When",
+          "type": "select",
+          "default": "start",
+          "options": [
+            {
+              "value": "end",
+              "label": "The end of its turn"
+            },
+            {
+              "value": "start",
+              "label": "The start of its turn"
+            }
+          ]
+        }
+      ],
+      "entries": [
+        {
+          "id": "start",
+          "on": "turnStart",
+          "label": "Each turn",
+          "if": "config.when !== 'end'",
+          "do": [
+            {
+              "type": "use",
+              "activity": "@config.activity",
+              "to": "self"
+            }
+          ]
+        },
+        {
+          "id": "end",
+          "on": "turnEnd",
+          "label": "Each turn",
+          "if": "config.when === 'end'",
+          "do": [
+            {
+              "type": "use",
+              "activity": "@config.activity",
+              "to": "self"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

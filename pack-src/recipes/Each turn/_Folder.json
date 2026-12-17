@@ -1,0 +1,11 @@
+{
+  "name": "Each turn",
+  "sorting": "a",
+  "folder": null,
+  "type": "Item",
+  "description": "What happens on each turn of a creature that has the item's effect.",
+  "color": null,
+  "sort": 200000,
+  "_id": "mqrFEachturn0000",
+  "_key": "!folders!mqrFEachturn0000"
+}

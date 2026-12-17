@@ -1,0 +1,11 @@
+{
+  "name": "Ending an effect",
+  "sorting": "a",
+  "folder": null,
+  "type": "Item",
+  "description": "How an effect the item applies comes to an end.",
+  "color": null,
+  "sort": 100000,
+  "_id": "mqrFEndinganeffe",
+  "_key": "!folders!mqrFEndinganeffe"
+}
