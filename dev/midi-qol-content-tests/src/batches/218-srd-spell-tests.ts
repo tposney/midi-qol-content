@@ -545,15 +545,130 @@ export function register218SrdSpellTests() {
           assert.isTrue(await waitFor(() => before - hp(orc1()) >= 7, 5000), `took ${before - hp(orc1())}: 1 and the mark's d6`);
         });
 
-        it("218.24 Ice Knife: the shard explodes on the target and each creature within 5 feet of it", async function () {
+        it("218.24 Ice Knife: the shard explodes on the target and each creature within 5 feet of it, the caster too", async function () {
           await testMessage("218.24", "Ice Knife");
           this.timeout(60000);
           rolls(false);
           const knife = await spell("phbsplIceKnife00");
-          const near = [orc2(), ...canvas!.tokens!.placeables.filter((t: any) => t !== orc2() && t.actor && t !== casterToken() && feet(t, orc2()) <= 5)];
+          const near = [orc2(), ...canvas!.tokens!.placeables.filter((t: any) => t !== orc2() && t.actor && feet(t, orc2()) <= 5)];
+          assert.include(near, casterToken(), "the caster is within 5 feet of Orc2");
           const was = near.map(hp);
           await use(knife, undefined, [orc2()]);
           assert.isTrue(await waitFor(() => near.every((t, i) => hp(t) < was[i]), 8000), `cold damage on ${near.map((t: any) => t.name).join(", ")}`);
+        });
+
+        it("218.76 Animal Friendship: only a Beast can be targeted; a Beast that fails is Charmed", async function () {
+          await testMessage("218.76", "Animal Friendship");
+          this.timeout(60000);
+          rolls(false);
+          const friendship = await spell("phbsplAnimalFrie");
+          const w = await use(friendship, undefined, [orc2()]);
+          assert.equal(w?.targets?.size ?? 0, 0, "a humanoid isn't a target");
+          assert.isFalse(orc2().actor.statuses.has("charmed"), "nor charmed");
+          const type = orc1().actor.system.details.type.value;
+          await orc1().actor.update({ "system.details.type.value": "beast" });
+          cleanup.push(() => orc1().actor.update({ "system.details.type.value": type }));
+          await use(friendship, undefined, [orc1()]);
+          assert.isTrue(await waitFor(() => orc1().actor.statuses.has("charmed"), 5000), "the Beast is charmed");
+        });
+
+        it("218.77 Calm Emotions: only the Humanoids in the sphere are affected", async function () {
+          await testMessage("218.77", "Calm Emotions");
+          this.timeout(60000);
+          // Every save made: no effect to choose
+          rolls();
+          keepPlace(skeleton());
+          const sk = skeleton().document;
+          await sk.update({ x: orc2().document.x + canvas!.grid!.size, y: orc2().document.y }, { animate: false, teleport: true });
+          await wait(500);
+          const calm = await spell("phbsplCalmEmotio");
+          placeAt(orc2());
+          const w = await use(calm, undefined, []);
+          const targets = [...(w?.targets ?? [])].map((t: any) => t.name);
+          assert.include(targets, orc2().name, "Orc2 (a Humanoid) is affected");
+          assert.notInclude(targets, skeleton().name, "the Skeleton (Undead), in the sphere too, is not");
+        });
+
+        it("218.78 Dissonant Whispers: a target that fails spends its Reaction to flee; one with no Reaction left stays", async function () {
+          await testMessage("218.78", "Dissonant Whispers");
+          this.timeout(60000);
+          const rules = midi().configSettings();
+          const enforced = rules.enforceReactions;
+          rules.enforceReactions = "all";
+          cleanup.push(() => { rules.enforceReactions = enforced; });
+          rolls(false);
+          keepPlace(orc1());
+          keepPlace(orc2());
+          const whispers = await spell("phbsplDissonantW");
+          const before = feet(casterToken(), orc2());
+          await use(whispers, undefined, [orc2()]);
+          assert.isTrue(await waitFor(() => feet(casterToken(), orc2()) > before, 8000), `Orc2 fled: ${before} -> ${feet(casterToken(), orc2())} ft`);
+          assert.isTrue(midi().hasUsedReaction(orc2().actor), "Orc2's Reaction is spent");
+          await midi().setReactionUsed(orc1().actor);
+          const start = feet(casterToken(), orc1());
+          await use(whispers, undefined, [orc1()]);
+          await wait(1500);
+          assert.equal(feet(casterToken(), orc1()), start, "Orc1, its Reaction already spent, stays");
+        });
+
+        it("218.79 Mage Armor: a shield doesn't end it; equipping armor does", async function () {
+          await testMessage("218.79", "Mage Armor");
+          this.timeout(60000);
+          const mageArmor = await spell("phbsplMageArmor0");
+          await use(mageArmor, undefined, [casterToken()]);
+          assert.ok(effectNamed(casterToken(), "Mage Armor"), "Mage Armor is on");
+          const [shield, mail] = await made(caster(), [
+            { name: "218 Shield", type: "equipment", system: { type: { value: "shield" }, armor: { value: 2 }, equipped: false } },
+            { name: "218 Chain Mail", type: "equipment", system: { type: { value: "heavy" }, armor: { value: 16 }, equipped: false } }]);
+          await shield.update({ "system.equipped": true });
+          await wait(1000);
+          assert.ok(effectNamed(casterToken(), "Mage Armor"), "a shield doesn't end it");
+          await mail.update({ "system.equipped": true });
+          assert.isTrue(await waitFor(() => !effectNamed(casterToken(), "Mage Armor"), 5000), "armor ends it");
+        });
+
+        it("218.80 Daylight (Object): the light's emanation is on the creature given or targeted before the cast, and follows it", async function () {
+          await testMessage("218.80", "Daylight on an object");
+          this.timeout(60000);
+          const daylight = await spell("phbsplDaylight00");
+          const cast = async (how: () => Promise<unknown>) => {
+            const before = new Set(canvas!.scene!.regions.map((r: any) => r.id));
+            await how();
+            const made = () => canvas!.scene!.regions.find((r: any) => !before.has(r.id));
+            assert.isTrue(await waitFor(() => !!made()?.attachment?.token, 8000), `an attached area: ${JSON.stringify(canvas!.scene!.regions.filter((r: any) => !before.has(r.id)).map((r: any) => [r.name, r.attachment?.token?.id ?? r.attachment?.token ?? null]))}`);
+            const region: any = made();
+            cleanup.push(() => region.delete());
+            assert.equal(region.attachment.token?.id ?? region.attachment.token, orc1().document.id, "it follows Orc1");
+            assert.equal(region.behaviors.contents.filter((b: any) => b.type === "midi-qol.regionLight").length, 1, "it gives light");
+            await region.delete();
+          };
+          // Given its target (a rule, a macro): the area doesn't auto-target, so the given target is kept
+          await cast(() => use(daylight, "mqsDaylightObjct", [orc1()]));
+          // Cast as a player does, Orc1 targeted first
+          orc1().setTarget(true, { releaseOthers: true });
+          cleanup.push(() => orc1().setTarget(false));
+          await cast(async () => (await fromUuid(daylight.uuid) as any).system.activities.get("mqsDaylightObjct").use({ consume: { spellSlot: false } }, { configure: false }, {}));
+        });
+
+        it("218.81 Arcane Vigor: the chosen number of the largest Hit Point Dice are rolled and spent, healing their total plus the spellcasting modifier", async function () {
+          await testMessage("218.81", "Arcane Vigor");
+          this.timeout(60000);
+          const classes = caster().items.filter((i: any) => i.type === "class");
+          assert.isAbove(classes.length, 0, "the caster has a class");
+          const largest = classes.sort((a: any, b: any) => Number(b.system.hd.denomination.slice(1)) - Number(a.system.hd.denomination.slice(1)))[0];
+          const spent = largest.system.hd.spent;
+          await largest.update({ "system.hd.spent": 0 });
+          cleanup.push(() => largest.update({ "system.hd.spent": spent }));
+          assert.isAtLeast(largest.system.hd.value, 2, "two of the largest dice left");
+          await wound(casterToken(), 40);
+          rolls();
+          const vigor = await spell("phbsplArcaneVigo");
+          const mod = vigor.system.activities.contents[0].getRollData().mod;
+          const face = Number(largest.system.hd.denomination.slice(1));
+          const before = hp(casterToken());
+          await use(vigor, undefined, [], { choices: { dice: "2" } });
+          assert.isTrue(await waitFor(() => hp(casterToken()) === before + 2 * face + mod, 8000), `healed ${hp(casterToken()) - before}, expected 2d${face} (high) + ${mod}`);
+          assert.equal(caster().items.get(largest.id).system.hd.spent, 2, "two dice spent");
         });
 
         it("218.25 Protection from Evil and Good: an Undead attacks the protected creature with Disadvantage", async function () {

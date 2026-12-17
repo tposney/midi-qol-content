@@ -2,7 +2,7 @@
   "name": "Arcane Vigor",
   "system": {
     "description": {
-      "value": "<p>You tap into your life force to heal yourself. Roll one or two of your unexpended Hit Point Dice, and regain a number of Hit Points equal to the roll's total plus your spellcasting ability modifier. Those dice are then expended.</p><p><strong>Using a Higher-Level Spell Slot.</strong> The number of unexpended Hit Dice you can roll increases by one for each spell slot level above 2.</p><section id=\"secret-boiIVpDiaDqivdaw\" class=\"secret\"><p><strong>Foundry Note</strong></p><p>The <strong>Expend dN Hit Dice</strong> activities are configured to consume a minimum of 2 Hit Dice while adding your modifier only once.</p><p>If expending a <em>single</em> Hit Die is desired, please deduct, roll, and heal manually.</p></section><p></p>",
+      "value": "<p>You tap into your life force to heal yourself. Roll one or two of your unexpended Hit Point Dice, and regain a number of Hit Points equal to the roll's total plus your spellcasting ability modifier. Those dice are then expended.</p><p><strong>Using a Higher-Level Spell Slot.</strong> The number of unexpended Hit Dice you can roll increases by one for each spell slot level above 2.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: you choose how many dice as you cast (one or two, one more for each slot level above 2); your largest Hit Point Dice are rolled and spent, and you regain their total plus your spellcasting ability modifier.</p></div>",
       "chat": ""
     },
     "source": {
@@ -88,13 +88,18 @@
         "target": {
           "template": {
             "contiguous": false,
-            "units": "ft"
+            "units": "ft",
+            "type": "",
+            "size": ""
           },
           "affects": {
-            "choice": false
+            "choice": false,
+            "type": "self",
+            "count": "",
+            "special": ""
           },
-          "override": false,
-          "prompt": true
+          "override": true,
+          "prompt": false
         },
         "uses": {
           "spent": 0,
@@ -105,394 +110,50 @@
         "roll": {
           "prompt": false,
           "visible": false,
-          "formula": "@attributes.hd.largest",
-          "name": "Roll Largest Hit Die"
+          "formula": "",
+          "name": ""
         },
         "name": "Cast",
-        "_id": "5paXkJ6hEw07yl8g"
-      },
-      "UnCRwxuITUjxr7On": {
-        "type": "heal",
-        "activation": {
-          "type": "",
-          "value": null,
-          "override": true,
-          "condition": ""
-        },
-        "consumption": {
-          "targets": [
-            {
-              "type": "hitDice",
-              "value": "2",
-              "target": "d6",
-              "scaling": {
-                "mode": "amount",
-                "formula": "1"
-              }
-            }
-          ],
-          "scaling": {
-            "allowed": false,
-            "max": ""
-          },
-          "spellSlot": false
-        },
-        "description": {
-          "chatFlavor": ""
-        },
-        "duration": {
-          "units": "inst",
-          "override": false,
-          "concentration": false
-        },
-        "effects": [],
-        "range": {
-          "override": false
-        },
-        "target": {
-          "prompt": true,
-          "template": {
-            "contiguous": false,
-            "units": "ft"
-          },
-          "affects": {
-            "choice": false
-          },
-          "override": false
-        },
-        "healing": {
-          "number": 2,
-          "denomination": "6",
-          "bonus": "@mod",
-          "types": [
-            "healing"
-          ],
-          "custom": {
-            "enabled": false,
-            "formula": "2d@attributes.hd.largestFace + @mod"
-          },
-          "scaling": {
-            "mode": "whole",
-            "number": 1,
-            "formula": ""
+        "_id": "5paXkJ6hEw07yl8g",
+        "midiChoices": [
+          {
+            "id": "dice",
+            "label": "Hit Point Dice to roll",
+            "options": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9"
+            ],
+            "filter": "option <= castLevel",
+            "default": "2"
           }
-        },
-        "uses": {
-          "spent": 0,
-          "recovery": [],
-          "max": ""
-        },
-        "sort": 100000,
-        "name": "Expend d6 Hit Dice",
-        "_id": "UnCRwxuITUjxr7On",
-        "img": "",
-        "appliedEffects": []
-      },
-      "VeaLn0Cz180Qr9Sg": {
-        "type": "heal",
-        "activation": {
-          "type": "",
-          "value": null,
-          "override": true,
-          "condition": ""
-        },
-        "consumption": {
-          "targets": [
-            {
-              "type": "hitDice",
-              "value": "2",
-              "target": "d8",
-              "scaling": {
-                "mode": "amount",
-                "formula": "1"
+        ],
+        "midiEntries": [
+          {
+            "id": "vigor",
+            "on": "use.completed",
+            "label": "Arcane Vigor: roll Hit Point Dice and heal",
+            "do": [
+              {
+                "type": "hitDice",
+                "count": "@choices.dice",
+                "then": [
+                  {
+                    "type": "heal",
+                    "formula": "@rolls.hitDice + @mod",
+                    "to": "self"
+                  }
+                ]
               }
-            }
-          ],
-          "scaling": {
-            "allowed": false,
-            "max": ""
-          },
-          "spellSlot": false
-        },
-        "description": {
-          "chatFlavor": ""
-        },
-        "duration": {
-          "units": "inst",
-          "override": false,
-          "concentration": false
-        },
-        "effects": [],
-        "range": {
-          "override": false
-        },
-        "target": {
-          "prompt": true,
-          "template": {
-            "contiguous": false,
-            "units": "ft"
-          },
-          "affects": {
-            "choice": false
-          },
-          "override": false
-        },
-        "healing": {
-          "number": 2,
-          "denomination": "8",
-          "bonus": "@mod",
-          "types": [
-            "healing"
-          ],
-          "custom": {
-            "enabled": false,
-            "formula": "2d@attributes.hd.largestFace + @mod"
-          },
-          "scaling": {
-            "mode": "whole",
-            "number": 1,
-            "formula": ""
+            ]
           }
-        },
-        "uses": {
-          "spent": 0,
-          "recovery": [],
-          "max": ""
-        },
-        "sort": 100000,
-        "name": "Expend d8 Hit Dice",
-        "_id": "VeaLn0Cz180Qr9Sg",
-        "img": "",
-        "appliedEffects": []
-      },
-      "784lF9gaalArLsPs": {
-        "type": "heal",
-        "activation": {
-          "type": "",
-          "value": null,
-          "override": true,
-          "condition": ""
-        },
-        "consumption": {
-          "targets": [
-            {
-              "type": "hitDice",
-              "value": "2",
-              "target": "d10",
-              "scaling": {
-                "mode": "amount",
-                "formula": "1"
-              }
-            }
-          ],
-          "scaling": {
-            "allowed": false,
-            "max": ""
-          },
-          "spellSlot": false
-        },
-        "description": {
-          "chatFlavor": ""
-        },
-        "duration": {
-          "units": "inst",
-          "override": false,
-          "concentration": false
-        },
-        "effects": [],
-        "range": {
-          "override": false
-        },
-        "target": {
-          "prompt": true,
-          "template": {
-            "contiguous": false,
-            "units": "ft"
-          },
-          "affects": {
-            "choice": false
-          },
-          "override": false
-        },
-        "healing": {
-          "number": 2,
-          "denomination": "10",
-          "bonus": "@mod",
-          "types": [
-            "healing"
-          ],
-          "custom": {
-            "enabled": false,
-            "formula": "2d@attributes.hd.largestFace + @mod"
-          },
-          "scaling": {
-            "mode": "whole",
-            "number": 1,
-            "formula": ""
-          }
-        },
-        "uses": {
-          "spent": 0,
-          "recovery": [],
-          "max": ""
-        },
-        "sort": 100000,
-        "name": "Expend d10 Hit Dice",
-        "_id": "784lF9gaalArLsPs",
-        "img": "",
-        "appliedEffects": []
-      },
-      "Kkp5dxHq1yK2WOGI": {
-        "type": "heal",
-        "activation": {
-          "type": "",
-          "value": null,
-          "override": true,
-          "condition": ""
-        },
-        "consumption": {
-          "targets": [
-            {
-              "type": "hitDice",
-              "value": "2",
-              "target": "d12",
-              "scaling": {
-                "mode": "amount",
-                "formula": "1"
-              }
-            }
-          ],
-          "scaling": {
-            "allowed": false,
-            "max": ""
-          },
-          "spellSlot": false
-        },
-        "description": {
-          "chatFlavor": ""
-        },
-        "duration": {
-          "units": "inst",
-          "override": false,
-          "concentration": false
-        },
-        "effects": [],
-        "range": {
-          "override": false
-        },
-        "target": {
-          "prompt": true,
-          "template": {
-            "contiguous": false,
-            "units": "ft"
-          },
-          "affects": {
-            "choice": false
-          },
-          "override": false
-        },
-        "healing": {
-          "number": 2,
-          "denomination": "12",
-          "bonus": "@mod",
-          "types": [
-            "healing"
-          ],
-          "custom": {
-            "enabled": false,
-            "formula": "2d@attributes.hd.largestFace + @mod"
-          },
-          "scaling": {
-            "mode": "whole",
-            "number": 1,
-            "formula": ""
-          }
-        },
-        "uses": {
-          "spent": 0,
-          "recovery": [],
-          "max": ""
-        },
-        "sort": 100000,
-        "name": "Expend d12 Hit Dice",
-        "_id": "Kkp5dxHq1yK2WOGI",
-        "img": "",
-        "appliedEffects": []
-      },
-      "H7hUZ2QYED0myy5Z": {
-        "type": "heal",
-        "activation": {
-          "type": "",
-          "value": null,
-          "override": true,
-          "condition": ""
-        },
-        "consumption": {
-          "targets": [
-            {
-              "type": "hitDice",
-              "value": "2",
-              "target": "d12",
-              "scaling": {
-                "mode": "amount",
-                "formula": "1"
-              }
-            }
-          ],
-          "scaling": {
-            "allowed": false,
-            "max": ""
-          },
-          "spellSlot": false
-        },
-        "description": {
-          "chatFlavor": ""
-        },
-        "duration": {
-          "units": "inst",
-          "override": false,
-          "concentration": false
-        },
-        "effects": [],
-        "range": {
-          "override": false
-        },
-        "target": {
-          "prompt": true,
-          "template": {
-            "contiguous": false,
-            "units": "ft"
-          },
-          "affects": {
-            "choice": false
-          },
-          "override": false
-        },
-        "healing": {
-          "number": 2,
-          "denomination": 12,
-          "bonus": "@mod",
-          "types": [
-            "healing"
-          ],
-          "custom": {
-            "enabled": false,
-            "formula": "2d@attributes.hd.largestFace + @mod"
-          },
-          "scaling": {
-            "mode": "whole",
-            "number": 1,
-            "formula": ""
-          }
-        },
-        "uses": {
-          "spent": 0,
-          "recovery": [],
-          "max": ""
-        },
-        "sort": 100000,
-        "name": "Expend d12 Hit Dice",
-        "_id": "H7hUZ2QYED0myy5Z"
+        ]
       }
     },
     "identifier": "arcane-vigor"
@@ -512,6 +173,14 @@
         "activity": [],
         "effect": []
       }
+    },
+    "cat": {
+      "automation": {
+        "version": "14.20.0.3"
+      }
+    },
+    "midi-qol-content": {
+      "stamp": "7cf0e233a2d4"
     }
   },
   "_stats": {

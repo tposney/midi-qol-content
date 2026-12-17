@@ -2,7 +2,7 @@
   "name": "Ice Knife",
   "system": {
     "description": {
-      "value": "<p>You create a shard of ice and fling it at one creature within range. Make a ranged spell attack against the target. On a hit, the target takes 1d10 Piercing damage. Hit or miss, the shard then explodes. The target and each creature within 5 feet of it must succeed on a Dexterity saving throw or take 2d6 Cold damage.</p><p><strong>Using a Higher-Level Spell Slot. </strong>The Cold damage increases by 1d6 for each spell slot level above 1.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: hit or miss, the shard explodes: the target and each creature within 5 feet of it (not you) make the Dexterity save against 2d6 Cold damage.</p></div>",
+      "value": "<p>You create a shard of ice and fling it at one creature within range. Make a ranged spell attack against the target. On a hit, the target takes 1d10 Piercing damage. Hit or miss, the shard then explodes. The target and each creature within 5 feet of it must succeed on a Dexterity saving throw or take 2d6 Cold damage.</p><p><strong>Using a Higher-Level Spell Slot. </strong>The Cold damage increases by 1d6 for each spell slot level above 1.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: hit or miss, the shard explodes: the target and each creature within 5 feet of it make the Dexterity save against 2d6 Cold damage (you, when you are within 5 feet of it, in a save of your own).</p></div>",
       "chat": ""
     },
     "source": {
@@ -157,6 +157,21 @@
                 "configure": false
               }
             ]
+          },
+          {
+            "id": "burst-self",
+            "on": "use.completed",
+            "label": "Ice Knife: the shard explodes next to you",
+            "if": "getDistance(tokenUuid, w.targets.documents[0]?.uuid, { wallsBlock: true }) >= 0 && getDistance(tokenUuid, w.targets.documents[0]?.uuid, { wallsBlock: true }) <= 5",
+            "do": [
+              {
+                "type": "use",
+                "activity": "dnd5eactivity100",
+                "to": "self",
+                "consume": false,
+                "configure": false
+              }
+            ]
           }
         ]
       },
@@ -266,11 +281,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.2"
       }
     },
     "midi-qol-content": {
-      "stamp": "4466d8b468ba"
+      "stamp": "90ca8d05ea4b"
     }
   },
   "_stats": {

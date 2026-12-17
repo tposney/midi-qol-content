@@ -2,7 +2,7 @@
   "name": "Mage Armor",
   "system": {
     "description": {
-      "value": "<p>You touch a willing creature who isn't wearing armor. Until the spell ends, the target's base AC becomes 13 plus its Dexterity modifier. The spell ends early if the target dons armor.</p>",
+      "value": "<p>You touch a willing creature who isn't wearing armor. Until the spell ends, the target's base AC becomes 13 plus its Dexterity modifier. The spell ends early if the target dons armor.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: the spell ends when the target equips armor (not a shield).</p></div>",
       "chat": ""
     },
     "source": {
@@ -137,7 +137,26 @@
       },
       "origin": "Compendium.dnd5e.spells24.Item.phbsplMageArmor0",
       "transfer": false,
-      "flags": {},
+      "flags": {
+        "midi-qol": {
+          "entries": [
+            {
+              "id": "armored",
+              "on": "fact:item.equipped",
+              "label": "Mage Armor: ends when armor is put on",
+              "who": {
+                "is": "self"
+              },
+              "if": "['light', 'medium', 'heavy'].includes(fromUuidSync(event.itemUuid)?.system?.type?.value)",
+              "do": [
+                {
+                  "type": "end"
+                }
+              ]
+            }
+          ]
+        }
+      },
       "tint": "#ffffff",
       "name": "Mage Armor",
       "description": "<p>The target's base AC becomes 13 + its Dexterity modifier.</p>",
@@ -186,6 +205,14 @@
         "activity": [],
         "effect": []
       }
+    },
+    "cat": {
+      "automation": {
+        "version": "14.20.0.1"
+      }
+    },
+    "midi-qol-content": {
+      "stamp": "eb2019e1be71"
     }
   },
   "_stats": {

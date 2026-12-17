@@ -2,7 +2,7 @@
   "name": "Animal Friendship",
   "system": {
     "description": {
-      "value": "<p>Target a Beast that you can see within range. The target must succeed on a Wisdom saving throw or have the &amp;Reference[charmed apply=false] condition for the duration. If you or one of your allies deals damage to the target, the spells ends.</p><p><strong>Using a Higher-Level Spell Slot.</strong> You can target one additional Beast for each spell slot level above 1.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: the Charmed condition ends when you or one of your allies damages the target.</p></div>",
+      "value": "<p>Target a Beast that you can see within range. The target must succeed on a Wisdom saving throw or have the &amp;Reference[charmed apply=false] condition for the duration. If you or one of your allies deals damage to the target, the spells ends.</p><p><strong>Using a Higher-Level Spell Slot.</strong> You can target one additional Beast for each spell slot level above 1.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: only a Beast can be targeted; the Charmed condition ends when you or one of your allies damages the target.</p></div>",
       "chat": ""
     },
     "source": {
@@ -118,7 +118,10 @@
           "spent": 0,
           "recovery": []
         },
-        "sort": 0
+        "sort": 0,
+        "midiProperties": {
+          "targetCondition": "isA('beast')"
+        }
       }
     },
     "identifier": "animal-friendship"
@@ -199,11 +202,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "2717fe4aa908"
+      "stamp": "b83d989d78a9"
     }
   },
   "_stats": {

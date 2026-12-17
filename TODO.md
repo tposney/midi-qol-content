@@ -10,11 +10,12 @@ came from. Engine pieces these need are on midi-qol's `TODO.md`.
   Animals (an overlay on the pack's feature, as Flaming Sphere's). Done 2026-12-17: Call Lightning, Plant Growth
   (Overgrowth), Magic Circle (teleport save and the reversed circle's ward not automated), Glyph of Warding's Spell Glyph
   (summons' attacks are the GM's).
-- [ ] Doable now with existing features: Animal Friendship and Calm Emotions' creature type (`targetCondition`),
-  Arcane Vigor's Hit Point Dice (`update`).
-- [ ] To check against existing features: Ice Knife's caster within 5 feet of its target, Mage Armor ending when armor
-  is put on, Hideous Laughter standing up, Dissonant Whispers' Reaction spent, Pass without Trace as an attached area,
-  Daylight on an object.
+- [x] Doable now with existing features, done 2026-12-17: Animal Friendship (Beasts only), Calm Emotions (Humanoids
+  only). Arcane Vigor (the `hitDice` action; one activity, the number of dice chosen as cast).
+- [x] Checked and done 2026-12-17: Mage Armor ends when armor is equipped (218.79), Daylight on an object (an
+  emanation on the creature targeted first, 218.80), Dissonant Whispers' target spends its Reaction to flee (the
+  `spend` action, 218.78), Hideous Laughter standing up (218.67), Pass without Trace (218.64), Ice Knife's caster
+  within 5 feet of its target (218.24).
 - [ ] Partial, needing engine pieces: Command (Approach, Flee, Halt), Fear (dashing away), Entangle, Grease, Sleet
   Storm, Stinking Cloud, Gust of Wind, Heat Metal, Hunter's Mark, Protection from Evil and Good, Calm Emotions,
   Dragon's Breath, Daylight (ending Darkness), Wind Wall.

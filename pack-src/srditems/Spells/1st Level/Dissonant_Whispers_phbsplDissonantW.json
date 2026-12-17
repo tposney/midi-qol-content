@@ -2,7 +2,7 @@
   "name": "Dissonant Whispers",
   "system": {
     "description": {
-      "value": "<p>One creature of your choice that you can see within range hears a discordant melody in its mind. The target makes a Wisdom saving throw. On a failed save, it takes 3d6 Psychic damage and must immediately use its Reaction, if available, to move as far away from you as it can, using the safest route. On a successful save, the target takes half as much damage only.</p><p><strong>Using a Higher-Level Spell Slot.</strong> The damage increases by 1d6 for each spell slot level above 1.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: a target that fails its save is moved its Speed directly away from you (its Reaction is not marked as spent).</p></div>",
+      "value": "<p>One creature of your choice that you can see within range hears a discordant melody in its mind. The target makes a Wisdom saving throw. On a failed save, it takes 3d6 Psychic damage and must immediately use its Reaction, if available, to move as far away from you as it can, using the safest route. On a successful save, the target takes half as much damage only.</p><p><strong>Using a Higher-Level Spell Slot.</strong> The damage increases by 1d6 for each spell slot level above 1.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: a target that fails its save spends its Reaction to move its Speed directly away from you; without a Reaction left it stays.</p></div>",
       "chat": ""
     },
     "source": {
@@ -137,10 +137,17 @@
             "label": "Dissonant Whispers: flees",
             "do": [
               {
-                "type": "move",
-                "push": "@target.attributes.movement.walk",
-                "from": "source",
-                "to": "target"
+                "type": "spend",
+                "kind": "reaction",
+                "to": "target",
+                "then": [
+                  {
+                    "type": "move",
+                    "push": "@target.attributes.movement.walk",
+                    "from": "source",
+                    "to": "target"
+                  }
+                ]
               }
             ]
           }
@@ -167,11 +174,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.1"
+        "version": "14.20.0.2"
       }
     },
     "midi-qol-content": {
-      "stamp": "c98c94441d9b"
+      "stamp": "f05bdf983531"
     }
   },
   "_stats": {

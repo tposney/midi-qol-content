@@ -2,7 +2,7 @@
   "name": "Calm Emotions",
   "system": {
     "description": {
-      "value": "<p>Each Humanoid in a 20-foot-radius Sphere centered on a point you choose within range must succeed on a Charisma saving throw or be affected by one of the following effects (choose for each creature):</p><ul><li>The creature has Immunity to the Charmed and Frightened conditions until the spell ends. If the creature was already Charmed or Frightened, those conditions are suppressed for the duration.</li><li>The creature becomes Indifferent about creatures of your choice that it's Hostile toward. This indifference ends if the target takes damage or witnesses its allies taking damage. When the spell ends, the creature's attitude returns to normal.</li></ul><div class=\"cat-description\"><p><strong>midi-qol</strong>: you choose the effect as you cast (one for every creature affected). Indifference ends when the creature takes damage. Only Humanoids are affected: that is not checked.</p></div>",
+      "value": "<p>Each Humanoid in a 20-foot-radius Sphere centered on a point you choose within range must succeed on a Charisma saving throw or be affected by one of the following effects (choose for each creature):</p><ul><li>The creature has Immunity to the Charmed and Frightened conditions until the spell ends. If the creature was already Charmed or Frightened, those conditions are suppressed for the duration.</li><li>The creature becomes Indifferent about creatures of your choice that it's Hostile toward. This indifference ends if the target takes damage or witnesses its allies taking damage. When the spell ends, the creature's attitude returns to normal.</li></ul><div class=\"cat-description\"><p><strong>midi-qol</strong>: you choose the effect as you cast (one for every creature affected). Indifference ends when the creature takes damage. Only Humanoids in the area are affected.</p></div>",
       "chat": ""
     },
     "source": {
@@ -121,7 +121,8 @@
         },
         "sort": 0,
         "midiProperties": {
-          "chooseEffects": true
+          "chooseEffects": true,
+          "targetCondition": "isA('humanoid')"
         }
       }
     },
@@ -256,11 +257,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "5037ff7be603"
+      "stamp": "f4e4fa36f4c9"
     }
   },
   "_stats": {

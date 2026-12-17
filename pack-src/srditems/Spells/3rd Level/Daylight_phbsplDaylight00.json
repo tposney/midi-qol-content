@@ -2,7 +2,7 @@
   "name": "Daylight",
   "system": {
     "description": {
-      "value": "<p>For the duration, sunlight spreads from a point within range and fills a 60-foot-radius Sphere. The sunlight's area is Bright Light and sheds Dim Light for an additional 60 feet.</p><p>Alternatively, you cast the spell on an object that isn't being worn or carried, causing the sunlight to fill a 60-foot Emanation originating from that object. Covering that object with something opaque, such as a bowl or helm, blocks the sunlight.</p><p>If any of this spell's area overlaps with an area of Darkness created by a spell of level 3 or lower, that other spell is dispelled.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: the sphere sheds Bright Light 60 feet and Dim Light 60 feet more while the area lasts. Casting it on an object, and dispelling Darkness, are not automated.</p></div>",
+      "value": "<p>For the duration, sunlight spreads from a point within range and fills a 60-foot-radius Sphere. The sunlight's area is Bright Light and sheds Dim Light for an additional 60 feet.</p><p>Alternatively, you cast the spell on an object that isn't being worn or carried, causing the sunlight to fill a 60-foot Emanation originating from that object. Covering that object with something opaque, such as a bowl or helm, blocks the sunlight.</p><p>If any of this spell's area overlaps with an area of Darkness created by a spell of level 3 or lower, that other spell is dispelled.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: the sphere sheds Bright Light 60 feet and Dim Light 60 feet more while the area lasts. <em>Daylight (Object)</em> casts it on an object that is a token (an item pile): target it before casting: the 60-foot Emanation is centred on it and moves with it. Covering the object, and dispelling Darkness, are not automated.</p></div>",
       "chat": ""
     },
     "source": {
@@ -116,6 +116,93 @@
           "animationSpeed": 5,
           "animationIntensity": 5
         }
+      },
+      "mqsDaylightObjct": {
+        "_id": "mqsDaylightObjct",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": null,
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          }
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "override": true,
+          "units": "self",
+          "value": "",
+          "special": ""
+        },
+        "target": {
+          "prompt": true,
+          "template": {
+            "type": "radius",
+            "size": "60",
+            "units": "ft",
+            "contiguous": false,
+            "stationary": false
+          },
+          "affects": {
+            "choice": false,
+            "type": "creature",
+            "count": "1",
+            "special": ""
+          },
+          "override": true
+        },
+        "roll": {
+          "formula": "",
+          "name": "",
+          "prompt": false,
+          "visible": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "sort": 100000,
+        "regionLight": {
+          "enabled": true,
+          "bright": 60,
+          "dim": 120,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        },
+        "name": "Daylight (Object)",
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "target",
+          "moveDistance": 0,
+          "moveDirection": "away",
+          "moveTiming": "start",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "midiProperties": {
+          "autoTargetAction": "none"
+        }
       }
     },
     "identifier": "daylight"
@@ -138,11 +225,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.7"
       }
     },
     "midi-qol-content": {
-      "stamp": "a9e90e2fb983"
+      "stamp": "34ecc193ff53"
     }
   },
   "_stats": {
