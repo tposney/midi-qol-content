@@ -10,7 +10,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>A creature that succeeds on the activity's save gets one of the item's effects all the same (a brief, weaker version of what a failure gives).</p><table><tbody><tr><th>Attaches to</th><td>one of the item's activities</td></tr><tr><th>Needs</th><td>a save activity, and the effect a success gives</td></tr><tr><th>Settings</th><td>Which effect</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
+      "value": "<p>A creature that succeeds on the activity's save gets one of the item's effects all the same (a brief, weaker version of what a failure gives).</p><table><tbody><tr><th>Attaches to</th><td>one of the item's activities</td></tr><tr><th>Needs</th><td>a save activity, and the effect a success gives</td></tr><tr><th>Chosen when attached</th><td>Which effect (the Parts button chooses again)</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
       "chat": ""
     },
     "source": {

@@ -10,7 +10,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>When another creature within 5 feet of the owner is attacked by a creature the owner can see, the owner is offered their reaction to give the attack disadvantage (protection).</p><table><tbody><tr><th>Attaches to</th><td>the item</td></tr><tr><th>Needs</th><td>a reaction activity (or the recipe's own)</td></tr><tr><th>Settings</th><td>Which activity is the reaction</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
+      "value": "<p>When another creature within 5 feet of the owner is attacked by a creature the owner can see, the owner is offered their reaction to give the attack disadvantage (protection).</p><table><tbody><tr><th>Attaches to</th><td>the item</td></tr><tr><th>Needs</th><td>a reaction activity (or the recipe's own)</td></tr><tr><th>Chosen when attached</th><td>Which activity is the reaction (the Parts button chooses again)</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
       "chat": ""
     },
     "source": {
@@ -45,7 +45,8 @@
           "key": "reaction",
           "label": "The reaction",
           "type": "activity",
-          "bring": "mqrReactProtect0"
+          "bring": "mqrReactProtect0",
+          "default": "@bring"
         }
       ],
       "entries": [

@@ -10,7 +10,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>When the owner takes damage they are offered their reaction to reduce it. The reaction is one of the item's activities, so its uses and cost are that activity's.</p><table><tbody><tr><th>Attaches to</th><td>the item</td></tr><tr><th>Needs</th><td>a reaction activity (or the recipe's own)</td></tr><tr><th>Settings</th><td>Which activity is the reaction; the change to the damage, a formula (default -5; negative reduces)</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
+      "value": "<p>When the owner takes damage they are offered their reaction to reduce it. The reaction is one of the item's activities, so its uses and cost are that activity's.</p><table><tbody><tr><th>Attaches to</th><td>the item</td></tr><tr><th>Needs</th><td>a reaction activity (or the recipe's own)</td></tr><tr><th>Chosen when attached</th><td>Which activity is the reaction (the Parts button chooses again)</td></tr><tr><th>Settings</th><td>The change to the damage, a formula (default -5; negative reduces)</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
       "chat": ""
     },
     "source": {
@@ -45,7 +45,8 @@
           "key": "reaction",
           "label": "The reaction",
           "type": "activity",
-          "bring": "mqrReactReduce00"
+          "bring": "mqrReactReduce00",
+          "default": "@bring"
         },
         {
           "key": "amount",

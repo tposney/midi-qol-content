@@ -10,7 +10,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>After the owner rolls damage for a melee weapon hit they are asked whether to add the damage of one of this item's activities to that roll. Taking it pays for the activity: its uses, its action and, for a spell, a spell slot chosen in the prompt, at whose level the damage scales. Nothing is cast separately.</p><table><tbody><tr><th>Attaches to</th><td>the item</td></tr><tr><th>Needs</th><td>a damage activity whose damage is added</td></tr><tr><th>Settings</th><td>Which activity; melee weapon hits only (default) or any attack that hits</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
+      "value": "<p>After the owner rolls damage for a melee weapon hit they are asked whether to add the damage of one of this item's activities to that roll. Taking it pays for the activity: its uses, its action and, for a spell, a spell slot chosen in the prompt, at whose level the damage scales. Nothing is cast separately.</p><table><tbody><tr><th>Attaches to</th><td>the item</td></tr><tr><th>Needs</th><td>a damage activity whose damage is added</td></tr><tr><th>Chosen when attached</th><td>Which activity (the Parts button chooses again)</td></tr><tr><th>Settings</th><td>Melee weapon hits only (default) or any attack that hits</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
       "chat": ""
     },
     "source": {

@@ -10,7 +10,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>A creature that enters the area the activity places, or ends its turn there, has another of the item's activities used on it: a save for damage, a condition (guardian spirits, a cloud of blades).</p><table><tbody><tr><th>Attaches to</th><td>one of the item's activities</td></tr><tr><th>Needs</th><td>an activity that places a lasting area, and the activity used on creatures in it</td></tr><tr><th>Settings</th><td>Which activity is used on a creature; on entering, at the end of its turn there, or both (default)</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
+      "value": "<p>A creature that enters the area the activity places, or ends its turn there, has another of the item's activities used on it: a save for damage, a condition (guardian spirits, a cloud of blades).</p><table><tbody><tr><th>Attaches to</th><td>one of the item's activities</td></tr><tr><th>Needs</th><td>an activity that places a lasting area, and the activity used on creatures in it</td></tr><tr><th>Chosen when attached</th><td>Which activity is used on a creature (the Parts button chooses again)</td></tr><tr><th>Settings</th><td>On entering, at the end of its turn there, or both (default)</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
       "chat": ""
     },
     "source": {

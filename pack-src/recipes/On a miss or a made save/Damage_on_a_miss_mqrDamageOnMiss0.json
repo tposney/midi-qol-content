@@ -10,13 +10,37 @@
   },
   "system": {
     "description": {
-      "value": "<p>A target the activity's attack misses still takes some damage (a splash).</p><table><tbody><tr><th>Attaches to</th><td>one of the item's activities</td></tr><tr><th>Needs</th><td>an attack activity</td></tr><tr><th>Settings</th><td>The damage, a formula (default 1d4); its type (default acid)</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
+      "value": "<p>When the activity's attack misses a target, one of the item's activities is used on that target: a splash, a graze, half the blow. The recipe can add a damage activity of its own for you to edit (its dice and scaling are set on the activity, as any damage is). Left with no damage type, it deals the type of the attack that missed; give it a type to deal that one.</p><table><tbody><tr><th>Attaches to</th><td>one of the item's activities</td></tr><tr><th>Needs</th><td>an attack activity; the activity used on a miss (or the recipe's own damage activity)</td></tr><tr><th>Chosen when attached</th><td>Which activity is used on a target that is missed (the Parts button chooses again)</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
       "chat": ""
     },
     "source": {
       "rules": "2024"
     },
-    "activities": {}
+    "activities": {
+      "mqrMissSplash000": {
+        "_id": "mqrMissSplash000",
+        "type": "damage",
+        "name": "On a miss",
+        "activation": {
+          "type": "special"
+        },
+        "damage": {
+          "parts": [
+            {
+              "number": 1,
+              "denomination": 4,
+              "types": []
+            }
+          ]
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          }
+        }
+      }
+    }
   },
   "effects": [],
   "flags": {
@@ -29,33 +53,25 @@
       },
       "configSpec": [
         {
-          "key": "formula",
-          "label": "Damage",
-          "type": "text",
-          "default": "1d4"
-        },
-        {
-          "key": "type",
-          "label": "Damage type",
-          "type": "select",
-          "options": {
-            "list": "damageTypes"
-          },
-          "default": "acid"
+          "key": "activity",
+          "label": "The activity used on a target that is missed",
+          "type": "activity",
+          "bring": "mqrMissSplash000",
+          "default": "@bring"
         }
       ],
       "entries": [
         {
           "id": "splash",
-          "on": "use.target.each",
+          "on": "use.target.missed",
           "label": "Damage on a miss",
-          "if": "!!outcome?.attack && !outcome.attack.hit",
           "do": [
             {
-              "type": "damage",
-              "formula": "@config.formula",
-              "damageType": "@config.type",
-              "to": "target"
+              "type": "use",
+              "activity": "@config.activity",
+              "to": "target",
+              "consume": false,
+              "configure": false
             }
           ]
         }

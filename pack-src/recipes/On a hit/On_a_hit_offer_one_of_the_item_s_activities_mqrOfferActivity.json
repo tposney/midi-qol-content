@@ -10,7 +10,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>When the owner hits with an attack, they are asked whether to use one of this item's activities on the target (a stunning blow, a smite's save, a rider).</p><table><tbody><tr><th>Attaches to</th><td>the item</td></tr><tr><th>Needs</th><td>the activity to offer</td></tr><tr><th>Settings</th><td>Which activity</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
+      "value": "<p>When the owner hits with an attack, they are asked whether to use one of this item's activities on the target (a stunning blow, a smite's save, a rider).</p><table><tbody><tr><th>Attaches to</th><td>the item</td></tr><tr><th>Needs</th><td>the activity to offer</td></tr><tr><th>Chosen when attached</th><td>Which activity (the Parts button chooses again)</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
       "chat": ""
     },
     "source": {

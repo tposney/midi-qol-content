@@ -10,7 +10,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>At the start or the end of each of its turns, one of the item's activities is used on the creature with the effect: damage each turn, healing each turn, a further save. The recipe can add a damage activity of its own for you to edit.</p><table><tbody><tr><th>Attaches to</th><td>one of the item's effects</td></tr><tr><th>Needs</th><td>an activity to use (or the recipe's own damage activity)</td></tr><tr><th>Settings</th><td>Which activity; when: the start (default) or the end of its turn</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
+      "value": "<p>At the start or the end of each of its turns, one of the item's activities is used on the creature with the effect: damage each turn, healing each turn, a further save. The recipe can add a damage activity of its own for you to edit.</p><table><tbody><tr><th>Attaches to</th><td>one of the item's effects</td></tr><tr><th>Needs</th><td>an activity to use (or the recipe's own damage activity)</td></tr><tr><th>Chosen when attached</th><td>Which activity (the Parts button chooses again)</td></tr><tr><th>Settings</th><td>When: the start (default) or the end of its turn</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
       "chat": ""
     },
     "source": {
@@ -58,7 +58,8 @@
           "key": "activity",
           "label": "The activity used each turn",
           "type": "activity",
-          "bring": "mqrEachTurnDmg00"
+          "bring": "mqrEachTurnDmg00",
+          "default": "@bring"
         },
         {
           "key": "when",
