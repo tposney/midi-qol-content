@@ -7,8 +7,9 @@ came from. Engine pieces these need are on midi-qol's `TODO.md`.
 
 - [ ] Level 4 spells onward.
 - [ ] Not automated: Light, Dancing Lights; Alarm, Expeditious Retreat, Feather Fall, Goodberry; Tiny Hut, Conjure
-  Animals (an overlay on the pack's feature, as Flaming Sphere's); Glyph of Warding's Spell Glyph. Done 2026-12-17: Call
-  Lightning, Plant Growth (Overgrowth), Magic Circle (teleport save and the reversed circle's ward not automated).
+  Animals (an overlay on the pack's feature, as Flaming Sphere's). Done 2026-12-17: Call Lightning, Plant Growth
+  (Overgrowth), Magic Circle (teleport save and the reversed circle's ward not automated), Glyph of Warding's Spell Glyph
+  (summons' attacks are the GM's).
 - [ ] Doable now with existing features: Animal Friendship and Calm Emotions' creature type (`targetCondition`),
   Arcane Vigor's Hit Point Dice (`update`).
 - [ ] To check against existing features: Ice Knife's caster within 5 feet of its target, Mage Armor ending when armor

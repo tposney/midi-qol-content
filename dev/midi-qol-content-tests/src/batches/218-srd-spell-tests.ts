@@ -625,6 +625,25 @@ export function register218SrdSpellTests() {
           assert.equal(caster().system.spells.spell1.value, Math.max(1, slots) - 1, "a 1st-level slot spent");
         });
 
+        it("218.75 Divine Smite offered on a hit against an Undead: the Cast activity's own rule adds its 1d8, as when the spell is cast by itself", async function () {
+          await testMessage("218.75", "Divine Smite on a hit, against an Undead");
+          this.timeout(60000);
+          rolls();
+          await spell("phbsplDivineSmit");
+          const slots = caster().system.spells.spell1.value;
+          await caster().update({ "system.spells.spell1.value": Math.max(1, slots) });
+          cleanup.push(() => caster().update({ "system.spells.spell1.value": slots }));
+          takeBonus("Divine Smite");
+          const [strike] = await made(caster(), [{ ...strikeFeat, name: "218 Melee", system: { activities: { [STRIKE]: { ...strikeFeat.system.activities[STRIKE],
+            range: { value: "5", units: "ft" }, attack: { ability: "str", type: { value: "melee", classification: "weapon" } } } } } }]);
+          placeAt(skeleton());
+          await wound(skeleton(), -100);
+          const before = hp(skeleton());
+          const w = await use(strike, STRIKE, [skeleton()]);
+          // The hit's 1, the smite's 2d8 and the Undead's 1d8, every die an 8 and doubled by the critical
+          assert.isTrue(await waitFor(() => before - hp(skeleton()) >= 49, 10000), `took ${before - hp(skeleton())}: other damage ${w?.otherDamageTotal}, rolls ${JSON.stringify((w?.otherDamageRolls ?? []).map((r: any) => r.formula))}`);
+        });
+
         // 2nd level
         const meleeStrike = () => ({ ...strikeFeat, name: "218 Melee", system: { activities: { [STRIKE]: { ...strikeFeat.system.activities[STRIKE],
           range: { value: "5", units: "ft" }, attack: { ability: "str", type: { value: "melee", classification: "weapon" } } } } } });
@@ -1588,6 +1607,43 @@ export function register218SrdSpellTests() {
           await wait(1500);
           assert.equal(skeleton().document.x, here, "Skeleton1 can't leave the reversed circle");
           assert.equal(skeleton().document.y, sk.y, "back where it was");
+        });
+
+        it("218.74 Glyph of Warding's Spell Glyph: the stored spell's slot is spent as the glyph is made; the first chosen creature to enter takes the spell (Hold Person, with nobody concentrating); with no slot for it the glyph isn't made", async function () {
+          await testMessage("218.74", "Spell Glyph");
+          this.timeout(60000);
+          rolls(false);
+          const glyph = await spell("phbsplGlyphofWar");
+          const hold = await spell("phbsplHoldPerson");
+          await caster().items.get(hold.id).update({ "system.method": "spell", "system.prepared": 1 });
+          keepPlace(orc2());
+          const slots = Object.fromEntries([2, 3, 4, 5].map(n => [`system.spells.spell${n}.value`, caster().system.spells[`spell${n}`].value]));
+          cleanup.push(() => caster().update(slots));
+          await caster().update({ "system.spells.spell2.value": 1 });
+          const size = canvas!.grid!.size;
+          const spot = { x: orc2().document.x + 2 * size, y: orc2().document.y };
+          const before = new Set(canvas!.scene!.regions.map((r: any) => r.id));
+          placeAt({ document: spot });
+          await use(glyph, "dnd5eactivity000", [], { choices: { spell: caster().items.get(hold.id).uuid, creatures: ["humanoid"] } });
+          const region: any = canvas!.scene!.regions.find((r: any) => !before.has(r.id));
+          assert.ok(region, "the glyph is placed");
+          assert.equal(caster().system.spells.spell2.value, 0, "Hold Person's 2nd-level slot spent as the glyph is made");
+          await wait(500);
+          const doc = orc2().document;
+          assert.isTrue(!!(await doc.move([{ x: doc.x + 2 * size, y: doc.y }], { animate: false })), "Orc2 moved onto the glyph");
+          assert.isTrue(await waitFor(() => orc2().actor.statuses.has("paralyzed"), 10000), "Orc2 fails the save and is held");
+          assert.isUndefined(caster().effects.find((e: any) => e.statuses.has("concentrating")), "nobody concentrates on it");
+          assert.isTrue(await waitFor(() => !canvas!.scene!.regions.get(region.id), 5000), "the glyph ends once triggered");
+          // Hold Person's effect first: the status it gave goes with it
+          for (const e of orc2().actor.effects.filter((e: any) => e.statuses.has("paralyzed"))) await orc2().actor.effects.get(e.id)?.delete().catch(() => undefined);
+          // No 2nd-level or higher slot left: the glyph isn't made
+          await caster().update({ "system.spells.spell2.value": 0, "system.spells.spell3.value": 0, "system.spells.spell4.value": 0, "system.spells.spell5.value": 0 });
+          const again = new Set(canvas!.scene!.regions.map((r: any) => r.id));
+          placeAt({ document: spot });
+          const refused = await use(glyph, "dnd5eactivity000", [], { choices: { spell: caster().items.get(hold.id).uuid, creatures: ["humanoid"] } });
+          assert.isTrue(!refused || !!refused.aborted, "the cast stops");
+          await wait(500);
+          assert.isFalse(canvas!.scene!.regions.some((r: any) => !again.has(r.id)), "no glyph left behind");
         });
       });
     },
