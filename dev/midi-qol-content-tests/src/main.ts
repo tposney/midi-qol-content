@@ -42,13 +42,22 @@ function registerAllTests() {
   // Requests keep their own dialogs (the hub's inbox would answer them while it runs)
   (CONFIG.debug as any).midiInbox = false;
 
-  // What the combat recorder learns from the tests' combats is put back when a run ends (the GM saves it after 2 s)
-  const knowledgeNow = () => foundry.utils.deepClone(game.settings.get("midi-qol" as any, "combatRecorderKnowledge" as any) ?? {});
+  // What midi's creature knowledge learns from the tests' combats is put back when a run ends. midi keeps it as a flag
+  // on an entry of a world compendium (lib/creatureKnowledge.ts); the active GM writes it a little after a combat.
+  const knowledgeEntry = async () => (await game.packs?.get("world.midi-qol-creature-knowledge")?.getDocument("midiKnowledge000")) as any;
+  // undefined: not read yet; null: nothing recorded before the run
   let knowledge: unknown;
-  if (game.ready) knowledge = knowledgeNow(); else Hooks.once("ready", () => { knowledge = knowledgeNow(); });
+  const readKnowledge = async () => { knowledge = foundry.utils.deepClone((await knowledgeEntry())?.getFlag("midi-qol", "knowledge") ?? null); };
+  if (game.ready) void readKnowledge(); else Hooks.once("ready", () => void readKnowledge());
   Hooks.on("quenchReports" as any, () => {
     if (!game.user?.isGM || knowledge === undefined) return;
-    setTimeout(() => void game.settings.set("midi-qol" as any, "combatRecorderKnowledge" as any, knowledge as any), 2500);
+    setTimeout(async () => {
+      const entry = await knowledgeEntry();
+      if (!entry) return;
+      // Unset first: an update would merge, keeping what the run added
+      await entry.unsetFlag("midi-qol", "knowledge");
+      if (knowledge) await entry.setFlag("midi-qol", "knowledge", knowledge);
+    }, 2500);
   });
 
   const configSettings = globalThis.MidiQOL?.configSettings?.() ?? globalThis.MidiQOL?.currentConfigSettings;
