@@ -113,7 +113,25 @@
         "sort": 0,
         "img": "",
         "behaviors": [],
-        "flags": {},
+        "flags": {
+          "midi-qol": {
+            "entries": [
+              {
+                "id": "silenced",
+                "on": "area.entered",
+                "label": "Silence: Silenced while inside",
+                "do": [
+                  {
+                    "type": "effect",
+                    "mode": "apply",
+                    "what": "mqsSilenceZone00",
+                    "to": "target"
+                  }
+                ]
+              }
+            ]
+          }
+        },
         "visibility": {
           "level": {
             "min": null,
@@ -128,22 +146,7 @@
           "enabled": true,
           "dispositionFilter": 0,
           "excludeSource": false
-        },
-        "midiEntries": [
-          {
-            "id": "silenced",
-            "on": "area.entered",
-            "label": "Silence: Silenced while inside",
-            "do": [
-              {
-                "type": "effect",
-                "mode": "apply",
-                "what": "mqsSilenceZone00",
-                "to": "creature"
-              }
-            ]
-          }
-        ]
+        }
       }
     },
     "identifier": "silence",
@@ -218,11 +221,11 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "14.20.0.3"
+        "version": "14.20.0.5"
       }
     },
     "midi-qol-content": {
-      "stamp": "790fdf62dbd7"
+      "stamp": "a688f5faf0e8"
     }
   },
   "_stats": {

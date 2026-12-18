@@ -137,20 +137,24 @@
         },
         "img": "",
         "appliedEffects": [],
-        "midiEntries": [
-          {
-            "id": "wounded",
-            "on": "use.targeted",
-            "label": "Toll the Dead: a wounded target",
-            "if": "targets.some(t => t.attributes.hp.value < t.attributes.hp.max)",
-            "do": [
+        "flags": {
+          "midi-qol": {
+            "entries": [
               {
-                "type": "change",
-                "damageDie": 12
+                "id": "wounded",
+                "on": "use.targeted",
+                "label": "Toll the Dead: a wounded target",
+                "if": "targets.some(t => t.attributes.hp.value < t.attributes.hp.max)",
+                "do": [
+                  {
+                    "type": "change",
+                    "damageDie": 12
+                  }
+                ]
               }
             ]
           }
-        ]
+        }
       }
     },
     "identifier": "toll-the-dead"
@@ -172,11 +176,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "3593663c5ae0"
+      "stamp": "8a5e35dc8352"
     }
   },
   "_stats": {

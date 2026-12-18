@@ -141,35 +141,39 @@
             "label": "Triggered only by (none ticked: any creature)"
           }
         ],
-        "midiEntries": [
-          {
-            "id": "store",
-            "on": "use.targeted",
-            "label": "Glyph of Warding: the stored spell is cast into the glyph",
-            "do": [
+        "flags": {
+          "midi-qol": {
+            "entries": [
               {
-                "type": "spendSlot",
-                "item": "@choices.spell"
-              }
-            ]
-          },
-          {
-            "id": "cast",
-            "on": "area.entered",
-            "label": "Glyph of Warding: the stored spell takes effect",
-            "if": "event.moved && !!choices.spell && (!choices.creatures?.length || choices.creatures.includes(creature.actor.system.details?.type?.value))",
-            "do": [
-              {
-                "type": "use",
-                "item": "@choices.spell",
-                "place": "target"
+                "id": "store",
+                "on": "use.targeted",
+                "label": "Glyph of Warding: the stored spell is cast into the glyph",
+                "do": [
+                  {
+                    "type": "spendSlot",
+                    "item": "@choices.spell"
+                  }
+                ]
               },
               {
-                "type": "end"
+                "id": "cast",
+                "on": "area.entered",
+                "label": "Glyph of Warding: the stored spell takes effect",
+                "if": "event.moved && !!choices['spell'] && (!choices.creatures?.length || choices.creatures.includes(target.actor.system.details?.type?.value))",
+                "do": [
+                  {
+                    "type": "use",
+                    "item": "@choices.spell",
+                    "place": "target"
+                  },
+                  {
+                    "type": "end"
+                  }
+                ]
               }
             ]
           }
-        ]
+        }
       },
       "dnd5eactivity100": {
         "_id": "dnd5eactivity100",
@@ -334,24 +338,28 @@
             "label": "Triggered only by (none ticked: any creature)"
           }
         ],
-        "midiEntries": [
-          {
-            "id": "explode",
-            "on": "area.entered",
-            "label": "Glyph of Warding: the rune explodes",
-            "if": "event.moved && (!choices.creatures?.length || choices.creatures.includes(creature.actor.system.details?.type?.value))",
-            "do": [
+        "flags": {
+          "midi-qol": {
+            "entries": [
               {
-                "type": "use",
-                "activity": "dnd5eactivity100",
-                "place": "area"
-              },
-              {
-                "type": "end"
+                "id": "explode",
+                "on": "area.entered",
+                "label": "Glyph of Warding: the rune explodes",
+                "if": "event.moved && (!choices.creatures?.length || choices.creatures.includes(target.actor.system.details?.type?.value))",
+                "do": [
+                  {
+                    "type": "use",
+                    "activity": "dnd5eactivity100",
+                    "place": "area"
+                  },
+                  {
+                    "type": "end"
+                  }
+                ]
               }
             ]
           }
-        ]
+        }
       }
     },
     "identifier": "glyph-of-warding"
@@ -374,11 +382,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.7"
+        "version": "14.20.0.10"
       }
     },
     "midi-qol-content": {
-      "stamp": "cc67a4f680c1"
+      "stamp": "aa0fe13f7807"
     }
   },
   "_stats": {

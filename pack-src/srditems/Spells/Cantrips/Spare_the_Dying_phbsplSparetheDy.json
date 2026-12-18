@@ -119,27 +119,31 @@
         "appliedEffects": [
           "4werkFeLTqFwHRIa"
         ],
-        "midiEntries": [
-          {
-            "id": "reset-death-saves",
-            "on": "use.target.each",
-            "label": "Spare the Dying: death saves reset",
-            "do": [
+        "flags": {
+          "midi-qol": {
+            "entries": [
               {
-                "type": "update",
-                "to": "target",
-                "field": "system.attributes.death.success",
-                "value": "0"
-              },
-              {
-                "type": "update",
-                "to": "target",
-                "field": "system.attributes.death.failure",
-                "value": "0"
+                "id": "reset-death-saves",
+                "on": "use.target.each",
+                "label": "Spare the Dying: death saves reset",
+                "do": [
+                  {
+                    "type": "update",
+                    "to": "target",
+                    "field": "system.attributes.death.success",
+                    "value": "0"
+                  },
+                  {
+                    "type": "update",
+                    "to": "target",
+                    "field": "system.attributes.death.failure",
+                    "value": "0"
+                  }
+                ]
               }
             ]
           }
-        ]
+        }
       }
     },
     "identifier": "spare-the-dying"
@@ -217,11 +221,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "b90310367ae4"
+      "stamp": "6dbd4d52565e"
     }
   },
   "_stats": {

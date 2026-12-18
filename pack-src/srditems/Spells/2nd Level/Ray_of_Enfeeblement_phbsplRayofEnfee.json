@@ -124,28 +124,31 @@
         "sort": 0,
         "img": null,
         "behaviors": [],
-        "flags": {},
+        "flags": {
+          "midi-qol": {
+            "entries": [
+              {
+                "id": "brief",
+                "on": "use.target.saveSucceeded",
+                "label": "Ray of Enfeeblement: brief",
+                "do": [
+                  {
+                    "type": "effect",
+                    "mode": "apply",
+                    "what": "yril8uhQgO1dR507",
+                    "to": "target"
+                  }
+                ]
+              }
+            ]
+          }
+        },
         "visibility": {
           "level": {},
           "requireAttunement": false,
           "requireIdentification": false,
           "requireMagic": false
-        },
-        "midiEntries": [
-          {
-            "id": "brief",
-            "on": "use.target.saveSucceeded",
-            "label": "Ray of Enfeeblement: brief",
-            "do": [
-              {
-                "type": "effect",
-                "mode": "apply",
-                "what": "yril8uhQgO1dR507",
-                "to": "target"
-              }
-            ]
-          }
-        ]
+        }
       }
     },
     "identifier": "ray-of-enfeeblement",
@@ -172,7 +175,7 @@
             {
               "id": "next-attack",
               "on": "roll.preRoll",
-              "if": "event.kind === 'attack'",
+              "if": "['attack'].includes(event.kind)",
               "label": "Ray of Enfeeblement",
               "do": [
                 {
@@ -248,7 +251,7 @@
                   "ability": [
                     "con"
                   ],
-                  "dc": "@entry.origin.dc",
+                  "dc": "@origin.dc",
                   "to": "self",
                   "label": "Ray of Enfeeblement",
                   "ifSaved": [
@@ -376,11 +379,11 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "14.20.0.1"
+        "version": "14.20.0.4"
       }
     },
     "midi-qol-content": {
-      "stamp": "4ff83af2f00a"
+      "stamp": "9b15f60ae560"
     }
   },
   "_stats": {

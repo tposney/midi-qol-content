@@ -180,7 +180,7 @@
             "is": "self"
           },
           "label": "Antimagic Shot",
-          "if": "!!outcome?.attack?.critical && tags.target.fromUser.has('gut-shot')",
+          "if": "!!outcome?.attack?.critical && tags.target.fromSource.has('gut-shot')",
           "do": [
             {
               "type": "effect",
@@ -202,11 +202,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.1"
+        "version": "14.20.0.2"
       }
     },
     "midi-qol-content": {
-      "stamp": "e1465b2b4eee"
+      "stamp": "c2f27a1dfd19"
     }
   },
   "system": {

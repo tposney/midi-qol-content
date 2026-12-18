@@ -118,23 +118,27 @@
           "recovery": []
         },
         "sort": 0,
-        "midiEntries": [
-          {
-            "id": "fighting",
-            "on": "use.saves",
-            "label": "Charm Person: in combat",
-            "do": [
+        "flags": {
+          "midi-qol": {
+            "entries": [
               {
-                "type": "modifier",
-                "mode": "advantage",
-                "rolls": "save",
-                "if": "!!combat",
-                "label": "Charm Person: fighting it",
-                "to": "targets"
+                "id": "fighting",
+                "on": "use.saves",
+                "label": "Charm Person: in combat",
+                "do": [
+                  {
+                    "type": "modifier",
+                    "mode": "advantage",
+                    "rolls": "save",
+                    "if": "!!combat",
+                    "label": "Charm Person: fighting it",
+                    "to": "targets"
+                  }
+                ]
               }
             ]
           }
-        ]
+        }
       }
     },
     "identifier": "charm-person"
@@ -215,11 +219,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.1"
+        "version": "14.20.0.2"
       }
     },
     "midi-qol-content": {
-      "stamp": "792bd55c6fcb"
+      "stamp": "688bc3102a54"
     }
   },
   "_stats": {

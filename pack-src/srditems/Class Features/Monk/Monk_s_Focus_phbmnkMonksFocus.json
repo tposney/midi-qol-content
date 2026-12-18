@@ -119,21 +119,24 @@
           "requireMagic": false
         },
         "behaviors": [],
-        "flags": {},
-        "midiEntries": [
-          {
-            "id": "flurry-of-blows",
-            "on": "use.end",
-            "label": "Flurry of Blows: two Unarmed Strikes",
-            "do": [
+        "flags": {
+          "midi-qol": {
+            "entries": [
               {
-                "type": "grantAttacks",
-                "count": 2,
-                "filter": "unarmed"
+                "id": "flurry-of-blows",
+                "on": "use.end",
+                "label": "Flurry of Blows: two Unarmed Strikes",
+                "do": [
+                  {
+                    "type": "grantAttacks",
+                    "count": 2,
+                    "filter": "unarmed"
+                  }
+                ]
               }
             ]
           }
-        ]
+        }
       },
       "7xj7b6e8tDznDSrE": {
         "type": "utility",
@@ -572,7 +575,24 @@
           "visible": false
         },
         "behaviors": [],
-        "flags": {},
+        "flags": {
+          "midi-qol": {
+            "entries": [
+              {
+                "id": "flurry-of-blows-heightened",
+                "on": "use.end",
+                "label": "Flurry of Blows (Heightened): three Unarmed Strikes",
+                "do": [
+                  {
+                    "type": "grantAttacks",
+                    "count": 3,
+                    "filter": "unarmed"
+                  }
+                ]
+              }
+            ]
+          }
+        },
         "visibility": {
           "identifier": "monk",
           "level": {
@@ -583,21 +603,7 @@
           "requireIdentification": false,
           "requireMagic": false
         },
-        "_id": "r0ou3Al6Dn3tgUC6",
-        "midiEntries": [
-          {
-            "id": "flurry-of-blows-heightened",
-            "on": "use.end",
-            "label": "Flurry of Blows (Heightened): three Unarmed Strikes",
-            "do": [
-              {
-                "type": "grantAttacks",
-                "count": 3,
-                "filter": "unarmed"
-              }
-            ]
-          }
-        ]
+        "_id": "r0ou3Al6Dn3tgUC6"
       },
       "KpoKztsxm5yuJWk6": {
         "type": "heal",
@@ -816,11 +822,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "4304854bd2b4"
+      "stamp": "3f29317dbc78"
     }
   },
   "_stats": {

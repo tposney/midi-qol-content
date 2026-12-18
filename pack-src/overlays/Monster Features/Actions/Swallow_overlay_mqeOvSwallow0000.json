@@ -264,7 +264,7 @@
             {
               "type": "counter",
               "name": "swallowedDamage",
-              "add": "@event.damage.totalDamage",
+              "add": "@event.total",
               "where": "creature"
             },
             {

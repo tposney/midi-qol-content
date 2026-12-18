@@ -83,11 +83,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.1"
+        "version": "14.20.0.2"
       }
     },
     "midi-qol-content": {
-      "stamp": "d31abd7f1474"
+      "stamp": "16a66858fcb7"
     }
   },
   "system": {
@@ -268,22 +268,26 @@
           "preRemoveConditionText": "",
           "postRemoveConditionText": ""
         },
-        "midiEntries": [
-          {
-            "id": "rising",
-            "on": "use.target.each",
-            "label": "Finger of Death: a Humanoid killed rises",
-            "if": "isA(target, 'humanoid') && target.attributes.hp.value <= 0",
-            "do": [
+        "flags": {
+          "midi-qol": {
+            "entries": [
               {
-                "type": "effect",
-                "mode": "apply",
-                "what": "fodRisingEffect0",
-                "to": "target"
+                "id": "rising",
+                "on": "use.target.each",
+                "label": "Finger of Death: a Humanoid killed rises",
+                "if": "isA(target, 'humanoid') && target.attributes.hp.value <= 0",
+                "do": [
+                  {
+                    "type": "effect",
+                    "mode": "apply",
+                    "what": "fodRisingEffect0",
+                    "to": "target"
+                  }
+                ]
               }
             ]
           }
-        ]
+        }
       },
       "bfoGmw7iFaVObnn6": {
         "type": "summon",

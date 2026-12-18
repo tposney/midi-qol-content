@@ -87,11 +87,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "ed092c71ff1b"
+      "stamp": "934596e41cb6"
     }
   },
   "system": {
@@ -189,7 +189,7 @@
         },
         "name": "",
         "sort": 0,
-        "useConditionText": "reaction === \"isDamaged\" && hasAttack && target.canSee",
+        "useConditionText": "reaction === \"isDamaged\" && tags.use.attack && target.canSee",
         "effectConditionText": "",
         "macroData": {
           "name": "",

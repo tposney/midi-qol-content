@@ -813,7 +813,7 @@
                   "ability": [
                     "wis"
                   ],
-                  "dc": "@entry.origin.dc",
+                  "dc": "@origin.dc",
                   "to": "self",
                   "label": "Bestow Curse",
                   "ifFailed": [
@@ -917,11 +917,11 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "14.20.0.1"
+        "version": "14.20.0.2"
       }
     },
     "midi-qol-content": {
-      "stamp": "0323a11245d9"
+      "stamp": "ce7a09610e46"
     }
   },
   "_stats": {

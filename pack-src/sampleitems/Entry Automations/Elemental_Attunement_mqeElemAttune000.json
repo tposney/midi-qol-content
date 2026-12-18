@@ -169,7 +169,7 @@
               "id": "element-type",
               "on": "use.damageRolled",
               "label": "Elemental Strike: damage type",
-              "if": "tags.use.attack && choices.element && choices.element !== 'normal'",
+              "if": "tags.use.attack && choices['element'] && choices.element !== 'normal'",
               "do": [
                 {
                   "type": "change",
@@ -183,7 +183,7 @@
               "id": "move",
               "on": "use.end",
               "label": "Elemental Strike: move the target",
-              "if": "tags.use.attack && choices.element && choices.element !== 'normal'",
+              "if": "tags.use.attack && choices['element'] && choices.element !== 'normal'",
               "choose": {
                 "kind": "option",
                 "options": [
@@ -207,22 +207,22 @@
                     {
                       "type": "move",
                       "push": 5,
-                      "if": "choices.move === 'Push 5 ft'"
+                      "if": "choices['move'] === 'Push 5 ft'"
                     },
                     {
                       "type": "move",
                       "push": 10,
-                      "if": "choices.move === 'Push 10 ft'"
+                      "if": "choices['move'] === 'Push 10 ft'"
                     },
                     {
                       "type": "move",
                       "pull": 5,
-                      "if": "choices.move === 'Pull 5 ft'"
+                      "if": "choices['move'] === 'Pull 5 ft'"
                     },
                     {
                       "type": "move",
                       "pull": 10,
-                      "if": "choices.move === 'Pull 10 ft'"
+                      "if": "choices['move'] === 'Pull 10 ft'"
                     }
                   ]
                 }
@@ -252,11 +252,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.3"
+        "version": "14.20.0.4"
       }
     },
     "midi-qol-content": {
-      "stamp": "f412b69709c4"
+      "stamp": "f91182e3d716"
     }
   },
   "_stats": {

@@ -73,7 +73,7 @@
           "who": {
             "is": "self"
           },
-          "if": "event.kind === 'save' && !!tags.use?.statuses?.has('poisoned')",
+          "if": "['save'].includes(event.kind) && !!tags.use?.statuses?.has('poisoned')",
           "do": [
             {
               "type": "modifier",

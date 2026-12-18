@@ -170,7 +170,7 @@
               "id": "no-charm",
               "on": "gainsCondition",
               "label": "Protection from Evil and Good: not Charmed or Frightened by them",
-              "if": "['charmed', 'frightened'].includes(event.status) && ['aberration', 'celestial', 'elemental', 'fey', 'fiend', 'undead'].includes(event.originType)",
+              "if": "['charmed', 'frightened'].includes(event.status) && ['aberration', 'celestial', 'elemental', 'fey', 'fiend', 'undead'].includes(source.details.type.value)",
               "do": [
                 {
                   "type": "effect",
@@ -183,7 +183,7 @@
               "id": "save-advantage",
               "on": "roll.preRoll",
               "label": "Protection from Evil and Good",
-              "if": "event.kind === 'save' && !!event.against && ['charmed', 'frightened'].some(s => event.against.statuses.includes(s)) && ['aberration', 'celestial', 'elemental', 'fey', 'fiend', 'undead'].includes(event.against.originType)",
+              "if": "['save'].includes(event.kind) && !!event.against && ['charmed', 'frightened'].some(s => event.against.statuses.includes(s)) && ['aberration', 'celestial', 'elemental', 'fey', 'fiend', 'undead'].includes(event.against.origin?.system.details.type.value)",
               "do": [
                 {
                   "type": "modifier",
@@ -222,11 +222,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.2"
+        "version": "14.20.0.4"
       }
     },
     "midi-qol-content": {
-      "stamp": "339644a3ac9e"
+      "stamp": "137c1efb97c8"
     }
   },
   "_stats": {

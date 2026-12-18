@@ -225,29 +225,32 @@
         "name": "Cast and Heat",
         "img": "",
         "behaviors": [],
-        "flags": {},
+        "flags": {
+          "midi-qol": {
+            "entries": [
+              {
+                "id": "drop-it",
+                "on": "use.target.each",
+                "label": "Heat Metal: the save",
+                "do": [
+                  {
+                    "type": "use",
+                    "activity": "dnd5eactivity000",
+                    "to": "target",
+                    "consume": false,
+                    "configure": false
+                  }
+                ]
+              }
+            ]
+          }
+        },
         "visibility": {
           "level": {},
           "requireAttunement": false,
           "requireIdentification": false,
           "requireMagic": false
-        },
-        "midiEntries": [
-          {
-            "id": "drop-it",
-            "on": "use.target.each",
-            "label": "Heat Metal: the save",
-            "do": [
-              {
-                "type": "use",
-                "activity": "dnd5eactivity000",
-                "to": "target",
-                "consume": false,
-                "configure": false
-              }
-            ]
-          }
-        ]
+        }
       },
       "YPEmwJHX7g68307N": {
         "type": "damage",
@@ -325,29 +328,32 @@
         "_id": "YPEmwJHX7g68307N",
         "img": "systems/dnd5e/icons/svg/statuses/concentrating.svg",
         "behaviors": [],
-        "flags": {},
+        "flags": {
+          "midi-qol": {
+            "entries": [
+              {
+                "id": "drop-it",
+                "on": "use.target.each",
+                "label": "Heat Metal: the save",
+                "do": [
+                  {
+                    "type": "use",
+                    "activity": "dnd5eactivity000",
+                    "to": "target",
+                    "consume": false,
+                    "configure": false
+                  }
+                ]
+              }
+            ]
+          }
+        },
         "visibility": {
           "level": {},
           "requireAttunement": false,
           "requireIdentification": false,
           "requireMagic": false
-        },
-        "midiEntries": [
-          {
-            "id": "drop-it",
-            "on": "use.target.each",
-            "label": "Heat Metal: the save",
-            "do": [
-              {
-                "type": "use",
-                "activity": "dnd5eactivity000",
-                "to": "target",
-                "consume": false,
-                "configure": false
-              }
-            ]
-          }
-        ]
+        }
       }
     },
     "identifier": "heat-metal",
@@ -423,11 +429,11 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "da5dce433688"
+      "stamp": "a6a3b69060b0"
     }
   },
   "_stats": {

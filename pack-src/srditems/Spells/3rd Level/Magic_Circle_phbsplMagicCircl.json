@@ -143,32 +143,36 @@
             ]
           }
         ],
-        "midiEntries": [
-          {
-            "id": "barred",
-            "on": "area.entered",
-            "label": "Magic Circle: can't enter",
-            "if": "event.moved && !event.forced && choices.types?.includes(creature.actor.system.details?.type?.value)",
-            "do": [
+        "flags": {
+          "midi-qol": {
+            "entries": [
               {
-                "type": "abort"
-              }
-            ]
-          },
-          {
-            "id": "ward",
-            "on": "area.entered",
-            "label": "Magic Circle: warded inside",
-            "do": [
+                "id": "barred",
+                "on": "area.entered",
+                "label": "Magic Circle: can't enter",
+                "if": "event.moved && !event.forced && choices.types?.includes(target.actor.system.details?.type?.value)",
+                "do": [
+                  {
+                    "type": "abort"
+                  }
+                ]
+              },
               {
-                "type": "effect",
-                "mode": "apply",
-                "what": "mqsMagicCircWard",
-                "to": "creature"
+                "id": "ward",
+                "on": "area.entered",
+                "label": "Magic Circle: warded inside",
+                "do": [
+                  {
+                    "type": "effect",
+                    "mode": "apply",
+                    "what": "mqsMagicCircWard",
+                    "to": "target"
+                  }
+                ]
               }
             ]
           }
-        ]
+        }
       },
       "mqsMagicCircRevr": {
         "_id": "mqsMagicCircRevr",
@@ -250,19 +254,23 @@
             ]
           }
         ],
-        "midiEntries": [
-          {
-            "id": "barred",
-            "on": "area.left",
-            "label": "Magic Circle: can't leave",
-            "if": "event.moved && !event.forced && choices.types?.includes(creature.actor.system.details?.type?.value)",
-            "do": [
+        "flags": {
+          "midi-qol": {
+            "entries": [
               {
-                "type": "abort"
+                "id": "barred",
+                "on": "area.left",
+                "label": "Magic Circle: can't leave",
+                "if": "event.moved && !event.forced && choices.types?.includes(target.actor.system.details?.type?.value)",
+                "do": [
+                  {
+                    "type": "abort"
+                  }
+                ]
               }
             ]
           }
-        ]
+        }
       }
     },
     "identifier": "magic-circle"
@@ -308,7 +316,7 @@
               "id": "no-charm",
               "on": "gainsCondition",
               "label": "Magic Circle: not Charmed or Frightened by them",
-              "if": "['charmed', 'frightened'].includes(event.status) && !!choices.types?.includes(event.originType)",
+              "if": "['charmed', 'frightened'].includes(event.status) && !!choices.types?.includes(source.details.type.value)",
               "do": [
                 {
                   "type": "effect",
@@ -337,11 +345,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.1"
+        "version": "14.20.0.3"
       }
     },
     "midi-qol-content": {
-      "stamp": "a00cea065a2d"
+      "stamp": "321b0672fc89"
     }
   },
   "_stats": {

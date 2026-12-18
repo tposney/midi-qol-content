@@ -313,7 +313,7 @@
               "id": "shillelagh-type",
               "on": "use.damageRolled",
               "label": "Shillelagh: damage type",
-              "if": "tags.use.attack && choices.shillelagh === 'force'",
+              "if": "tags.use.attack && choices['shillelagh'] === 'force'",
               "do": [
                 {
                   "type": "change",
@@ -446,7 +446,7 @@
               "id": "shillelagh-type",
               "on": "use.damageRolled",
               "label": "Shillelagh: damage type",
-              "if": "tags.use.attack && choices.shillelagh === 'force'",
+              "if": "tags.use.attack && choices['shillelagh'] === 'force'",
               "do": [
                 {
                   "type": "change",
@@ -579,7 +579,7 @@
               "id": "shillelagh-type",
               "on": "use.damageRolled",
               "label": "Shillelagh: damage type",
-              "if": "tags.use.attack && choices.shillelagh === 'force'",
+              "if": "tags.use.attack && choices['shillelagh'] === 'force'",
               "do": [
                 {
                   "type": "change",
@@ -712,7 +712,7 @@
               "id": "shillelagh-type",
               "on": "use.damageRolled",
               "label": "Shillelagh: damage type",
-              "if": "tags.use.attack && choices.shillelagh === 'force'",
+              "if": "tags.use.attack && choices['shillelagh'] === 'force'",
               "do": [
                 {
                   "type": "change",
@@ -775,11 +775,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "ce98053e5e4d"
+      "stamp": "fd804e91bceb"
     }
   },
   "_stats": {

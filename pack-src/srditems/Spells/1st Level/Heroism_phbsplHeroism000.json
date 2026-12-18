@@ -148,7 +148,7 @@
               "do": [
                 {
                   "type": "heal",
-                  "formula": "@entry.origin.actor.system.attributes.spell.mod",
+                  "formula": "@origin.actor.system.attributes.spell.mod",
                   "healingType": "temphp",
                   "to": "self",
                   "label": "Heroism"
@@ -210,11 +210,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "94c97268319b"
+      "stamp": "77ae3d67ab91"
     }
   },
   "_stats": {

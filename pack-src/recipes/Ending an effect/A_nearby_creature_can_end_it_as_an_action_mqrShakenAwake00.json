@@ -36,7 +36,7 @@
             "is": "near",
             "within": 5,
             "of": "self",
-            "filter": "creature?.actor?.uuid !== self.actor?.uuid"
+            "filter": "source?.actor?.uuid !== self.actor?.uuid"
           },
           "do": [
             {

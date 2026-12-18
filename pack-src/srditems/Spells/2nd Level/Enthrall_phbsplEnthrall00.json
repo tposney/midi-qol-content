@@ -116,23 +116,27 @@
           "recovery": []
         },
         "sort": 0,
-        "midiEntries": [
-          {
-            "id": "fighting",
-            "on": "use.saves",
-            "label": "Enthrall: creatures you're fighting",
-            "do": [
+        "flags": {
+          "midi-qol": {
+            "entries": [
               {
-                "type": "modifier",
-                "mode": "success",
-                "rolls": "save",
-                "if": "!!combat && !target.isAlly",
-                "label": "Enthrall: fighting",
-                "to": "targets"
+                "id": "fighting",
+                "on": "use.saves",
+                "label": "Enthrall: creatures you're fighting",
+                "do": [
+                  {
+                    "type": "modifier",
+                    "mode": "success",
+                    "rolls": "save",
+                    "if": "!!combat && !target.isAlly",
+                    "label": "Enthrall: fighting",
+                    "to": "targets"
+                  }
+                ]
               }
             ]
           }
-        ]
+        }
       }
     },
     "identifier": "enthrall"
@@ -204,11 +208,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.1"
+        "version": "14.20.0.2"
       }
     },
     "midi-qol-content": {
-      "stamp": "bd120b836ad4"
+      "stamp": "4f2502fb6f66"
     }
   },
   "_stats": {

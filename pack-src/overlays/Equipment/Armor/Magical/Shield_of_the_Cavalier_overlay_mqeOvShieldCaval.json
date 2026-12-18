@@ -110,7 +110,7 @@
           "offer": "ask",
           "label": "Forceful Bash: Knock Prone",
           "description": "midi-qol.Overlay.ShieldCavalier.Prone",
-          "if": "use.activity.id === 'ABPaLpY5mrKpB4ou' && target.sizeRank <= actor.sizeRank",
+          "if": "use.activity.id === 'ABPaLpY5mrKpB4ou' && target.sizeRank <= source.sizeRank",
           "do": [
             {
               "type": "effect",

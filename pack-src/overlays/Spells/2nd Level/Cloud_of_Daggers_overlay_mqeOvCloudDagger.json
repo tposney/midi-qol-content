@@ -259,20 +259,24 @@
           "forceConsumeDialog": "never",
           "confirmTargets": "never"
         },
-        "midiEntries": [
-          {
-            "id": "move",
-            "on": "use.completed",
-            "label": "Cloud of Daggers: teleport the cube",
-            "do": [
+        "flags": {
+          "midi-qol": {
+            "entries": [
               {
-                "type": "moveArea",
-                "within": 30,
-                "teleport": true
+                "id": "move",
+                "on": "use.completed",
+                "label": "Cloud of Daggers: teleport the cube",
+                "do": [
+                  {
+                    "type": "moveArea",
+                    "within": 30,
+                    "teleport": true
+                  }
+                ]
               }
             ]
           }
-        ]
+        }
       }
     }
   },

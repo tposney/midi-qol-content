@@ -148,7 +148,7 @@
                   "ability": [
                     "wis"
                   ],
-                  "dc": "@entry.origin.dc",
+                  "dc": "@origin.dc",
                   "to": "self",
                   "label": "Hold Person",
                   "ifSaved": [
@@ -207,11 +207,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.1"
+        "version": "14.20.0.2"
       }
     },
     "midi-qol-content": {
-      "stamp": "d1cf1f0b1307"
+      "stamp": "7ed01b15ff0b"
     }
   },
   "_stats": {

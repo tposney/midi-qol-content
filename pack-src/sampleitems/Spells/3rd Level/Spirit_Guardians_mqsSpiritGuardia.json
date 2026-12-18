@@ -159,7 +159,29 @@
         "name": "Spirit Guardians Save",
         "img": "",
         "behaviors": [],
-        "flags": {},
+        "flags": {
+          "midi-qol": {
+            "entries": [
+              {
+                "id": "necrotic",
+                "on": "use.configure",
+                "label": "Spirit Guardians: necrotic for an evil caster",
+                "if": "/evil/i.test(details.alignment ?? '')",
+                "do": [
+                  {
+                    "type": "change",
+                    "retype": {
+                      "from": [
+                        "radiant"
+                      ],
+                      "to": "necrotic"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
         "visibility": {
           "level": {
             "min": null,
@@ -254,26 +276,7 @@
           "animationIntensity": 5
         },
         "otherActivityAsParentType": true,
-        "friendlySave": "default",
-        "midiEntries": [
-          {
-            "id": "necrotic",
-            "on": "use.configure",
-            "label": "Spirit Guardians: necrotic for an evil caster",
-            "if": "/evil/i.test(details.alignment ?? '')",
-            "do": [
-              {
-                "type": "change",
-                "retype": {
-                  "from": [
-                    "radiant"
-                  ],
-                  "to": "necrotic"
-                }
-              }
-            ]
-          }
-        ]
+        "friendlySave": "default"
       },
       "tevaatMC9LZxVPLS": {
         "type": "utility",
@@ -321,7 +324,32 @@
           "override": false
         },
         "effects": [],
-        "flags": {},
+        "flags": {
+          "midi-qol": {
+            "entries": [
+              {
+                "id": "area-1",
+                "on": "area.entered",
+                "do": [
+                  {
+                    "type": "use",
+                    "activity": "spirit-guardians-save"
+                  }
+                ]
+              },
+              {
+                "id": "area-2",
+                "on": "area.turnEnd",
+                "do": [
+                  {
+                    "type": "use",
+                    "activity": "spirit-guardians-save"
+                  }
+                ]
+              }
+            ]
+          }
+        },
         "range": {
           "units": "self",
           "override": false
@@ -441,29 +469,7 @@
           "animationType": "",
           "animationSpeed": 5,
           "animationIntensity": 5
-        },
-        "midiEntries": [
-          {
-            "id": "area-1",
-            "on": "area.entered",
-            "do": [
-              {
-                "type": "use",
-                "activity": "spirit-guardians-save"
-              }
-            ]
-          },
-          {
-            "id": "area-2",
-            "on": "area.turnEnd",
-            "do": [
-              {
-                "type": "use",
-                "activity": "spirit-guardians-save"
-              }
-            ]
-          }
-        ]
+        }
       }
     },
     "identifier": "spirit-guardians",

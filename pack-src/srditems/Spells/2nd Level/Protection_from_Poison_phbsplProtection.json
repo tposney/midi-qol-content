@@ -108,21 +108,25 @@
           "recovery": []
         },
         "sort": 0,
-        "midiEntries": [
-          {
-            "id": "cure",
-            "on": "use.target.each",
-            "label": "Protection from Poison: Poisoned ends",
-            "do": [
+        "flags": {
+          "midi-qol": {
+            "entries": [
               {
-                "type": "effect",
-                "mode": "remove",
-                "what": "poisoned",
-                "to": "target"
+                "id": "cure",
+                "on": "use.target.each",
+                "label": "Protection from Poison: Poisoned ends",
+                "do": [
+                  {
+                    "type": "effect",
+                    "mode": "remove",
+                    "what": "poisoned",
+                    "to": "target"
+                  }
+                ]
               }
             ]
           }
-        ]
+        }
       }
     },
     "identifier": "protection-from-poison"
@@ -151,7 +155,7 @@
                 "is": "self"
               },
               "label": "Protection from Poison",
-              "if": "event.kind === 'save' && !!tags.use?.statuses?.has('poisoned')",
+              "if": "['save'].includes(event.kind) && !!tags.use?.statuses?.has('poisoned')",
               "do": [
                 {
                   "type": "modifier",
@@ -215,11 +219,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.2"
       }
     },
     "midi-qol-content": {
-      "stamp": "f41fc7ae599e"
+      "stamp": "268675575a39"
     }
   },
   "_stats": {

@@ -143,7 +143,7 @@
           "on": "damaging",
           "offer": "reaction",
           "activity": "x4IPCLTGbrUwWZxn",
-          "if": "event.use?.activity?.actionType === 'rwak' || !!event.use?.item?.system?.properties?.has?.('thr')",
+          "if": "use?.activity?.actionType === 'rwak' || !!use?.item?.system?.properties?.has?.('thr')",
           "do": [
             {
               "type": "damageChange",

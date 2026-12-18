@@ -130,28 +130,32 @@
           "recovery": []
         },
         "sort": 0,
-        "midiEntries": [
-          {
-            "id": "flee",
-            "on": "use.target.saveFailed",
-            "label": "Dissonant Whispers: flees",
-            "do": [
+        "flags": {
+          "midi-qol": {
+            "entries": [
               {
-                "type": "spend",
-                "kind": "reaction",
-                "to": "target",
-                "then": [
+                "id": "flee",
+                "on": "use.target.saveFailed",
+                "label": "Dissonant Whispers: flees",
+                "do": [
                   {
-                    "type": "move",
-                    "push": "@target.attributes.movement.walk",
-                    "from": "source",
-                    "to": "target"
+                    "type": "spend",
+                    "kind": "reaction",
+                    "to": "target",
+                    "then": [
+                      {
+                        "type": "move",
+                        "push": "@target.attributes.movement.walk",
+                        "from": "source",
+                        "to": "target"
+                      }
+                    ]
                   }
                 ]
               }
             ]
           }
-        ]
+        }
       }
     },
     "identifier": "dissonant-whispers"
@@ -174,11 +178,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.2"
+        "version": "14.20.0.3"
       }
     },
     "midi-qol-content": {
-      "stamp": "f05bdf983531"
+      "stamp": "a6e4d8f2fdcf"
     }
   },
   "_stats": {

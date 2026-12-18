@@ -134,26 +134,30 @@
             "default": "2"
           }
         ],
-        "midiEntries": [
-          {
-            "id": "vigor",
-            "on": "use.completed",
-            "label": "Arcane Vigor: roll Hit Point Dice and heal",
-            "do": [
+        "flags": {
+          "midi-qol": {
+            "entries": [
               {
-                "type": "hitDice",
-                "count": "@choices.dice",
-                "then": [
+                "id": "vigor",
+                "on": "use.completed",
+                "label": "Arcane Vigor: roll Hit Point Dice and heal",
+                "do": [
                   {
-                    "type": "heal",
-                    "formula": "@rolls.hitDice + @mod",
-                    "to": "self"
+                    "type": "hitDice",
+                    "count": "@choices.dice",
+                    "then": [
+                      {
+                        "type": "heal",
+                        "formula": "@rolls.hitDice + @mod",
+                        "to": "self"
+                      }
+                    ]
                   }
                 ]
               }
             ]
           }
-        ]
+        }
       }
     },
     "identifier": "arcane-vigor"
@@ -176,11 +180,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.3"
+        "version": "14.20.0.4"
       }
     },
     "midi-qol-content": {
-      "stamp": "7cf0e233a2d4"
+      "stamp": "8aac15bc4e4c"
     }
   },
   "_stats": {

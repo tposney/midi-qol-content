@@ -116,27 +116,31 @@
           "recovery": []
         },
         "sort": 0,
-        "midiEntries": [
-          {
-            "id": "drop",
-            "on": "use.target.saveFailed",
-            "label": "Fear: drops what it holds",
-            "choose": {
-              "kind": "items",
-              "ask": "subject",
-              "label": "Drop what it holds",
-              "filter": "item.system.equipped && (item.type === 'weapon' && item.system.type?.value !== 'natural' || item.system.type?.value === 'shield' || item.system.properties?.has('foc'))",
-              "selected": "held(subject).has(item.id)"
-            },
-            "do": [
+        "flags": {
+          "midi-qol": {
+            "entries": [
               {
-                "type": "drop",
-                "what": "@choices.drop",
-                "to": "target"
+                "id": "drop",
+                "on": "use.target.saveFailed",
+                "label": "Fear: drops what it holds",
+                "choose": {
+                  "kind": "items",
+                  "ask": "subject",
+                  "label": "Drop what it holds",
+                  "filter": "item.system.equipped && (item.type === 'weapon' && item.system.type?.value !== 'natural' || item.system.type?.value === 'shield' || item.system.properties?.has('foc'))",
+                  "selected": "held(subject).has(item.id)"
+                },
+                "do": [
+                  {
+                    "type": "drop",
+                    "what": "@choices.drop",
+                    "to": "target"
+                  }
+                ]
               }
             ]
           }
-        ]
+        }
       }
     },
     "identifier": "fear"
@@ -169,7 +173,7 @@
                   "ability": [
                     "wis"
                   ],
-                  "dc": "@entry.origin.dc",
+                  "dc": "@origin.dc",
                   "to": "self",
                   "label": "Fear",
                   "ifSaved": [
@@ -228,11 +232,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.1"
+        "version": "14.20.0.3"
       }
     },
     "midi-qol-content": {
-      "stamp": "8073b42c83ba"
+      "stamp": "6459af094086"
     }
   },
   "_stats": {

@@ -134,21 +134,25 @@
         },
         "img": "",
         "appliedEffects": [],
-        "midiEntries": [
-          {
-            "id": "sacred",
-            "on": "cover",
-            "do": [
+        "flags": {
+          "midi-qol": {
+            "entries": [
               {
-                "type": "cover",
-                "ignore": [
-                  "half",
-                  "threeQuarters"
+                "id": "sacred",
+                "on": "cover",
+                "do": [
+                  {
+                    "type": "cover",
+                    "ignore": [
+                      "half",
+                      "threeQuarters"
+                    ]
+                  }
                 ]
               }
             ]
           }
-        ]
+        }
       }
     },
     "identifier": "sacred-flame"
@@ -170,11 +174,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "7e663ff5a5bd"
+      "stamp": "613a91a50022"
     }
   },
   "_stats": {

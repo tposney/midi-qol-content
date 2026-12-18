@@ -112,21 +112,6 @@
           "recovery": []
         },
         "sort": 0,
-        "midiEntries": [
-          {
-            "id": "push",
-            "on": "use.target.saveFailed",
-            "label": "Gust of Wind: pushed",
-            "do": [
-              {
-                "type": "move",
-                "push": 15,
-                "from": "source",
-                "to": "target"
-              }
-            ]
-          }
-        ],
         "regionBehavior": {
           "enabled": true,
           "dispositionFilter": 0,
@@ -138,6 +123,25 @@
               "targetId": "mqsGustOfWind000"
             }
           ]
+        },
+        "flags": {
+          "midi-qol": {
+            "entries": [
+              {
+                "id": "push",
+                "on": "use.target.saveFailed",
+                "label": "Gust of Wind: pushed",
+                "do": [
+                  {
+                    "type": "move",
+                    "push": 15,
+                    "from": "source",
+                    "to": "target"
+                  }
+                ]
+              }
+            ]
+          }
         }
       },
       "mqsGustOfWind000": {
@@ -196,27 +200,31 @@
           "recovery": []
         },
         "sort": 0,
-        "midiEntries": [
-          {
-            "id": "push",
-            "on": "use.target.saveFailed",
-            "label": "Gust of Wind: pushed",
-            "do": [
-              {
-                "type": "move",
-                "push": 15,
-                "from": "source",
-                "to": "target"
-              }
-            ]
-          }
-        ],
         "regionBehavior": {
           "enabled": false
         },
         "name": "Gust",
         "midiProperties": {
           "automationOnly": true
+        },
+        "flags": {
+          "midi-qol": {
+            "entries": [
+              {
+                "id": "push",
+                "on": "use.target.saveFailed",
+                "label": "Gust of Wind: pushed",
+                "do": [
+                  {
+                    "type": "move",
+                    "push": 15,
+                    "from": "source",
+                    "to": "target"
+                  }
+                ]
+              }
+            ]
+          }
         }
       }
     },
@@ -240,11 +248,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.1"
+        "version": "14.20.0.2"
       }
     },
     "midi-qol-content": {
-      "stamp": "415f6306c562"
+      "stamp": "db85ff1ac957"
     }
   },
   "_stats": {

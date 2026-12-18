@@ -204,22 +204,26 @@
         "name": "Cast",
         "img": "",
         "appliedEffects": [],
-        "midiEntries": [
-          {
-            "id": "unholy",
-            "on": "use.damageRoll",
-            "label": "Divine Smite: Fiend or Undead",
-            "if": "use.targets.some(t => ['fiend', 'undead'].includes(t.actor?.system?.details?.type?.value))",
-            "do": [
+        "flags": {
+          "midi-qol": {
+            "entries": [
               {
-                "type": "damage",
-                "formula": "1d8",
-                "damageType": "radiant",
-                "label": "Divine Smite: Fiend or Undead"
+                "id": "unholy",
+                "on": "use.damageRoll",
+                "label": "Divine Smite: Fiend or Undead",
+                "if": "use.targets.some(t => ['fiend', 'undead'].includes(t.actor?.system?.details?.type?.value))",
+                "do": [
+                  {
+                    "type": "damage",
+                    "formula": "1d8",
+                    "damageType": "radiant",
+                    "label": "Divine Smite: Fiend or Undead"
+                  }
+                ]
               }
             ]
           }
-        ]
+        }
       }
     },
     "identifier": "divine-smite"
@@ -250,7 +254,7 @@
           },
           "offer": "ask",
           "activity": "dnd5eactivity200",
-          "if": "event.kind === 'damage' && tags.use.attack === 'mwak' && !!tags.result.hit",
+          "if": "['damage'].includes(event.kind) && tags.use.attack === 'mwak' && !!tags.result.hit",
           "do": [
             {
               "type": "bonus",
@@ -264,11 +268,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.1"
+        "version": "14.20.0.3"
       }
     },
     "midi-qol-content": {
-      "stamp": "0ca5655fe557"
+      "stamp": "f5b048944b88"
     }
   },
   "_stats": {

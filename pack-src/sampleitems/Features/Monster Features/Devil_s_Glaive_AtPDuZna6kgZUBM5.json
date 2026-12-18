@@ -118,11 +118,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "88de945c1b34"
+      "stamp": "09376f69bf9e"
     }
   },
   "system": {
@@ -297,7 +297,7 @@
         },
         "sort": 0,
         "useConditionText": "",
-        "effectConditionText": "![\"fiend\",\"undead\"].includes(raceOrType)",
+        "effectConditionText": "![\"fiend\",\"undead\"].includes(target.raceOrType)",
         "attackMode": "oneHanded",
         "ammunition": "",
         "otherActivityUuid": "",

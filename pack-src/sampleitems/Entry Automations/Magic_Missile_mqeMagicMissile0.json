@@ -138,20 +138,24 @@
             "label": "Darts"
           }
         ],
-        "midiEntries": [
-          {
-            "id": "darts",
-            "on": "use.damageRoll",
-            "do": [
+        "flags": {
+          "midi-qol": {
+            "entries": [
               {
-                "type": "damageChange",
-                "stage": "complete",
-                "multiplier": "@choices.darts",
-                "label": "Darts"
+                "id": "darts",
+                "on": "use.damageRoll",
+                "do": [
+                  {
+                    "type": "damageChange",
+                    "stage": "complete",
+                    "multiplier": "@choices.darts",
+                    "label": "Darts"
+                  }
+                ]
               }
             ]
           }
-        ]
+        }
       }
     },
     "identifier": "magic-missile"

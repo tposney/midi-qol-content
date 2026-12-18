@@ -143,7 +143,31 @@
             }
           }
         ],
-        "flags": {},
+        "flags": {
+          "midi-qol": {
+            "entries": [
+              {
+                "id": "fall",
+                "on": "use.target.saveFailed",
+                "label": "Sleet Storm: falls and loses concentration",
+                "do": [
+                  {
+                    "type": "effect",
+                    "mode": "apply",
+                    "what": "prone",
+                    "to": "target"
+                  },
+                  {
+                    "type": "effect",
+                    "mode": "remove",
+                    "what": "concentrating",
+                    "to": "target"
+                  }
+                ]
+              }
+            ]
+          }
+        },
         "visibility": {
           "level": {
             "min": null,
@@ -154,27 +178,6 @@
           "requireMagic": false
         },
         "name": "",
-        "midiEntries": [
-          {
-            "id": "fall",
-            "on": "use.target.saveFailed",
-            "label": "Sleet Storm: falls and loses concentration",
-            "do": [
-              {
-                "type": "effect",
-                "mode": "apply",
-                "what": "prone",
-                "to": "target"
-              },
-              {
-                "type": "effect",
-                "mode": "remove",
-                "what": "concentrating",
-                "to": "target"
-              }
-            ]
-          }
-        ],
         "regionBehavior": {
           "enabled": true,
           "dispositionFilter": 0,
@@ -280,7 +283,31 @@
             }
           }
         ],
-        "flags": {},
+        "flags": {
+          "midi-qol": {
+            "entries": [
+              {
+                "id": "fall",
+                "on": "use.target.saveFailed",
+                "label": "Sleet Storm: falls and loses concentration",
+                "do": [
+                  {
+                    "type": "effect",
+                    "mode": "apply",
+                    "what": "prone",
+                    "to": "target"
+                  },
+                  {
+                    "type": "effect",
+                    "mode": "remove",
+                    "what": "concentrating",
+                    "to": "target"
+                  }
+                ]
+              }
+            ]
+          }
+        },
         "visibility": {
           "level": {
             "min": null,
@@ -291,27 +318,6 @@
           "requireMagic": false
         },
         "name": "Sleet",
-        "midiEntries": [
-          {
-            "id": "fall",
-            "on": "use.target.saveFailed",
-            "label": "Sleet Storm: falls and loses concentration",
-            "do": [
-              {
-                "type": "effect",
-                "mode": "apply",
-                "what": "prone",
-                "to": "target"
-              },
-              {
-                "type": "effect",
-                "mode": "remove",
-                "what": "concentrating",
-                "to": "target"
-              }
-            ]
-          }
-        ],
         "regionBehavior": {
           "enabled": false
         },
@@ -336,11 +342,11 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "14.20.0.2"
+        "version": "14.20.0.3"
       }
     },
     "midi-qol-content": {
-      "stamp": "775c57f6a643"
+      "stamp": "ddc7f89218a3"
     }
   },
   "_stats": {

@@ -155,7 +155,7 @@
                   "ability": [
                     "con"
                   ],
-                  "dc": "@entry.origin.dc",
+                  "dc": "@origin.dc",
                   "to": "self",
                   "label": "Blindness/Deafness",
                   "ifSaved": [
@@ -222,7 +222,7 @@
                   "ability": [
                     "con"
                   ],
-                  "dc": "@entry.origin.dc",
+                  "dc": "@origin.dc",
                   "to": "self",
                   "label": "Blindness/Deafness",
                   "ifSaved": [
@@ -281,11 +281,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.1"
+        "version": "14.20.0.2"
       }
     },
     "midi-qol-content": {
-      "stamp": "f01ed21386cf"
+      "stamp": "d91e01e65f5f"
     }
   },
   "_stats": {

@@ -248,7 +248,7 @@
               "do": [
                 {
                   "type": "damage",
-                  "formula": "(@entry.origin.spellLevel)d6",
+                  "formula": "(@origin.spellLevel)d6",
                   "damageType": "fire",
                   "label": "Searing Smite"
                 },
@@ -257,7 +257,7 @@
                   "ability": [
                     "con"
                   ],
-                  "dc": "@entry.origin.dc",
+                  "dc": "@origin.dc",
                   "to": "self",
                   "label": "Searing Smite",
                   "ifSaved": [
@@ -322,7 +322,7 @@
           },
           "offer": "ask",
           "activity": "M4KS57lcf4K6fUMU",
-          "if": "event.kind === 'damage' && tags.use.attack === 'mwak' && !!tags.result.hit",
+          "if": "['damage'].includes(event.kind) && tags.use.attack === 'mwak' && !!tags.result.hit",
           "do": [
             {
               "type": "bonus",
@@ -336,11 +336,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.1"
+        "version": "14.20.0.3"
       }
     },
     "midi-qol-content": {
-      "stamp": "a194182691f9"
+      "stamp": "104f8d27b21c"
     }
   },
   "_stats": {

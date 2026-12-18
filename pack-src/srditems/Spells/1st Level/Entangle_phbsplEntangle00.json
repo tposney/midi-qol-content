@@ -201,7 +201,7 @@
                   "skill": [
                     "ath"
                   ],
-                  "dc": "@entry.origin.dc",
+                  "dc": "@origin.dc",
                   "ifPassed": [
                     {
                       "type": "end"
@@ -256,11 +256,11 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "14.20.0.2"
+        "version": "14.20.0.3"
       }
     },
     "midi-qol-content": {
-      "stamp": "b5f6e559c24f"
+      "stamp": "9691f9d56d87"
     }
   },
   "_stats": {

@@ -127,21 +127,25 @@
           "recovery": []
         },
         "sort": 0,
-        "midiEntries": [
-          {
-            "id": "revive",
-            "on": "use.target.each",
-            "label": "Revivify: no longer dead",
-            "do": [
+        "flags": {
+          "midi-qol": {
+            "entries": [
               {
-                "type": "effect",
-                "mode": "remove",
-                "what": "dead",
-                "to": "target"
+                "id": "revive",
+                "on": "use.target.each",
+                "label": "Revivify: no longer dead",
+                "do": [
+                  {
+                    "type": "effect",
+                    "mode": "remove",
+                    "what": "dead",
+                    "to": "target"
+                  }
+                ]
               }
             ]
           }
-        ]
+        }
       }
     },
     "identifier": "revivify"
@@ -164,11 +168,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "03c26ced1d38"
+      "stamp": "9b12462d1437"
     }
   },
   "_stats": {

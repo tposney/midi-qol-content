@@ -216,12 +216,12 @@
               "id": "ward",
               "on": "targeted",
               "label": "Sanctuary",
-              "if": "(!!tags.use.attack || (tags.use.kind === 'spell' && !!event.use?.activity?.hasDamage)) && !tags.use.area",
+              "if": "(!!tags.use.attack || (tags.use.kind === 'spell' && !!use?.activity?.hasDamage)) && !tags.use.area",
               "do": [
                 {
                   "type": "save",
                   "ability": "wis",
-                  "dc": "@entry.origin.dc",
+                  "dc": "@origin.dc",
                   "by": "source",
                   "label": "Sanctuary",
                   "ifFailed": [

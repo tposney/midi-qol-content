@@ -57,7 +57,7 @@
           {
             "key": "flags.midi-qol.advantage.attack.all",
             "type": "custom",
-            "value": "findNearbyCount(fromUuidSync(tokenUuid).disposition, targetUuid, 5, {relative: false, includeIncapacitated: false}) - (computeDistance(tokenUuid, targetUuid) <= 5 ? 1 : 0) >= 1",
+            "value": "findNearbyCount(fromUuidSync(tokenUuid).disposition, target.uuid, 5, {relative: false, includeIncapacitated: false}) - (computeDistance(tokenUuid, target.uuid) <= 5 ? 1 : 0) >= 1",
             "priority": 20,
             "phase": "initial",
             "_id": "Hvs5yS9sjFfAxgdr",
@@ -84,12 +84,12 @@
     "dnd5e": {},
     "cat": {
       "automation": {
-        "version": "14.6.5",
+        "version": "14.20.0",
         "npc": true
       }
     },
     "midi-qol-content": {
-      "stamp": "894c738a5347"
+      "stamp": "c690712f8bbb"
     }
   },
   "_stats": {

@@ -148,23 +148,27 @@
         },
         "img": "",
         "appliedEffects": [],
-        "midiEntries": [
-          {
-            "id": "splash",
-            "on": "use.target.each",
-            "if": "!!outcome?.attack && !outcome.attack.hit",
-            "label": "Acid Arrow: splash",
-            "do": [
+        "flags": {
+          "midi-qol": {
+            "entries": [
               {
-                "type": "damage",
-                "formula": "floor((@item.level + 2)d4 / 2)",
-                "damageType": "acid",
-                "to": "target",
-                "label": "Acid Arrow: splash"
+                "id": "splash",
+                "on": "use.target.each",
+                "if": "!!outcome?.attack && !outcome.attack.hit",
+                "label": "Acid Arrow: splash",
+                "do": [
+                  {
+                    "type": "damage",
+                    "formula": "floor((@item.level + 2)d4 / 2)",
+                    "damageType": "acid",
+                    "to": "target",
+                    "label": "Acid Arrow: splash"
+                  }
+                ]
               }
             ]
           }
-        ]
+        }
       },
       "uAyE5DrJp0YpElcw": {
         "type": "damage",
@@ -321,11 +325,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "6a2f00aea900"
+      "stamp": "8e4247bb6e93"
     }
   },
   "_stats": {

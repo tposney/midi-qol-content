@@ -195,7 +195,7 @@
             {
               "id": "mocked",
               "on": "roll.preRoll",
-              "if": "event.kind === 'attack'",
+              "if": "['attack'].includes(event.kind)",
               "label": "Vicious Mockery",
               "do": [
                 {
@@ -237,11 +237,11 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "aeb0c15dcaf6"
+      "stamp": "605ee7c6fad0"
     }
   },
   "_stats": {

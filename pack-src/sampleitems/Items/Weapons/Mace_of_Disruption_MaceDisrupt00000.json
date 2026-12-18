@@ -62,11 +62,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "b52de8a5d1fd"
+      "stamp": "cc62d958b02c"
     }
   },
   "system": {
@@ -250,7 +250,7 @@
           "identifier": "",
           "ignoreTraits": [],
           "triggeredActivityId": "undead-save",
-          "triggeredActivityConditionText": "[\"undead\",\"fiend\"].includes(raceOrType) && target.attributes.hp.value <= 25 && target.attributes.hp.value > 0",
+          "triggeredActivityConditionText": "[\"undead\",\"fiend\"].includes(target.raceOrType) && target.attributes.hp.value <= 25 && target.attributes.hp.value > 0",
           "triggeredActivityTargets": "hitTargets",
           "triggeredActivityRollAs": "self",
           "autoTargetType": "any",
@@ -335,7 +335,7 @@
         },
         "name": "Undead Damage",
         "sort": 100,
-        "useConditionText": "[\"undead\",\"fiend\"].includes(raceOrType)",
+        "useConditionText": "[\"undead\",\"fiend\"].includes(target.raceOrType)",
         "useConditionReason": "Target is not a Fiend or Undead.",
         "effectConditionText": "",
         "macroData": {

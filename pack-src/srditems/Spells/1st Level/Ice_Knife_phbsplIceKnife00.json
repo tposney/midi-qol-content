@@ -137,43 +137,47 @@
           "recovery": []
         },
         "sort": 0,
-        "midiEntries": [
-          {
-            "id": "burst",
-            "on": "use.completed",
-            "label": "Ice Knife: the shard explodes",
-            "do": [
+        "flags": {
+          "midi-qol": {
+            "entries": [
               {
-                "type": "use",
-                "activity": "dnd5eactivity100",
-                "to": "near",
-                "near": {
-                  "within": 5,
-                  "of": "target",
-                  "withTarget": true,
-                  "max": "all"
-                },
-                "consume": false,
-                "configure": false
-              }
-            ]
-          },
-          {
-            "id": "burst-self",
-            "on": "use.completed",
-            "label": "Ice Knife: the shard explodes next to you",
-            "if": "getDistance(tokenUuid, w.targets.documents[0]?.uuid, { wallsBlock: true }) >= 0 && getDistance(tokenUuid, w.targets.documents[0]?.uuid, { wallsBlock: true }) <= 5",
-            "do": [
+                "id": "burst",
+                "on": "use.completed",
+                "label": "Ice Knife: the shard explodes",
+                "do": [
+                  {
+                    "type": "use",
+                    "activity": "dnd5eactivity100",
+                    "to": "near",
+                    "near": {
+                      "within": 5,
+                      "of": "target",
+                      "withTarget": true,
+                      "max": "all"
+                    },
+                    "consume": false,
+                    "configure": false
+                  }
+                ]
+              },
               {
-                "type": "use",
-                "activity": "dnd5eactivity100",
-                "to": "self",
-                "consume": false,
-                "configure": false
+                "id": "burst-self",
+                "on": "use.completed",
+                "label": "Ice Knife: the shard explodes next to you",
+                "if": "getDistance(tokenUuid, w.targets.documents[0]?.uuid, { wallsBlock: true }) >= 0 && getDistance(tokenUuid, w.targets.documents[0]?.uuid, { wallsBlock: true }) <= 5",
+                "do": [
+                  {
+                    "type": "use",
+                    "activity": "dnd5eactivity100",
+                    "to": "self",
+                    "consume": false,
+                    "configure": false
+                  }
+                ]
               }
             ]
           }
-        ]
+        }
       },
       "dnd5eactivity100": {
         "_id": "dnd5eactivity100",
@@ -281,11 +285,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.2"
+        "version": "14.20.0.3"
       }
     },
     "midi-qol-content": {
-      "stamp": "90ca8d05ea4b"
+      "stamp": "2908e968a56b"
     }
   },
   "_stats": {

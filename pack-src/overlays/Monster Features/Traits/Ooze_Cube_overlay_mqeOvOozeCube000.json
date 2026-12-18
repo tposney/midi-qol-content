@@ -62,10 +62,11 @@
           "id": "walked-in",
           "on": "spaceEntered",
           "label": "Engulfed on entering",
-          "if": "!inside(event.creatureToken) && fitsInside(event.creatureToken, self.actor)",
+          "if": "!inside(source.token) && fitsInside(source.token, self.actor)",
           "do": [
             {
               "type": "use",
+              "to": "source",
               "activity": "5o0Bh8PQaojx5XMx",
               "item": "engulf",
               "rollModifier": "disadvantage",
@@ -73,6 +74,7 @@
               "ifSaved": [
                 {
                   "type": "move",
+                  "to": "source",
                   "place": "beside",
                   "from": "self"
                 }

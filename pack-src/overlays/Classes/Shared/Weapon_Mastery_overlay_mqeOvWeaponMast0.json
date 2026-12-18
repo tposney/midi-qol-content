@@ -151,37 +151,41 @@
      "prompt": false,
      "visible": false
     },
-    "midiEntries": [
-     {
-      "id": "push-move",
-      "on": "use.target.each",
-      "label": "Push: up to 10 feet away",
-      "choose": {
-       "label": "Push",
-       "options": [
-        {
-         "value": "10",
-         "label": "10 feet"
-        },
-        {
-         "value": "5",
-         "label": "5 feet"
-        },
-        {
-         "value": "0",
-         "label": "0 (no push)"
-        }
-       ]
-      },
-      "do": [
+    "flags": {
+     "midi-qol": {
+      "entries": [
        {
-        "type": "move",
-        "push": "@choices.push-move",
-        "to": "target"
+        "id": "push-move",
+        "on": "use.target.each",
+        "label": "Push: up to 10 feet away",
+        "choose": {
+         "label": "Push",
+         "options": [
+          {
+           "value": "10",
+           "label": "10 feet"
+          },
+          {
+           "value": "5",
+           "label": "5 feet"
+          },
+          {
+           "value": "0",
+           "label": "0 (no push)"
+          }
+         ]
+        },
+        "do": [
+         {
+          "type": "move",
+          "push": "@choices.push-move",
+          "to": "target"
+         }
+        ]
        }
       ]
      }
-    ]
+    }
    },
    "mqeWmSap00000000": {
     "_id": "mqeWmSap00000000",

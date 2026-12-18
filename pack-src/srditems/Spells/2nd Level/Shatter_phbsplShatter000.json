@@ -129,23 +129,27 @@
           "recovery": []
         },
         "sort": 0,
-        "midiEntries": [
-          {
-            "id": "construct",
-            "on": "use.saves",
-            "label": "Shatter: Constructs",
-            "do": [
+        "flags": {
+          "midi-qol": {
+            "entries": [
               {
-                "type": "modifier",
-                "mode": "disadvantage",
-                "rolls": "save",
-                "if": "isA(target, 'construct')",
-                "label": "Shatter: Construct",
-                "to": "targets"
+                "id": "construct",
+                "on": "use.saves",
+                "label": "Shatter: Constructs",
+                "do": [
+                  {
+                    "type": "modifier",
+                    "mode": "disadvantage",
+                    "rolls": "save",
+                    "if": "isA(target, 'construct')",
+                    "label": "Shatter: Construct",
+                    "to": "targets"
+                  }
+                ]
               }
             ]
           }
-        ]
+        }
       }
     },
     "identifier": "shatter"
@@ -168,11 +172,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.1"
+        "version": "14.20.0.2"
       }
     },
     "midi-qol-content": {
-      "stamp": "a77dc75fc929"
+      "stamp": "ec10873e1621"
     }
   },
   "_stats": {

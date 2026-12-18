@@ -11,7 +11,7 @@ const all = files(ROOT).map(file => ({ file, data: JSON.parse(fs.readFileSync(fi
 const recipes = all.filter(({ file }) => path.basename(file) !== "_Folder.json");
 const folders = all.filter(({ file }) => path.basename(file) === "_Folder.json");
 const ID = /^[A-Za-z0-9]{16}$/;
-const rulesOf = item => [...(item.flags["midi-qol"].entries ?? []), ...Object.values(item.system.activities ?? {}).flatMap(a => a.midiEntries ?? []),
+const rulesOf = item => [...(item.flags["midi-qol"].entries ?? []), ...Object.values(item.system.activities ?? {}).flatMap(a => a.flags?.["midi-qol"]?.entries ?? []),
   ...(item.effects ?? []).flatMap(e => e.flags?.["midi-qol"]?.entries ?? [])];
 
 test("every recipe has an id of its own, a version and a place to attach", () => {

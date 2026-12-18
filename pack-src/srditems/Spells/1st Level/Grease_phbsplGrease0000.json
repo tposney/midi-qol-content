@@ -111,21 +111,6 @@
           "recovery": []
         },
         "sort": 0,
-        "midiEntries": [
-          {
-            "id": "prone",
-            "on": "use.target.saveFailed",
-            "label": "Grease: falls Prone",
-            "do": [
-              {
-                "type": "effect",
-                "mode": "apply",
-                "what": "prone",
-                "to": "target"
-              }
-            ]
-          }
-        ],
         "behaviors": [
           {
             "name": "",
@@ -158,6 +143,25 @@
               "targetId": "mqsGreaseSlip000"
             }
           ]
+        },
+        "flags": {
+          "midi-qol": {
+            "entries": [
+              {
+                "id": "prone",
+                "on": "use.target.saveFailed",
+                "label": "Grease: falls Prone",
+                "do": [
+                  {
+                    "type": "effect",
+                    "mode": "apply",
+                    "what": "prone",
+                    "to": "target"
+                  }
+                ]
+              }
+            ]
+          }
         }
       },
       "mqsGreaseSlip000": {
@@ -216,27 +220,31 @@
           "recovery": []
         },
         "sort": 0,
-        "midiEntries": [
-          {
-            "id": "prone",
-            "on": "use.target.saveFailed",
-            "label": "Grease: falls Prone",
-            "do": [
-              {
-                "type": "effect",
-                "mode": "apply",
-                "what": "prone",
-                "to": "target"
-              }
-            ]
-          }
-        ],
         "regionBehavior": {
           "enabled": false
         },
         "name": "Slip",
         "midiProperties": {
           "automationOnly": true
+        },
+        "flags": {
+          "midi-qol": {
+            "entries": [
+              {
+                "id": "prone",
+                "on": "use.target.saveFailed",
+                "label": "Grease: falls Prone",
+                "do": [
+                  {
+                    "type": "effect",
+                    "mode": "apply",
+                    "what": "prone",
+                    "to": "target"
+                  }
+                ]
+              }
+            ]
+          }
         }
       }
     },
@@ -260,11 +268,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.1"
+        "version": "14.20.0.2"
       }
     },
     "midi-qol-content": {
-      "stamp": "c2f9021363ca"
+      "stamp": "0d29a4903e01"
     }
   },
   "_stats": {

@@ -38,12 +38,12 @@
           },
           {
             "key": "system.activities.q7leyHRdAkccDyqG.useConditionText",
-            "value": "typeOrRace === \"humanoid\"",
+            "value": "target.typeOrRace === \"humanoid\"",
             "type": "override"
           },
           {
             "key": "system.activities.q7leyHRdAkccDyqG.effectConditionText",
-            "value": "typeOrRace === \"humanoid\"",
+            "value": "target.typeOrRace === \"humanoid\"",
             "type": "override"
           }
         ]

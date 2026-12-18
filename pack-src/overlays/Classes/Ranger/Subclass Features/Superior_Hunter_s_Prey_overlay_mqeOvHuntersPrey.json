@@ -38,7 +38,7 @@
             "per": "turn"
           },
           "label": "Superior Hunter's Prey",
-          "if": "(outcome?.damage?.hp ?? 0) + (outcome?.damage?.temp ?? 0) > 0 && tags.target.fromUser.has('hunters-mark')",
+          "if": "(outcome?.damage?.hp ?? 0) + (outcome?.damage?.temp ?? 0) > 0 && tags.target.fromSource.has('hunters-mark')",
           "do": [
             {
               "type": "use",

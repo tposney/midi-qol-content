@@ -181,7 +181,7 @@
                   "ability": [
                     "wis"
                   ],
-                  "dc": "@entry.origin.dc",
+                  "dc": "@origin.dc",
                   "to": "self",
                   "label": "Slow",
                   "ifSaved": [
@@ -199,7 +199,7 @@
                 "is": "self"
               },
               "label": "Slow: an action or a Bonus Action, not both",
-              "if": "(tags.use.activation === 'bonus' && !!actor.economy?.used?.action) || (tags.use.activation === 'action' && !!actor.economy?.used?.bonus)",
+              "if": "(tags.use.activation === 'bonus' && !!self.economy?.used?.action) || (tags.use.activation === 'action' && !!self.economy?.used?.bonus)",
               "do": [
                 {
                   "type": "abort",
@@ -293,11 +293,11 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "14.20.0.1"
+        "version": "14.20.0.3"
       }
     },
     "midi-qol-content": {
-      "stamp": "fcb19ec57f26"
+      "stamp": "6a3421449e35"
     }
   },
   "_stats": {

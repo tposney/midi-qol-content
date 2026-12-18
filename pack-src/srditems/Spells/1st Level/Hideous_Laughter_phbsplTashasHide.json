@@ -153,7 +153,7 @@
                   "ability": [
                     "wis"
                   ],
-                  "dc": "@entry.origin.dc",
+                  "dc": "@origin.dc",
                   "to": "self",
                   "label": "Hideous Laughter",
                   "ifSaved": [
@@ -174,7 +174,7 @@
                   "ability": [
                     "wis"
                   ],
-                  "dc": "@entry.origin.dc",
+                  "dc": "@origin.dc",
                   "to": "self",
                   "label": "Hideous Laughter",
                   "ifSaved": [
@@ -245,11 +245,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.2"
+        "version": "14.20.0.3"
       }
     },
     "midi-qol-content": {
-      "stamp": "e5344eae0a7a"
+      "stamp": "f2ff0a074785"
     }
   },
   "_stats": {

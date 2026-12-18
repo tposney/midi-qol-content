@@ -160,7 +160,7 @@
             "is": "near",
             "within": 5,
             "of": "self",
-            "filter": "creature?.actor?.uuid !== self.actor?.uuid"
+            "filter": "near?.actor?.uuid !== self.actor?.uuid"
           },
           "offer": "reaction",
           "activity": "KZLj6yQjI7Ps1KkW",

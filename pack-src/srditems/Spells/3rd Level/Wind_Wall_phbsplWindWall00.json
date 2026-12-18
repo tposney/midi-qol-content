@@ -147,25 +147,29 @@
         "name": "Create Single Wall",
         "img": "",
         "appliedEffects": [],
-        "midiEntries": [
-          {
-            "id": "projectiles",
-            "on": "area.cover",
-            "label": "Wind Wall: ordinary projectiles miss",
-            "if": "tags.use.projectile",
-            "do": [
-              {
-                "type": "cover",
-                "level": "total"
-              }
-            ]
-          }
-        ],
         "regionBehavior": {
           "enabled": true,
           "regionVisibility": 2,
           "dispositionFilter": 0,
           "excludeSource": false
+        },
+        "flags": {
+          "midi-qol": {
+            "entries": [
+              {
+                "id": "projectiles",
+                "on": "area.cover",
+                "label": "Wind Wall: ordinary projectiles miss",
+                "if": "tags.use.projectile",
+                "do": [
+                  {
+                    "type": "cover",
+                    "level": "total"
+                  }
+                ]
+              }
+            ]
+          }
         }
       },
       "H2KvnEEAgoE3YeK5": {
@@ -251,25 +255,29 @@
         "_id": "H2KvnEEAgoE3YeK5",
         "img": "",
         "appliedEffects": [],
-        "midiEntries": [
-          {
-            "id": "projectiles",
-            "on": "area.cover",
-            "label": "Wind Wall: ordinary projectiles miss",
-            "if": "tags.use.projectile",
-            "do": [
-              {
-                "type": "cover",
-                "level": "total"
-              }
-            ]
-          }
-        ],
         "regionBehavior": {
           "enabled": true,
           "regionVisibility": 2,
           "dispositionFilter": 0,
           "excludeSource": false
+        },
+        "flags": {
+          "midi-qol": {
+            "entries": [
+              {
+                "id": "projectiles",
+                "on": "area.cover",
+                "label": "Wind Wall: ordinary projectiles miss",
+                "if": "tags.use.projectile",
+                "do": [
+                  {
+                    "type": "cover",
+                    "level": "total"
+                  }
+                ]
+              }
+            ]
+          }
         }
       }
     },
@@ -293,11 +301,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.3"
+        "version": "14.20.0.4"
       }
     },
     "midi-qol-content": {
-      "stamp": "133bb4924ad3"
+      "stamp": "8b166af013d8"
     }
   },
   "_stats": {

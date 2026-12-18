@@ -141,42 +141,46 @@
             ]
           }
         ],
-        "midiEntries": [
-          {
-            "id": "grovel",
-            "on": "use.target.saveFailed",
-            "if": "choices.command === 'grovel'",
-            "label": "Command: Grovel",
-            "do": [
+        "flags": {
+          "midi-qol": {
+            "entries": [
               {
-                "type": "effect",
-                "mode": "apply",
-                "what": "prone",
-                "to": "target"
+                "id": "grovel",
+                "on": "use.target.saveFailed",
+                "if": "choices['command'] === 'grovel'",
+                "label": "Command: Grovel",
+                "do": [
+                  {
+                    "type": "effect",
+                    "mode": "apply",
+                    "what": "prone",
+                    "to": "target"
+                  }
+                ]
+              },
+              {
+                "id": "drop",
+                "on": "use.target.saveFailed",
+                "label": "Command: Drop",
+                "choose": {
+                  "kind": "items",
+                  "ask": "subject",
+                  "label": "Drop what it holds",
+                  "filter": "item.system.equipped && (item.type === 'weapon' && item.system.type?.value !== 'natural' || item.system.type?.value === 'shield' || item.system.properties?.has('foc'))",
+                  "selected": "held(subject).has(item.id)"
+                },
+                "do": [
+                  {
+                    "type": "drop",
+                    "what": "@choices.drop",
+                    "to": "target"
+                  }
+                ],
+                "if": "choices['command'] === 'drop'"
               }
             ]
-          },
-          {
-            "id": "drop",
-            "on": "use.target.saveFailed",
-            "label": "Command: Drop",
-            "choose": {
-              "kind": "items",
-              "ask": "subject",
-              "label": "Drop what it holds",
-              "filter": "item.system.equipped && (item.type === 'weapon' && item.system.type?.value !== 'natural' || item.system.type?.value === 'shield' || item.system.properties?.has('foc'))",
-              "selected": "held(subject).has(item.id)"
-            },
-            "do": [
-              {
-                "type": "drop",
-                "what": "@choices.drop",
-                "to": "target"
-              }
-            ],
-            "if": "choices.command === 'drop'"
           }
-        ]
+        }
       }
     },
     "identifier": "command"
@@ -199,11 +203,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.2"
       }
     },
     "midi-qol-content": {
-      "stamp": "e2887428baf3"
+      "stamp": "8e46307c7520"
     }
   },
   "_stats": {

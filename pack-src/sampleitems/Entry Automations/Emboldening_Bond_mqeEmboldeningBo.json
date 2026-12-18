@@ -57,22 +57,26 @@
             "_id": "mqeBonded0000000"
           }
         ],
-        "midiEntries": [
-          {
-            "id": "rebond",
-            "on": "use.effects",
-            "do": [
+        "flags": {
+          "midi-qol": {
+            "entries": [
               {
-                "type": "effect",
-                "mode": "remove",
-                "what": {
-                  "origin": "this item"
-                },
-                "to": "anyone"
+                "id": "rebond",
+                "on": "use.effects",
+                "do": [
+                  {
+                    "type": "effect",
+                    "mode": "remove",
+                    "what": {
+                      "origin": "this item"
+                    },
+                    "to": "anyone"
+                  }
+                ]
               }
             ]
           }
-        ]
+        }
       }
     },
     "type": {
@@ -118,7 +122,7 @@
                 "per": "turn"
               },
               "label": "Emboldening Bond (1d4)",
-              "if": "['attack', 'check', 'save'].includes(event.kind) && nearby({ within: 30, filter: a => hasEffect(a, { effect: 'mqeBonded0000000', origin: entry.origin.uuid }) }).length > 0",
+              "if": "['attack', 'check', 'save'].includes(event.kind) && nearby({ within: 30, filter: a => hasEffect(a, { effect: 'mqeBonded0000000', origin: effect.origin }) }).length > 0",
               "do": [
                 {
                   "type": "bonus",
@@ -137,11 +141,11 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.2"
       }
     },
     "midi-qol-content": {
-      "stamp": "b7d33b1e23c1"
+      "stamp": "dd744a72a68c"
     }
   },
   "_id": "mqeEmboldeningBo",

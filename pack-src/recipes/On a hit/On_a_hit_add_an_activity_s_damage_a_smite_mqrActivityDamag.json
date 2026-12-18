@@ -60,7 +60,7 @@
           "offer": "ask",
           "activity": "@config.activity",
           "label": "Add its damage?",
-          "if": "event.kind === 'damage' && !!tags.result.hit && (config.on === 'any' ? !!tags.use.attack : tags.use.attack === 'mwak')",
+          "if": "['damage'].includes(event.kind) && !!tags.result.hit && (config.on === 'any' ? !!tags.use.attack : tags.use.attack === 'mwak')",
           "do": [
             {
               "type": "bonus",

@@ -215,12 +215,12 @@
               "id": "ward",
               "on": "targeted",
               "label": "Sanctuary",
-              "if": "(!!tags.use.attack || (tags.use.kind === 'spell' && !!event.use?.activity?.hasDamage)) && !tags.use.area",
+              "if": "(!!tags.use.attack || (tags.use.kind === 'spell' && !!use?.activity?.hasDamage)) && !tags.use.area",
               "do": [
                 {
                   "type": "save",
                   "ability": "wis",
-                  "dc": "@entry.origin.dc",
+                  "dc": "@origin.dc",
                   "by": "source",
                   "label": "Sanctuary",
                   "ifFailed": [
@@ -273,11 +273,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.1"
+        "version": "14.20.0.3"
       }
     },
     "midi-qol-content": {
-      "stamp": "ed9cdff6a523"
+      "stamp": "7cd8fff33b51"
     }
   },
   "_id": "phbSanctuary0000",

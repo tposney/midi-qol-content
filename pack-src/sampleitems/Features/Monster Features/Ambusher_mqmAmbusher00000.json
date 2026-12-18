@@ -42,12 +42,12 @@
     "dnd5e": {},
     "cat": {
       "automation": {
-        "version": "14.20.0",
+        "version": "14.20.0.1",
         "npc": true
       }
     },
     "midi-qol-content": {
-      "stamp": "41ea0c2f8034"
+      "stamp": "b9d40a44edad"
     }
   },
   "img": "icons/magic/nature/stealth-hide-eyes-green.webp",
@@ -62,7 +62,7 @@
         "changes": [
           {
             "key": "flags.midi-qol.advantage.attack.all",
-            "value": "combat?.round === 1 && fromUuidSync(targetUuid)?.actor?.statuses?.has(\"surprised\")",
+            "value": "combat?.round === 1 && fromUuidSync(target.uuid)?.actor?.statuses?.has(\"surprised\")",
             "type": "custom",
             "phase": "initial",
             "_id": "LlTOtHxMIvhC7sjV",

@@ -134,21 +134,25 @@
         },
         "img": "",
         "appliedEffects": [],
-        "midiEntries": [
-          {
-            "id": "sacred",
-            "on": "cover",
-            "do": [
+        "flags": {
+          "midi-qol": {
+            "entries": [
               {
-                "type": "cover",
-                "ignore": [
-                  "half",
-                  "threeQuarters"
+                "id": "sacred",
+                "on": "cover",
+                "do": [
+                  {
+                    "type": "cover",
+                    "ignore": [
+                      "half",
+                      "threeQuarters"
+                    ]
+                  }
                 ]
               }
             ]
           }
-        ]
+        }
       }
     },
     "identifier": "sacred-flame"

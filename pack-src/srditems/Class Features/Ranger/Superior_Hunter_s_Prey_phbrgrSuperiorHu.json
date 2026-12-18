@@ -242,7 +242,7 @@
             "per": "turn"
           },
           "label": "Superior Hunter's Prey",
-          "if": "(outcome?.damage?.hp ?? 0) + (outcome?.damage?.temp ?? 0) > 0 && tags.target.fromUser.has('hunters-mark')",
+          "if": "(outcome?.damage?.hp ?? 0) + (outcome?.damage?.temp ?? 0) > 0 && tags.target.fromSource.has('hunters-mark')",
           "do": [
             {
               "type": "use",
@@ -263,11 +263,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "01c24bd33976"
+      "stamp": "6dc9ff94a540"
     }
   },
   "_stats": {

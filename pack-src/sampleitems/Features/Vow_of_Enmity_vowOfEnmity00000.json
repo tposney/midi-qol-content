@@ -109,28 +109,32 @@
           "name": "",
           "command": ""
         },
-        "midiEntries": [
-          {
-            "id": "mark",
-            "on": "use.target.each",
-            "label": "Vow of Enmity: the vowed creature",
-            "do": [
+        "flags": {
+          "midi-qol": {
+            "entries": [
               {
-                "type": "effect",
-                "mode": "remove",
-                "what": "vowTargetMark000",
-                "to": "anyone"
-              },
-              {
-                "type": "effect",
-                "mode": "apply",
-                "what": "vowTargetMark000",
-                "to": "target",
-                "dependsOn": "vowSelfAdvant000"
+                "id": "mark",
+                "on": "use.target.each",
+                "label": "Vow of Enmity: the vowed creature",
+                "do": [
+                  {
+                    "type": "effect",
+                    "mode": "remove",
+                    "what": "vowTargetMark000",
+                    "to": "anyone"
+                  },
+                  {
+                    "type": "effect",
+                    "mode": "apply",
+                    "what": "vowTargetMark000",
+                    "to": "target",
+                    "dependsOn": "vowSelfAdvant000"
+                  }
+                ]
               }
             ]
           }
-        ]
+        }
       },
       "vowSwapVowAct000": {
         "type": "utility",
@@ -211,40 +215,44 @@
           "name": "",
           "command": ""
         },
-        "midiEntries": [
-          {
-            "id": "no-vow",
-            "on": "use.configure",
-            "label": "Vow of Enmity: no vow to transfer",
-            "if": "!hasEffect(self.actor, { effect: 'vowSelfAdvant000' })",
-            "do": [
+        "flags": {
+          "midi-qol": {
+            "entries": [
               {
-                "type": "abort",
-                "reason": "No active Vow of Enmity to transfer"
-              }
-            ]
-          },
-          {
-            "id": "transfer",
-            "on": "use.target.each",
-            "label": "Vow of Enmity: transferred",
-            "do": [
-              {
-                "type": "effect",
-                "mode": "remove",
-                "what": "vowTargetMark000",
-                "to": "anyone"
+                "id": "no-vow",
+                "on": "use.configure",
+                "label": "Vow of Enmity: no vow to transfer",
+                "if": "!hasEffect(self.actor, { effect: 'vowSelfAdvant000' })",
+                "do": [
+                  {
+                    "type": "abort",
+                    "reason": "No active Vow of Enmity to transfer"
+                  }
+                ]
               },
               {
-                "type": "effect",
-                "mode": "apply",
-                "what": "vowTargetMark000",
-                "to": "target",
-                "dependsOn": "vowSelfAdvant000"
+                "id": "transfer",
+                "on": "use.target.each",
+                "label": "Vow of Enmity: transferred",
+                "do": [
+                  {
+                    "type": "effect",
+                    "mode": "remove",
+                    "what": "vowTargetMark000",
+                    "to": "anyone"
+                  },
+                  {
+                    "type": "effect",
+                    "mode": "apply",
+                    "what": "vowTargetMark000",
+                    "to": "target",
+                    "dependsOn": "vowSelfAdvant000"
+                  }
+                ]
               }
             ]
           }
-        ]
+        }
       }
     },
     "uses": {
@@ -312,7 +320,7 @@
                 "is": "self"
               },
               "label": "Vow of Enmity",
-              "if": "!!tags.use.attack && use.targets.some(t => hasEffect(t, { effect: 'vowTargetMark000', origin: entry.origin.item?.uuid }))",
+              "if": "!!tags.use.attack && use.targets.some(t => hasEffect(t, { effect: 'vowTargetMark000', origin: origin.item?.uuid }))",
               "do": [
                 {
                   "type": "modifier",
@@ -385,11 +393,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.2"
       }
     },
     "midi-qol-content": {
-      "stamp": "d1eed20e1f66"
+      "stamp": "9d33eec88e02"
     }
   },
   "_stats": {

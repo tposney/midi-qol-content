@@ -378,7 +378,24 @@
         "name": "Lightning Strike",
         "img": "",
         "behaviors": [],
-        "flags": {},
+        "flags": {
+          "midi-qol": {
+            "entries": [
+              {
+                "id": "lasting",
+                "on": "use.configure",
+                "label": "Call Lightning: the spell has ended",
+                "if": "!hasEffect(self, { effect: 'mqsCallLightning' })",
+                "do": [
+                  {
+                    "type": "abort",
+                    "reason": "Call Lightning has ended"
+                  }
+                ]
+              }
+            ]
+          }
+        },
         "visibility": {
           "level": {
             "min": null,
@@ -387,21 +404,7 @@
           "requireAttunement": false,
           "requireIdentification": false,
           "requireMagic": false
-        },
-        "midiEntries": [
-          {
-            "id": "lasting",
-            "on": "use.configure",
-            "label": "Call Lightning: the spell has ended",
-            "if": "!hasEffect(self, { effect: 'mqsCallLightning' })",
-            "do": [
-              {
-                "type": "abort",
-                "reason": "Call Lightning has ended"
-              }
-            ]
-          }
-        ]
+        }
       },
       "mqsCallLightStrm": {
         "type": "save",
@@ -434,7 +437,24 @@
           "expiry": null
         },
         "effects": [],
-        "flags": {},
+        "flags": {
+          "midi-qol": {
+            "entries": [
+              {
+                "id": "lasting",
+                "on": "use.configure",
+                "label": "Call Lightning: the spell has ended",
+                "if": "!hasEffect(self, { effect: 'mqsCallLightStor' })",
+                "do": [
+                  {
+                    "type": "abort",
+                    "reason": "Call Lightning has ended"
+                  }
+                ]
+              }
+            ]
+          }
+        },
         "range": {
           "units": "spec",
           "override": true,
@@ -506,21 +526,7 @@
           },
           "visible": true,
           "bonus": ""
-        },
-        "midiEntries": [
-          {
-            "id": "lasting",
-            "on": "use.configure",
-            "label": "Call Lightning: the spell has ended",
-            "if": "!hasEffect(self, { effect: 'mqsCallLightStor' })",
-            "do": [
-              {
-                "type": "abort",
-                "reason": "Call Lightning has ended"
-              }
-            ]
-          }
-        ]
+        }
       }
     },
     "identifier": "call-lightning",
@@ -562,7 +568,7 @@
               "do": [
                 {
                   "type": "change",
-                  "spellLevel": "@entry.origin.spellLevel"
+                  "spellLevel": "@origin.spellLevel"
                 }
               ]
             }
@@ -602,7 +608,7 @@
               "do": [
                 {
                   "type": "change",
-                  "spellLevel": "@entry.origin.spellLevel"
+                  "spellLevel": "@origin.spellLevel"
                 }
               ]
             }
@@ -620,11 +626,11 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "14.20.0.1"
+        "version": "14.20.0.3"
       }
     },
     "midi-qol-content": {
-      "stamp": "36c5932dfcf7"
+      "stamp": "ee13debfcd12"
     }
   },
   "_stats": {

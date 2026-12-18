@@ -149,30 +149,34 @@
         "_id": "mqeStunSave00000",
         "type": "save",
         "name": "Save",
-        "midiEntries": [
-          {
-            "id": "stun-saved",
-            "on": "use.target.each",
-            "label": "Stunning Strike: saved",
-            "if": "!!outcome?.save?.success",
-            "do": [
+        "flags": {
+          "midi-qol": {
+            "entries": [
               {
-                "type": "effect",
-                "mode": "apply",
-                "what": "cj9HhBNKtF6iOsH4",
-                "to": "target",
-                "expiry": "sourceStart"
-              },
-              {
-                "type": "effect",
-                "mode": "apply",
-                "what": "mqeStunOffGuard0",
-                "to": "target",
-                "expiry": "sourceStart"
+                "id": "stun-saved",
+                "on": "use.target.each",
+                "label": "Stunning Strike: saved",
+                "if": "!!outcome?.save?.success",
+                "do": [
+                  {
+                    "type": "effect",
+                    "mode": "apply",
+                    "what": "cj9HhBNKtF6iOsH4",
+                    "to": "target",
+                    "expiry": "sourceStart"
+                  },
+                  {
+                    "type": "effect",
+                    "mode": "apply",
+                    "what": "mqeStunOffGuard0",
+                    "to": "target",
+                    "expiry": "sourceStart"
+                  }
+                ]
               }
             ]
           }
-        ]
+        }
       }
     },
     "enchant": {},
@@ -377,11 +381,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "bb9a7b8366db"
+      "stamp": "7858ed19586e"
     }
   },
   "_stats": {

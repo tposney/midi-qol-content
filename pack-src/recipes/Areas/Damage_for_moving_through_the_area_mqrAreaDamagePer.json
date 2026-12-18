@@ -53,7 +53,7 @@
               "type": "damage",
               "formula": "@config.formula",
               "damageType": "@config.type",
-              "to": "creature"
+              "to": "target"
             }
           ]
         }

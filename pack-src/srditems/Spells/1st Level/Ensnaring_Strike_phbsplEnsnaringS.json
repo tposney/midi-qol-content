@@ -135,22 +135,26 @@
           "recovery": []
         },
         "sort": 0,
-        "midiEntries": [
-          {
-            "id": "large",
-            "on": "use.saves",
-            "do": [
+        "flags": {
+          "midi-qol": {
+            "entries": [
               {
-                "type": "modifier",
-                "mode": "advantage",
-                "rolls": "save",
-                "if": "tags.target.sizeRank >= 3",
-                "label": "Ensnaring Strike: Large or larger",
-                "to": "targets"
+                "id": "large",
+                "on": "use.saves",
+                "do": [
+                  {
+                    "type": "modifier",
+                    "mode": "advantage",
+                    "rolls": "save",
+                    "if": "tags.target.sizeRank >= 3",
+                    "label": "Ensnaring Strike: Large or larger",
+                    "to": "targets"
+                  }
+                ]
               }
             ]
           }
-        ]
+        }
       },
       "ZWId9mbOE9zFnP6f": {
         "type": "damage",
@@ -257,7 +261,7 @@
               "do": [
                 {
                   "type": "damage",
-                  "formula": "(@entry.origin.spellLevel)d6",
+                  "formula": "(@origin.spellLevel)d6",
                   "damageType": "piercing",
                   "label": "Ensnaring Strike"
                 }
@@ -284,7 +288,7 @@
                   "skill": [
                     "ath"
                   ],
-                  "dc": "@entry.origin.dc",
+                  "dc": "@origin.dc",
                   "ifPassed": [
                     {
                       "type": "end"
@@ -331,11 +335,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.2"
+        "version": "14.20.0.4"
       }
     },
     "midi-qol-content": {
-      "stamp": "0ae3b48a58be"
+      "stamp": "328dbd10ed4c"
     }
   },
   "_id": "phbsplEnsnaringS",

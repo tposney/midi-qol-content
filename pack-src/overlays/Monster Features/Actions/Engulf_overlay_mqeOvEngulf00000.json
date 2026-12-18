@@ -168,7 +168,7 @@
                   "skill": [
                     "ath"
                   ],
-                  "dc": "@entry.origin.dc",
+                  "dc": "@origin.dc",
                   "ifPassed": [
                     {
                       "type": "end"
@@ -193,7 +193,7 @@
                     "ath",
                     "acr"
                   ],
-                  "dc": "@entry.origin.actor.system.skills.ath.passive",
+                  "dc": "@origin.actor.system.skills.ath.passive",
                   "ifPassed": [
                     {
                       "type": "end"
@@ -232,7 +232,7 @@
                   "type": "use",
                   "activity": "PMCvyqxfUYiPzNK8",
                   "item": "ooze-cube",
-                  "to": "taker"
+                  "to": "source"
                 }
               ]
             }
@@ -342,7 +342,7 @@
           "offer": "ask",
           "label": "Engulf",
           "description": "midi-qol.Overlay.Engulf.Offer",
-          "if": "config.engulfByMoving && !inside(event.creatureToken) && fitsInside(event.creatureToken, self.actor)",
+          "if": "config.engulfByMoving && !inside(target.token) && fitsInside(target.token, self.actor)",
           "do": [
             {
               "type": "use",

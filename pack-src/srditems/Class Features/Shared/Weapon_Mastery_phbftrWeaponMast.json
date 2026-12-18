@@ -167,20 +167,24 @@
           "prompt": false,
           "visible": false
         },
-        "midiEntries": [
-          {
-            "id": "push-move",
-            "on": "use.target.each",
-            "label": "Push: 10 feet away",
-            "do": [
+        "flags": {
+          "midi-qol": {
+            "entries": [
               {
-                "type": "move",
-                "push": 10,
-                "to": "target"
+                "id": "push-move",
+                "on": "use.target.each",
+                "label": "Push: 10 feet away",
+                "do": [
+                  {
+                    "type": "move",
+                    "push": 10,
+                    "to": "target"
+                  }
+                ]
               }
             ]
           }
-        ]
+        }
       },
       "mqeWmSap00000000": {
         "_id": "mqeWmSap00000000",
@@ -907,11 +911,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "8af35c0477d8"
+      "stamp": "a94bbe9b6563"
     }
   },
   "_stats": {

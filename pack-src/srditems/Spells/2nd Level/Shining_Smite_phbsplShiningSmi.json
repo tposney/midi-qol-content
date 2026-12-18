@@ -224,7 +224,7 @@
           },
           "offer": "ask",
           "activity": "dnd5eactivity000",
-          "if": "event.kind === 'damage' && tags.use.attack === 'mwak' && !!tags.result.hit",
+          "if": "['damage'].includes(event.kind) && tags.use.attack === 'mwak' && !!tags.result.hit",
           "do": [
             {
               "type": "bonus",
@@ -238,11 +238,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.1"
+        "version": "14.20.0.2"
       }
     },
     "midi-qol-content": {
-      "stamp": "372a8a538a07"
+      "stamp": "b20fbc4e1048"
     }
   },
   "_id": "phbsplShiningSmi",

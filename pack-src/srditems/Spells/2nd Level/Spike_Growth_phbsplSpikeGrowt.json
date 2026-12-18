@@ -134,22 +134,25 @@
           "dispositionFilter": 0,
           "excludeSource": false
         },
-        "midiEntries": [
-          {
-            "id": "spikes",
-            "on": "area.moved",
-            "label": "Spike Growth: 2d4 Piercing per 5 feet moved",
-            "do": [
+        "flags": {
+          "midi-qol": {
+            "entries": [
               {
-                "type": "damage",
-                "formula": "(2 * floor(@event.distance / 5))d4",
-                "damageType": "piercing",
-                "to": "creature"
+                "id": "spikes",
+                "on": "area.moved",
+                "label": "Spike Growth: 2d4 Piercing per 5 feet moved",
+                "do": [
+                  {
+                    "type": "damage",
+                    "formula": "(2 * floor(@event.distance / 5))d4",
+                    "damageType": "piercing",
+                    "to": "target"
+                  }
+                ]
               }
             ]
           }
-        ],
-        "flags": {},
+        },
         "visibility": {
           "level": {
             "min": null,
@@ -183,11 +186,11 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "14.20.0.2"
+        "version": "14.20.0.4"
       }
     },
     "midi-qol-content": {
-      "stamp": "ed351fe55129"
+      "stamp": "e6741dc0d3ac"
     }
   },
   "_stats": {

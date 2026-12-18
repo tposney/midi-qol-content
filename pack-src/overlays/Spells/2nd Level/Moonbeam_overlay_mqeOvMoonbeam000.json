@@ -271,19 +271,23 @@
           "forceConsumeDialog": "never",
           "confirmTargets": "never"
         },
-        "midiEntries": [
-          {
-            "id": "move",
-            "on": "use.completed",
-            "label": "Moonbeam: move the beam",
-            "do": [
+        "flags": {
+          "midi-qol": {
+            "entries": [
               {
-                "type": "moveArea",
-                "within": 60
+                "id": "move",
+                "on": "use.completed",
+                "label": "Moonbeam: move the beam",
+                "do": [
+                  {
+                    "type": "moveArea",
+                    "within": 60
+                  }
+                ]
               }
             ]
           }
-        ]
+        }
       }
     }
   },
