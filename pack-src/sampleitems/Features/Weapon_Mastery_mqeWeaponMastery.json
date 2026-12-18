@@ -708,7 +708,7 @@
       "is": "self"
      },
      "label": "Graze",
-     "if": "mastery === 'graze' && tags.result.hit === false && w.triggerFacts().mod > 0",
+     "if": "mastery === 'graze' && tags.result.hit === false && workflow.triggerFacts().mod > 0",
      "do": [
       {
        "type": "use",
@@ -768,7 +768,7 @@
      "limit": {
       "per": "turn"
      },
-     "if": "mastery === 'cleave' && tags.result.hit && w.activity?.attack?.type?.value === 'melee' && !w.item?.flags?.['midi-qol']?.trigger",
+     "if": "mastery === 'cleave' && tags.result.hit && workflow.activity?.attack?.type?.value === 'melee' && !workflow.item?.flags?.['midi-qol']?.trigger",
      "do": [
       {
        "type": "use",
@@ -792,7 +792,7 @@
       "is": "self"
      },
      "label": "Cleave's attack adds no ability modifier",
-     "if": "w.item?.flags?.['midi-qol']?.trigger?.mastery === 'cleave'",
+     "if": "workflow.item?.flags?.['midi-qol']?.trigger?.mastery === 'cleave'",
      "do": [
       {
        "type": "damageChange",

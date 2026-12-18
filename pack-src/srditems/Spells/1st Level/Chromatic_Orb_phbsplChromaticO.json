@@ -174,7 +174,7 @@
           "id": "leap",
           "on": "use.completed",
           "label": "Chromatic Orb: leap",
-          "if": "dice.duplicates(use.workflow.damageRolls?.[0], 8)",
+          "if": "dice.duplicates(workflow.damageRolls?.[0], 8)",
           "do": [
             {
               "type": "use",
@@ -195,11 +195,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "b3e6b19ddf93"
+      "stamp": "d3a0378de93e"
     }
   },
   "_stats": {

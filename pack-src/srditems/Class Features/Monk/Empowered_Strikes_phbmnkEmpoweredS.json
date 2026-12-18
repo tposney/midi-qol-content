@@ -131,7 +131,7 @@
             "is": "self"
           },
           "label": "Empowered Strikes: damage type",
-          "if": "w.item?.system?.identifier === 'unarmed-strike'",
+          "if": "workflow.item?.system?.identifier === 'unarmed-strike'",
           "choose": {
             "kind": "damageType",
             "options": [
@@ -152,7 +152,7 @@
             "is": "self"
           },
           "label": "Empowered Strikes: damage type",
-          "if": "w.item?.system?.identifier === 'unarmed-strike' && choices['empowered-strikes'] === 'force'",
+          "if": "workflow.item?.system?.identifier === 'unarmed-strike' && choices['empowered-strikes'] === 'force'",
           "do": [
             {
               "type": "change",
@@ -167,11 +167,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "bda84868014f"
+      "stamp": "63be678c3ad6"
     }
   },
   "_stats": {

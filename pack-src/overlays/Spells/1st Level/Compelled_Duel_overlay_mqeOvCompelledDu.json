@@ -184,7 +184,7 @@
           "id": "compelled-duel.no-duel",
           "on": "use.end",
           "label": "Compelled Duel: the target saved",
-          "if": "!use.workflow?.failedSaves?.size",
+          "if": "!workflow?.failedSaves?.size",
           "do": [
             {
               "type": "effect",

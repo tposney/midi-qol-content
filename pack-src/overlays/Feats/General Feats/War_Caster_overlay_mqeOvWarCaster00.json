@@ -35,7 +35,7 @@
             "is": "self"
           },
           "label": "War Caster: Reactive Spell",
-          "if": "event.reaction === 'isOpportunity' && event.cause === 'leavesReach'",
+          "if": "event.reaction === 'isOpportunity' && event.cause === 'reachLeft'",
           "do": [
             {
               "type": "reactionOffers",

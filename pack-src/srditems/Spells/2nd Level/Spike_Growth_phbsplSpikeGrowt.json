@@ -144,7 +144,7 @@
                 "do": [
                   {
                     "type": "damage",
-                    "formula": "(2 * floor(@event.distance / 5))d4",
+                    "formula": "(2 * floor(@event.travelled / 5))d4",
                     "damageType": "piercing",
                     "to": "target"
                   }
@@ -186,11 +186,11 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "14.20.0.4"
+        "version": "14.20.0.5"
       }
     },
     "midi-qol-content": {
-      "stamp": "e6741dc0d3ac"
+      "stamp": "f936b7fdf48b"
     }
   },
   "_stats": {

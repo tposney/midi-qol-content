@@ -138,7 +138,7 @@
           "requireMagic": false
         },
         "midiProperties": {
-          "targetCondition": "seesPoint(target, w?.template?.object?.center)"
+          "targetCondition": "seesPoint(target, workflow?.template?.object?.center)"
         }
       }
     },
@@ -249,11 +249,11 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "14.20.0.3"
+        "version": "14.20.0.4"
       }
     },
     "midi-qol-content": {
-      "stamp": "8c4e24435bc7"
+      "stamp": "71783f9f2b4e"
     }
   },
   "_stats": {

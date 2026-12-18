@@ -37,7 +37,7 @@
       "entries": [
         {
           "id": "reactive-strike",
-          "on": "entersReach",
+          "on": "reachEntered",
           "who": {
             "is": "self"
           },
@@ -56,7 +56,7 @@
             "is": "self"
           },
           "label": "Polearm Master: Reactive Strike's weapon",
-          "if": "event.reaction === 'isOpportunity' && event.cause === 'entersReach'",
+          "if": "event.reaction === 'isOpportunity' && event.cause === 'reachEntered'",
           "do": [
             {
               "type": "reactionOffers",

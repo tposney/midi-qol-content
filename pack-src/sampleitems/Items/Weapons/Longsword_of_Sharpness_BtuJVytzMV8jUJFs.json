@@ -172,11 +172,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "87d5940b3519"
+      "stamp": "660256a4c857"
     }
   },
   "system": {
@@ -481,7 +481,7 @@
             }
           ]
         },
-        "useConditionText": "item.magicAvailable && w.d20AttackRoll === 20",
+        "useConditionText": "item.magicAvailable && workflow.d20AttackRoll === 20",
         "effectConditionText": "(await new Roll(\"1d20\").roll()).total === 20",
         "macroData": {
           "name": "",

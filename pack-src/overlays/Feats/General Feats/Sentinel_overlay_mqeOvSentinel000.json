@@ -38,7 +38,7 @@
             "filter": "near?.actor?.uuid !== self.actor?.uuid"
           },
           "label": "Sentinel: Opportunity Attack",
-          "if": "(use.workflow?.hitTargets?.documents ?? []).some(t => t.actor?.uuid !== self.actor?.uuid)",
+          "if": "(workflow?.hitTargets?.documents ?? []).some(t => t.actor?.uuid !== self.actor?.uuid)",
           "do": [
             {
               "type": "opportunityAttack"

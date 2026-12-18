@@ -36,11 +36,14 @@
             "is": "self"
           },
           "label": "Empowered Strikes: damage type",
-          "if": "w.item?.system?.identifier === 'unarmed-strike'",
+          "if": "workflow.item?.system?.identifier === 'unarmed-strike'",
           "choose": {
             "kind": "damageType",
             "options": [
-              { "value": "normal", "label": "Its normal type" },
+              {
+                "value": "normal",
+                "label": "Its normal type"
+              },
               "force"
             ],
             "label": "Empowered Strikes: damage type"
@@ -54,7 +57,7 @@
             "is": "self"
           },
           "label": "Empowered Strikes: damage type",
-          "if": "w.item?.system?.identifier === 'unarmed-strike' && choices['empowered-strikes'] === 'force'",
+          "if": "workflow.item?.system?.identifier === 'unarmed-strike' && choices['empowered-strikes'] === 'force'",
           "do": [
             {
               "type": "change",
