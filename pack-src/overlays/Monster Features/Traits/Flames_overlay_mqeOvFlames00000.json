@@ -25,7 +25,7 @@
       "overlay": {
         "identifier": "flames",
         "rules": "2024",
-        "version": "1",
+        "version": "2",
         "itemIds": [
           "phbftFlamingSphe"
         ]

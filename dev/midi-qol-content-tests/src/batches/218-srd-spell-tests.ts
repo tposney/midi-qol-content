@@ -1540,7 +1540,7 @@ export function register218SrdSpellTests() {
           rolls(true);
           const wind = await spell("phbsplWindWall00");
           for (const id of ["dnd5eactivity000", "H2KvnEEAgoE3YeK5"]) {
-            const rule = (caster().items.get(wind.id).system.activities.get(id)._source.midiEntries ?? []).find((e: any) => e.on === "area.cover");
+            const rule = (caster().items.get(wind.id).system.activities.get(id)._source.flags?.["midi-qol"]?.entries ?? []).find((e: any) => e.on === "area.cover");
             assert.equal(rule?.if, "tags.use.projectile", `${id}: the wall's projectile rule`);
           }
           const weapon = (name: string, id: string, type: string, properties: string[], attack: string) => ({ name, type: "weapon", img: "icons/svg/target.svg",

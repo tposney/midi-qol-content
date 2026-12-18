@@ -297,7 +297,7 @@
       "overlay": {
         "identifier": "moonbeam",
         "rules": "2024",
-        "version": "1",
+        "version": "2",
         "changes": [
           {
             "key": "system.activities.dnd5eactivity000.regionBehavior.enabled",

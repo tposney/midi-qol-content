@@ -25,7 +25,7 @@
       "overlay": {
         "identifier": "polearm-master",
         "rules": "2024",
-        "version": "3",
+        "version": "4",
         "removes": [
           {
             "kind": "activity",

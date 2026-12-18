@@ -101,7 +101,7 @@
       "overlay": {
         "identifier": "swallow",
         "rules": "2024",
-        "version": "3",
+        "version": "4",
         "changes": [
           {
             "key": "system.activities.zrWNjO9mkbN28spL.midiProperties.automationOnly",

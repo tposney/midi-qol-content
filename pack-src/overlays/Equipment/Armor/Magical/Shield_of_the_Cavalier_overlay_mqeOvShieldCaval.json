@@ -25,7 +25,7 @@
       "overlay": {
         "identifier": "shield-of-the-cavalier",
         "rules": "2024",
-        "version": "2",
+        "version": "3",
         "changes": [
           {
             "key": "system.activities.ABPaLpY5mrKpB4ou.effects",

@@ -247,7 +247,7 @@
       "overlay": {
         "identifier": "engulf",
         "rules": "2024",
-        "version": "7",
+        "version": "8",
         "changes": [
           {
             "key": "system.activities.Exfa4q7O4SvXjGt7.midiProperties.automationOnly",

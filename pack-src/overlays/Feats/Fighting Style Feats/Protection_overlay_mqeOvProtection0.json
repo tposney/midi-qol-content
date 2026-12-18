@@ -61,7 +61,7 @@
       "overlay": {
         "identifier": "protection",
         "rules": "2024",
-        "version": "1"
+        "version": "2"
       },
       "entries": [
         {

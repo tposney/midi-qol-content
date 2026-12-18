@@ -217,12 +217,16 @@ export function register212MovementSampleTests() {
           if (!speedy) return this.skip();
           assert.deepEqual(MQ().rules.for(speedy), { source: "midi-qol-content", identifier: "speedy" }, "midi's overlay");
           assert.equal(mover.actor.system.attributes.movement.walk, speedBefore + 10, "the item's own Speed increase");
+          // The orc's reaction free (an earlier test's opportunity attack spent it: reactions are tracked for NPCs)
+          await MQ().removeReactionUsed?.(orc.actor, true);
           await inCombat([mover, orc]);
           const withFeat = await orcOpportunityAttack();
           assert.isTrue(withFeat.attackRoll.hasDisadvantage, "the opportunity attack is made with Disadvantage");
           assert.isFalse(withFeat.attackRoll.hasAdvantage);
           // An ordinary attack by the orc is unaffected
           await goHome();
+          // Off its turn an attack is the orc's reaction, spent on the opportunity attack: freed so nothing is asked
+          await MQ().removeReactionUsed?.(orc.actor, true);
           const axe = orc.actor.items.find((i: any) => i.name === "Greataxe");
           const plain = await completeActivityUse(axe.system.activities.contents[0], { midiOptions: { targetUuids: [mover.uuid], workflowOptions: { targetConfirmation: "none" } } }, { configure: false }, {});
           assert.isFalse(plain.attackRoll.hasDisadvantage, "an attack that is no opportunity attack: no Disadvantage");
