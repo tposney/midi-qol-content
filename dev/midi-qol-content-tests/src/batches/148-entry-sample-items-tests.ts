@@ -993,6 +993,61 @@ export function register148EntrySampleItemsTests() {
           assert.ok(await waitFor(() => enchantments().length === 0, 5000), "incapacitated: the enchantment is gone");
           assert.equal((await attackOf()).range.reach, 5);
         });
+
+        it("148.41 Steps of the Fey: any Misty Step cast offers Refreshing or Taunting Step; Taunting: creatures within 5 ft fail and attack others at Disadvantage; Refreshing: none picked, the caster gains the Temporary Hit Points; plain: neither", async function () {
+          await testMessage("148.41", "Steps of the Fey");
+          this.timeout(60000);
+          // dnd5e's PHB item, as far as the overlay reads it (its activities and effect by id)
+          const steps = await create(a1, { name: "Steps of the Fey", type: "feat", img: "icons/svg/aura.svg",
+            system: { identifier: "steps-of-the-fey", source: { rules: "2024" }, type: { value: "class" }, uses: { max: "3", spent: 0, recovery: [] }, activities: {
+              QUbshQXhUDQqlu2s: { _id: "QUbshQXhUDQqlu2s", type: "heal", name: "Refreshing Step", activation: { type: "special" }, range: { value: "10", units: "ft" },
+                target: { affects: { type: "creature", count: "1" } }, healing: { custom: { enabled: true, formula: "5" }, types: ["temphp"] } },
+              "48TdRWDqCVcC9mh4": { _id: "48TdRWDqCVcC9mh4", type: "save", name: "Taunting Step", activation: { type: "special" },
+                target: { affects: { type: "creature" } }, save: { ability: ["wis"], dc: { calculation: "", formula: "30" } }, damage: { parts: [] },
+                effects: [{ _id: "sERUxQRn17lzEQbl" }] } } },
+            effects: [{ _id: "sERUxQRn17lzEQbl", name: "Taunted", img: "icons/svg/aura.svg", transfer: false, duration: { expiry: "sourceStart" } }] });
+          assert.deepEqual(MQ().rules.for(a1.items.get(steps.id)), { source: "midi-qol-content", identifier: "steps-of-the-fey" }, "the overlay applies");
+          const misty = await create(a1, { name: "Misty Step", type: "spell", img: "icons/svg/wingfoot.svg",
+            system: { level: 2, school: "con", identifier: "misty-step", source: { rules: "2024" }, method: "spell", properties: ["vocal"], activities: {
+              mistyStep0000000: { _id: "mistyStep0000000", type: "utility", activation: { type: "bonus" }, range: { units: "self" }, target: { affects: { type: "self" } },
+                consumption: { spellSlot: true, targets: [] } } } } });
+          const taunted = () => orc.effects.filter((e: any) => e.name === "Taunted");
+          cleanup.push(async () => { for (const e of taunted()) await e.delete().catch(() => undefined); });
+          cleanup.push(() => a1.update({ "system.attributes.hp.temp": null }));
+          const cast = () => use(misty, "mistyStep0000000", [a1Token]);
+
+          // Plain: both offered, neither taken
+          let offered = answerCasting("");
+          await cast();
+          const rows = await offered;
+          assert.ok(["Refreshing Step", "Taunting Step"].every(label => rows.some(row => row.includes(label))), `offered: ${rows.join(" | ")}`);
+          await wait(1000);
+          assert.equal(taunted().length, 0, "plain: nobody taunted");
+          assert.notOk(a1.system.attributes.hp.temp, "plain: no Temporary Hit Points");
+
+          // Taunting: Orc2 (5 ft) saves at DC 30 and fails
+          offered = answerCasting("Taunting Step");
+          await cast();
+          await offered;
+          assert.ok(await waitFor(() => taunted().length === 1, 8000), "Orc2 is taunted");
+          const strike = await create(orc, { name: "148 Orc Strike", type: "weapon", img: "icons/svg/sword.svg", system: { type: { value: "simpleM" }, activities: {
+            orcStrike0000000: { _id: "orcStrike0000000", type: "attack", activation: { type: "action" }, range: { value: "60", units: "ft" }, target: { affects: { type: "creature" } },
+              attack: { ability: "str", type: { value: "ranged", classification: "weapon" } }, damage: { parts: [] } } } } });
+          const orcAttack = async (at: any) => {
+            const activity = ((await fromUuid(strike.uuid)) as any).system.activities.get("orcStrike0000000");
+            return MQ().completeActivityUse(activity, { midiOptions: { targetUuids: [at.document.uuid], workflowOptions: { ...workflowOptions, ...FAST } } }, { configure: false }, {});
+          };
+          const other = getToken(actor2Name);
+          assert.ok((await orcAttack(other))?.attackRoll?.hasDisadvantage, "an attack on another creature: Disadvantage");
+          assert.notOk((await orcAttack(a1Token))?.attackRoll?.hasDisadvantage, "an attack on the caster: none");
+
+          // Refreshing: nobody picked, the caster gains them
+          offered = answerCasting("Refreshing Step");
+          answerChoice(() => undefined);
+          await cast();
+          await offered;
+          assert.ok(await waitFor(() => a1.system.attributes.hp.temp === 5, 8000), `the caster has 5 Temporary Hit Points (${a1.system.attributes.hp.temp})`);
+        });
       });
     },
     { displayName: "148. Entry Sample Items Tests" }

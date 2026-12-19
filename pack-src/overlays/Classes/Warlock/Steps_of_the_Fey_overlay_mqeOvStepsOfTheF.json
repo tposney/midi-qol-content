@@ -1,0 +1,153 @@
+{
+  "name": "Steps of the Fey (overlay)",
+  "type": "feat",
+  "img": "icons/magic/nature/root-vine-entangle-foot-green.webp",
+  "_id": "mqeOvStepsOfTheF",
+  "_key": "!items!mqeOvStepsOfTheF",
+  "folder": "mqeFoldWarlock00",
+  "ownership": {
+    "default": 0
+  },
+  "effects": [
+    {
+      "_id": "sERUxQRn17lzEQbl",
+      "name": "Taunted",
+      "img": "icons/magic/nature/root-vine-entangle-foot-green.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "statuses": [],
+      "system": {
+        "changes": []
+      },
+      "duration": {},
+      "description": "",
+      "flags": {
+        "midi-qol": {
+          "entries": [
+            {
+              "id": "taunted",
+              "on": "use.attack",
+              "who": {
+                "is": "self"
+              },
+              "label": "Taunting Step",
+              "if": "use.targets.some(t => t.actor?.uuid !== origin.actor?.uuid)",
+              "do": [
+                {
+                  "type": "modifier",
+                  "mode": "disadvantage",
+                  "rolls": "attack",
+                  "label": "Taunting Step"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "_key": "!items.effects!mqeOvStepsOfTheF.sERUxQRn17lzEQbl"
+    }
+  ],
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2"
+  },
+  "system": {
+    "description": {
+      "value": "<p><em>Overlay (midi-qol):</em> every casting of Misty Step, from a spell slot or from this feature's Misty Step (its uses, no slot), offers Refreshing Step or Taunting Step in the cast dialog; neither is the plain spell. Refreshing Step: after the teleport, the caster picks a creature within 10 feet to gain the Temporary Hit Points (none picked: the caster). Taunting Step: the creatures within 5 feet of the space the caster leaves make the save; those that fail have Disadvantage on attack rolls against anyone but the caster until the start of the caster's next turn.</p>"
+    },
+    "identifier": "steps-of-the-fey-overlay",
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "flags": {
+    "midi-qol": {
+      "overlay": {
+        "identifier": "steps-of-the-fey",
+        "rules": "2024",
+        "version": "1"
+      },
+      "entries": [
+        {
+          "id": "refreshing",
+          "label": "Refreshing Step",
+          "who": {
+            "is": "self"
+          },
+          "offer": "casting",
+          "group": "steps-of-the-fey",
+          "on": "use.end",
+          "if": "tags.use.casts && use.item?.system?.identifier === 'misty-step'",
+          "do": [
+            {
+              "type": "ask",
+              "id": "refreshed",
+              "kind": "creatures",
+              "min": 0,
+              "max": 1,
+              "label": "Refreshing Step: who gains the Temporary Hit Points (none: yourself)",
+              "filter": "bearing(subject, token).distance <= 10",
+              "then": [
+                {
+                  "type": "use",
+                  "activity": "QUbshQXhUDQqlu2s",
+                  "to": "choices.refreshed",
+                  "consume": false,
+                  "configure": false,
+                  "if": "!!choices.refreshed?.length"
+                },
+                {
+                  "type": "use",
+                  "activity": "QUbshQXhUDQqlu2s",
+                  "to": "self",
+                  "consume": false,
+                  "configure": false,
+                  "if": "!choices.refreshed?.length"
+                }
+              ],
+              "else": [
+                {
+                  "type": "use",
+                  "activity": "QUbshQXhUDQqlu2s",
+                  "to": "self",
+                  "consume": false,
+                  "configure": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "taunting",
+          "label": "Taunting Step",
+          "who": {
+            "is": "self"
+          },
+          "offer": "casting",
+          "group": "steps-of-the-fey",
+          "on": "use.configure",
+          "if": "tags.use.casts && use.item?.system?.identifier === 'misty-step'",
+          "choose": {
+            "kind": "creatures",
+            "random": "99",
+            "filter": "bearing(subject, token).distance <= 5"
+          },
+          "do": [
+            {
+              "type": "use",
+              "activity": "48TdRWDqCVcC9mh4",
+              "to": "choices.taunting",
+              "consume": false,
+              "configure": false
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
