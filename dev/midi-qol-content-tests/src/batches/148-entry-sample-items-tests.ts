@@ -1006,7 +1006,12 @@ export function register148EntrySampleItemsTests() {
                 target: { affects: { type: "creature" } }, save: { ability: ["wis"], dc: { calculation: "", formula: "30" } }, damage: { parts: [] },
                 effects: [{ _id: "sERUxQRn17lzEQbl" }] } } },
             effects: [{ _id: "sERUxQRn17lzEQbl", name: "Taunted", img: "icons/svg/aura.svg", transfer: false, duration: { expiry: "sourceStart" } }] });
+          // Its field changes come with the overlay's marker enchantment, made just after the item
+          const marked = () => a1.items.get(steps.id)?.effects.some((e: any) => typeof e.getFlag("midi-qol", "overlayPart") === "object");
+          assert.isTrue(await waitFor(marked, 15000), `the overlay's marker (${a1.items.get(steps.id)?.effects.map((e: any) => e.name).join(", ")})`);
           assert.deepEqual(MQ().rules.for(a1.items.get(steps.id)), { source: "midi-qol-content", identifier: "steps-of-the-fey" }, "the overlay applies");
+          // The steps are the cast's: not offered on their own
+          assert.ok(await waitFor(() => ["QUbshQXhUDQqlu2s", "48TdRWDqCVcC9mh4"].every(id => a1.items.get(steps.id).system.activities.get(id)?.midiProperties?.automationOnly), 5000), "the step activities are automation only");
           const misty = await create(a1, { name: "Misty Step", type: "spell", img: "icons/svg/wingfoot.svg",
             system: { level: 2, school: "con", identifier: "misty-step", source: { rules: "2024" }, method: "spell", properties: ["vocal"], activities: {
               mistyStep0000000: { _id: "mistyStep0000000", type: "utility", activation: { type: "bonus" }, range: { units: "self" }, target: { affects: { type: "self" } },
@@ -1041,12 +1046,34 @@ export function register148EntrySampleItemsTests() {
           assert.ok((await orcAttack(other))?.attackRoll?.hasDisadvantage, "an attack on another creature: Disadvantage");
           assert.notOk((await orcAttack(a1Token))?.attackRoll?.hasDisadvantage, "an attack on the caster: none");
 
-          // Refreshing: nobody picked, the caster gains them
+          // Refreshing: radio buttons for the caster and the creatures within 10 ft (Orc2 at 5 ft, not Orc1 at 20 ft); Orc2 picked
+          cleanup.push(() => orc.update({ "system.attributes.hp.temp": null }));
+          let listed: string[] = [];
           offered = answerCasting("Refreshing Step");
-          answerChoice(() => undefined);
+          answerChoice(element => {
+            const radios = Array.from(element.querySelectorAll('input[type="radio"][name="choice-0"]')) as HTMLInputElement[];
+            listed = radios.map(r => r.value);
+            const orcRadio = radios.find(r => r.value === orcToken.document.uuid);
+            if (orcRadio) orcRadio.checked = true;
+          });
           await cast();
           await offered;
-          assert.ok(await waitFor(() => a1.system.attributes.hp.temp === 5, 8000), `the caster has 5 Temporary Hit Points (${a1.system.attributes.hp.temp})`);
+          assert.ok(await waitFor(() => orc.system.attributes.hp.temp === 5, 8000), `Orc2 has 5 Temporary Hit Points (${orc.system.attributes.hp.temp}; listed ${listed.length})`);
+          assert.include(listed, a1Token.document.uuid, "the caster is listed");
+          assert.include(listed, orcToken.document.uuid, "Orc2 (5 ft) is listed");
+          assert.notInclude(listed, getToken("Orc1")!.document.uuid, "Orc1 (20 ft) is not listed");
+        });
+
+        it("148.42 Misty Step (dnd5e's teleport activity): the overlay moves the caster as the spell is cast, to a space it can see (not the card's button)", async function () {
+          await testMessage("148.42", "Misty Step");
+          this.timeout(30000);
+          const misty = await create(a1, { name: "Misty Step", type: "spell", img: "icons/svg/wingfoot.svg",
+            system: { level: 2, school: "con", identifier: "misty-step", source: { rules: "2024" }, method: "spell", activities: {
+              dnd5eactivity000: { _id: "dnd5eactivity000", type: "teleport", activation: { type: "bonus" }, teleport: { override: true, value: 30, units: "ft" } } } } });
+          const teleport = () => a1.items.get(misty.id)?.system.activities.get("dnd5eactivity000")?.midiTeleport;
+          assert.ok(await waitFor(() => teleport()?.plan === "auto", 15000), `planned at once (${JSON.stringify(teleport())})`);
+          assert.equal(teleport().movers, "caster", "the caster moves");
+          assert.isTrue(teleport().requireSight, "to a space it can see");
         });
       });
     },

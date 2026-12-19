@@ -1,0 +1,57 @@
+{
+  "name": "Misty Step (overlay)",
+  "type": "spell",
+  "img": "icons/magic/lightning/orb-ball-spiral-blue.webp",
+  "_id": "mqeOvMistyStep00",
+  "_key": "!items!mqeOvMistyStep00",
+  "folder": "SpellFldr2ndLevl",
+  "ownership": {
+    "default": 0
+  },
+  "effects": [],
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2"
+  },
+  "system": {
+    "description": {
+      "value": "<p><em>Overlay (midi-qol):</em> the teleport moves the caster as soon as the spell is cast (the destination asked then, not from the card's button), to a space the caster can see.</p>"
+    },
+    "identifier": "misty-step-overlay",
+    "level": 2,
+    "school": "con",
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "flags": {
+    "midi-qol": {
+      "overlay": {
+        "identifier": "misty-step",
+        "rules": "2024",
+        "version": "1",
+        "changes": [
+          {
+            "key": "system.activities.dnd5eactivity000.midiTeleport.movers",
+            "value": "caster",
+            "type": "override"
+          },
+          {
+            "key": "system.activities.dnd5eactivity000.midiTeleport.plan",
+            "value": "auto",
+            "type": "override"
+          },
+          {
+            "key": "system.activities.dnd5eactivity000.midiTeleport.requireSight",
+            "value": "true",
+            "type": "override"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -118,6 +118,12 @@
           "override": true,
           "value": "30",
           "units": "ft"
+        },
+        "midiTeleport": {
+          "movers": "caster",
+          "plan": "auto",
+          "blocked": "refuse",
+          "requireSight": true
         }
       }
     },
