@@ -3,7 +3,7 @@
  *
  * The SRD items pack (midiqol-srd-items): dnd5e's SRD spells with midi rules added where dnd5e's data doesn't do what
  * the spell says. Cantrips: Chill Touch, Eldritch Blast, Guidance, Resistance, Produce Flame, Shocking Grasp, Starry
- * Wisp, True Strike, Vicious Mockery, Spare the Dying. Eldritch Blast's beams are strikes (218.11–218.13). 1st level: 218.14–218.29. 2nd level: 218.30–218.40. 3rd level: 218.41–218.49. Darkness (2nd level): 218.50. Silence (2nd level): 218.59. Entangle (1st level): 218.60. Web (2nd level): 218.61. Spike Growth (2nd level): 218.62. Fog Cloud (1st level): 218.63. Pass without Trace (2nd level): 218.64. Hunter's Mark finding its quarry (1st level): 218.65. Protection from Evil and Good against charms (1st level): 218.66. Hideous Laughter's Prone (1st level): 218.67. Detect Evil and Good (1st level): 218.68. Wind Wall (3rd level): 218.69. Glyph of Warding (3rd level): 218.70. (Sacred Flame and Shillelagh are the sample items' rules: 77.)
+ * Wisp, True Strike, Vicious Mockery, Spare the Dying. Eldritch Blast's beams are strikes (218.11–218.13). 1st level: 218.14–218.29. 2nd level: 218.30–218.40. 3rd level: 218.41–218.49. Darkness (2nd level): 218.50. Silence (2nd level): 218.59. Entangle (1st level): 218.60. Web (2nd level): 218.61. Spike Growth (2nd level): 218.62. Fog Cloud (1st level): 218.63. Pass without Trace (2nd level): 218.64. Hunter's Mark finding its quarry (1st level): 218.65. Protection from Evil and Good against charms (1st level): 218.66. Hideous Laughter's Prone (1st level): 218.67. Detect Evil and Good (1st level): 218.68. Wind Wall (3rd level): 218.69. Glyph of Warding (3rd level): 218.70. True Strike's normal type, and the weapon afterwards: 218.82. (Sacred Flame and Shillelagh are the sample items' rules: 77.)
  */
 import { resetActors, getActor, getToken, testMessage, waitFor, actor1Name, actor2Name, target1Name, target2Name, target3Name, TEST_SCENE_ID } from '../helpers.js';
 
@@ -319,30 +319,77 @@ export function register218SrdSpellTests() {
           assert.equal(seen.attackRoll?.options?.advantageMode, 0, "Illuminated: a normal attack");
         });
 
-        it("218.8 True Strike: the weapon's next attack can be Radiant; the enchantment ends after it", async function () {
+        /** The caster: Strength +0, Charisma +4 its spellcasting ability (restored after); and a mace it is proficient with */
+        async function trueStrikeCaster(): Promise<any> {
+          const actor = caster();
+          const was = { "system.abilities.str.value": actor.system.abilities.str.value, "system.abilities.cha.value": actor.system.abilities.cha.value,
+            "system.attributes.spellcasting": actor.system.attributes.spellcasting };
+          cleanup.push(() => caster().update(was));
+          await actor.update({ "system.abilities.str.value": 10, "system.abilities.cha.value": 18, "system.attributes.spellcasting": "cha" });
+          const [weapon] = await made(actor, [{ name: "218 Mace", type: "weapon", img: "icons/svg/sword.svg", system: { type: { value: "simpleM" }, equipped: true, proficient: 1,
+            damage: { base: { number: 1, denomination: 6, types: ["bludgeoning"] } },
+            activities: { [WEAPON]: { _id: WEAPON, type: "attack", activation: { type: "action" }, attack: { ability: "str", type: { value: "melee", classification: "weapon" } }, damage: { includeBase: true, parts: [] } } } } }]);
+          return weapon;
+        }
+        /** The workflows of the item's uses, as each completes */
+        function usesOf(item: any): any[] {
+          const list: any[] = [];
+          cleanup.push(midi().facts.register("use.completed", `t218.uses.${item.id}`, (p: any) => { list.push(midi().Workflow.getWorkflow(p.workflowId)); }, { on: "all", about: { item: item.uuid } }));
+          return list;
+        }
+        /** Every damage roll of a use: its own, bonuses and added activities' (True Strike's own damage) */
+        const allDamage = (workflow: any) => [...(workflow.damageRolls ?? []), ...(workflow.bonusDamageRolls ?? []), ...(workflow.otherDamageRolls ?? [])];
+        /** The d6s a use's damage rolled: the weapon's 1d6 and True Strike's extra Radiant at levels 5, 11, 17, doubled by a critical */
+        const d6s = (workflow: any) => allDamage(workflow).flatMap((r: any) => r.dice).filter((d: any) => d.faces === 6).reduce((n: number, d: any) => n + d.number, 0);
+        /** The cantrip's upgrades, as dnd5e counts them (its cantrip level: 1 at 5, 2 at 11, 3 at 17) */
+        const upgradeDice = (spell: any) => caster().items.get(spell.id)?.system.scalingIncrease ?? 0;
+
+        it("218.8 True Strike: the cast makes one attack with the chosen weapon, with the spellcasting ability for its attack and damage; Radiant on a hit if chosen", async function () {
           await testMessage("218.8", "True Strike");
           this.timeout(60000);
           rolls();
           const strike = await spell("phbsplTrueStrike");
-          const [weapon] = await made(caster(), [{ name: "218 Mace", type: "weapon", img: "icons/svg/sword.svg", system: { type: { value: "simpleM" }, equipped: true,
-            damage: { base: { number: 1, denomination: 6, types: ["bludgeoning"] } },
-            activities: { [WEAPON]: { _id: WEAPON, type: "attack", activation: { type: "action" }, attack: { ability: "str", type: { value: "melee", classification: "weapon" } }, damage: { includeBase: true, parts: [] } } } } }]);
-          answering(app => {
-            const select = app.element?.querySelector('select[name="item"]') as HTMLSelectElement | null;
-            if (!select) return false;
-            select.value = weapon.id;
-            app.element.querySelector('button[data-action="ok"]')?.click();
-            return true;
-          });
-          await use(strike, "4TlVwMTDg8tqME2z", []);
-          const enchanted = () => caster().items.get(weapon.id)?.effects.find((e: any) => e.type === "enchantment");
-          assert.isTrue(await waitFor(() => !!enchanted(), 5000), "the weapon is enchanted");
+          const weapon = await trueStrikeCaster();
+          const attacks = usesOf(weapon);
+          const since = Date.now();
           pickChoice("radiant");
-          const attack = await use(caster().items.get(weapon.id), WEAPON, [orc2()]);
-          const types = (attack.damageRolls ?? []).map((r: any) => r.options?.type);
-          assert.include(types, "radiant", `damage types: ${types}`);
-          assert.notInclude(types, "bludgeoning");
-          assert.isTrue(await waitFor(() => !enchanted(), 5000), "the enchantment ends after the attack");
+          await use(strike, "4TlVwMTDg8tqME2z", [orc2()], { choices: { weapon: weapon.uuid } });
+          assert.isTrue(await waitFor(() => attacks.length === 1, 8000), "the cast made one attack with the mace");
+          const attack = attacks[0];
+          assert.equal(attack.attackRoll?.options?.ability, "cha", "the attack uses the spellcasting ability");
+          assert.isTrue(attack.hitTargets.has(orc2().document), "it hits Orc2");
+          const types = allDamage(attack).map((r: any) => r.options?.type);
+          assert.deepEqual([...new Set(types)], ["radiant"], `all Radiant: ${types}`);
+          assert.match(attack.damageRolls[0].formula, /\+ 4\b/, `the damage adds Charisma's +4: ${attack.damageRolls[0].formula}`);
+          assert.equal(d6s(attack), (1 + upgradeDice(strike)) * (attack.isCritical ? 2 : 1), "the mace's 1d6 and the extra Radiant from level 5");
+          assert.isTrue((attack.otherDamageRolls ?? []).some((r: any) => r.options?.type === "radiant"), "the extra Radiant is the spell's own damage, scaled by dnd5e");
+          // Its damage is part of the casting that made the attack, not a cast of its own: no level, its card note no level either
+          const added = (attack.addedActivities ?? []).find((a: any) => a.label === "True Strike");
+          assert.ok(added, "True Strike's damage is added to the attack");
+          assert.isUndefined(added.level, "not cast again");
+          const notes = game.messages!.contents.filter((m: any) => m.timestamp >= since && m.type === "midi-qol.note").map((m: any) => String(m.system?.html ?? ""));
+          assert.isTrue(notes.length > 0 && notes.every(html => html.includes("True Strike") && !html.includes("Cantrip")), `the bonus note names True Strike, no casting level: ${notes}`);
+          assert.equal(caster().items.get(weapon.id)?.effects.size, 0, "the weapon is not enchanted");
+        });
+
+        it("218.82 True Strike: the weapon's normal type if chosen; the weapon's own attacks afterwards are unchanged", async function () {
+          await testMessage("218.82", "True Strike");
+          this.timeout(60000);
+          rolls();
+          const strike = await spell("phbsplTrueStrike");
+          const weapon = await trueStrikeCaster();
+          const attacks = usesOf(weapon);
+          pickChoice("normal");
+          await use(strike, "4TlVwMTDg8tqME2z", [orc2()], { choices: { weapon: weapon.uuid } });
+          assert.isTrue(await waitFor(() => attacks.length === 1, 8000), "the cast made the attack");
+          const types = (attacks[0].damageRolls ?? []).map((r: any) => r.options?.type);
+          assert.include(types, "bludgeoning", `the weapon's type: ${types}`);
+          const own = await use(caster().items.get(weapon.id), WEAPON, [orc2()]);
+          assert.equal(own.attackRoll?.options?.ability, "str", "its own attack uses Strength");
+          const ownTypes = (own.damageRolls ?? []).map((r: any) => r.options?.type);
+          assert.deepEqual(ownTypes, ["bludgeoning"], `no True Strike damage: ${ownTypes}`);
+          assert.notMatch(own.damageRolls[0].formula, /\+ 4\b/, `Strength's +0, not Charisma's: ${own.damageRolls[0].formula}`);
+          assert.equal(d6s(own), own.isCritical ? 2 : 1, "only the mace's 1d6");
         });
 
         it("218.9 Vicious Mockery: the target's next attack roll has Disadvantage, then it ends", async function () {
