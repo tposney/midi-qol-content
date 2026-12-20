@@ -583,7 +583,7 @@ export function register77SampleItemTests() {
             assert.isTrue(await struck, "actor1 takes Retribution's damage");
           });
 
-          it("77.40 Unnerving Gaze: Frightened on a failure; a success makes the target immune for 24 hours", async function () {
+          it("77.40 Unnerving Gaze: Frightened on a failure until the end of the target's turn; a success makes the target immune for 24 hours", async function () {
             await testMessage("77.40", "Unnerving Gaze");
             this.timeout(40000);
             await add(orc, "mqmUnnervingGaze");
@@ -593,10 +593,13 @@ export function register77SampleItemTests() {
             const frightened = createdEffect(a1, e => e.statuses.has("frightened"));
             await combat.nextTurn();
             assert.isTrue(await frightened, "actor1 is Frightened");
+            // Until the end of its turn: gone once the turn ends
+            await combat.nextTurn();
+            assert.isTrue(await waitFor(() => !a1.statuses.has("frightened"), 5000), "Frightened ends with actor1's turn");
             await restoreActors([a1], (e: any) => e.name.startsWith("zz ") || e.statuses.has("frightened"));
             await zz(a1, "succeeds", [SAVE("wis", false)]);
             const immune = createdEffect(a1, e => !!e.flags?.["midi-qol"]?.auraImmune);
-            await combat.nextTurn(); await combat.nextTurn();
+            await combat.nextTurn();
             assert.isTrue(await immune, "immune after a success");
           });
 
