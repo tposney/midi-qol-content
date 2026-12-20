@@ -1111,7 +1111,7 @@ export function register218SrdSpellTests() {
           assert.isTrue(await waitFor(() => !effectNamed(orc2(), "Slowed"), 8000), "the save ends it");
         });
 
-        it("218.48 Stinking Cloud: a creature starting its turn in the cloud that fails is Poisoned", async function () {
+        it("218.48 Stinking Cloud: a creature starting its turn in the cloud that fails is Poisoned until the end of that turn", async function () {
           await testMessage("218.48", "Stinking Cloud");
           this.timeout(60000);
           rolls(false);
@@ -1121,6 +1121,9 @@ export function register218SrdSpellTests() {
           const combat = await combatOf(casterToken(), orc2());
           await combat.nextTurn();
           assert.isTrue(await waitFor(() => orc2().actor.statuses.has("poisoned"), 8000), "Poisoned at its turn start");
+          // Until the end of the current turn: gone once Orc2's turn ends
+          await combat.nextTurn();
+          assert.isTrue(await waitFor(() => !orc2().actor.statuses.has("poisoned"), 5000), "Poisoned ends with Orc2's turn");
         });
 
         it("218.49 Vampiric Touch: the caster regains half the Necrotic damage dealt", async function () {

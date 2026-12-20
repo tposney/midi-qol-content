@@ -250,7 +250,7 @@
       "name": "Stinking Poison",
       "origin": null,
       "duration": {
-        "value": 1,
+        "value": null,
         "units": "turns",
         "expiry": "turnEnd",
         "expired": false
@@ -320,11 +320,11 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "14.20.0.3"
+        "version": "14.20.0.4"
       }
     },
     "midi-qol-content": {
-      "stamp": "86f718c36f19"
+      "stamp": "3f5f103502a4"
     }
   },
   "_stats": {
