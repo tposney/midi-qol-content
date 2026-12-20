@@ -762,9 +762,12 @@ export function register218SrdSpellTests() {
           keepPlace(orc1());
           const wave = await spell("phbsplThunderwav");
           const before = feet(casterToken(), orc1());
+          const start = { document: { x: orc1().document.x, y: orc1().document.y } };
           placeAt(orc1());
           await use(wave, undefined, [orc1()]);
-          assert.isTrue(await waitFor(() => feet(casterToken(), orc1()) >= before + 10, 8000), `pushed: ${before} -> ${feet(casterToken(), orc1())} ft`);
+          // 10 feet moved, away from the caster: the distance from the caster grows by less when the Orc is off the caster's row
+          assert.isTrue(await waitFor(() => feet(start, orc1()) >= 10 && feet(casterToken(), orc1()) > before, 8000),
+            `pushed: moved ${feet(start, orc1())} ft, ${before} -> ${feet(casterToken(), orc1())} ft from the caster`);
         });
 
         it("218.29 Divine Smite: offered on a melee hit, cast as part of that hit, its dice doubled by the critical", async function () {
