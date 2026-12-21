@@ -247,18 +247,15 @@
               "label": "Searing Smite: burning",
               "do": [
                 {
-                  "type": "damage",
-                  "formula": "(@origin.spellLevel)d6",
-                  "damageType": "fire",
-                  "label": "Searing Smite"
-                },
-                {
                   "type": "save",
                   "ability": [
                     "con"
                   ],
                   "dc": "@origin.dc",
-                  "to": "self",
+                  "damage": "(@origin.spellLevel)d6",
+                  "damageType": "fire",
+                  "onSave": "full",
+                  "damageFirst": true,
                   "label": "Searing Smite",
                   "ifSaved": [
                     {
@@ -336,11 +333,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.4"
+        "version": "14.20.0.5"
       }
     },
     "midi-qol-content": {
-      "stamp": "a6ca9d144f8a"
+      "stamp": "4984d1e16915"
     }
   },
   "_stats": {

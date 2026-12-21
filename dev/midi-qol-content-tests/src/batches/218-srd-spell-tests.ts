@@ -1616,10 +1616,9 @@ export function register218SrdSpellTests() {
           this.timeout(60000);
           rolls(true);
           const wind = await spell("phbsplWindWall00");
-          for (const id of ["dnd5eactivity000", "H2KvnEEAgoE3YeK5"]) {
-            const rule = (caster().items.get(wind.id).system.activities.get(id)._source.flags?.["midi-qol"]?.entries ?? []).find((e: any) => e.on === "area.cover");
-            assert.equal(rule?.if, "tags.use.projectile", `${id}: the wall's projectile rule`);
-          }
+          // One rule on the item, for the area either wall activity places
+          const rule = (caster().items.get(wind.id)._source.flags?.["midi-qol"]?.entries ?? []).find((e: any) => e.on === "area.cover");
+          assert.equal(rule?.if, "tags.use.projectile", "the wall's projectile rule");
           const weapon = (name: string, id: string, type: string, properties: string[], attack: string) => ({ name, type: "weapon", img: "icons/svg/target.svg",
             system: { type: { value: type }, properties, quantity: 5, range: { value: 60, long: 120, units: "ft" }, activities: { [id]: {
               _id: id, type: "attack", activation: { type: "action" }, range: { override: true, value: "60", units: "ft" }, target: { affects: { type: "creature" } },

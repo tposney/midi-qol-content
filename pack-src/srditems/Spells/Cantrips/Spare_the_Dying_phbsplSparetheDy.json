@@ -129,13 +129,11 @@
                 "do": [
                   {
                     "type": "update",
-                    "to": "target",
                     "field": "system.attributes.death.success",
                     "value": "0"
                   },
                   {
                     "type": "update",
-                    "to": "target",
                     "field": "system.attributes.death.failure",
                     "value": "0"
                   }
@@ -221,11 +219,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.1"
+        "version": "14.20.0.2"
       }
     },
     "midi-qol-content": {
-      "stamp": "6dbd4d52565e"
+      "stamp": "e8bd53ac9b91"
     }
   },
   "_stats": {
