@@ -56,7 +56,7 @@
           },
           {
             "key": "flags.midi-qol.entries",
-            "value": "[{\"id\": \"fey-ancestry\", \"on\": \"roll.preRoll\", \"who\": {\"is\": \"self\"}, \"label\": \"Fey Ancestry\", \"if\": \"['save'].includes(event.kind) && !!tags.use?.statuses?.has('charmed')\", \"do\": [{\"type\": \"modifier\", \"mode\": \"advantage\", \"rolls\": \"save\", \"label\": \"Fey Ancestry\"}]}]",
+            "value": "{\n  id: \"fey-ancestry\",\n  on: \"roll.preRoll\",\n  who: { is: \"self\" },\n  label: \"Fey Ancestry\",\n  if: \"['save'].includes(event.kind) && !!tags.use?.statuses?.has('charmed')\",\n  do: [{ type: \"modifier\", mode: \"advantage\", rolls: \"save\", label: \"Fey Ancestry\" }]\n}",
             "priority": 20,
             "type": "add"
           }
@@ -86,11 +86,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.1"
+        "version": "14.20.0.2"
       }
     },
     "midi-qol-content": {
-      "stamp": "3776ca62f92f"
+      "stamp": "f9b9130e2c99"
     }
   },
   "system": {

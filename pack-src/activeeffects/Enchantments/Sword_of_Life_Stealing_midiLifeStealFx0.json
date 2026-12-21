@@ -14,7 +14,7 @@
         "replacement": ""
       },
       {
-        "key": "system.rarity",
+        "key": "system.rarities",
         "value": "rare",
         "priority": null,
         "type": "override",
@@ -78,7 +78,7 @@
       },
       {
         "key": "flags.midi-qol.entries",
-        "value": "[{\"id\": \"life-stealing\", \"on\": \"use.target.hit\", \"label\": \"Sword of Life Stealing\", \"if\": \"outcome?.attack?.natural === 20 && !isA(target, 'construct', 'undead')\", \"do\": [{\"type\": \"damage\", \"formula\": \"15\", \"damageType\": \"necrotic\", \"to\": \"target\", \"label\": \"Sword of Life Stealing\"}]}, {\"id\": \"life-stealing.temp\", \"on\": \"use.target.each\", \"label\": \"Sword of Life Stealing: temporary hit points\", \"if\": \"outcome?.attack?.natural === 20 && !isA(target, 'construct', 'undead') && (taken?.necrotic ?? 0) > 0\", \"do\": [{\"type\": \"heal\", \"formula\": \"@taken.necrotic\", \"healingType\": \"temphp\", \"to\": \"self\", \"label\": \"Sword of Life Stealing\"}]}]",
+        "value": "[\n  {\n    id: \"life-stealing\",\n    on: \"use.target.hit\",\n    label: \"Sword of Life Stealing\",\n    if: \"outcome?.attack?.natural === 20 && !isA(target, 'construct', 'undead')\",\n    do: [\n      {\n        type: \"damage\",\n        formula: \"15\",\n        damageType: \"necrotic\",\n        to: \"target\",\n        label: \"Sword of Life Stealing\"\n      }\n    ]\n  },\n  {\n    id: \"life-stealing.temp\",\n    on: \"use.target.each\",\n    label: \"Sword of Life Stealing: temporary hit points\",\n    if: \"outcome?.attack?.natural === 20 && !isA(target, 'construct', 'undead') && (taken?.necrotic ?? 0) > 0\",\n    do: [\n      {\n        type: \"heal\",\n        formula: \"@taken.necrotic\",\n        healingType: \"temphp\",\n        to: \"self\",\n        label: \"Sword of Life Stealing\"\n      }\n    ]\n  }\n]",
         "priority": 20,
         "type": "add"
       }

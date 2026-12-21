@@ -37,7 +37,7 @@
         "changes": [
           {
             "key": "flags.midi-qol.entries",
-            "value": "[{\"id\": \"befuddled\", \"on\": \"use.configure\", \"who\": {\"is\": \"self\"}, \"label\": \"Befuddled\", \"if\": \"tags.use.kind === 'spell'\", \"do\": [{\"type\": \"abort\", \"reason\": \"Befuddled: cannot cast spells\"}]}]",
+            "value": "{\n  id: \"befuddled\",\n  on: \"use.configure\",\n  who: { is: \"self\" },\n  label: \"Befuddled\",\n  if: \"tags.use.kind === 'spell'\",\n  do: [{ type: \"abort\", reason: \"Befuddled: cannot cast spells\" }]\n}",
             "priority": 20,
             "type": "add"
           }
@@ -62,11 +62,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "210f3972c2ab"
+      "stamp": "e8c96ad92095"
     }
   },
   "system": {

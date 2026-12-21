@@ -127,7 +127,7 @@
           "visible": false
         },
         "sort": 0,
-        "useConditionText": "![\"undead\", \"construct\"].includes(target.raceOrType)",
+        "useConditionText": "!isA(target, [\"undead\", \"construct\"])",
         "effectConditionText": "",
         "name": "",
         "macroData": {
@@ -217,7 +217,7 @@
         "changes": [
           {
             "key": "flags.midi-qol.entries",
-            "value": "[{\"id\": \"antitoxin\", \"on\": \"roll.preRoll\", \"who\": {\"is\": \"self\"}, \"label\": \"Antitoxin\", \"if\": \"['save'].includes(event.kind) && (!!tags.use?.statuses?.has('poisoned') || !!tags.use?.damageTypes?.has('poison'))\", \"do\": [{\"type\": \"modifier\", \"mode\": \"advantage\", \"rolls\": \"save\", \"label\": \"Antitoxin\"}]}]",
+            "value": "{\n  id: \"antitoxin\",\n  on: \"roll.preRoll\",\n  who: { is: \"self\" },\n  label: \"Antitoxin\",\n  if: \"['save'].includes(event.kind) && (!!tags.use?.statuses?.has('poisoned') || !!tags.use?.damageTypes?.has('poison'))\",\n  do: [{ type: \"modifier\", mode: \"advantage\", rolls: \"save\", label: \"Antitoxin\" }]\n}",
             "priority": 20,
             "type": "add"
           }
@@ -277,11 +277,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.1"
+        "version": "14.20.0.3"
       }
     },
     "midi-qol-content": {
-      "stamp": "f1aaf3fcb064"
+      "stamp": "c82afa5fad9d"
     }
   },
   "_stats": {

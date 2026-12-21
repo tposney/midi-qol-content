@@ -118,7 +118,7 @@
           },
           {
             "key": "flags.midi-qol.entries",
-            "value": "[{\"id\": \"brooch-of-shielding\", \"on\": \"damaging\", \"who\": {\"is\": \"self\"}, \"label\": \"Brooch of Shielding\", \"if\": \"use.item?.system?.identifier === 'magic-missile' || !!use.item?.name?.includes('Magic Missile')\", \"do\": [{\"type\": \"damageChange\", \"stage\": \"complete\", \"multiplier\": 0, \"label\": \"Brooch of Shielding\"}]}]",
+            "value": "{\n  id: \"brooch-of-shielding\",\n  on: \"damaging\",\n  who: { is: \"self\" },\n  label: \"Brooch of Shielding\",\n  if: \"use.item?.system?.identifier === 'magic-missile' || !!use.item?.name?.includes('Magic Missile')\",\n  do: [{ type: \"damageChange\", stage: \"complete\", multiplier: 0, label: \"Brooch of Shielding\" }]\n}",
             "priority": 20,
             "type": "add"
           }
@@ -150,11 +150,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "a595e5b9dce9"
+      "stamp": "9a7703280c0e"
     }
   },
   "_stats": {

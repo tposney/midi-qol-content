@@ -193,7 +193,7 @@
         "changes": [
           {
             "key": "flags.midi-qol.entries",
-            "value": "[{\"id\": \"arrow-of-echoed-wounds.isDamaged\", \"on\": \"point:target.isDamaged\", \"who\": {\"is\": \"self\"}, \"do\": [{\"type\": \"macro\", \"name\": \"ItemMacro\", \"tag\": \"TargetOnUse\", \"pass\": \"isDamaged\"}]}]",
+            "value": "{\n  id: \"arrow-of-echoed-wounds.isDamaged\",\n  on: \"point:target.isDamaged\",\n  who: { is: \"self\" },\n  do: [{ type: \"macro\", name: \"ItemMacro\", tag: \"TargetOnUse\", pass: \"isDamaged\" }]\n}",
             "priority": 20,
             "type": "add"
           },
@@ -254,11 +254,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "835784932a4a"
+      "stamp": "0c1e2cf0432b"
     }
   },
   "_stats": {

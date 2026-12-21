@@ -219,7 +219,7 @@
         "changes": [
           {
             "key": "flags.midi-qol.entries",
-            "value": "[{\"id\": \"draught-of-the-second-breath.isDamaged\", \"on\": \"point:target.isDamaged\", \"who\": {\"is\": \"self\"}, \"do\": [{\"type\": \"macro\", \"name\": \"ItemMacro\", \"tag\": \"TargetOnUse\", \"pass\": \"isDamaged\"}]}]",
+            "value": "{\n  id: \"draught-of-the-second-breath.isDamaged\",\n  on: \"point:target.isDamaged\",\n  who: { is: \"self\" },\n  do: [{ type: \"macro\", name: \"ItemMacro\", tag: \"TargetOnUse\", pass: \"isDamaged\" }]\n}",
             "priority": 20,
             "type": "add"
           },
@@ -333,11 +333,11 @@
     "midi-qol": {},
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "2921f7b3dc60"
+      "stamp": "ecc9c31a14f8"
     }
   }
 }

@@ -362,7 +362,7 @@
           },
           {
             "key": "flags.midi-qol.entries",
-            "value": "[{\"id\": \"draught-of-the-echoing-step.isAttacked\", \"on\": \"point:target.isAttacked\", \"who\": {\"is\": \"self\"}, \"do\": [{\"type\": \"macro\", \"name\": \"ItemMacro\", \"tag\": \"TargetOnUse\", \"pass\": \"isAttacked\"}]}]",
+            "value": "{\n  id: \"draught-of-the-echoing-step.isAttacked\",\n  on: \"point:target.isAttacked\",\n  who: { is: \"self\" },\n  do: [{ type: \"macro\", name: \"ItemMacro\", tag: \"TargetOnUse\", pass: \"isAttacked\" }]\n}",
             "priority": 20,
             "type": "add"
           }
@@ -484,11 +484,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "4a562c8dca2c"
+      "stamp": "e244daca35d8"
     }
   }
 }

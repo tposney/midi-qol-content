@@ -271,7 +271,7 @@
       "system": {
         "changes": [
           {
-            "key": "system.bonuses.mwak.damage",
+            "key": "system.rolls.damage.mwak.bonus",
             "value": "- 1d8",
             "priority": null,
             "type": "add",
@@ -280,7 +280,7 @@
             "conditions": "{}"
           },
           {
-            "key": "system.bonuses.rwak.damage",
+            "key": "system.rolls.damage.rwak.bonus",
             "value": "- 1d8",
             "priority": null,
             "type": "add",
@@ -289,7 +289,7 @@
             "conditions": "{}"
           },
           {
-            "key": "system.bonuses.msak.damage",
+            "key": "system.rolls.damage.msak.bonus",
             "value": "- 1d8",
             "priority": null,
             "type": "add",
@@ -298,7 +298,7 @@
             "conditions": "{}"
           },
           {
-            "key": "system.bonuses.rsak.damage",
+            "key": "system.rolls.damage.rsak.bonus",
             "value": "- 1d8",
             "priority": null,
             "type": "add",
@@ -379,11 +379,11 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "14.20.0.4"
+        "version": "14.20.0.5"
       }
     },
     "midi-qol-content": {
-      "stamp": "9b15f60ae560"
+      "stamp": "801a65a89403"
     }
   },
   "_stats": {

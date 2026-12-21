@@ -688,7 +688,7 @@
             "type": "add"
           },
           {
-            "key": "system.attributes.movement.swim",
+            "key": "system.attributes.movement.speeds.swim",
             "value": "@attributes.movement.walk",
             "priority": 20,
             "type": "upgrade"
@@ -780,7 +780,7 @@
         "showRadius": false,
         "changes": [
           {
-            "key": "system.attributes.movement.swim",
+            "key": "system.attributes.movement.speeds.swim",
             "value": "@attributes.movement.walk",
             "priority": 20,
             "type": "upgrade"
@@ -893,7 +893,7 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.2"
+        "version": "14.20.0.3"
       }
     },
     "dae": {
@@ -912,7 +912,7 @@
       }
     },
     "midi-qol-content": {
-      "stamp": "926a410d2423"
+      "stamp": "56d043a02db0"
     }
   },
   "_stats": {

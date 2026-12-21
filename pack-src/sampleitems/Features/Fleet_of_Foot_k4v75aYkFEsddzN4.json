@@ -40,7 +40,7 @@
       "system": {
         "changes": [
           {
-            "key": "system.attributes.movement.walk",
+            "key": "system.attributes.movement.speeds.walk",
             "value": "35",
             "priority": 5,
             "type": "upgrade"
@@ -160,11 +160,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "f29e85e9d644"
+      "stamp": "22fa30f430a0"
     }
   },
   "system": {

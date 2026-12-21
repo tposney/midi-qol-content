@@ -229,7 +229,7 @@
           },
           {
             "key": "flags.midi-qol.entries",
-            "value": "[{\"id\": \"dragon-slayer\", \"on\": \"use.target.hit\", \"label\": \"Dragon Slayer\", \"if\": \"isA(target, 'dragon')\", \"do\": [{\"type\": \"damage\", \"formula\": \"3d6\", \"to\": \"target\"}]}]",
+            "value": "{\n  id: \"dragon-slayer\",\n  on: \"use.target.hit\",\n  label: \"Dragon Slayer\",\n  if: \"isA(target, 'dragon')\",\n  do: [{ type: \"damage\", formula: \"3d6\", to: \"target\" }]\n}",
             "priority": 20,
             "type": "add"
           }

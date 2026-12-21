@@ -1148,7 +1148,7 @@ export function register77SampleItemTests() {
             await add(a1, "DraughtSecBreath");
             await a1.update({ "system.attributes.hp.value": 5 });
             await hard(a1);
-            await zz(orc, "big hit", [{ key: "system.bonuses.mwak.damage", type: "add", phase: "initial", value: "20" }]);
+            await zz(orc, "big hit", [{ key: "system.rolls.damage.mwak.bonus", type: "add", phase: "initial", value: "20" }]);
             const weapon = orc.items.find((i: any) => i.type === "weapon" && i.system.activities.some((a: any) => a.type === "attack"));
             const mismatch = watchMismatch();
             try {

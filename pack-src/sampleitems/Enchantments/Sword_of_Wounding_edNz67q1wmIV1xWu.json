@@ -223,7 +223,7 @@
             "replacement": ""
           },
           {
-            "key": "system.rarity",
+            "key": "system.rarities",
             "value": "rare",
             "priority": null,
             "type": "override",
@@ -292,7 +292,7 @@
           },
           {
             "key": "flags.midi-qol.entries",
-            "value": "[{\"id\": \"wounding\", \"on\": \"use.target.hit\", \"label\": \"Sword of Wounding\", \"do\": [{\"type\": \"save\", \"ability\": [\"con\"], \"dc\": \"15\", \"to\": \"target\", \"label\": \"Sword of Wounding\", \"ifFailed\": [{\"type\": \"effect\", \"mode\": \"apply\", \"what\": \"MpSL19PAvrQTJZTG\", \"to\": \"target\"}]}]}]",
+            "value": "{\n  id: \"wounding\",\n  on: \"use.target.hit\",\n  label: \"Sword of Wounding\",\n  do: [\n    {\n      type: \"save\",\n      ability: [\"con\"],\n      dc: \"15\",\n      to: \"target\",\n      label: \"Sword of Wounding\",\n      ifFailed: [{ type: \"effect\", mode: \"apply\", what: \"MpSL19PAvrQTJZTG\", to: \"target\" }]\n    }\n  ]\n}",
             "priority": 20,
             "type": "add"
           }
@@ -429,11 +429,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.2"
+        "version": "14.20.0.4"
       }
     },
     "midi-qol-content": {
-      "stamp": "82032613e7ec"
+      "stamp": "f77a1f4b9114"
     }
   },
   "_stats": {

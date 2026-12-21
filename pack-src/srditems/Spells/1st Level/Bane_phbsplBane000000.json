@@ -145,7 +145,7 @@
       "system": {
         "changes": [
           {
-            "key": "system.bonuses.abilities.save",
+            "key": "system.rolls.ability.save.bonus",
             "value": "-1d4",
             "priority": null,
             "type": "add",
@@ -153,7 +153,7 @@
             "_id": "HGJGEGBgAgEoUXKz"
           },
           {
-            "key": "system.bonuses.mwak.attack",
+            "key": "system.rolls.attack.mwak.bonus",
             "value": "-1d4",
             "priority": null,
             "type": "add",
@@ -161,7 +161,7 @@
             "_id": "Bvix6pgzPyl99JTF"
           },
           {
-            "key": "system.bonuses.msak.attack",
+            "key": "system.rolls.attack.msak.bonus",
             "value": "-1d4",
             "priority": null,
             "type": "add",
@@ -169,7 +169,7 @@
             "_id": "XOx5gLg37bobxYmB"
           },
           {
-            "key": "system.bonuses.rsak.attack",
+            "key": "system.rolls.attack.rsak.bonus",
             "value": "-1d4",
             "priority": null,
             "type": "add",
@@ -177,7 +177,7 @@
             "_id": "NWPVKg42J9Fph05g"
           },
           {
-            "key": "system.bonuses.rwak.attack",
+            "key": "system.rolls.attack.rwak.bonus",
             "value": "-1d4",
             "priority": null,
             "type": "add",
