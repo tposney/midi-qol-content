@@ -21,8 +21,8 @@
   },
   "effects": [
     {
-      "_id": "oSby0tJpvySxGrjY",
-      "_key": "!items.effects!mqeOvProtection0.oSby0tJpvySxGrjY",
+      "_id": "mqeProtected0000",
+      "_key": "!items.effects!mqeOvProtection0.mqeProtected0000",
       "name": "Protected",
       "img": "icons/skills/melee/shield-block-fire-orange.webp",
       "type": "base",
@@ -61,7 +61,14 @@
       "overlay": {
         "identifier": "protection",
         "rules": "2024",
-        "version": "2"
+        "version": "3",
+        "removes": [
+          {
+            "kind": "effect",
+            "name": "Protected",
+            "id": "oSby0tJpvySxGrjY"
+          }
+        ]
       },
       "entries": [
         {
@@ -88,7 +95,7 @@
             {
               "type": "effect",
               "mode": "apply",
-              "what": "oSby0tJpvySxGrjY",
+              "what": "mqeProtected0000",
               "to": "target",
               "expiry": "sourceStart"
             }

@@ -159,7 +159,7 @@
                 "id": "cast",
                 "on": "area.entered",
                 "label": "Glyph of Warding: the stored spell takes effect",
-                "if": "event.moved && !!choices['spell'] && (!choices.creatures?.length || choices.creatures.includes(target.actor.system.details?.type?.value))",
+                "if": "event.moved && !!choices['spell'] && (!choices.creatures?.length || isA(target, choices.creatures))",
                 "do": [
                   {
                     "type": "use",
@@ -345,7 +345,7 @@
                 "id": "explode",
                 "on": "area.entered",
                 "label": "Glyph of Warding: the rune explodes",
-                "if": "event.moved && (!choices.creatures?.length || choices.creatures.includes(target.actor.system.details?.type?.value))",
+                "if": "event.moved && (!choices.creatures?.length || isA(target, choices.creatures))",
                 "do": [
                   {
                     "type": "use",
@@ -382,11 +382,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.10"
+        "version": "14.20.0.11"
       }
     },
     "midi-qol-content": {
-      "stamp": "aa0fe13f7807"
+      "stamp": "dc2e4f00cb90"
     }
   },
   "_stats": {

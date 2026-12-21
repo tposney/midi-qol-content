@@ -55,8 +55,7 @@
               "type": "effect",
               "mode": "apply",
               "what": "LeHRRFBeh8gH0Us8",
-              "to": "self",
-              "expiry": "turnStart"
+              "to": "self"
             }
           ]
         },

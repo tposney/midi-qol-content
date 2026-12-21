@@ -159,12 +159,11 @@
                         },
                         {
                           "type": "counter",
-                          "name": "destroyed",
-                          "add": "1"
+                          "name": "destroyed"
                         },
                         {
                           "type": "end",
-                          "if": "(counts.destroyed ?? 0) >= 3"
+                          "if": "counts.destroyed >= 3"
                         }
                       ]
                     }
@@ -202,11 +201,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.1"
+        "version": "14.20.0.2"
       }
     },
     "midi-qol-content": {
-      "stamp": "c441a6f1df7d"
+      "stamp": "61fad5721434"
     }
   },
   "_id": "phbsplMirrorImag",

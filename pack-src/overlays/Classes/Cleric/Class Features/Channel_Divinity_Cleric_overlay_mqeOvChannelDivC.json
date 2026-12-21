@@ -10,7 +10,7 @@
   },
   "system": {
     "description": {
-      "value": "<p><em>Overlay (midi-qol):</em> Turn Undead and Sear Undead take every Undead within 30 feet of you (the activities' target condition <code>target.raceOrType.includes('undead')</code>); other creatures there are left out, and you can't target them. It changes no item: midi applies it to any item with the identifier <code>channel-divinity-cleric</code> (2024 rules) that nothing else automates.</p>",
+      "value": "<p><em>Overlay (midi-qol):</em> Turn Undead and Sear Undead take every Undead within 30 feet of you (the activities' target condition <code>isA(target, 'undead')</code>); other creatures there are left out, and you can't target them. It changes no item: midi applies it to any item with the identifier <code>channel-divinity-cleric</code> (2024 rules) that nothing else automates.</p>",
       "chatFlavor": ""
     },
     "identifier": "channel-divinity-cleric-overlay",
@@ -44,7 +44,7 @@
           },
           {
             "key": "system.activities.aOptL5pMaj3WtR8S.midiProperties.targetCondition",
-            "value": "target.raceOrType.includes('undead')",
+            "value": "isA(target, 'undead')",
             "type": "override"
           },
           {
@@ -64,7 +64,7 @@
           },
           {
             "key": "system.activities.rprxorXdFoHbRERZ.midiProperties.targetCondition",
-            "value": "target.raceOrType.includes('undead')",
+            "value": "isA(target, 'undead')",
             "type": "override"
           }
         ]

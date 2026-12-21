@@ -440,6 +440,50 @@ export function register216SpellOverlayRulesTests() {
           assert.isFalse(monk.effects.some((e: any) => e.statuses.has("concentrating")), "no Focus Points: dnd5e refuses the cast");
           assert.isUndefined(sight(), "and no sight");
         });
+
+        it("216.15 Protection (the PHB's feat): the shield interposed gives the attack Disadvantage; the ally is Protected until the start of the protector's next turn", async function () {
+          await testMessage("216.15", "Protection");
+          this.timeout(60000);
+          const feat: any = await fromUuid("Compendium.dnd-players-handbook.feats.Item.phbfstProtection");
+          if (!feat) return this.skip();
+          const protector = caster();
+          const attacker = getToken(target1Name);
+          const ally = getToken(target2Name);
+          const shield: any = (await fromUuid("Compendium.dnd5e.equipment24.Item.phbarmShield0000") as any).toObject();
+          shield.system.equipped = true;
+          const [protection] = await made(protector, [feat.toObject(), shield]);
+          assert.deepEqual(midi().rules.for(protector.items.get(protection.id)), { source: "midi-qol-content", identifier: "protection" }, "the overlay applies");
+          const [strike] = await made(attacker.actor, [strikeData()], true);
+          const protectedEffect = () => ally.actor.effects.find((e: any) => e.name === "Protected");
+          cleanup.push(async () => { for (const e of ally.actor.effects.filter((e: any) => e.name === "Protected")) await e.delete().catch(() => undefined); });
+          // The attacker acts before the protector in the round: the reaction is taken before the protector's own turn
+          const [combat] = await Combat.createDocuments([{ scene: canvas!.scene!.id, active: true }] as any) as any[];
+          cleanup.push(() => combat.delete());
+          await combat.createEmbeddedDocuments("Combatant", [[attacker, 20], [getToken(actor1Name), 10], [ally, 5]].map(([t, initiative]: any) => ({ tokenId: t.id, sceneId: canvas!.scene!.id, actorId: t.document.actorId, initiative })));
+          await combat.startCombat();
+          // The protector's reaction, offered in midi's entry offers dialog: taken
+          const offered = new Promise<boolean>(resolve => {
+            const id = Hooks.on("renderApplicationV2" as any, (app: any) => {
+              const offers = app.element?.querySelector?.(".midi-qol-entry-offers");
+              if (!offers) return;
+              Hooks.off("renderApplicationV2" as any, id);
+              setTimeout(() => {
+                const box = (Array.from(offers.querySelectorAll("label")) as HTMLElement[]).find(l => l.textContent?.includes("Protection"))?.querySelector("input") as HTMLInputElement | undefined;
+                if (box) { box.checked = true; (app.element.querySelector('button[data-action="use"]') as HTMLButtonElement)?.click(); } else void app.close();
+                resolve(!!box);
+              }, 200);
+            });
+            setTimeout(() => { Hooks.off("renderApplicationV2" as any, id); resolve(false); }, 20000);
+          });
+          const workflow = await use(strike, STRIKE, ally);
+          assert.isTrue(await offered, "Protection is offered as the protector's reaction");
+          assert.equal(workflow.attackRoll?.options?.advantageMode, -1, "the attack has Disadvantage");
+          assert.isTrue(await waitFor(() => !!protectedEffect(), 5000), "the ally is Protected");
+          // The overlay's own effect, not the feat's (1 round, then Turn Start): no count, or it outlasts the protector's turn
+          assert.deepInclude(protectedEffect()._source.duration, { value: null, expiry: "sourceStart" }, "until the start of the protector's next turn");
+          await combat.nextTurn();
+          assert.isTrue(await waitFor(() => !protectedEffect(), 8000), "it ends at the start of the protector's turn, in the same round");
+        });
       });
     },
     { displayName: "216. Spell Overlay Rules Tests" }

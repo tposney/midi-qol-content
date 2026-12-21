@@ -34,11 +34,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.1"
+        "version": "14.20.0.2"
       }
     },
     "midi-qol-content": {
-      "stamp": "7107b3763f73"
+      "stamp": "86e5ee42c15c"
     }
   },
   "system": {
@@ -188,7 +188,7 @@
         },
         "name": "Slaying Damage",
         "sort": 0,
-        "useConditionText": "[\"dragon\"].includes(target.raceOrType)",
+        "useConditionText": "isA(target, [\"dragon\"])",
         "effectConditionText": "",
         "midiProperties": {
           "automationOnly": true,

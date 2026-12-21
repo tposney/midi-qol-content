@@ -135,7 +135,7 @@
                 "id": "unholy",
                 "on": "use.damageRoll",
                 "label": "Divine Smite: Fiend or Undead",
-                "if": "use.targets.some(t => ['fiend', 'undead'].includes(t.actor?.system?.details?.type?.value))",
+                "if": "use.targets.some(t => isA(t.actor, 'fiend', 'undead'))",
                 "do": [
                   {
                     "type": "damage",
@@ -178,7 +178,7 @@
           },
           "offer": "ask",
           "activity": "dnd5eactivity200",
-          "if": "['damage'].includes(event.kind) && tags.use.attack === 'mwak' && !!tags.result.hit",
+          "if": "tags.use.attack === 'mwak' && !!tags.result.hit",
           "do": [
             {
               "type": "bonus",
@@ -192,11 +192,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.4"
+        "version": "14.20.0.5"
       }
     },
     "midi-qol-content": {
-      "stamp": "0ce30fb24b6f"
+      "stamp": "b989b7d07505"
     }
   },
   "_stats": {

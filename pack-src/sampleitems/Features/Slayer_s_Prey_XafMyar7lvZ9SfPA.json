@@ -111,12 +111,6 @@
           "do": [
             {
               "type": "effect",
-              "mode": "remove",
-              "what": "slayersPreyRngr0",
-              "to": "self"
-            },
-            {
-              "type": "effect",
               "mode": "apply",
               "what": "slayersPreyRngr0",
               "to": "self"
@@ -154,11 +148,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.1"
+        "version": "14.20.0.2"
       }
     },
     "midi-qol-content": {
-      "stamp": "967004608c21"
+      "stamp": "bdcc88edd77f"
     }
   },
   "system": {

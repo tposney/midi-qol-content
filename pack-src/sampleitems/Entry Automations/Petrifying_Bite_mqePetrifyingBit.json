@@ -333,17 +333,10 @@
               "do": [
                 {
                   "type": "use",
-                  "activity": "F1PtXI8qWCDVPDGz",
-                  "ifSaved": [
-                    {
-                      "type": "end"
-                    }
-                  ],
-                  "ifFailed": [
-                    {
-                      "type": "end"
-                    }
-                  ]
+                  "activity": "F1PtXI8qWCDVPDGz"
+                },
+                {
+                  "type": "end"
                 }
               ]
             }

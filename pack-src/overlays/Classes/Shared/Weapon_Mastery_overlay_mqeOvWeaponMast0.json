@@ -511,7 +511,7 @@
       },
       "disabled": false,
       "duration": {
-        "value": 1,
+        "value": null,
         "units": "rounds",
         "expiry": "sourceStart"
       },
@@ -554,7 +554,7 @@
       },
       "disabled": false,
       "duration": {
-        "value": 1,
+        "value": null,
         "units": "rounds",
         "expiry": "sourceStart"
       },
@@ -601,7 +601,7 @@
       },
       "disabled": false,
       "duration": {
-        "value": 1,
+        "value": null,
         "units": "rounds",
         "expiry": "sourceEnd"
       },

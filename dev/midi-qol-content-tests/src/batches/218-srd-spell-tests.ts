@@ -728,6 +728,25 @@ export function register218SrdSpellTests() {
           assert.isTrue(!!w?.disadvantage, "the Skeleton's attack has Disadvantage");
         });
 
+        it("218.83 Protection from Evil and Good: a player character whose species is a Fey attacks with Disadvantage (its type, not its species' name)", async function () {
+          await testMessage("218.83", "Protection from Evil and Good, a Fey character");
+          this.timeout(60000);
+          const attacker: any = getActor(actor2Name);
+          const protection = await spell("phbEvilAndGoodPr");
+          await use(protection, undefined, [casterToken()]);
+          const [strike] = await made(attacker, [strikeFeat]);
+          const plain = await use(strike, STRIKE, [casterToken()]);
+          assert.isFalse(!!plain?.disadvantage, "as a Humanoid: no Disadvantage");
+          const species = attacker._source.system.details.race;
+          const [fairy] = await made(attacker, [{ name: "218 Fairy", type: "race", system: { type: { value: "fey" } } }]);
+          cleanup.push(() => attacker.update({ "system.details.race": species }));
+          // The species is the character's once its sheet field names it (dnd5e sets that after the item is made)
+          if (attacker._source.system.details.race !== fairy.id) await attacker.update({ "system.details.race": fairy.id });
+          assert.isTrue(await waitFor(() => attacker.system.details.type?.value === "fey" && attacker.system.details.race?.id === fairy.id, 5000), "its species makes it a Fey");
+          const w = await use(strike, STRIKE, [casterToken()]);
+          assert.isTrue(!!w?.disadvantage, "the Fey character's attack has Disadvantage");
+        });
+
         it("218.26 Searing Smite: fire damage at the target's turn start, then a save that ends it", async function () {
           await testMessage("218.26", "Searing Smite");
           this.timeout(60000);
@@ -1059,6 +1078,11 @@ export function register218SrdSpellTests() {
           const combat = await combatOf(casterToken(), orc2());
           await combat.nextTurn();
           assert.isTrue(await waitFor(() => caster().statuses.has("ethereal"), 8000), "Ethereal after a high roll");
+          // It lasts through the other creature's turn, to the start of the caster's next turn
+          await new Promise(resolve => setTimeout(resolve, 1500));
+          assert.isTrue(caster().statuses.has("ethereal"), "still Ethereal during Orc2's turn");
+          await combat.nextTurn();
+          assert.isTrue(await waitFor(() => !caster().statuses.has("ethereal"), 8000), "back at the start of the caster's turn");
         });
 
         it("218.44 Hypnotic Pattern: a creature that fails is Charmed and Incapacitated until damaged", async function () {

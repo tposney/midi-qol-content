@@ -1,0 +1,98 @@
+{
+  "name": "An effect until the target's next turn, or the user's",
+  "type": "feat",
+  "img": "icons/svg/clockwork.svg",
+  "_id": "mqrUntilNextTurn",
+  "_key": "!items!mqrUntilNextTurn",
+  "folder": "mqrFEndinganeffe",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p>Gives one of the item's effects to each creature the activity affects (an attack's hit, a save's failure, else every target), ending at the start of that creature's next turn, or at the start of the user's next turn (or at the end of either).</p><p>It ends on the right turn whenever it is applied: on the user's own turn, on another creature's turn, or as a reaction or an opportunity attack.</p><table><tbody><tr><th>Attaches to</th><td>one of the item's activities</td></tr><tr><th>Needs</th><td>the effect to give: one of the item's, or the recipe brings an empty one to fill in</td></tr><tr><th>Settings</th><td>When it ends (default: at the start of the target's next turn)</td></tr></tbody></table><p><strong>The effect must have no duration value.</strong> A count delays these endings: with \"1 round\" the effect skips the creature's turn in the round it was applied and ends a round late. Don't use <em>Turn Start</em> or <em>Turn End</em> for this: they follow whoever was acting when the effect was applied, not its bearer or its user.</p><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
+      "chat": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "effects": [
+    {
+      "_id": "mqrUntilNextEff0",
+      "_key": "!items.effects!mqrUntilNextTurn.mqrUntilNextEff0",
+      "name": "Until the next turn",
+      "img": "icons/svg/clockwork.svg",
+      "type": "base",
+      "system": {
+        "changes": []
+      },
+      "disabled": false,
+      "transfer": false,
+      "statuses": [],
+      "description": "<p>Fill in what this effect does. Leave its duration empty: the recipe's rule ends it.</p>",
+      "flags": {}
+    }
+  ],
+  "flags": {
+    "midi-qol": {
+      "recipe": {
+        "id": "until-next-turn",
+        "version": "1",
+        "attach": "activity"
+      },
+      "configSpec": [
+        {
+          "key": "effect",
+          "label": "The effect given",
+          "type": "effect",
+          "filter": "!transfer",
+          "bring": "mqrUntilNextEff0",
+          "default": "@bring"
+        },
+        {
+          "key": "ends",
+          "label": "Ends",
+          "type": "select",
+          "options": [
+            {
+              "value": "targetStart",
+              "label": "At the start of the target's next turn"
+            },
+            {
+              "value": "sourceStart",
+              "label": "At the start of the user's next turn"
+            },
+            {
+              "value": "targetEnd",
+              "label": "At the end of the target's next turn"
+            },
+            {
+              "value": "sourceEnd",
+              "label": "At the end of the user's next turn"
+            }
+          ],
+          "default": "targetStart"
+        }
+      ],
+      "entries": [
+        {
+          "id": "until-next-turn",
+          "on": "use.target.each",
+          "label": "An effect until the next turn",
+          "if": "outcome?.attack ? !!outcome.attack.hit : outcome?.save ? !outcome.save.success : true",
+          "do": [
+            {
+              "type": "effect",
+              "mode": "apply",
+              "what": "@config.effect",
+              "to": "target",
+              "expiry": "@config.ends"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

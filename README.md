@@ -35,7 +35,7 @@ The compendiums, in the folder *Midi Samples*:
   features, feats, species traits, spells, equipment and monster features. Turn this module's overlays off, or change
   which source wins when several match an item, in Midi QOL's Authoring settings. This module's priority is 100,
   below other modules (200), compendiums the GM marked (300) and the world's own overlay items (400).
-- **MidiQOL Recipes**: 44 ready-made pieces of automation to attach to an item (most often homebrew) or an overlay from
+- **MidiQOL Recipes**: 45 ready-made pieces of automation to attach to an item (most often homebrew) or an overlay from
   Midi QOL Editor's item view, in 11 folders by what they do: areas, damage taken, each turn, ending an effect (a save
   each turn, a check as an action...), on a hit, on a miss or a made save, reactions, rolls, when a save fails, when
   used, while an effect lasts. Each recipe's description says what it needs and its settings. Priority 100, below

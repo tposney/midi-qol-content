@@ -352,7 +352,7 @@
           "parts": []
         },
         "midiProperties": {
-          "targetCondition": "target.raceOrType.includes('undead')"
+          "targetCondition": "isA(target, 'undead')"
         }
       },
       "rprxorXdFoHbRERZ": {
@@ -475,7 +475,7 @@
         },
         "_id": "rprxorXdFoHbRERZ",
         "midiProperties": {
-          "targetCondition": "target.raceOrType.includes('undead')"
+          "targetCondition": "isA(target, 'undead')"
         }
       }
     },
@@ -579,11 +579,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "7a27d1db399d"
+      "stamp": "4b4377d910ac"
     }
   },
   "_stats": {

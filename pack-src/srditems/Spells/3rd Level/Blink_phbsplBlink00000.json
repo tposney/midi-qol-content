@@ -217,7 +217,6 @@
                   "mode": "apply",
                   "what": "La5ofK0TnPSTL3iq",
                   "to": "self",
-                  "expiry": "turnStart",
                   "if": "(rolls.blink ?? 0) >= 4"
                 }
               ]
@@ -236,11 +235,11 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "d3d3b8e5f283"
+      "stamp": "6547cdcfdfa4"
     }
   },
   "_stats": {

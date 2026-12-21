@@ -328,18 +328,11 @@
           "midi-qol": {
             "entries": [
               {
-                "id": "area-1",
-                "on": "area.entered",
-                "do": [
-                  {
-                    "type": "use",
-                    "activity": "spirit-guardians-save"
-                  }
-                ]
-              },
-              {
-                "id": "area-2",
-                "on": "area.turnEnd",
+                "id": "guardians",
+                "on": [
+                  "area.entered",
+                  "area.turnEnd"
+                ],
                 "do": [
                   {
                     "type": "use",

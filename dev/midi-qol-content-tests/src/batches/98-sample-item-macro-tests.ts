@@ -529,7 +529,7 @@ export function register98SampleItemMacroTests() {
             // dnd5e's Displacement Suppressed effect, applied by the rule when the wearer is damaged
             const suppressed = () => a1.effects.some((e: any) => e.getFlag("midi-qol", "fromEffect") === "LeHRRFBeh8gH0Us8");
             await hard(a1); await noFumble(orc);
-            // In combat from the start: the suppression's turn-start expiry needs the combat it began in
+            // The suppression's targetStart expiry ends it at the wearer's next turn
             await newCombat(orcToken, a1Token);
             const workflow: any = await use(orc.items.getName("Greataxe"), undefined, [a1Token]);
             assert.equal(workflow.attackRoll.options.advantageMode, -1, "Orc2 attacks with disadvantage");

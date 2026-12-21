@@ -119,7 +119,23 @@
         "name": "Create Cloud",
         "img": "",
         "behaviors": [],
-        "flags": {},
+        "flags": {
+          "midi-qol": {
+            "entries": [
+              {
+                "id": "cloud",
+                "on": "area.turnStart",
+                "label": "Stinking Cloud: starts its turn in the cloud",
+                "do": [
+                  {
+                    "type": "use",
+                    "activity": "pyaS54TcG7kx15V2"
+                  }
+                ]
+              }
+            ]
+          }
+        },
         "visibility": {
           "level": {},
           "requireAttunement": false,
@@ -131,13 +147,7 @@
           "enabled": true,
           "dispositionFilter": 0,
           "excludeSource": false,
-          "rules": [
-            {
-              "trigger": "turnStart",
-              "action": "useActivity",
-              "targetId": "pyaS54TcG7kx15V2"
-            }
-          ]
+          "rules": []
         },
         "regionObscures": {
           "enabled": true,
@@ -320,11 +330,11 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "14.20.0.4"
+        "version": "14.20.0.5"
       }
     },
     "midi-qol-content": {
-      "stamp": "3f5f103502a4"
+      "stamp": "01fb6a5211c4"
     }
   },
   "_stats": {

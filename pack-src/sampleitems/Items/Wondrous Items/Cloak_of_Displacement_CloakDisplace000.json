@@ -89,9 +89,9 @@
       },
       "disabled": true,
       "duration": {
-        "value": 1,
-        "units": "rounds",
-        "expiry": "turnStart",
+        "value": null,
+        "units": "turns",
+        "expiry": "targetStart",
         "expired": false
       },
       "description": "<p>If you take damage, the property ceases to function until the start of your next turn. This property is suppressed while your Speed is 0.</p>",
@@ -145,20 +145,6 @@
             {
               "type": "effect",
               "mode": "apply",
-              "what": "LeHRRFBeh8gH0Us8",
-              "to": "self",
-              "expiry": "turnStart"
-            }
-          ]
-        },
-        {
-          "id": "restore",
-          "on": "turnStart",
-          "label": "Cloak of Displacement: works again",
-          "do": [
-            {
-              "type": "effect",
-              "mode": "remove",
               "what": "LeHRRFBeh8gH0Us8",
               "to": "self"
             }

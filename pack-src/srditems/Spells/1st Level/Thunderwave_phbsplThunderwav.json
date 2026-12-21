@@ -141,9 +141,7 @@
                 "do": [
                   {
                     "type": "move",
-                    "push": 10,
-                    "from": "source",
-                    "to": "target"
+                    "push": 10
                   }
                 ]
               }
@@ -172,11 +170,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.2"
+        "version": "14.20.0.3"
       }
     },
     "midi-qol-content": {
-      "stamp": "25552d1693c5"
+      "stamp": "9373321d6b55"
     }
   },
   "_stats": {

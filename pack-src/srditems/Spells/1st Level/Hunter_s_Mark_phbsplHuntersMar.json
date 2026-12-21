@@ -381,7 +381,7 @@
               "on": "roll.preRoll",
               "offer": "ask",
               "label": "Hunter's Mark: Advantage (finding the marked creature)",
-              "if": "['skill'].includes(event.kind) && ['prc', 'sur'].includes(event.skill)",
+              "if": "['prc', 'sur'].includes(event.skill)",
               "do": [
                 {
                   "type": "modifier",
@@ -424,11 +424,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.2"
+        "version": "14.20.0.3"
       }
     },
     "midi-qol-content": {
-      "stamp": "372aa498faab"
+      "stamp": "ed07ae612c63"
     }
   },
   "_stats": {

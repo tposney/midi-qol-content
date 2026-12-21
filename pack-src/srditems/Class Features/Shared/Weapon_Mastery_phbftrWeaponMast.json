@@ -615,7 +615,7 @@
       },
       "disabled": false,
       "duration": {
-        "value": 1,
+        "value": null,
         "units": "rounds",
         "expiry": "sourceStart"
       },
@@ -658,7 +658,7 @@
       },
       "disabled": false,
       "duration": {
-        "value": 1,
+        "value": null,
         "units": "rounds",
         "expiry": "sourceStart"
       },
@@ -705,7 +705,7 @@
       },
       "disabled": false,
       "duration": {
-        "value": 1,
+        "value": null,
         "units": "rounds",
         "expiry": "sourceEnd"
       },
@@ -911,11 +911,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.2"
+        "version": "14.20.0.3"
       }
     },
     "midi-qol-content": {
-      "stamp": "6a7329755955"
+      "stamp": "3d38485e6ca0"
     }
   },
   "_stats": {

@@ -150,7 +150,7 @@
                 "id": "barred",
                 "on": "area.entered",
                 "label": "Magic Circle: can't enter",
-                "if": "event.moved && !event.forced && choices.types?.includes(target.actor.system.details?.type?.value)",
+                "if": "event.moved && !event.forced && isA(target, choices.types ?? [])",
                 "do": [
                   {
                     "type": "abort"
@@ -261,7 +261,7 @@
                 "id": "barred",
                 "on": "area.left",
                 "label": "Magic Circle: can't leave",
-                "if": "event.moved && !event.forced && choices.types?.includes(target.actor.system.details?.type?.value)",
+                "if": "event.moved && !event.forced && isA(target, choices.types ?? [])",
                 "do": [
                   {
                     "type": "abort"
@@ -301,7 +301,7 @@
               "id": "warded",
               "on": "targeted",
               "label": "Magic Circle",
-              "if": "!!tags.use.attack && !!choices.types?.includes(source.raceOrType)",
+              "if": "!!tags.use.attack && isA(source, choices.types ?? [])",
               "do": [
                 {
                   "type": "modifier",
@@ -316,7 +316,7 @@
               "id": "no-charm",
               "on": "gainsCondition",
               "label": "Magic Circle: not Charmed or Frightened by them",
-              "if": "['charmed', 'frightened'].includes(event.status) && !!choices.types?.includes(source.details.type.value)",
+              "if": "['charmed', 'frightened'].includes(event.status) && isA(source, choices.types ?? [])",
               "do": [
                 {
                   "type": "effect",
@@ -345,11 +345,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.3"
+        "version": "14.20.0.5"
       }
     },
     "midi-qol-content": {
-      "stamp": "321b0672fc89"
+      "stamp": "5b8f2170938a"
     }
   },
   "_stats": {
