@@ -8,7 +8,7 @@ import {registerDeathHooks} from './features/death.mjs';
 import {fearAura} from './features/fearAura.mjs';
 import {forcedMovement} from './features/forcedMovement.mjs';
 import {grappleOnHit, targetGrappledMacro} from './features/grappleBite.mjs';
-import {carefulSpell, distantSpell, empoweredSpell, extendedSpell, heightenedSpell, metamagicCareful, metamagicHeightened, quickenedSpell, seekingSpell, subtleSpell, transmutedSpell, twinnedSpell} from './features/metamagic.mjs';
+import {carefulSpell, distantSpell, extendedSpell, heightenedSpell, metamagicCareful, metamagicHeightened, quickenedSpell, seekingSpell, subtleSpell, transmutedSpell, twinnedSpell} from './features/metamagic.mjs';
 import {preserveLife} from './features/preserveLife.mjs';
 import {registerSwallowHooks, swallow} from './features/swallow.mjs';
 import {targetRestriction} from './features/targetRestriction.mjs';
@@ -35,7 +35,6 @@ const catMacros = {
     'target-restriction': targetRestriction,
     'careful-spell': carefulSpell,
     'distant-spell': distantSpell,
-    'empowered-spell': empoweredSpell,
     'extended-spell': extendedSpell,
     'heightened-spell': heightenedSpell,
     'quickened-spell': quickenedSpell,

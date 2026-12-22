@@ -1,13 +1,13 @@
 import {actorUtils, dialogUtils, documentUtils, effectUtils, genericUtils, itemUtils, Logging, workflowUtils} from '../proxy.mjs';
 // 2024 Metamagic options. Sorcery Points are Metamagic Adept's uses, then Font of Magic's. A used option (Careful … Twinned) asks for a
-// spell and casts it, modified, at the current targets; Empowered and Seeking offer themselves during any spell.
+// spell and casts it, modified, at the current targets; Seeking offers itself during any spell (Empowered is a midi rule on the item).
 // With Sorcery Incarnate and Innate Sorcery active a second option can be added to the casting.
 // Passes adapted from Cauldron of Plentiful Resources (chris-premades, MIT licence).
 const MODULE = 'midi-qol';
 const ELEMENTS = ['acid', 'cold', 'fire', 'lightning', 'poison', 'thunder'];
 const TWIN_EXCLUDED = ['magic-missile', 'scorching-ray', 'chromatic-orb'];
 const COSTS = {
-    'careful-spell': 1, 'distant-spell': 1, 'empowered-spell': 1, 'extended-spell': 1, 'heightened-spell': 2,
+    'careful-spell': 1, 'distant-spell': 1, 'extended-spell': 1, 'heightened-spell': 2,
     'quickened-spell': 2, 'seeking-spell': 1, 'subtle-spell': 1, 'transmuted-spell': 1, 'twinned-spell': 1
 };
 // Metamagic Adept's points can only be spent on Metamagic, so they go first.
@@ -274,37 +274,6 @@ async function heightenedPreamble({document: effect, workflow}) {
     const [target] = await pickTargets(effect, workflow, 'Heightened Spell: which target has Disadvantage on its save?', 1);
     if (target) workflowUtils.grantRollModifier(workflow, 'dis', target.id, 'heightened-spell', effect.name);
 }
-async function empowered({document: item, workflow}) {
-    if (workflow.item?.type !== 'spell' || !workflow.hitTargets.count || !workflow.damageRolls?.length) return;
-    const cost = costOf(item);
-    if (points(workflow.actor) < cost) return;
-    const max = chaMax(workflow.actor);
-    const selection = await dialogUtils.selectDie(workflow.damageRolls, item.name, 'Spend ' + cost + ' Sorcery Point to reroll up to ' + max + ' damage dice?', {max});
-    if (!selection?.length || !await spend(workflow.actor, cost)) return;
-    const rerolls = [];
-    for (const key of selection) {
-        const [rollIndex, termIndex, resultIndex] = key.split('-').map(Number);
-        const term = workflow.damageRolls[rollIndex]?.terms[termIndex];
-        const result = term?.results[resultIndex];
-        if (!result) continue;
-        const roll = await new Roll('1d' + term.faces).evaluate();
-        rerolls.push({faces: term.faces, original: result.result, roll, rollIndex});
-        result.result = roll.total;
-    }
-    if (!rerolls.length) return;
-    for (const rollIndex of new Set(rerolls.map(reroll => reroll.rollIndex))) {
-        const damageRoll = workflow.damageRolls[rollIndex];
-        damageRoll._total = damageRoll._evaluateTotal();
-    }
-    const messageData = {
-        speaker: ChatMessage.implementation.getSpeaker({actor: workflow.actor}),
-        flavor: item.name + ': ' + rerolls.map(reroll => 'd' + reroll.faces + ' ' + reroll.original + ' → ' + reroll.roll.total).join(', '),
-        rolls: rerolls.map(reroll => reroll.roll)
-    };
-    ChatMessage.implementation.applyMode(messageData, CONFIG.Dice.BasicRoll.getMessageMode());
-    await ChatMessage.implementation.create(messageData);
-    await workflow.setDamageRolls(workflow.damageRolls);
-}
 async function seeking({document: item, workflow}) {
     if (workflow.item?.type !== 'spell' || !workflow.attackRoll || !workflow.targets.count) return;
     const total = workflow.attackRoll.total;
@@ -341,12 +310,6 @@ export const metamagicHeightened = {
     version,
     rules: '2024',
     roll: [{pass: 'actorPreambleComplete', macro: heightenedPreamble, priority: 50}]
-};
-export const empoweredSpell = {
-    name: 'Empowered Spell',
-    version,
-    rules: '2024',
-    roll: [{pass: 'actorDamageRollComplete', macro: empowered, priority: 50}]
 };
 export const seekingSpell = {
     name: 'Seeking Spell',
