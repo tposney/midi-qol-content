@@ -374,16 +374,16 @@
       "system": {
         "changes": [
           {
-            "key": "flags.midi-qol.disadvantage.attack.all",
-            "type": "override",
-            "value": "1",
-            "phase": "final"
+            "key": "system.rolls.attack.mode",
+            "type": "add",
+            "value": -1,
+            "phase": "initial"
           },
           {
-            "key": "flags.midi-qol.disadvantage.ability.check.all",
-            "type": "override",
-            "value": "1",
-            "phase": "final"
+            "key": "system.rolls.ability.check.mode",
+            "type": "add",
+            "value": -1,
+            "phase": "initial"
           }
         ],
         "magical": true,
@@ -429,11 +429,11 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "14.20.0.1"
+        "version": "14.20.0.2"
       }
     },
     "midi-qol-content": {
-      "stamp": "a6a3b69060b0"
+      "stamp": "ca0009bfa06e"
     }
   },
   "_stats": {

@@ -325,22 +325,10 @@
             "conditions": "{}"
           },
           {
-            "key": "flags.midi-qol.disadvantage.attack.str",
-            "type": "override",
-            "value": "1",
-            "phase": "final"
-          },
-          {
-            "key": "flags.midi-qol.disadvantage.check.str",
-            "type": "override",
-            "value": "1",
-            "phase": "final"
-          },
-          {
-            "key": "flags.midi-qol.disadvantage.save.str",
-            "type": "override",
-            "value": "1",
-            "phase": "final"
+            "key": "system.abilities.str.attack.roll.mode",
+            "type": "add",
+            "value": -1,
+            "phase": "initial"
           }
         ],
         "magical": true,
@@ -379,11 +367,11 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "14.20.0.5"
+        "version": "14.20.0.6"
       }
     },
     "midi-qol-content": {
-      "stamp": "801a65a89403"
+      "stamp": "241a9d98df7a"
     }
   },
   "_stats": {
