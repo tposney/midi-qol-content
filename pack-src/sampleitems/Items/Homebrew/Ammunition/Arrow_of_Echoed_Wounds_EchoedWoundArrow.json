@@ -57,7 +57,8 @@
       "replace": false
     },
     "properties": [
-      "mgc"
+      "mgc",
+      "midiOneOff"
     ],
     "unidentified": {
       "description": ""
@@ -254,11 +255,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.1"
+        "version": "14.20.0.2"
       }
     },
     "midi-qol-content": {
-      "stamp": "0c1e2cf0432b"
+      "stamp": "2b935114ab0a"
     }
   },
   "_stats": {
