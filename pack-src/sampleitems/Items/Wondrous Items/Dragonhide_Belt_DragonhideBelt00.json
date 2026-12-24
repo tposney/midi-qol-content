@@ -18,7 +18,7 @@
             "is": "self"
           },
           "on": "use.configure",
-          "if": "!!use.activity?.save && ((use.activity.consumption?.targets ?? []).some(t => t.target === self.actor.items.find(i => i.identifier === 'monks-focus')?.id) || use.item?.system?.sourceItem === 'class:monk' || use.item?.system?.sourceItem === `subclass:${classes.monk?.subclass?.identifier}`)",
+          "if": "!!use.activity?.save && ((use.activity.consumption?.targets ?? []).some(t => t.target === self.actor.items.find(i => i.identifier === 'monks-focus')?.id) || use.item?.system?.sourceItem === 'class:monk' || use.item?.system?.sourceItem === `subclass:${self.classes?.monk?.subclass?.identifier}`)",
           "do": [
             {
               "type": "change",
