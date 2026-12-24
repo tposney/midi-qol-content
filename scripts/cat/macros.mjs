@@ -1,5 +1,3 @@
-import {attack} from './actions/attack.mjs';
-import {magic} from './actions/magic.mjs';
 import {toggleEffect} from './actions/toggleEffect.mjs';
 import {automationNotes} from './automationNotes.mjs';
 import {auraTurn} from './features/auraTurn.mjs';
@@ -21,8 +19,6 @@ import {phantasmalForce} from './spells/phantasmalForce.mjs';
 import {sleep} from './spells/sleep.mjs';
 // CAT macros of midi's sample items, keyed by the identifier items reference in flags.cat.macros.
 const catMacros = {
-    'attack': attack,
-    'magic': magic,
     'toggle-effect': toggleEffect,
     'automation-notes': automationNotes,
     'aura-turn': auraTurn,
