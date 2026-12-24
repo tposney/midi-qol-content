@@ -1,0 +1,71 @@
+{
+  "name": "Cunning Action (overlay)",
+  "type": "feat",
+  "img": "icons/skills/movement/figure-running-gray.webp",
+  "_id": "mqeOvCunningActi",
+  "_key": "!items!mqeOvCunningActi",
+  "folder": "mqeFoldRogue0000",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p><em>Overlay (midi-qol):</em> Cunning Action's Hide takes midi's Hide action for its bonus action: a Stealth check against DC 15 where the creature can hide, the total the DC to find it, carried out the way the GM chose for Hide. dnd5e's own Hiding effect (no DC) is not applied. Dash and Disengage are dnd5e's (the Dashing and Disengaged effects they apply).</p>"
+    },
+    "identifier": "cunning-action-overlay",
+    "source": {
+      "rules": "2024"
+    },
+    "type": {
+      "value": "class"
+    },
+    "activities": {
+      "mqeCunningHide00": {
+        "_id": "mqeCunningHide00",
+        "type": "utility",
+        "name": "Hide",
+        "flags": {
+          "midi-qol": {
+            "entries": [
+              {
+                "id": "cunning-hide",
+                "on": "use.end",
+                "label": "Cunning Action: Hide",
+                "do": [
+                  {
+                    "type": "act",
+                    "action": "midi-qol.hide"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "overlay": {
+        "identifier": "cunning-action",
+        "rules": "2024",
+        "version": "1",
+        "changes": [
+          {
+            "key": "system.activities.NiI5qEhg9TepZxMh.effects",
+            "value": "[]",
+            "type": "override"
+          }
+        ]
+      }
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2"
+  }
+}

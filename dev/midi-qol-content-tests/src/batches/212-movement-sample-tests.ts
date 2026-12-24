@@ -2,7 +2,7 @@
  * 212 - Movement Sample Tests
  *
  * The samples for the movement budget and opportunity attacks, each checked against what its rule says:
- * Dash and Disengage (sample items), dnd5e's Cunning Action, and the overlays for Flyby (dnd5e), Polearm Master, Speedy
+ * Dash and Disengage (midi's generic actions), dnd5e's Cunning Action, and the overlays for Flyby (dnd5e), Polearm Master, Speedy
  * and War Caster (the Player's Handbook's items; skipped without that module).
  *
  * "test scene": actor1 at (3600, 1800); Orc2 at (3600, 1900), 5 ft south of it; actor2 at (3600, 2000), 10 ft south.
@@ -112,31 +112,29 @@ export function register212MovementSampleTests() {
           updateUserTargets([]);
         });
 
-        it("212.1 Dash (sample): Dashing and a Speed more of movement this turn, a second Dash another; gone when the turn ends", async function () {
-          await testMessage("212.1", "Dash sample");
+        it("212.1 Dash (the action): Dashing and a Speed more of movement this turn, a second Dash another; gone when the turn ends", async function () {
+          await testMessage("212.1", "Dash action");
           this.timeout(40000);
           const combat = await inCombat([mover, orc]);
-          const dash = await give(mover.actor, SAMPLES, "Dash");
-          assert.ok(dash, "the Dash sample is in the pack");
+          // The second Dash of a turn is another action (Action Surge): allowed while Enforce actions only displays
+          const dash = () => MQ().interactions.run("midi-qol.dash", mover);
           const before = MQ().economy.movement(mover);
           assert.equal(before.allowed, before.speed, "one Speed before");
-          await use(dash.system.activities.contents[0]);
+          assert.isTrue((await dash()).done, "Dash done");
           assert.ok(await waitFor(() => mover.actor.statuses.has("dashing"), 3000), "Dashing");
           assert.equal(MQ().economy.movement(mover).allowed, 2 * before.speed, "extra movement equal to its Speed");
-          await use(dash.system.activities.contents[0]);
+          assert.isTrue((await dash()).done, "a second Dash done");
           await settle(600);
           assert.equal(MQ().economy.movement(mover).allowed, 3 * before.speed, "a second Dash: another Speed");
           await combat.nextTurn();
           assert.ok(await waitFor(() => !mover.actor.statuses.has("dashing"), 5000), "Dashing ends with the turn");
         });
 
-        it("212.2 Disengage (sample): Disengaged, leaving the orc's reach provokes nothing; gone when the turn ends, then it provokes", async function () {
-          await testMessage("212.2", "Disengage sample");
+        it("212.2 Disengage (the action): Disengaged, leaving the orc's reach provokes nothing; gone when the turn ends, then it provokes", async function () {
+          await testMessage("212.2", "Disengage action");
           this.timeout(40000);
           const combat = await inCombat([mover, orc]);
-          const disengage = await give(mover.actor, SAMPLES, "Disengage");
-          assert.ok(disengage, "the Disengage sample is in the pack");
-          await use(disengage.system.activities.contents[0]);
+          assert.isTrue((await MQ().interactions.run("midi-qol.disengage", mover)).done, "Disengage done");
           assert.ok(await waitFor(() => mover.actor.statuses.has("disengaged"), 3000), "Disengaged");
           await movesFreely([east(3)], "when Disengaged");
           await goHome();
@@ -160,6 +158,30 @@ export function register212MovementSampleTests() {
           await use(activityNamed(cunning, "Disengage"));
           assert.ok(await waitFor(() => mover.actor.statuses.has("disengaged"), 3000), "Disengaged");
           await movesFreely([east(3)], "after Cunning Action's Disengage");
+        });
+
+        it("212.11 Cunning Action (overlay): its Hide takes the Hide action for the bonus action: hidden with the Stealth total as the DC, dnd5e's own Hiding effect not applied, no action spent", async function () {
+          await testMessage("212.11", "Cunning Action overlay: Hide");
+          this.timeout(40000);
+          await inCombat([mover, orc]);
+          const cunning = await give(mover.actor, "dnd5e.classes24", "Cunning Action");
+          if (!cunning) return this.skip();
+          const settings = MQ().configSettings(), requirement = settings.hideRequirement;
+          settings.hideRequirement = "off";
+          cleanup.push(async () => {
+            settings.hideRequirement = requirement;
+            await mover.actor.update({ "system.skills.ste.roll.bonus": "" });
+            for (const effect of mover.actor.effects.filter((e: any) => e.statuses.has("hiding"))) await effect.delete();
+          });
+          await mover.actor.update({ "system.skills.ste.roll.bonus": "+40" });
+          assert.ok(await waitFor(() => MQ().entries.of(mover.actor.items.get(cunning.id)).some((e: any) => (e.id ?? e.entry?.id) === "cunning-hide"), 8000), "the overlay's rule is on the feature");
+          await use(activityNamed(mover.actor.items.get(cunning.id), "Hide"));
+          assert.ok(await waitFor(() => mover.actor.statuses.has("hiding"), 5000), "Hiding");
+          const hiding = mover.actor.effects.filter((e: any) => e.statuses.has("hiding"));
+          assert.equal(hiding.length, 1, "one Hiding effect: midi's");
+          assert.isAtLeast(hiding[0].flags?.["midi-qol"]?.hidden?.dc ?? 0, 41, "the Stealth total is the DC to find it");
+          assert.equal(MQ().economy.budget(mover.actor, "action").used, 0, "no action spent");
+          assert.isAbove(MQ().economy.budget(mover.actor, "bonus").used, 0, "the bonus action spent");
         });
 
         it("212.4 Flyby (overlay on dnd5e's trait): flying out of the orc's reach provokes nothing; walking out still does", async function () {
