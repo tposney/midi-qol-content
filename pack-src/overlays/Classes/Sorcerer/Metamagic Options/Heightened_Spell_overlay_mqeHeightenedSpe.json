@@ -61,7 +61,7 @@
             ],
             "label": "midi-qol.Metamagic.SorceryPoints"
           },
-          "groupLimit": "self.actor.items.some(i => i.identifier === 'sorcery-incarnate') && hasEffect(self.actor, 'innate-sorcery') ? 2 : 1",
+          "groupLimit": "!!self.identifiedItems['sorcery-incarnate'] && hasEffect(self.actor, 'innate-sorcery') ? 2 : 1",
           "on": "use.saves",
           "if": "tags.use.kind === 'spell' && (use.activity.type === 'save' || !!use.activity.save?.ability?.size)",
           "choose": {
@@ -82,7 +82,7 @@
       "overlay": {
         "identifier": "heightened-spell",
         "rules": "2024",
-        "version": "1"
+        "version": "2"
       }
     }
   },

@@ -10,7 +10,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>When another creature within 5 feet of the owner is damaged by an attack the owner can see, the owner is offered their reaction to reduce the damage (an interception).</p><table><tbody><tr><th>Attaches to</th><td>the item</td></tr><tr><th>Needs</th><td>a reaction activity (or the recipe's own)</td></tr><tr><th>Chosen when attached</th><td>Which activity is the reaction (the Parts button chooses again)</td></tr><tr><th>Settings</th><td>The change to the damage, a formula (default -(1d10 + @prof))</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
+      "value": "<p>When another creature within 5 feet of the owner is damaged by an attack the owner can see, the owner is offered their reaction to reduce the damage (an interception).</p><table><tbody><tr><th>Attaches to</th><td>the item</td></tr><tr><th>Needs</th><td>a reaction activity (or the recipe's own)</td></tr><tr><th>Chosen when attached</th><td>Which activity is the reaction (the Parts button chooses again)</td></tr><tr><th>Settings</th><td>The change to the damage, a formula (default -(1d10 + @self.prof))</td></tr></tbody></table><p><em>A Midi QOL recipe: attach it from the item view of Midi QOL Editor.</em></p>",
       "chat": ""
     },
     "source": {
@@ -52,7 +52,7 @@
           "key": "amount",
           "label": "Change to the damage",
           "type": "text",
-          "default": "-(1d10 + @prof)"
+          "default": "-(1d10 + @self.prof)"
         }
       ],
       "entries": [

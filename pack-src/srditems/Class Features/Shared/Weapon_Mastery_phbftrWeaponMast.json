@@ -852,7 +852,7 @@
             "is": "self"
           },
           "label": "Vex used",
-          "if": "target?.flags?.['midi-qol']?.vexedBy === actorUuid",
+          "if": "target?.flags?.['midi-qol']?.vexedBy === self.actor.uuid",
           "do": [
             {
               "type": "effect",
@@ -911,11 +911,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.3"
+        "version": "14.20.0.4"
       }
     },
     "midi-qol-content": {
-      "stamp": "3d38485e6ca0"
+      "stamp": "d069767c39c7"
     }
   },
   "_stats": {

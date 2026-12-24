@@ -69,7 +69,7 @@
               "type": "bonus",
               "kind": "reroll",
               "dice": "choose",
-              "max": "max(1, @abilities.cha.mod)",
+              "max": "max(1, @self.abilities.cha.mod)",
               "keep": "new"
             }
           ],
@@ -79,7 +79,7 @@
       "overlay": {
         "identifier": "empowered-spell",
         "rules": "2024",
-        "version": "2"
+        "version": "3"
       }
     }
   },

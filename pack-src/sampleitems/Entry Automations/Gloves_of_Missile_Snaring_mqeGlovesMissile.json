@@ -148,7 +148,7 @@
             {
               "type": "damageChange",
               "stage": "flatReduction",
-              "amount": "-(1d10 + @abilities.dex.mod)",
+              "amount": "-(1d10 + @self.abilities.dex.mod)",
               "label": "Gloves of Missile Snaring"
             }
           ]

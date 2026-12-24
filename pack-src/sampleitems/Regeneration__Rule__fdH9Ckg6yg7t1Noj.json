@@ -181,11 +181,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "a2637aa686ed"
+      "stamp": "f4886fc9e819"
     }
   },
   "img": "icons/skills/wounds/anatomy-organ-heart-red.webp",
@@ -237,7 +237,7 @@
                   "type": "use",
                   "activity": "dnd5eactivity000",
                   "to": "self",
-                  "if": "attributes.hp.value >= 1 && attributes.hp.value < attributes.hp.effectiveMax"
+                  "if": "self.attributes.hp.value >= 1 && self.attributes.hp.value < self.attributes.hp.effectiveMax"
                 }
               ]
             }

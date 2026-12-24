@@ -30,7 +30,7 @@
                   "type": "use",
                   "activity": "regenerate1HP000",
                   "to": "self",
-                  "if": "attributes.hp.value < attributes.hp.effectiveMax"
+                  "if": "self.attributes.hp.value < self.attributes.hp.effectiveMax"
                 }
               ]
             }
@@ -75,11 +75,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "8e9981b56b22"
+      "stamp": "40f74546d9f1"
     }
   },
   "system": {

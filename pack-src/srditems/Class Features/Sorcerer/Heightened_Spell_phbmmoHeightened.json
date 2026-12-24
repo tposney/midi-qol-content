@@ -140,7 +140,7 @@
             ],
             "label": "midi-qol.Metamagic.SorceryPoints"
           },
-          "groupLimit": "self.actor.items.some(i => i.identifier === 'sorcery-incarnate') && hasEffect(self.actor, 'innate-sorcery') ? 2 : 1",
+          "groupLimit": "!!self.identifiedItems['sorcery-incarnate'] && hasEffect(self.actor, 'innate-sorcery') ? 2 : 1",
           "on": "use.saves",
           "if": "tags.use.kind === 'spell' && (use.activity.type === 'save' || !!use.activity.save?.ability?.size)",
           "choose": {
@@ -162,11 +162,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.2"
+        "version": "14.20.0.3"
       }
     },
     "midi-qol-content": {
-      "stamp": "17d45b676929"
+      "stamp": "00b53e14a0c6"
     }
   },
   "_stats": {

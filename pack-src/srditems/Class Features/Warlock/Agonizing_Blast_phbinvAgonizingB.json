@@ -227,7 +227,7 @@
             {
               "type": "bonus",
               "kind": "add",
-              "formula": "@abilities.cha.mod",
+              "formula": "@self.abilities.cha.mod",
               "label": "Agonizing Blast"
             }
           ]
@@ -237,11 +237,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "8f31bae262a7"
+      "stamp": "695b929036e6"
     }
   },
   "_stats": {

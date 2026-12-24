@@ -747,7 +747,7 @@
       "is": "self"
      },
      "label": "Vex used",
-     "if": "target?.flags?.['midi-qol']?.vexedBy === actorUuid",
+     "if": "target?.flags?.['midi-qol']?.vexedBy === self.actor.uuid",
      "do": [
       {
        "type": "effect",

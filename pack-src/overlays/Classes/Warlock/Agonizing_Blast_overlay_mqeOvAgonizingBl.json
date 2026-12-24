@@ -24,7 +24,7 @@
    "overlay": {
     "identifier": "agonizing-blast",
     "rules": "2024",
-    "version": "1"
+    "version": "2"
    },
    "configSpec": [
     {
@@ -51,7 +51,7 @@
       {
        "type": "bonus",
        "kind": "add",
-       "formula": "@abilities.cha.mod",
+       "formula": "@self.abilities.cha.mod",
        "label": "Agonizing Blast"
       }
      ]

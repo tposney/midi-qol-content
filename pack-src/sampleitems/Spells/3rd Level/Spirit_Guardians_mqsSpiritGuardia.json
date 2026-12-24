@@ -166,7 +166,7 @@
                 "id": "necrotic",
                 "on": "use.configure",
                 "label": "Spirit Guardians: necrotic for an evil caster",
-                "if": "/evil/i.test(details.alignment ?? '')",
+                "if": "/evil/i.test(self.details.alignment ?? '')",
                 "do": [
                   {
                     "type": "change",

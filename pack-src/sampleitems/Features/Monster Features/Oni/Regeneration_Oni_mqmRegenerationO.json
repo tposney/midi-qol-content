@@ -226,7 +226,7 @@
                   "type": "use",
                   "activity": "5cGvjZJIJVicjJ3d",
                   "to": "self",
-                  "if": "attributes.hp.value >= 1 && attributes.hp.value < attributes.hp.effectiveMax"
+                  "if": "self.attributes.hp.value >= 1 && self.attributes.hp.value < self.attributes.hp.effectiveMax"
                 }
               ]
             }
@@ -252,12 +252,12 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.1",
+        "version": "14.20.0.2",
         "monsterIdentifier": "oni"
       }
     },
     "midi-qol-content": {
-      "stamp": "bb3c8c5e2339"
+      "stamp": "a5902efed927"
     }
   },
   "_stats": {

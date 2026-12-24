@@ -76,7 +76,7 @@
             {
               "id": "disgorge",
               "on": "originTurnEnd",
-              "if": "config.disgorge && config.damageWhen === 'originTurnEnd' && actor.attributes.hp.value > 0",
+              "if": "config.disgorge && config.damageWhen === 'originTurnEnd' && self.attributes.hp.value > 0",
               "label": "Disgorged",
               "do": [
                 {
@@ -101,7 +101,7 @@
       "overlay": {
         "identifier": "swallow",
         "rules": "2024",
-        "version": "4",
+        "version": "5",
         "changes": [
           {
             "key": "system.activities.zrWNjO9mkbN28spL.midiProperties.automationOnly",

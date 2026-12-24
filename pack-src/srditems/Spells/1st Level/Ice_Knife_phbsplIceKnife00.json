@@ -164,7 +164,7 @@
                 "id": "burst-self",
                 "on": "use.completed",
                 "label": "Ice Knife: the shard explodes next to you",
-                "if": "checkDistance(tokenUuid, workflow.targets.documents[0]?.uuid, 5, { wallsBlock: true, includeCover: false })",
+                "if": "checkDistance(self.uuid, workflow.targets.documents[0]?.uuid, 5, { wallsBlock: true, includeCover: false })",
                 "do": [
                   {
                     "type": "use",
@@ -285,11 +285,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.5"
+        "version": "14.20.0.6"
       }
     },
     "midi-qol-content": {
-      "stamp": "a77eda75d0bf"
+      "stamp": "d3e77e6406c0"
     }
   },
   "_stats": {

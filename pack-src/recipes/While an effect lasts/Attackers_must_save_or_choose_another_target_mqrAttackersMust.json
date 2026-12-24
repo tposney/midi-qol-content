@@ -64,7 +64,7 @@
           "key": "dc",
           "label": "DC",
           "type": "text",
-          "default": "@entry.origin.dc"
+          "default": "@origin.dc"
         }
       ],
       "entries": [

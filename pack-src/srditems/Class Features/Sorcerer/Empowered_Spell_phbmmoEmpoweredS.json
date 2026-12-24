@@ -148,7 +148,7 @@
               "type": "bonus",
               "kind": "reroll",
               "dice": "choose",
-              "max": "max(1, @abilities.cha.mod)",
+              "max": "max(1, @self.abilities.cha.mod)",
               "keep": "new"
             }
           ],
@@ -159,11 +159,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "ecdcc47a98e7"
+      "stamp": "d2ac779cf2e9"
     }
   },
   "_stats": {

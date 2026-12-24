@@ -150,7 +150,7 @@
             {
               "type": "bonus",
               "kind": "add",
-              "formula": "@abilities.int.mod",
+              "formula": "@self.abilities.int.mod",
               "label": "Empowered Evocation"
             }
           ]

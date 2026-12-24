@@ -36,7 +36,7 @@
                   "type": "use",
                   "activity": "regenHeal0000000",
                   "to": "self",
-                  "if": "attributes.hp.value >= 1 && attributes.hp.value < attributes.hp.effectiveMax"
+                  "if": "self.attributes.hp.value >= 1 && self.attributes.hp.value < self.attributes.hp.effectiveMax"
                 }
               ]
             }
@@ -92,11 +92,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "e8bf685f4f92"
+      "stamp": "366aebe375b4"
     }
   },
   "system": {
