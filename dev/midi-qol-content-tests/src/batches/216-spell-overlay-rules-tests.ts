@@ -175,7 +175,7 @@ export function register216SpellOverlayRulesTests() {
         });
 
         /** dnd5e's Mass Heal on actor1, actor2 and actor3 wounded (actor2 Blinded); the use's targets: both */
-        async function massHeal(): Promise<{ spell: any, a2: any, a3: any }> {
+        async function massHeal(): Promise<{ spell: any, a2: any, a3: any, notBlinded: () => void }> {
           const [spell] = await made(caster(), [(await fromUuid("Compendium.dnd5e.spells24.Item.phbsplMassHeal00") as any).toObject()]);
           assert.deepEqual(midi().rules.for(caster().items.get(spell.id)), { source: "midi-qol-content", identifier: "mass-heal" }, "the overlay applies");
           const a2: any = getActor(actor2Name), a3: any = getActor(actor3Name);
@@ -184,15 +184,25 @@ export function register216SpellOverlayRulesTests() {
             await actor.update({ "system.attributes.hp.value": hp.max - missing });
             cleanup.push(() => actor.update({ "system.attributes.hp.value": actor.system.attributes.hp.max }));
           }
+          const attackMode = () => a2.system.rolls?.attack?.mode ?? 0;
+          const sighted = attackMode();
           await a2.toggleStatusEffect("blinded", { active: true });
-          // The Blinded effect itself, with or without its status: the rule that ends the condition takes the status off
-          // the effect and leaves the effect (dnd5e's condition effect has changes of its own), which still gives its
-          // attackers Advantage: left on actor2 it changed every later attack on it in the session
+          const blinded = a2.effects.get("dnd5eblinded0000");
+          assert.isAbove(blinded?.system.changes.length ?? 0, 0, "the Blinded effect carries the condition's changes");
+          assert.notEqual(attackMode(), sighted, "Blinded: actor2 attacks with Disadvantage");
+          // Should a run leave it: its attackers' Advantage changed every later attack on actor2 in the session
           cleanup.push(() => midi().queueActorEffects(a2, async () => {
             const ids = a2.effects.filter((e: any) => e.id === "dnd5eblinded0000" || e.statuses.has("blinded")).map((e: any) => e.id);
             if (ids.length) await a2.deleteEmbeddedDocuments("ActiveEffect", ids);
           }));
-          return { spell, a2, a3 };
+          /** The condition is ended with its effect: the status, the effect and what the effect did */
+          const notBlinded = () => {
+            assert.isFalse(a2.statuses.has("blinded"), "actor2, healed: no longer Blinded");
+            assert.deepEqual(a2.effects.filter((e: any) => e.id === "dnd5eblinded0000" || e.statuses.has("blinded")).map((e: any) => e.name), [], "no Blinded effect is left");
+            assert.equal(attackMode(), sighted, "its attacks no longer have Disadvantage");
+            assert.notOk(foundry.utils.getProperty(a2, "flags.midi-qol.grants.advantage.attack.all"), "its attackers no longer have Advantage");
+          };
+          return { spell, a2, a3, notBlinded };
         }
         const massHealUse = (spell: any, choices?: object) => midi().completeActivityUse(caster().items.get(spell.id).system.activities.contents[0], {
           consume: { spellSlot: false }, midiOptions: { targetUuids: [getToken(actor2Name)!.document.uuid, getToken(actor3Name)!.document.uuid],
@@ -201,11 +211,11 @@ export function register216SpellOverlayRulesTests() {
         it("216.7 Mass Heal: each target healed by its share of the 700 (not dnd5e's 700 each); conditions end only on those healed", async function () {
           await testMessage("216.7", "Mass Heal shares");
           this.timeout(60000);
-          const { spell, a2, a3 } = await massHeal();
+          const { spell, a2, a3, notBlinded } = await massHeal();
           const before3 = a3.system.attributes.hp.value;
           await massHealUse(spell, { pool: { [getToken(actor2Name)!.document.uuid]: 10, [getToken(actor3Name)!.document.uuid]: 0 } });
           assert.isTrue(await waitFor(() => a2.system.attributes.hp.value === a2.system.attributes.hp.max, 8000), `actor2 healed by its 10 (${a2.system.attributes.hp.value}/${a2.system.attributes.hp.max})`);
-          assert.isFalse(a2.statuses.has("blinded"), "actor2, healed: no longer Blinded");
+          notBlinded();
           await wait(1000);
           assert.equal(a3.system.attributes.hp.value, before3, "actor3, given no share: not healed");
         });
@@ -213,7 +223,7 @@ export function register216SpellOverlayRulesTests() {
         it("216.8 Mass Heal: the form starts each target at its missing hit points; confirmed, both are healed to full", async function () {
           await testMessage("216.8", "Mass Heal form");
           this.timeout(60000);
-          const { spell, a2, a3 } = await massHeal();
+          const { spell, a2, a3, notBlinded } = await massHeal();
           const use = massHealUse(spell);
           let shares: number[] = [];
           const asked = await waitFor(() => {
@@ -227,7 +237,7 @@ export function register216SpellOverlayRulesTests() {
           assert.deepEqual(shares, [10, 25], "each target starts at its missing hit points");
           await use;
           assert.isTrue(await waitFor(() => a2.system.attributes.hp.value === a2.system.attributes.hp.max && a3.system.attributes.hp.value === a3.system.attributes.hp.max, 8000), "both healed to full");
-          assert.isFalse(a2.statuses.has("blinded"), "actor2: no longer Blinded");
+          notBlinded();
         });
 
         it("216.9 Dimension Door from dnd5e's spell scroll: its spell copy has the overlay, and the caster teleports alone", async function () {

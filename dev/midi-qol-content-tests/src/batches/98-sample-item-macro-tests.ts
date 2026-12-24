@@ -395,22 +395,29 @@ export function register98SampleItemMacroTests() {
             const before = hp(orc).value;
             const exploded: any[] = [];
             const hook = Hooks.on("midi-qol.RollComplete" as any, (w: any) => { if (w.activity?.name === "Trigger Explosion") exploded.push(w); });
-            const concentrationSave = waitForHook("dnd5e.rollConcentration", () => true, 15000);
+            // The spell ends as the bead explodes: a concentration save asked of the caster after that is a fault
+            let concentrationSaves = 0;
+            const saveHook = Hooks.on("dnd5e.rollConcentration" as any, (_rolls: any, data: any) => { if (data?.subject === a1) concentrationSaves++; });
+            assert.isTrue(a1.statuses.has("concentrating"), "actor1 concentrates on the bead");
             try {
               await bead().delete();
               assert.isTrue(await waitFor(() => exploded.length > 0, 20000), "the bead explodes when deleted");
-            } finally { Hooks.off("midi-qol.RollComplete" as any, hook); }
-            const workflow = exploded[0];
-            assert.isTrue(workflow.targets.has(orcToken), "Orc2, in the bead's area, is a target");
-            assert.equal(workflow.damageRolls?.[0]?.dice?.[0]?.number, 13, "13d6");
-            await waitFor(() => hp(orc).value < before, 10000);
-            assert.equal(hp(orc).value, before - workflow.damageTotal, "Orc2 takes the damage");
-            // The caster stands in its own blast: its concentration save is rolled after the damage, and a failed one ends
-            // the concentration just as the cleanup would be deleting it (one of the two deletes then failed with
-            // "ActiveEffect ... does not exist"). Waited for here, with what it ends
-            assert.isBelow(hp(a1).value, hp(a1).max, "the caster is caught in its own blast");
-            await concentrationSave;
-            await waitForStable(() => a1.effects.map((e: any) => e.id).join(), 500, 5000);
+              const workflow = exploded[0];
+              assert.isTrue(workflow.targets.has(orcToken), "Orc2, in the bead's area, is a target");
+              assert.equal(workflow.damageRolls?.[0]?.dice?.[0]?.number, 13, "13d6");
+              await waitFor(() => hp(orc).value < before, 10000);
+              assert.equal(hp(orc).value, before - workflow.damageTotal, "Orc2 takes the damage");
+              assert.isBelow(hp(a1).value, hp(a1).max, "the caster is caught in its own blast");
+              // The explosion ends the spell: the caster's concentration on it and its Charging effect, whatever its own
+              // blast does to it (no concentration save is asked for a spell that has ended)
+              assert.isFalse(a1.statuses.has("concentrating"), "the explosion ends the caster's concentration");
+              assert.notOk(named(a1, "Delayed Blast Fireball (Charging)"), "and its Charging effect");
+              await waitForStable(() => a1.effects.map((e: any) => e.id).join(), 500, 5000);
+              assert.equal(concentrationSaves, 0, "no concentration save is asked for a spell that has ended");
+            } finally {
+              Hooks.off("midi-qol.RollComplete" as any, hook);
+              Hooks.off("dnd5e.rollConcentration" as any, saveHook);
+            }
           });
 
           it("98.9 Finger of Death: a humanoid it kills in combat rises as a Zombie in its place at the start of the caster's next turn, its body hidden", async function () {

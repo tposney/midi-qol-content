@@ -74,6 +74,14 @@
           "label": "Delayed Blast Fireball: the bead explodes",
           "do": [
             {
+              "type": "effect",
+              "mode": "remove",
+              "what": {
+                "origin": "this item"
+              },
+              "to": "self"
+            },
+            {
               "type": "use",
               "activity": "dbfTriggerExpl00",
               "to": "area"
@@ -89,16 +97,16 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.2"
+        "version": "14.20.0.3"
       }
     },
     "midi-qol-content": {
-      "stamp": "82e1368c1536"
+      "stamp": "71d733e2c396"
     }
   },
   "system": {
     "description": {
-      "value": "<p>A beam of yellow light flashes from you, then condenses at a chosen point within range as a glowing bead for the duration. When the spell ends, the bead explodes, and each creature in a 20-foot-radius Sphere centered on that point makes a Dexterity saving throw. A creature takes Fire damage equal to the total accumulated damage on a failed save or half as much damage on a successful one.</p>\n<p>The spell's base damage is 12d6, and the damage increases by 1d6 whenever your turn ends and the spell hasn't ended.</p>\n<p>If a creature touches the glowing bead before the spell ends, that creature makes a Dexterity saving throw. On a failed save, the spell ends, causing the bead to explode. On a successful save, the creature can throw the bead up to 40 feet.</p>\n<p><strong>Using a Higher-Level Spell Slot.</strong> The base damage increases by 1d6 for each spell slot level above 7.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: <strong>Place Bead</strong> casts the spell, places the 20-foot sphere (the bead) and starts concentration; at the end of each of your turns the bead gains a charge. When the bead's area ends (the spell ends, concentration is lost, or the bead is deleted because a creature touched it) the bead explodes: each creature in it makes a Dexterity saving throw, taking (12 + charges)d6 Fire damage, half on a success. <strong>Trigger Explosion</strong> is that explosion; it runs by itself.</p></div>",
+      "value": "<p>A beam of yellow light flashes from you, then condenses at a chosen point within range as a glowing bead for the duration. When the spell ends, the bead explodes, and each creature in a 20-foot-radius Sphere centered on that point makes a Dexterity saving throw. A creature takes Fire damage equal to the total accumulated damage on a failed save or half as much damage on a successful one.</p>\n<p>The spell's base damage is 12d6, and the damage increases by 1d6 whenever your turn ends and the spell hasn't ended.</p>\n<p>If a creature touches the glowing bead before the spell ends, that creature makes a Dexterity saving throw. On a failed save, the spell ends, causing the bead to explode. On a successful save, the creature can throw the bead up to 40 feet.</p>\n<p><strong>Using a Higher-Level Spell Slot.</strong> The base damage increases by 1d6 for each spell slot level above 7.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: <strong>Place Bead</strong> casts the spell, places the 20-foot sphere (the bead) and starts concentration; at the end of each of your turns the bead gains a charge. When the bead's area ends (the spell ends, concentration is lost, or the bead is deleted because a creature touched it) the bead explodes: each creature in it makes a Dexterity saving throw, taking (12 + charges)d6 Fire damage, half on a success. The spell ends as it explodes: your concentration on it ends first, so the blast asks you for no concentration save. <strong>Trigger Explosion</strong> is that explosion; it runs by itself.</p></div>",
       "chat": "<p>A beam of yellow light flashes from you, then condenses at a chosen point within range as a glowing bead for the duration. When the spell ends, the bead explodes, and each creature in a 20-foot-radius Sphere centered on that point makes a Dexterity saving throw. A creature takes Fire damage equal to the total accumulated damage on a failed save or half as much damage on a successful one.</p>\n<p>The spell's base damage is 12d6, and the damage increases by 1d6 whenever your turn ends and the spell hasn't ended.</p>\n<p>If a creature touches the glowing bead before the spell ends, that creature makes a Dexterity saving throw. On a failed save, the spell ends, causing the bead to explode. On a successful save, the creature can throw the bead up to 40 feet.</p>\n<p><strong>Using a Higher-Level Spell Slot.</strong> The base damage increases by 1d6 for each spell slot level above 7.</p>"
     },
     "source": {
