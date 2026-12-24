@@ -8,7 +8,7 @@
  * actor2 (36,20), Skeleton1 (37,19) in grid squares of 100 px; every test restores it.
  */
 
-import { resetActors, getActor, getToken, completeActivityUse, completeActivityUseNoFumble, workflowOptions, testMessage, waitFor, waitForHook, updateUserTargets, restoreActors, actor1Name, actor2Name, target2Name, isBonusPrompt, bonusOption, showEveryOffer } from '../helpers.js';
+import { resetActors, getActor, getToken, completeActivityUse, completeActivityUseNoFumble, workflowOptions, testMessage, waitFor, waitForHook, updateUserTargets, restoreActors, actor1Name, actor2Name, target2Name, isBonusPrompt, bonusOption, showEveryOffer, dropOrphanTokens } from '../helpers.js';
 
 const PACK = "Compendium.midi-qol-content.midiqol-sample-items.Item";
 const SCENE = "Ha0MAUFx9RWCQmui";
@@ -80,6 +80,7 @@ export function register83SampleItems1466Tests() {
 
       describe("83. Sample Items 14.6.6 Tests", function () {
         before(async function () {
+          this.timeout(30000);
           await resetActors();
           a1 = getActor(actor1Name); a2 = getActor(actor2Name);
           a1Token = a1.getActiveTokens()[0];
@@ -91,6 +92,7 @@ export function register83SampleItems1466Tests() {
           orcResources = foundry.utils.deepClone(orc._source.system.resources);
         });
         afterEach(async function () {
+          dropOrphanTokens();
           this.timeout(60000);
           updateUserTargets([]);
           if (combat) { await combat.delete(); combat = undefined; }

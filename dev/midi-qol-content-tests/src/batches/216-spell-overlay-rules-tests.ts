@@ -7,7 +7,7 @@
  * up to 700 hit points among its targets, each healed by its share). Also dnd5e's own items with overlays: Dimension
  * Door (from a spell scroll, through the spell copy dnd5e adds), Cloak of Displacement and Stunning Strike.
  */
-import { resetActors, getActor, getToken, testMessage, waitFor, actor1Name, actor2Name, actor3Name, target1Name, target2Name } from '../helpers.js';
+import { resetActors, getActor, getToken, testMessage, waitFor, actor1Name, actor2Name, actor3Name, target1Name, target2Name, dropOrphanTokens } from '../helpers.js';
 
 const SAVE = "t216save00000000";
 const STRIKE = "t216strike000000";
@@ -76,8 +76,10 @@ export function register216SpellOverlayRulesTests() {
       }
 
       describe("216. Spell Overlay Rules Tests", function () {
-        before(async function () { await resetActors(); });
+        before(async function () { this.timeout(30000); await resetActors(); });
         afterEach(async function () {
+          dropOrphanTokens();
+          this.timeout(30000);
           for (const undo of cleanup.splice(0).reverse()) { try { await undo(); } catch { /* gone */ } }
           for (const name of [target1Name, target2Name]) {
             const actor: any = getToken(name)?.actor;
@@ -183,7 +185,13 @@ export function register216SpellOverlayRulesTests() {
             cleanup.push(() => actor.update({ "system.attributes.hp.value": actor.system.attributes.hp.max }));
           }
           await a2.toggleStatusEffect("blinded", { active: true });
-          cleanup.push(() => a2.statuses.has("blinded") ? a2.toggleStatusEffect("blinded", { active: false }) : undefined);
+          // The Blinded effect itself, with or without its status: the rule that ends the condition takes the status off
+          // the effect and leaves the effect (dnd5e's condition effect has changes of its own), which still gives its
+          // attackers Advantage: left on actor2 it changed every later attack on it in the session
+          cleanup.push(() => midi().queueActorEffects(a2, async () => {
+            const ids = a2.effects.filter((e: any) => e.id === "dnd5eblinded0000" || e.statuses.has("blinded")).map((e: any) => e.id);
+            if (ids.length) await a2.deleteEmbeddedDocuments("ActiveEffect", ids);
+          }));
           return { spell, a2, a3 };
         }
         const massHealUse = (spell: any, choices?: object) => midi().completeActivityUse(caster().items.get(spell.id).system.activities.contents[0], {

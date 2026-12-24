@@ -4,7 +4,7 @@
  * The overlays that pair a monster's attack with its saving throw (Bite (Werewolf) and the like), each for the item
  * with its two activities. Other Activity Default is None for the batch: nothing pairs without an overlay.
  */
-import { resetActors, getActor, getToken, workflowOptions, testMessage, waitFor, actor1Name, target2Name } from '../helpers.js';
+import { resetActors, getActor, getToken, workflowOptions, testMessage, waitFor, actor1Name, target2Name, dropOrphanTokens } from '../helpers.js';
 
 const OVERLAYS = "midi-qol-content.midiqol-overlays";
 const ACTORS = "dnd5e.actors24";
@@ -33,14 +33,24 @@ export function register199AttackRiderOverlayTests() {
 
       describe("199. Attack Rider Overlay Tests", function () {
         before(async function () {
+          this.timeout(30000);
           await resetActors();
           was = midi().configSettings().defaultOtherActivity;
           midi().configSettings().defaultOtherActivity = "none";
           const pack = game.packs!.get(OVERLAYS) as any;
           riders = (await pack.getDocuments()).filter((o: any) => flagOf(o)?.hasActivities?.length);
         });
-        after(async function () { midi().configSettings().defaultOtherActivity = was; });
-        afterEach(async function () { for (const undo of cleanup.splice(0).reverse()) await undo(); });
+        after(async function () { this.timeout(30000); midi().configSettings().defaultOtherActivity = was; });
+        afterEach(async function () {
+          dropOrphanTokens();
+          this.timeout(30000);
+          for (const undo of cleanup.splice(0).reverse()) await undo();
+          // The bites' targets are left hurt (199.4, 199.5): their hit points back, as the batch found them
+          for (const token of canvas!.scene!.tokens) {
+            const hp = (token.actor as any)?.system.attributes.hp;
+            if (hp && hp.value < hp.max) await token.actor!.update({ "system.attributes.hp.value": hp.max } as any);
+          }
+        });
 
         it("199.1 each rider overlay names its item's attack and save, and pairs them", async function () {
           await testMessage("199.1", "rider overlays' shape");

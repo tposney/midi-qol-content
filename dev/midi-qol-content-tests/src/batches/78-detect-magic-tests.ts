@@ -6,7 +6,7 @@
  * marked in the region editor), and unseen creatures as unseen. actor1 casts; Orc2 is 5 feet south of it.
  */
 
-import { resetActors, getActor, getToken, completeActivityUse, workflowOptions, testMessage, waitFor, waitForHook, updateUserTargets, restoreActors, actor1Name, actor2Name, target2Name } from '../helpers.js';
+import { resetActors, getActor, getToken, completeActivityUse, workflowOptions, testMessage, waitFor, waitForHook, updateUserTargets, restoreActors, actor1Name, actor2Name, target2Name, dropOrphanTokens } from '../helpers.js';
 
 const PACK = "Compendium.midi-qol-content.midiqol-sample-items.Item";
 const SCENE = "Ha0MAUFx9RWCQmui";
@@ -45,6 +45,7 @@ export function register78DetectMagicTests() {
 
       describe("78. Detect Magic Tests", function () {
         before(async function () {
+          this.timeout(30000);
           await resetActors();
           a1 = getActor(actor1Name); a2 = getActor(actor2Name);
           orc = (getToken(target2Name) as any).actor;
@@ -55,6 +56,7 @@ export function register78DetectMagicTests() {
           start = Date.now();
         });
         afterEach(async function () {
+          dropOrphanTokens();
           this.timeout(60000);
           updateUserTargets([]);
           await restoreActors([a1, a2, orc], (e: any) => !e.transfer && (e._stats?.createdTime ?? 0) > start);

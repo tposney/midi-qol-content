@@ -67,6 +67,7 @@ export function register76SampleAutomationTests() {
 
       describe("76. Sample Automation Tests", function () {
         before(async function () {
+          this.timeout(30000);
           await resetActors();
           actor = getActor(actor1Name);
           actorToken = actor.getActiveTokens()[0];
@@ -75,10 +76,16 @@ export function register76SampleAutomationTests() {
           orcPosition = { x: orcToken.document.x, y: orcToken.document.y };
         });
         afterEach(async function () {
+          this.timeout(30000);
           updateUserTargets([]);
           if (combat) { await combat.delete(); combat = undefined; }
           await restoreActors([actor, orc], (e: any) => e.name.startsWith("zz ") || ["dead", "poisoned", "restrained", "prone"].some(s => e.statuses.has(s))
             || e.flags?.["midi-qol"]?.auraImmune || e.flags?.["midi-qol"]?.fearAuraImmune);
+          // A burst catches the creatures beside the Orc too (76.7's hurts actor2 and Skeleton1): every creature's hit points back
+          for (const token of canvas!.scene!.tokens) {
+            const hp = (token.actor as any)?.system.attributes.hp;
+            if (hp && hp.value < hp.max) await token.actor!.update({ "system.attributes.hp.value": hp.max } as any);
+          }
           for (const { actor: owner, id } of created.splice(0)) if (owner.items.has(id)) await owner.deleteEmbeddedDocuments("Item", [id]);
           if (orcToken.document.x !== orcPosition.x || orcToken.document.y !== orcPosition.y) await orcToken.document.update(orcPosition, { animate: false, isUndo: true } as any);
           for (const app of [...foundry.applications.instances.values()] as any[]) if (app.rendered && app.constructor.name === "DialogApp") await app.close();

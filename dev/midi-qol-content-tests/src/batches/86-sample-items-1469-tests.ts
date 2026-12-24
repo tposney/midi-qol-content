@@ -7,7 +7,7 @@
  * at a time. actor1 uses them on Orc2, 5 ft away. Also the 2024 Nature's Ward (86.7).
  */
 
-import { resetActors, getActor, getToken, workflowOptions, testMessage, waitFor, busyWait, actor1Name, target2Name } from '../helpers.js';
+import { resetActors, getActor, getToken, workflowOptions, testMessage, waitFor, busyWait, actor1Name, target2Name, dropOrphanTokens } from '../helpers.js';
 
 const PACK = "Compendium.midi-qol-content.midiqol-sample-items.Item";
 const SCENE = "Ha0MAUFx9RWCQmui";
@@ -52,6 +52,8 @@ export function register86SampleItems1469Tests() {
         });
 
         afterEach(async function () {
+
+          dropOrphanTokens();
           this.timeout(30000);
           if (combat) await combat.delete();
           combat = undefined;

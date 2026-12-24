@@ -5,7 +5,7 @@
  * flags.midi-qol.actions.attacksMax, a number field from 1: the highest feature wins in any order, a limit applied
  * after the upgrades (Slow: override 1, default priority 50) still applies, 0 allows no weapon attacks.
  */
-import { resetActors, getActor, getActorItem, testMessage, waitFor, actor1Name } from '../helpers.js';
+import { resetActors, getActor, getActorItem, testMessage, waitFor, actor1Name, dropOrphanTokens } from '../helpers.js';
 
 export function register219ExtraAttackOverlayTests() {
   globalThis.quench.registerBatch(
@@ -35,13 +35,14 @@ export function register219ExtraAttackOverlayTests() {
 
       describe("219. Extra Attack Overlay Tests", function () {
         before(async function () {
+          this.timeout(30000);
           await resetActors();
           actor = getActor(actor1Name);
           savedEnforce = midi().configSettings().enforceActions;
           midi().configSettings().enforceActions = "all";
         });
-        after(async function () { midi().configSettings().enforceActions = savedEnforce; });
-        afterEach(async function () { for (const undo of cleanup.splice(0).reverse()) await undo(); });
+        after(async function () { this.timeout(30000); midi().configSettings().enforceActions = savedEnforce; });
+        afterEach(async function () { this.timeout(30000); dropOrphanTokens(); for (const undo of cleanup.splice(0).reverse()) await undo(); });
 
         it("219.1 Extra Attack's overlay sets attacksMax 2 through its effect", async function () {
           await testMessage("219.1", "extra attack overlay");

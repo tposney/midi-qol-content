@@ -7,7 +7,7 @@
  * Twilight Shroud, Psychic Defenses, Inspiring Help, Phantasmal Creatures, Necklace of Adaptation, Gloves of Missile
  * Snaring, Shining Smite, Menacing Attack and Sacred Flame. actor1 uses them on Orc2 (5 ft away).
  */
-import { resetActors, getActor, getToken, updateUserTargets, testMessage, actor1Name, actor2Name, target2Name, workflowOptions, completeItemUseNoFumble, promptChoices, bonusOption, waitFor } from '../helpers.js';
+import { resetActors, getActor, getToken, updateUserTargets, testMessage, actor1Name, actor2Name, target2Name, workflowOptions, completeItemUseNoFumble, promptChoices, bonusOption, waitFor, dropOrphanTokens } from '../helpers.js';
 
 const PACK = "Compendium.midi-qol-content.midiqol-sample-items.Item";
 /** The Metamagic options are overlays (of dnd5e's features): midi's overlays pack */
@@ -249,6 +249,7 @@ export function register148EntrySampleItemsTests() {
           swordId = sword.id;
         });
         afterEach(async function () {
+          dropOrphanTokens();
           this.timeout(30000);
           for (const undo of cleanup.splice(0).reverse()) { try { await undo(); } catch (err) { console.error("148 cleanup", err); } }
           updateUserTargets([]);

@@ -125,6 +125,7 @@ export function register77SampleItemTests() {
 
       describe("77. Sample Item Tests", function () {
         before(async function () {
+          this.timeout(30000);
           await resetActors();
           a1 = getActor(actor1Name); a2 = getActor(actor2Name);
           a1Token = a1.getActiveTokens()[0]; a2Token = a2.getActiveTokens()[0];
@@ -481,12 +482,13 @@ export function register77SampleItemTests() {
             return done.then(() => workflow);
           }
           beforeEach(async function () {
+            this.timeout(30000);
             fontSpent = font().system.uses.spent;
             await font().update({ "system.uses.spent": 0 });
             fontSpent = 0;
             await a2.update({ "system.spells.spell2.value": 3, "system.spells.spell3.value": 3 });
           });
-          afterEach(async function () { await font().update({ "system.uses.spent": 0 }); });
+          afterEach(async function () { this.timeout(30000); await font().update({ "system.uses.spent": 0 }); });
 
           it("77.27 Innate Sorcery: +1 spell save DC and advantage on Sorcerer spell attacks", async function () {
             await testMessage("77.27", "Innate Sorcery");
@@ -569,18 +571,24 @@ export function register77SampleItemTests() {
               activities: { zzClawAttack0000: { _id: "zzClawAttack0000", type: "attack", activation: { type: "action" }, target: { affects: { type: "creature", count: "1" } },
                 range: { units: "any" }, attack: { bonus: "50", type: { value: "melee", classification: "weapon" } },
                 damage: { includeBase: false, parts: [{ custom: { enabled: true, formula }, types: ["slashing"] }] }, midiProperties: { forceConsumeDialog: "never" } } } } });
-            const noDamage = await claw("0");
-            const offered = waitApp(a => a.constructor.name === "ReactionDialog", 4000);
-            await use(noDamage, undefined, [orcToken]);
-            assert.notOk(await offered, "a hit for no damage offers nothing");
-            const damaging = await claw("2");
-            const struck = hpChange(a1, 20000);
-            const attack = use(damaging, undefined, [orcToken]);
-            assert.isTrue(await react("Retribution"), "a hit that deals damage offers Retribution");
-            const usage = await waitApp(app => app.constructor.name.endsWith("ActivityUsageDialog"), 3000);
-            usage?.element.querySelector('button[data-action="use"]')?.click();
-            await attack;
-            assert.isTrue(await struck, "actor1 takes Retribution's damage");
+            // Every d20 an 11: a natural 1 misses whatever the +50 (1 in 20), and a miss deals no damage, so nothing is offered
+            const random = CONFIG.Dice.randomUniform;
+            CONFIG.Dice.randomUniform = () => 1 - 10.5 / 20;
+            try {
+              const noDamage = await claw("0");
+              const offered = waitApp(a => a.constructor.name === "ReactionDialog", 4000);
+              const harmless = await use(noDamage, undefined, [orcToken]);
+              assert.equal(harmless.hitTargets.size, 1, "the claw for no damage hits");
+              assert.notOk(await offered, "a hit for no damage offers nothing");
+              const damaging = await claw("2");
+              const struck = hpChange(a1, 20000);
+              const attack = use(damaging, undefined, [orcToken]);
+              assert.isTrue(await react("Retribution"), "a hit that deals damage offers Retribution");
+              const usage = await waitApp(app => app.constructor.name.endsWith("ActivityUsageDialog"), 3000);
+              usage?.element.querySelector('button[data-action="use"]')?.click();
+              await attack;
+              assert.isTrue(await struck, "actor1 takes Retribution's damage");
+            } finally { CONFIG.Dice.randomUniform = random; }
           });
 
           it("77.40 Unnerving Gaze: Frightened on a failure until the end of the target's turn; a success makes the target immune for 24 hours", async function () {
@@ -942,6 +950,7 @@ export function register77SampleItemTests() {
           let tokensBefore = new Set<string>(), lightsBefore = new Set<string>();
           // Attacks here must hit (a hard-to-hit target has AC 1): no natural 1 misses.
           beforeEach(async function () {
+            this.timeout(30000);
             tokensBefore = new Set(scene().tokens.map((t: any) => t.id));
             lightsBefore = new Set(scene().lights.map((l: any) => l.id));
             for (const actor of [a1, a2, orc]) await actor.setFlag("midi-qol", "noFumble.all", true);

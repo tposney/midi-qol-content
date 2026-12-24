@@ -7,7 +7,7 @@
  *
  * "test scene": actor1 at (3600, 1800); Orc2 at (3600, 1900), 5 ft south of it; actor2 at (3600, 2000), 10 ft south.
  */
-import { resetActors, getActor, getToken, workflowOptions, testMessage, waitFor, promptChoices, bonusOption, updateUserTargets, completeActivityUse, actor1Name, actor2Name, target2Name } from '../helpers.js';
+import { resetActors, getActor, getToken, workflowOptions, testMessage, waitFor, promptChoices, bonusOption, updateUserTargets, completeActivityUse, actor1Name, actor2Name, target2Name, dropOrphanTokens } from '../helpers.js';
 
 const SAMPLES = "midi-qol-content.midiqol-sample-items";
 const PHB_FEATS = "dnd-players-handbook.feats";
@@ -75,6 +75,7 @@ export function register212MovementSampleTests() {
 
       describe("212. Movement Sample Tests", function () {
         before(async function () {
+          this.timeout(30000);
           await resetActors();
           mover = getToken(actor1Name)!.document;
           orc = getToken(target2Name)!.document;
@@ -87,6 +88,7 @@ export function register212MovementSampleTests() {
           if (npcTactics) await game.settings.set("npc-tactics" as any, "opportunityAttacks" as any, false as any);
         });
         after(async function () {
+          this.timeout(30000);
           Object.assign(MQ().configSettings(), saved);
           if (npcTactics) await game.settings.set("npc-tactics" as any, "opportunityAttacks" as any, true as any);
           await resetActors();
@@ -95,6 +97,8 @@ export function register212MovementSampleTests() {
           if (orc.y - mover.y !== g() || orc.x !== mover.x || ally.y - mover.y !== 2 * g() || ally.x !== mover.x) this.skip();
         });
         afterEach(async function () {
+          dropOrphanTokens();
+          this.timeout(30000);
           for (const app of reactionDialogs()) await app.close();
           for (const undo of cleanup.splice(0).reverse()) { try { await undo(); } catch { /* gone */ } }
           await settle(800);

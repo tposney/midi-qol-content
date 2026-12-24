@@ -5,7 +5,7 @@
  * the spell says. Cantrips: Chill Touch, Eldritch Blast, Guidance, Resistance, Produce Flame, Shocking Grasp, Starry
  * Wisp, True Strike, Vicious Mockery, Spare the Dying. Eldritch Blast's beams are strikes (218.11–218.13). 1st level: 218.14–218.29. 2nd level: 218.30–218.40. 3rd level: 218.41–218.49. Darkness (2nd level): 218.50. Silence (2nd level): 218.59. Entangle (1st level): 218.60. Web (2nd level): 218.61. Spike Growth (2nd level): 218.62. Fog Cloud (1st level): 218.63. Pass without Trace (2nd level): 218.64. Hunter's Mark finding its quarry (1st level): 218.65. Protection from Evil and Good against charms (1st level): 218.66. Hideous Laughter's Prone (1st level): 218.67. Detect Evil and Good (1st level): 218.68. Wind Wall (3rd level): 218.69. Glyph of Warding (3rd level): 218.70. True Strike's normal type, and the weapon afterwards: 218.82. (Sacred Flame and Shillelagh are the sample items' rules: 77.)
  */
-import { resetActors, getActor, getToken, testMessage, waitFor, actor1Name, actor2Name, target1Name, target2Name, target3Name, TEST_SCENE_ID } from '../helpers.js';
+import { resetActors, getActor, getToken, testMessage, waitFor, actor1Name, actor2Name, target1Name, target2Name, target3Name, TEST_SCENE_ID, dropOrphanTokens } from '../helpers.js';
 
 const PACK = "Compendium.midi-qol-content.midiqol-srd-items.Item";
 const DAMAGE = "t218damage000000";
@@ -183,7 +183,7 @@ export function register218SrdSpellTests() {
       }
 
       describe("218. SRD Spell Tests", function () {
-        before(async function () { await resetActors(); });
+        before(async function () { this.timeout(30000); await resetActors(); });
         // The test actors' effects before each test: any effect a test leaves (a concentration spell's copies have the
         // caster's concentration as their origin, a status may have none) is deleted after it
         const testActors = () => [caster(), getActor(actor2Name) as any, orc1().actor, orc2().actor, skeleton().actor];
@@ -192,6 +192,8 @@ export function register218SrdSpellTests() {
           effectsBefore = new Map(testActors().map((a: any) => [a.uuid, new Set(a.effects.map((e: any) => e.id))]));
         });
         afterEach(async function () {
+          dropOrphanTokens();
+          this.timeout(30000);
           // Concentration first, before its spell or a combat goes: its dependents go with it
           for (const e of caster().effects.filter((e: any) => e.statuses.has("concentrating"))) await e.delete().catch(() => undefined);
           await wait(500);
@@ -731,12 +733,16 @@ export function register218SrdSpellTests() {
         it("218.83 Protection from Evil and Good: a player character whose species is a Fey attacks with Disadvantage (its type, not its species' name)", async function () {
           await testMessage("218.83", "Protection from Evil and Good, a Fey character");
           this.timeout(60000);
+          // Dice high: the Humanoid's strike hits the protected caster for 1, and the caster's concentration save (DC 10 at
+          // +0) must be made, or the protection is gone before the Fey attacks (9 or less on that d20: 2 runs in 5)
+          rolls();
           const attacker: any = getActor(actor2Name);
           const protection = await spell("phbEvilAndGoodPr");
           await use(protection, undefined, [casterToken()]);
           const [strike] = await made(attacker, [strikeFeat]);
           const plain = await use(strike, STRIKE, [casterToken()]);
           assert.isFalse(!!plain?.disadvantage, "as a Humanoid: no Disadvantage");
+          assert.ok(effectNamed(casterToken(), "Protected"), "the caster, hit, keeps its concentration and the protection");
           const species = attacker._source.system.details.race;
           const [fairy] = await made(attacker, [{ name: "218 Fairy", type: "race", system: { type: { value: "fey" } } }]);
           cleanup.push(() => attacker.update({ "system.details.race": species }));

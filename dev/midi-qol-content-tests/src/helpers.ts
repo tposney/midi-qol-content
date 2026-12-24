@@ -100,7 +100,9 @@ export async function restoreActors(actors: any[], isTemp: (effect: any) => bool
     if (!concentration.length) continue;
     // Its dependents (on any creature) go after it, in their own time: wait until they have.
     const dependents = concentration.flatMap((e: any) => e.getDependents?.() ?? []).map((d: any) => d.uuid);
-    await actor.deleteEmbeddedDocuments("ActiveEffect", concentration.map((e: any) => e.id));
+    // A rule or a combat's end may be ending the same concentration: one already gone is done
+    try { await actor.deleteEmbeddedDocuments("ActiveEffect", concentration.map((e: any) => e.id).filter((id: string) => actor.effects.has(id))); }
+    catch (err: any) { if (!/does not exist/.test(String(err?.message ?? err))) throw err; }
     await waitFor(() => dependents.every((uuid: string) => !fromUuidSync(uuid)), 5000);
   }
   for (const actor of actors) {
@@ -123,6 +125,7 @@ export async function restoreActors(actors: any[], isTemp: (effect: any) => bool
   }
   await waitFor(() => followers.every(uuid => !fromUuidSync(uuid)), 5000);
   await waitForStable(effectCount, 400, 5000);
+  dropOrphanTokens();
 }
 
 /**
@@ -303,6 +306,33 @@ export async function deleteAllEffects(actor: any): Promise<void> {
   else await remove();
 }
 
+/**
+ * Token documents registered as an actor's own that are not in their scene are dropped. Core registers every
+ * TokenDocument with its base actor as it is initialised, the id-less one built while a token is being created too, and
+ * never takes that one off; dnd5e's TokenDocument5e#_onRelatedUpdate then reads its `object` at the actor's next
+ * embedded update, which makes it a canvas Token that is never drawn (no mesh). From then on the actor's next special
+ * status (Invisible) throws inside its data preparation, on every later test of the page session: "Cannot read
+ * properties of undefined (reading 'filters')". Unregistered here, their undrawn objects destroyed.
+ * @returns what was dropped
+ */
+export function dropOrphanTokens(): string[] {
+  const dropped: string[] = [];
+  for (const actor of (game.actors ?? []) as Iterable<any>) {
+    for (const token of [...(actor.getDependentTokens?.() ?? [])] as any[]) {
+      // Only a document that was never created (no id) and whose object, if it has one, was never drawn (no mesh): a
+      // placement's live preview and a token being deleted are core's, and destroying a drawn token's object breaks the canvas
+      if (token.id || token._object?.mesh) continue;
+      dropped.push(`${actor.name}: ${token.name}${token._object ? " (with an undrawn canvas object)" : ""}`);
+      try { token._object?.destroy?.({ children: true }); } catch { /* never drawn */ }
+      token._object = null;
+      // Core makes no new object for a destroyed document
+      token._destroyed = true;
+      actor._unregisterDependentToken?.(token);
+    }
+  }
+  return dropped;
+}
+
 export async function resetActors() {
   // Every token on the viewed scene loses its effects and HP below its maximum: never on another scene.
   if (canvas?.scene?.id !== TEST_SCENE_ID) {
@@ -317,6 +347,7 @@ export async function resetActors() {
     console.warn("midi-qol-tests | fetchParams failed:", err);
   }
 
+  dropOrphanTokens();
   await restoreTokenPositions();
 
   const midiFlags = ["advantage", "disadvantage", "noAdvantage", "noDisadvantage", "grants", "fail", "min", "max", "critical", "noCritical", "fumble", "noFumble", "superSaver", "semiSuperSaver", "magicResistance"];

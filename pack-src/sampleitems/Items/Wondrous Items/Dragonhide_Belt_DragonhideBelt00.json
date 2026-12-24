@@ -36,11 +36,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.1"
+        "version": "14.20.0.2"
       }
     },
     "midi-qol-content": {
-      "stamp": "b7d6563e63a7"
+      "stamp": "0df4853b7f87"
     }
   },
   "system": {

@@ -6,7 +6,7 @@
  * actor1 (36,18), Orc2 (36,19), actor2 (36,20), Skeleton1 (37,19) in grid squares of 100 px; every test restores it.
  */
 
-import { resetActors, getActor, getToken, completeActivityUse, workflowOptions, testMessage, waitFor, updateUserTargets, restoreActors, actor1Name, actor2Name, target2Name, target3Name, bonusOption } from '../helpers.js';
+import { resetActors, getActor, getToken, completeActivityUse, workflowOptions, testMessage, waitFor, waitForHook, waitForStable, updateUserTargets, restoreActors, actor1Name, actor2Name, target2Name, target3Name, bonusOption } from '../helpers.js';
 
 const PACK = "Compendium.midi-qol-content.midiqol-sample-items.Item";
 const SCENE = "Ha0MAUFx9RWCQmui";
@@ -131,6 +131,7 @@ export function register98SampleItemMacroTests() {
 
       describe("98. Sample Item Macro Tests", function () {
         before(async function () {
+          this.timeout(30000);
           await resetActors();
           a1 = getActor(actor1Name); a2 = getActor(actor2Name);
           a1Token = a1.getActiveTokens()[0]; a2Token = a2.getActiveTokens()[0];
@@ -166,6 +167,8 @@ export function register98SampleItemMacroTests() {
           for (const { actor, id } of created.splice(0)) if (actor.items.has(id)) await actor.deleteEmbeddedDocuments("Item", [id]).catch(() => null);
           await a1.update({ "system.spells": slots.a1 }); await a2.update({ "system.spells": slots.a2 });
           for (const key of Object.keys(a1._source.flags?.["midi-qol"] ?? {})) if (!flagsBefore.has(key)) await a1.unsetFlag("midi-qol", key);
+          // A once-a-turn rule's record on its bearer is the test's (98.22's Marked on Orc2 left one in the world for good)
+          for (const actor of sceneActors()) if (actor.getFlag("midi-qol", "entryLimits") !== undefined) await actor.unsetFlag("midi-qol", "entryLimits");
           const newTokens = scene().tokens.filter((t: any) => !tokensBefore.has(t.id)).map((t: any) => t.id);
           if (newTokens.length) await scene().deleteEmbeddedDocuments("Token", newTokens);
           for (const actor of game.actors!.contents) if (!actorsBefore.has(actor.id!)) await actor.delete();
@@ -392,6 +395,7 @@ export function register98SampleItemMacroTests() {
             const before = hp(orc).value;
             const exploded: any[] = [];
             const hook = Hooks.on("midi-qol.RollComplete" as any, (w: any) => { if (w.activity?.name === "Trigger Explosion") exploded.push(w); });
+            const concentrationSave = waitForHook("dnd5e.rollConcentration", () => true, 15000);
             try {
               await bead().delete();
               assert.isTrue(await waitFor(() => exploded.length > 0, 20000), "the bead explodes when deleted");
@@ -401,6 +405,12 @@ export function register98SampleItemMacroTests() {
             assert.equal(workflow.damageRolls?.[0]?.dice?.[0]?.number, 13, "13d6");
             await waitFor(() => hp(orc).value < before, 10000);
             assert.equal(hp(orc).value, before - workflow.damageTotal, "Orc2 takes the damage");
+            // The caster stands in its own blast: its concentration save is rolled after the damage, and a failed one ends
+            // the concentration just as the cleanup would be deleting it (one of the two deletes then failed with
+            // "ActiveEffect ... does not exist"). Waited for here, with what it ends
+            assert.isBelow(hp(a1).value, hp(a1).max, "the caster is caught in its own blast");
+            await concentrationSave;
+            await waitForStable(() => a1.effects.map((e: any) => e.id).join(), 500, 5000);
           });
 
           it("98.9 Finger of Death: a humanoid it kills in combat rises as a Zombie in its place at the start of the caster's next turn, its body hidden", async function () {
