@@ -117,7 +117,7 @@ export function register212MovementSampleTests() {
           this.timeout(40000);
           const combat = await inCombat([mover, orc]);
           // The second Dash of a turn is another action (Action Surge): allowed while Enforce actions only displays
-          const dash = () => MQ().interactions.run("midi-qol.dash", mover);
+          const dash = () => MQ().genericActions.run("midi-qol.dash", mover);
           const before = MQ().economy.movement(mover);
           assert.equal(before.allowed, before.speed, "one Speed before");
           assert.isTrue((await dash()).done, "Dash done");
@@ -134,7 +134,7 @@ export function register212MovementSampleTests() {
           await testMessage("212.2", "Disengage action");
           this.timeout(40000);
           const combat = await inCombat([mover, orc]);
-          assert.isTrue((await MQ().interactions.run("midi-qol.disengage", mover)).done, "Disengage done");
+          assert.isTrue((await MQ().genericActions.run("midi-qol.disengage", mover)).done, "Disengage done");
           assert.ok(await waitFor(() => mover.actor.statuses.has("disengaged"), 3000), "Disengaged");
           await movesFreely([east(3)], "when Disengaged");
           await goHome();
