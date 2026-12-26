@@ -2,7 +2,7 @@
   "name": "Fire Shield",
   "system": {
     "description": {
-      "value": "<p>Wispy flames wreathe your body for the duration, shedding Bright Light in a 10-foot radius and Dim Light for an additional 10 feet.</p><p>The flames provide you with a warm shield or a chill shield, as you choose. The warm shield grants you Resistance to Cold damage, and the chill shield grants you Resistance to Fire damage.</p><p>In addition, whenever a creature within 5 feet of you hits you with a melee attack roll, the shield erupts with flame. The attacker takes [[/damage 2d8 type=fire]] damage from a warm shield or [[/damage 2d8 type=cold]] damage from a chill shield.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: you choose the warm or the chill shield as you cast. A creature within 5 feet that hits you with a melee attack takes 2d8 Fire damage (warm) or 2d8 Cold damage (chill). The light is not automated.</p></div>",
+      "value": "<p>Wispy flames wreathe your body for the duration, shedding Bright Light in a 10-foot radius and Dim Light for an additional 10 feet.</p><p>The flames provide you with a warm shield or a chill shield, as you choose. The warm shield grants you Resistance to Cold damage, and the chill shield grants you Resistance to Fire damage.</p><p>In addition, whenever a creature within 5 feet of you hits you with a melee attack roll, the shield erupts with flame. The attacker takes [[/damage 2d8 type=fire]] damage from a warm shield or [[/damage 2d8 type=cold]] damage from a chill shield.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: you choose the warm or the chill shield as you cast. A creature within 5 feet that hits you with a melee attack takes 2d8 Fire damage (warm) or 2d8 Cold damage (chill). The type is fixed by that choice: nothing is asked when the shield erupts, and dnd5e's separate Flame Eruption activity (which asked for the type each time) is removed. The light is not automated.</p></div>",
       "chat": ""
     },
     "source": {
@@ -144,96 +144,6 @@
         "name": "Cast Spell",
         "midiProperties": {
           "chooseEffects": true
-        }
-      },
-      "ZNDW6cWg63TV9nKO": {
-        "type": "damage",
-        "name": "Flame Eruption",
-        "_id": "ZNDW6cWg63TV9nKO",
-        "sort": 0,
-        "activation": {
-          "type": "special",
-          "override": true,
-          "condition": "a creature within 5 feet hits you with a melee attack"
-        },
-        "consumption": {
-          "scaling": {
-            "allowed": false
-          },
-          "spellSlot": false,
-          "targets": []
-        },
-        "description": {
-          "chatFlavor": "",
-          "value": ""
-        },
-        "duration": {
-          "units": "inst",
-          "concentration": false,
-          "override": true,
-          "expiry": null
-        },
-        "effects": [],
-        "range": {
-          "units": "ft",
-          "override": true,
-          "special": "",
-          "value": "5"
-        },
-        "target": {
-          "template": {
-            "contiguous": false,
-            "units": "ft",
-            "type": "",
-            "stationary": false
-          },
-          "affects": {
-            "choice": false,
-            "type": "creature",
-            "count": "1",
-            "special": "attacking creature"
-          },
-          "override": true,
-          "prompt": true
-        },
-        "uses": {
-          "spent": 0,
-          "recovery": [],
-          "max": ""
-        },
-        "damage": {
-          "critical": {
-            "allow": false
-          },
-          "parts": [
-            {
-              "custom": {
-                "enabled": false,
-                "formula": ""
-              },
-              "number": 2,
-              "denomination": 8,
-              "bonus": "",
-              "types": [
-                "cold",
-                "fire"
-              ],
-              "scaling": {
-                "mode": "",
-                "number": 1
-              },
-              "modifiers": []
-            }
-          ]
-        },
-        "img": "",
-        "behaviors": [],
-        "flags": {},
-        "visibility": {
-          "level": {},
-          "requireAttunement": false,
-          "requireIdentification": false,
-          "requireMagic": false
         }
       }
     },
@@ -416,11 +326,11 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "921e800ae22a"
+      "stamp": "443e0b4f41b7"
     }
   },
   "_stats": {

@@ -2337,6 +2337,196 @@ export function register218SrdSpellTests() {
           assert.isTrue(await waitFor(() => !concentrating(), 8000), "with no Temporary Hit Points left the spell ends");
           assert.isTrue(await waitFor(() => !form() && mine().length === 1, 10000), "and the target returns to its own form");
         });
+
+        it("218.106 Hold Monster: the target repeats the save at its turn end; a success ends it", async function () {
+          await testMessage("218.106", "Hold Monster");
+          this.timeout(60000);
+          rolls(false);
+          const hold = await spell("phbsplHoldMonste");
+          await use(hold, undefined, [orc2()]);
+          assert.isTrue(await waitFor(() => orc2().actor.statuses.has("paralyzed"), 5000), "Paralyzed");
+          rolls(true);
+          await targetTurnEnds(orc2());
+          assert.isTrue(await waitFor(() => !orc2().actor.statuses.has("paralyzed"), 8000), "the save at its turn end ends it");
+        });
+
+        it("218.107 Dominate Person: damage brings a save, which ends it on a success", async function () {
+          await testMessage("218.107", "Dominate Person");
+          this.timeout(60000);
+          rolls(false);
+          const dominate = await spell("phbsplDominatePe");
+          const [hurt] = await made(caster(), [damageFeat("1", "bludgeoning")]);
+          await use(dominate, undefined, [orc2()]);
+          assert.ok(effectNamed(orc2(), "Dominated"), "Dominated");
+          await use(hurt, DAMAGE, [orc2()]);
+          await wait(1500);
+          assert.ok(effectNamed(orc2(), "Dominated"), "a failed save keeps it");
+          rolls(true);
+          await use(hurt, DAMAGE, [orc2()]);
+          assert.isTrue(await waitFor(() => !effectNamed(orc2(), "Dominated"), 8000), "the save ends it");
+        });
+
+        /** A level 5 cloud: the save as it appears, at a turn's end in it and on entering it, once a turn; `each` the damage of one failed save with the dice low */
+        async function cloudSaves(id: string, each: number) {
+          rolls(false);
+          const cloud = await spell(id);
+          const o = orc1().document, size = canvas!.grid!.size;
+          keepPlace(orc1());
+          // West of the others, so that only Orc1 is in the 20-foot sphere
+          await o.update({ x: o.x - 4 * size }, { animate: false, teleport: true });
+          await wait(400);
+          const inside = { x: o.x, y: o.y }, outside = { x: o.x - 8 * size, y: o.y };
+          const full = hp(orc1());
+          placeAt(orc1());
+          await use(cloud, "dnd5eactivity000", [orc1()]);
+          assert.isTrue(await waitFor(() => full - hp(orc1()) === each, 8000), `the save as it appears: ${full - hp(orc1())}`);
+          await targetTurnEnds(orc1());
+          assert.isTrue(await waitFor(() => full - hp(orc1()) === 2 * each, 8000), `the save ending its turn there: ${full - hp(orc1())}`);
+          const goes = async (to: { x: number, y: number }) => { await o.move([to], { animate: false }); await wait(1500); };
+          await goes(outside);
+          await goes(inside);
+          assert.isTrue(await waitFor(() => full - hp(orc1()) === 3 * each, 8000), `the save entering it, on another turn: ${full - hp(orc1())}`);
+          await goes(outside);
+          await goes(inside);
+          await wait(1500);
+          assert.equal(full - hp(orc1()), 3 * each, "entering again on the same turn brings no second save");
+        }
+
+        it("218.108 Cloudkill: 5d8 Poison as the fog appears, ending a turn in it and entering it, once a turn", async function () {
+          await testMessage("218.108", "Cloudkill");
+          this.timeout(120000);
+          await cloudSaves("phbsplCloudkill0", 5);
+        });
+
+        it("218.109 Insect Plague: 4d10 Piercing as the swarm appears, ending a turn in it and entering it, once a turn; Difficult Terrain", async function () {
+          await testMessage("218.109", "Insect Plague");
+          this.timeout(120000);
+          const terrain = difficultTerrainOnPlacing();
+          await cloudSaves("phbsplInsectPlag", 4);
+          terrain(orc1());
+        });
+
+        it("218.110 Contact Other Plane: the caster saves; a failure deals 6d6 Psychic and Incapacitates until a Long Rest, a success nothing", async function () {
+          await testMessage("218.110", "Contact Other Plane");
+          this.timeout(60000);
+          const contact = await spell("phbsplContactOth");
+          const full = hp(casterToken());
+          cleanup.push(async () => { await effectNamed(casterToken(), "Broken Mind")?.delete(); await caster().update({ "system.attributes.hp.value": full }); });
+          rolls(true);
+          await use(contact, undefined, []);
+          await wait(1000);
+          assert.equal(hp(casterToken()), full, "a success: no damage");
+          assert.notOk(effectNamed(casterToken(), "Broken Mind"), "and no effect");
+          rolls(false);
+          await use(contact, undefined, []);
+          assert.isTrue(await waitFor(() => full - hp(casterToken()) === 6, 8000), `a failure: 6d6 Psychic to the caster: ${full - hp(casterToken())}`);
+          assert.isTrue(await waitFor(() => caster().statuses.has("incapacitated"), 5000), "Incapacitated");
+          assert.deepEqual(effectNamed(casterToken(), "Broken Mind")?.flags?.dae?.specialDuration, ["longRest"], "until a Long Rest");
+        });
+
+        it("218.111 Contagion: the chosen ability's saves at Disadvantage; three successes at turn ends end it, three failures stop the saves", async function () {
+          await testMessage("218.111", "Contagion");
+          this.timeout(180000);
+          const contagion = await spell("phbsplContagion0");
+          const infected = () => effectNamed(orc2(), "Infected (Wisdom)");
+          const full = hp(orc2());
+          const cast = async () => { rolls(false); pickEffect("Infected (Wisdom)"); await use(contagion, undefined, [orc2()]); };
+          await cast();
+          assert.isTrue(await waitFor(() => !!infected(), 5000), "the chosen Infected effect");
+          assert.equal(full - hp(orc2()), 11, "11d8 Necrotic on the failure");
+          assert.isTrue(orc2().actor.statuses.has("poisoned"), "Poisoned");
+          assert.notOk(effectNamed(orc2(), "Infected (Strength)"), "only the chosen ability's");
+          assert.equal(orc2().actor.system.abilities.wis.save.roll.mode, -1, "Disadvantage on Wisdom saves");
+          assert.equal(orc2().actor.system.abilities.str.save.roll.mode, 0, "not on Strength saves");
+          const combat = await combatOf(casterToken(), orc2());
+          const turnEnds = async () => { await combat.nextTurn(); await combat.nextTurn(); await wait(2500); };
+          rolls(true);
+          await turnEnds();
+          await turnEnds();
+          assert.ok(infected(), "two successes: still infected");
+          await turnEnds();
+          assert.isTrue(await waitFor(() => !infected(), 8000), "the third success ends it");
+          await cast();
+          assert.isTrue(await waitFor(() => !!infected(), 5000), "infected again");
+          await turnEnds();
+          await turnEnds();
+          await turnEnds();
+          rolls(true);
+          await turnEnds();
+          await turnEnds();
+          await turnEnds();
+          assert.ok(infected(), "after three failures it saves no more: three turns of high rolls leave it infected");
+        });
+
+        /** A summon that is removed at 0 Hit Points, the spell ending with it */
+        async function summonGoneAtZero(id: string) {
+          const summonSpell = await spell(id);
+          const fresh: any = await fromUuid(summonSpell.uuid);
+          const summon = fresh.system.activities.find((a: any) => a.type === "summon");
+          const before = new Set(canvas!.scene!.tokens.map((t: any) => t.id));
+          await midi().completeActivityUse(summon, { consume: { spellSlot: false }, create: { summons: true },
+            summons: { profile: summon.profiles[0]._id, placements: [{ x: casterToken().document.x + 200, y: casterToken().document.y - 300, elevation: 0 }] },
+            midiOptions: { workflowOptions: { targetConfirmation: "none" } } }, { configure: false }, {});
+          assert.isTrue(await waitFor(() => canvas!.scene!.tokens.some((t: any) => !before.has(t.id)), 8000), "the summoned creature appears");
+          const summoned: any = canvas!.scene!.tokens.find((t: any) => !before.has(t.id));
+          cleanup.push(async () => { await canvas!.scene!.tokens.get(summoned.id)?.delete().catch(() => 0); });
+          const concentrating = () => caster().effects.some((e: any) => e.statuses.has("concentrating"));
+          assert.isTrue(await waitFor(() => !!summoned.flags?.dnd5e?.dependentOn && concentrating(), 5000), "it depends on the caster's concentration");
+          assert.isTrue(summoned.actor.system.attributes.hp.value > 1, `it has Hit Points: ${summoned.actor.system.attributes.hp.value}`);
+          await summoned.actor.update({ "system.attributes.hp.value": 1 });
+          await wait(1000);
+          assert.isTrue(canvas!.scene!.tokens.has(summoned.id), "it stays at 1 Hit Point");
+          await summoned.actor.update({ "system.attributes.hp.value": 0 });
+          assert.isTrue(await waitFor(() => !canvas!.scene!.tokens.has(summoned.id), 8000), "it is removed at 0 Hit Points");
+          assert.isTrue(await waitFor(() => !concentrating(), 8000), "and the spell ends");
+        }
+
+        it("218.112 Summon Dragon: the spirit disappears when it drops to 0 Hit Points, and the spell ends", async function () {
+          await testMessage("218.112", "Summon Dragon");
+          this.timeout(60000);
+          await summonGoneAtZero("phbsplSummonDrag");
+        });
+
+        it("218.113 Arcane Hand: the hand is removed when it drops to 0 Hit Points, and the spell ends", async function () {
+          await testMessage("218.113", "Arcane Hand");
+          this.timeout(60000);
+          await summonGoneAtZero("phbsplBigbysHand");
+        });
+
+        it("218.114 Antilife Shell: a living creature can't move into the Emanation; an Undead can", async function () {
+          await testMessage("218.114", "Antilife Shell");
+          this.timeout(60000);
+          const shell = await spell("phbsplAntilifeSh");
+          await use(shell, undefined, []);
+          await wait(1000);
+          // Orc1 is 20 feet west of the caster's column; it tries to walk to the square beside the caster
+          const o = orc1().document, start = { x: o.x, y: o.y }, beside = { x: casterToken().document.x - canvas!.grid!.size, y: casterToken().document.y };
+          keepPlace(orc1());
+          const tries = async () => { await o.update(start, { animate: false, teleport: true }); await wait(400); await o.move([beside], { animate: false }); await wait(1200); return feet(orc1(), casterToken()); };
+          assert.isTrue(await tries() > 10, `an Orc is stopped outside the 10-foot barrier: ${feet(orc1(), casterToken())} feet away`);
+          await changed(orc1().actor, "system.details.type.value", "undead");
+          assert.equal(await tries(), 5, "an Undead walks through it");
+        });
+
+        it("218.115 Greater Restoration: the chosen one of an Exhaustion level, Charmed, Petrified or a curse is removed", async function () {
+          await testMessage("218.115", "Greater Restoration");
+          this.timeout(60000);
+          const restoration = await spell("phbsplGreaterRes");
+          const actor = orc2().actor;
+          await changed(actor, "system.attributes.exhaustion", 2);
+          await actor.toggleStatusEffect("charmed", { active: true });
+          await actor.toggleStatusEffect("petrified", { active: true });
+          cleanup.push(async () => { for (const s of ["charmed", "petrified"]) await actor.toggleStatusEffect(s, { active: false }); });
+          await use(restoration, undefined, [orc2()], { choices: { restore: "exhaustion" } });
+          assert.isTrue(await waitFor(() => actor.system.attributes.exhaustion === 1, 5000), `one Exhaustion level removed: ${actor.system.attributes.exhaustion}`);
+          assert.isTrue(actor.statuses.has("charmed") && actor.statuses.has("petrified"), "the conditions stay");
+          await use(restoration, undefined, [orc2()], { choices: { restore: "petrified" } });
+          assert.isTrue(await waitFor(() => !actor.statuses.has("petrified"), 5000), "Petrified removed");
+          assert.isTrue(actor.statuses.has("charmed"), "Charmed stays");
+          assert.equal(actor.system.attributes.exhaustion, 1, "no further Exhaustion level");
+          await use(restoration, undefined, [orc2()], { choices: { restore: "charmed" } });
+          assert.isTrue(await waitFor(() => !actor.statuses.has("charmed"), 5000), "Charmed removed");
+        });
       });
     },
     { displayName: "218. SRD Spell Tests" }
