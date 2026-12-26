@@ -2216,6 +2216,127 @@ export function register218SrdSpellTests() {
           assert.equal(hp(orc2()), hpBefore - 40, "and Orc2 is harmed no more");
           assert.equal(hp(casterToken()), caster().system.attributes.hp.max, "its summoner, beside it all along, was never asked to save");
         });
+
+        it("218.102 Giant Insect: the insect disappears when it drops to 0 Hit Points, and the spell ends", async function () {
+          await testMessage("218.102", "Giant Insect");
+          this.timeout(60000);
+          const insectSpell = await spell("phbsplGiantInsec");
+          const fresh: any = await fromUuid(insectSpell.uuid);
+          const summon = fresh.system.activities.find((a: any) => a.type === "summon");
+          const before = new Set(canvas!.scene!.tokens.map((t: any) => t.id));
+          await midi().completeActivityUse(summon, { consume: { spellSlot: false }, create: { summons: true },
+            summons: { profile: summon.profiles[0]._id, placements: [{ x: casterToken().document.x + 200, y: casterToken().document.y, elevation: 0 }] },
+            midiOptions: { workflowOptions: { targetConfirmation: "none" } } }, { configure: false }, {});
+          assert.isTrue(await waitFor(() => canvas!.scene!.tokens.some((t: any) => !before.has(t.id)), 8000), "the insect appears");
+          const insect: any = canvas!.scene!.tokens.find((t: any) => !before.has(t.id));
+          cleanup.push(async () => { await canvas!.scene!.tokens.get(insect.id)?.delete().catch(() => 0); });
+          const concentrating = () => caster().effects.some((e: any) => e.statuses.has("concentrating"));
+          assert.isTrue(await waitFor(() => !!insect.flags?.dnd5e?.dependentOn && concentrating(), 5000), "it depends on the caster's concentration");
+          await insect.actor.update({ "system.attributes.hp.value": 1 });
+          await wait(1000);
+          assert.isTrue(canvas!.scene!.tokens.has(insect.id), "it stays at 1 Hit Point");
+          await insect.actor.update({ "system.attributes.hp.value": 0 });
+          assert.isTrue(await waitFor(() => !canvas!.scene!.tokens.has(insect.id), 8000), "it disappears at 0 Hit Points");
+          assert.isTrue(await waitFor(() => !concentrating(), 8000), "and the spell ends");
+        });
+
+        it("218.103 Control Water: the whirlpool holds a creature until it pulls away; one that enters or ends its turn there saves against 2d8, and one starting its turn there is pulled 10 feet toward its centre", async function () {
+          await testMessage("218.103", "Control Water");
+          this.timeout(120000);
+          rolls(true);
+          const water = await spell("phbsplControlWat");
+          const o = orc1().document, size = canvas!.grid!.size;
+          keepPlace(orc1());
+          // West of the others, so that only Orc1 is in the whirlpool (25 feet: 5 squares around its centre)
+          await o.update({ x: o.x - 4 * size }, { animate: false, teleport: true });
+          await wait(400);
+          const centre = { x: o.x, y: o.y }, outside = { x: o.x - 8 * size, y: o.y }, inside = { x: o.x - 2 * size, y: o.y };
+          const full = hp(orc1());
+          placeAt(orc1());
+          await use(water, "dnd5eactivity000", []);
+          assert.isTrue(await waitFor(() => !!effectNamed(orc1(), "In the Whirlpool"), 5000), "a creature there as the whirlpool forms is in it");
+          assert.equal(hp(orc1()), full, "and takes nothing from the casting");
+          const goes = async (to: { x: number, y: number }) => { await o.move([to], { animate: false }); await wait(1200); return o.x; };
+          assert.equal(await goes(outside), centre.x - 4 * size, "it can't swim out of the whirlpool: stopped on the last square inside it");
+          await o.update(centre, { animate: false, teleport: true });
+          await wait(400);
+          assert.isTrue(await midi().entries.takeAction(effectNamed(orc1(), "In the Whirlpool"), "pull-away", orc1().actor), "Pull Away is taken");
+          assert.isTrue(await waitFor(() => !!effectNamed(orc1(), "Pulled Away"), 5000), "the Athletics check passes: Pulled Away");
+          assert.equal(await goes(outside), outside.x, "and it swims out");
+          assert.isTrue(await waitFor(() => !effectNamed(orc1(), "In the Whirlpool"), 5000), "no longer in the whirlpool");
+          assert.equal(hp(orc1()), full, "unharmed so far");
+          assert.equal(await goes(inside), inside.x, "it moves back in");
+          assert.isTrue(await waitFor(() => hp(orc1()) < full, 8000), "and saves against 2d8 as it enters");
+          const entered = full - hp(orc1());
+          assert.isTrue(entered >= 1 && entered <= 16, `2d8, half on a success: ${entered}`);
+          await effectNamed(orc1(), "Pulled Away")?.delete();
+          const combat = await combatOf(casterToken(), orc1());
+          await combat.nextTurn();
+          assert.isTrue(await waitFor(() => o.x === centre.x, 8000), `starting its turn there it is pulled 10 feet toward the centre: ${o.x}`);
+          await combat.nextTurn();
+          assert.isTrue(await waitFor(() => full - hp(orc1()) > entered, 8000), "and it saves again ending its turn there");
+        });
+
+        it("218.104 Freedom of Movement: a Grappled target is offered an escape that ends the condition", async function () {
+          await testMessage("218.104", "Freedom of Movement");
+          this.timeout(60000);
+          const freedom = await spell("phbsplFreedomofM");
+          await use(freedom, undefined, [orc2()]);
+          assert.isTrue(await waitFor(() => !!effectNamed(orc2(), "Unrestricted Movement"), 5000), "the spell's effect");
+          const effect = effectNamed(orc2(), "Unrestricted Movement");
+          cleanup.push(() => orc2().actor.effects.get(effect.id)?.delete());
+          assert.isFalse(await midi().entries.takeAction(effect, "escape", orc2().actor), "not offered while not Grappled");
+          await orc2().actor.toggleStatusEffect("grappled", { active: true });
+          cleanup.push(() => orc2().actor.toggleStatusEffect("grappled", { active: false }));
+          assert.isTrue(await waitFor(() => orc2().actor.statuses.has("grappled"), 5000), "Grappled");
+          assert.isTrue(await midi().entries.takeAction(effect, "escape", orc2().actor), "the escape is taken");
+          assert.isTrue(await waitFor(() => !orc2().actor.statuses.has("grappled"), 5000), "and the Grappled condition ends");
+          assert.ok(effectNamed(orc2(), "Unrestricted Movement"), "the spell's effect stays");
+        });
+
+        it("218.105 Polymorph: a target that fails the save is transformed into the chosen Beast with its Hit Points as Temporary Hit Points; with none left the spell ends and it returns to its own form", async function () {
+          await testMessage("218.105", "Polymorph");
+          this.timeout(120000);
+          rolls(false);
+          const NAME = "218 Polymorph Target";
+          const mine = () => canvas!.scene!.tokens.filter((t: any) => t.name.startsWith(NAME)) as any[];
+          await canvas!.scene!.createEmbeddedDocuments("Token", [{ ...orc2().document.toObject(), _id: undefined, name: NAME, actorLink: false,
+            x: orc2().document.x - canvas!.grid!.size, y: orc2().document.y }] as any);
+          cleanup.push(async () => { for (const t of mine()) { if (t.actor?.isPolymorphed) await t.actor.revertOriginalForm({ renderSheet: false }).catch(() => 0); }
+            await wait(500); const ids = mine().map(t => t.id); if (ids.length) await canvas!.scene!.deleteEmbeddedDocuments("Token", ids); });
+          assert.isTrue(await waitFor(() => mine().length === 1 && !!mine()[0].object, 5000), "the target's token");
+          const settings: any = game.settings.get("midi-qol", "ConfigSettings");
+          await game.settings.set("midi-qol", "ConfigSettings", { ...settings, autoUndoTransformations: true } as any);
+          cleanup.push(() => game.settings.set("midi-qol", "ConfigSettings", settings));
+          // The Beast chosen (dnd5e asks with its compendium browser)
+          const beasts: any = game.packs.get("dnd5e.actors24");
+          const wolf: any = await beasts.getDocument(beasts.index.find((e: any) => e.name === "Wolf")._id);
+          const transformClass: any = (CONFIG as any).DND5E.activityTypes.transform.documentClass;
+          const had = Object.getOwnPropertyDescriptor(transformClass.prototype, "queryActor");
+          transformClass.prototype.queryActor = async () => wolf.uuid;
+          cleanup.push(() => { if (had) Object.defineProperty(transformClass.prototype, "queryActor", had); else delete transformClass.prototype.queryActor; });
+          // dnd5e's usage dialog for the transform: confirmed, as the caster would
+          answering(app => {
+            const cast = app.constructor.name === "TransformUsageDialog" ? app.element?.querySelector('button[data-action="use"]') as HTMLButtonElement | null : null;
+            cast?.click();
+            return !!cast;
+          });
+          const poly = await spell("phbsplPolymorph0");
+          await use(poly, "dnd5eactivity000", [mine()[0].object]);
+          assert.isTrue(await waitFor(() => mine().some(t => t.actor?.isPolymorphed), 15000), `the target that failed is transformed: ${mine().map(t => t.name)}`);
+          const form = () => mine().find(t => t.actor?.isPolymorphed);
+          const temp = () => form()?.actor.system.attributes.hp.temp ?? 0;
+          assert.equal(temp(), wolf.system.attributes.hp.max, "it has the Beast's Hit Points as Temporary Hit Points");
+          const concentrating = () => caster().effects.some((e: any) => e.statuses.has("concentrating"));
+          assert.isTrue(concentrating(), "the caster concentrates");
+          assert.ok(form().actor.effects.find((e: any) => e.name === "Polymorphed"), `the new form keeps the spell's effect: ${form().actor.effects.map((e: any) => e.name)}`);
+          await form().actor.applyDamage(temp() - 1);
+          await wait(1500);
+          assert.isTrue(!!form() && concentrating(), "it stays transformed with 1 Temporary Hit Point left");
+          await form().actor.applyDamage(1);
+          assert.isTrue(await waitFor(() => !concentrating(), 8000), "with no Temporary Hit Points left the spell ends");
+          assert.isTrue(await waitFor(() => !form() && mine().length === 1, 10000), "and the target returns to its own form");
+        });
       });
     },
     { displayName: "218. SRD Spell Tests" }

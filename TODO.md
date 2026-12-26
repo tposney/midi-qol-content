@@ -11,8 +11,11 @@ came from. Engine pieces these need are on midi-qol's `TODO.md`.
   Storm (duration 1 round so its difficult terrain lasts), Banishment (token hidden), Resilient Sphere (no damage in or
   out), Compulsion (Designate Direction: moved at once, not on its turn) automated, and the Guarded Area overlay for
   Guardian of Faith's guardian; tests 218.84-218.101). The guardian's damage comes off its feature's 60 uses; at 60 its
-  summoning ends and it is removed (midi's `dependsOn` and `sustainer`, needs Auto remove summoned creatures). Left: Faithful Hound's bite (a summoned
-  creature's rule can't hear its summoner's turn), Compulsion's move on the target's own turn, Fire
+  summoning ends and it is removed (midi's `dependsOn` and `sustainer`, needs Auto remove summoned creatures). Added 2026-12-26: Giant Insect
+  (disappears at 0 Hit Points: midi's `dismiss`), Control Water (the whirlpool: save on entering or ending a turn, pull at
+  turn start, held until Pull Away), Freedom of Movement (escape a grapple), Polymorph (transformed on a failed save,
+  ends with no Temporary Hit Points left; needs Auto undo transformations to change back); tests 218.102-218.105.
+  Left: Faithful Hound's bite (as dnd5e ships it, used by hand), Compulsion's move on the target's own turn, Fire
   Shield's light, Dominate Beast's Beast check, Aura of Life's Hit Point maximums; Ice Storm's area ending at the end
   of the caster's next turn is not tested. Dimension Door and Wall of Fire are the overlays.
 - [ ] Not automated: Light, Dancing Lights; Alarm, Expeditious Retreat, Feather Fall, Goodberry; Tiny Hut, Conjure

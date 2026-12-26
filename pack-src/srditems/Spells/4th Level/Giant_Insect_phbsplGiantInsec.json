@@ -2,7 +2,7 @@
   "name": "Giant Insect",
   "system": {
     "description": {
-      "value": "<p>You summon a giant centipede, spider, or wasp (chosen when you cast the spell). It manifests in an unoccupied space you can see within range and uses the <strong>@UUID[Compendium.dnd5e.actors24.Actor.phbmobGiantInsec]{Giant Insect}</strong> stat block. The form you choose determines certain details in its stat block. The creature disappears when it drops to 0 Hit Points or when the spell ends.</p><p>The creature is an ally to you and your allies. In combat, the creature shares your Initiative count, but it takes its turn immediately after yours. It obeys your verbal commands (no action required by you). If you don't issue any, it takes the &amp;Reference[Dodge] action and uses its movement to avoid danger.</p><p><strong>Using a Higher-Level Spell Slot.</strong> Use the spell slot's level for the spell's level in the stat block.</p><p>@Embed[Compendium.dnd5e.actors24.Actor.phbmobGiantInsec statblock caption=false]</p>",
+      "value": "<p>You summon a giant centipede, spider, or wasp (chosen when you cast the spell). It manifests in an unoccupied space you can see within range and uses the <strong>@UUID[Compendium.dnd5e.actors24.Actor.phbmobGiantInsec]{Giant Insect}</strong> stat block. The form you choose determines certain details in its stat block. The creature disappears when it drops to 0 Hit Points or when the spell ends.</p><p>The creature is an ally to you and your allies. In combat, the creature shares your Initiative count, but it takes its turn immediately after yours. It obeys your verbal commands (no action required by you). If you don't issue any, it takes the &amp;Reference[Dodge] action and uses its movement to avoid danger.</p><p><strong>Using a Higher-Level Spell Slot.</strong> Use the spell slot's level for the spell's level in the stat block.</p><p>@Embed[Compendium.dnd5e.actors24.Actor.phbmobGiantInsec statblock caption=false]</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: the insect disappears when it drops to 0 Hit Points, and the spell ends with it.</p></div>",
       "chat": ""
     },
     "source": {
@@ -175,7 +175,11 @@
         },
         "tempHP": "",
         "behaviors": [],
-        "effects": [],
+        "effects": [
+          {
+            "_id": "mqsSummonedGone0"
+          }
+        ],
         "flags": {}
       }
     },
@@ -186,13 +190,77 @@
   "_id": "phbsplGiantInsec",
   "type": "spell",
   "img": "icons/creatures/invertebrates/bee-yellow.webp",
-  "effects": [],
+  "effects": [
+    {
+      "name": "Summoned",
+      "origin": null,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "disabled": false,
+      "flags": {
+        "midi-qol": {
+          "entries": [
+            {
+              "id": "gone",
+              "on": "droppedToZero",
+              "label": "Giant Insect: disappears at 0 Hit Points",
+              "do": [
+                {
+                  "type": "dismiss"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "img": "icons/creatures/invertebrates/bee-yellow.webp",
+      "_id": "mqsSummonedGone0",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "magical": true
+      },
+      "description": "<p>The creature disappears when it drops to 0 Hit Points.</p>",
+      "tint": "#ffffff",
+      "transfer": false,
+      "statuses": [],
+      "sort": 0,
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "coreVersion": "14.364",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.0",
+        "createdTime": 1783543974559,
+        "modifiedTime": 1783543974559,
+        "lastModifiedBy": "dnd5ebuilder0000",
+        "exportSource": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!phbsplGiantInsec.mqsSummonedGone0"
+    }
+  ],
   "folder": "srdFolderLevel04",
   "sort": 1900000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "cat": {
+      "automation": {
+        "version": "14.20.0"
+      }
+    },
+    "midi-qol-content": {
+      "stamp": "b97576c63969"
+    }
+  },
   "_stats": {
     "duplicateSource": null,
     "coreVersion": "14.367",
