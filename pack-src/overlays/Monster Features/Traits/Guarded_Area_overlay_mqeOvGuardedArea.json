@@ -1,0 +1,102 @@
+{
+  "name": "Guarded Area (overlay)",
+  "type": "feat",
+  "img": "icons/magic/holy/barrier-shield-winged-blue.webp",
+  "_id": "mqeOvGuardedArea",
+  "_key": "!items!mqeOvGuardedArea",
+  "folder": "mslkQGQxMppPl3jK",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p><em>Overlay (midi-qol):</em> Guardian of Faith's guardian (dnd5e's summoned creature): an enemy of its summoner that starts its turn within 10 feet of the guardian, or moves there (once a turn), makes the Guarded Area save. The damage each save deals is taken from the feature's uses (60). When they are spent the summoning ends (the summoner's effect for the spell) and the guardian is removed with it: this needs midi's <em>Auto remove summoned creatures</em> setting.</p>",
+      "chatFlavor": ""
+    },
+    "identifier": "guarded-area",
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "overlay": {
+        "identifier": "guarded-area",
+        "rules": "2024",
+        "version": "1",
+        "itemIds": [
+          "phbaoiLevel4Conj"
+        ]
+      },
+      "entries": [
+        {
+          "id": "guard-turn",
+          "on": "turnStart",
+          "who": {
+            "is": "near",
+            "within": 10,
+            "of": "self"
+          },
+          "label": "Guardian of Faith: starts its turn near the guardian",
+          "if": "self.identifiedItems['guarded-area']?.uses?.value > 0 && (near.token?.disposition ?? 0) * (sustainer?.token?.disposition ?? 1) < 0",
+          "do": [
+            {
+              "type": "use",
+              "activity": "dnd5eactivity000",
+              "to": "target"
+            }
+          ]
+        },
+        {
+          "id": "guard-move",
+          "on": "moves",
+          "who": {
+            "is": "near",
+            "within": 10,
+            "of": "self"
+          },
+          "limit": {
+            "per": "turn"
+          },
+          "label": "Guardian of Faith: moves near the guardian",
+          "if": "self.identifiedItems['guarded-area']?.uses?.value > 0 && (near.token?.disposition ?? 0) * (sustainer?.token?.disposition ?? 1) < 0",
+          "do": [
+            {
+              "type": "use",
+              "activity": "dnd5eactivity000",
+              "to": "source"
+            }
+          ]
+        },
+        {
+          "id": "pool",
+          "on": "use.target.each",
+          "label": "Guardian of Faith: the damage it has dealt",
+          "do": [
+            {
+              "type": "update",
+              "document": "item",
+              "field": "system.uses.spent",
+              "value": "min(60, @item.uses.spent + @outcome.damage.hp + @outcome.damage.temp)"
+            }
+          ]
+        },
+        {
+          "id": "spent",
+          "on": "use.completed",
+          "label": "Guardian of Faith: it has dealt 60 damage",
+          "if": "self.identifiedItems['guarded-area']?.uses?.value <= 0",
+          "do": [
+            {
+              "type": "effect",
+              "mode": "remove",
+              "what": "dependsOn"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,389 @@
+{
+  "name": "Compulsion",
+  "system": {
+    "description": {
+      "value": "<p>Each creature of your choice that you can see within range must succeed on a Wisdom saving throw or have the Charmed condition until the spell ends.</p><p>For the duration, you can take a Bonus Action to designate a direction that is horizontal to you. Each &amp;Reference[Charmed apply=false] target must use as much of its movement as possible to move in that direction on its next turn, taking the safest route. After moving in this way, a target repeats the save, ending the spell on itself on a success.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: Designate Direction (a Bonus Action): target the Charmed creatures and choose a compass direction. Each moves its Speed that way at once, stopping at walls, then repeats the save, ending the spell on itself on a success. The rules have it move on its own next turn, spending its movement: here the move is made at once and its movement is not spent.</p></div>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "",
+      "rules": "2024",
+      "license": "CC-BY-4.0",
+      "book": ""
+    },
+    "activation": {
+      "type": "action",
+      "condition": "",
+      "value": null
+    },
+    "duration": {
+      "value": "1",
+      "units": "minute"
+    },
+    "target": {
+      "affects": {
+        "type": "creature",
+        "count": "",
+        "choice": false
+      },
+      "template": {
+        "units": "",
+        "contiguous": false
+      }
+    },
+    "range": {
+      "value": "30",
+      "units": "ft"
+    },
+    "uses": {
+      "max": "",
+      "recovery": [],
+      "spent": 0
+    },
+    "level": 4,
+    "school": "enc",
+    "properties": [
+      "vocal",
+      "somatic",
+      "concentration"
+    ],
+    "materials": {
+      "value": "",
+      "consumed": false,
+      "cost": 0,
+      "supply": 0
+    },
+    "preparation": {
+      "mode": "prepared",
+      "prepared": false
+    },
+    "activities": {
+      "dnd5eactivity000": {
+        "_id": "dnd5eactivity000",
+        "type": "save",
+        "activation": {
+          "type": "action",
+          "value": null,
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          }
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "override": false
+        },
+        "effects": [
+          {
+            "_id": "VMGUJweP1J6ZQUsG",
+            "onSave": false
+          }
+        ],
+        "range": {
+          "override": false
+        },
+        "target": {
+          "prompt": true,
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "affects": {
+            "choice": false
+          },
+          "override": false
+        },
+        "damage": {
+          "onSave": "half",
+          "parts": []
+        },
+        "save": {
+          "ability": "wis",
+          "dc": {
+            "calculation": "spellcasting",
+            "formula": ""
+          }
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "sort": 0
+      },
+      "mqsCompelDirectn": {
+        "type": "utility",
+        "name": "Designate Direction",
+        "_id": "mqsCompelDirectn",
+        "sort": 200000,
+        "activation": {
+          "type": "bonus",
+          "value": null,
+          "override": true,
+          "condition": ""
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": false,
+          "targets": []
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": true
+        },
+        "effects": [],
+        "range": {
+          "override": true,
+          "units": "any"
+        },
+        "target": {
+          "template": {
+            "type": "",
+            "size": "",
+            "units": "ft"
+          },
+          "affects": {
+            "type": "creature",
+            "count": "",
+            "choice": false
+          },
+          "override": true,
+          "prompt": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        },
+        "img": "systems/dnd5e/icons/svg/statuses/concentrating.svg",
+        "appliedEffects": [],
+        "midiChoices": [
+          {
+            "id": "direction",
+            "kind": "option",
+            "label": "Direction",
+            "options": [
+              {
+                "value": "n",
+                "label": "North"
+              },
+              {
+                "value": "ne",
+                "label": "North-east"
+              },
+              {
+                "value": "e",
+                "label": "East"
+              },
+              {
+                "value": "se",
+                "label": "South-east"
+              },
+              {
+                "value": "s",
+                "label": "South"
+              },
+              {
+                "value": "sw",
+                "label": "South-west"
+              },
+              {
+                "value": "w",
+                "label": "West"
+              },
+              {
+                "value": "nw",
+                "label": "North-west"
+              }
+            ]
+          }
+        ],
+        "flags": {
+          "midi-qol": {
+            "entries": [
+              {
+                "id": "compelled",
+                "on": "use.target.each",
+                "label": "Compulsion: moves as directed, then saves",
+                "if": "hasEffect(target, { effect: 'VMGUJweP1J6ZQUsG' })",
+                "do": [
+                  {
+                    "type": "move",
+                    "slide": "@target.attributes.movement.walk",
+                    "angle": 270,
+                    "to": "target",
+                    "if": "choices['direction'] === 'n'"
+                  },
+                  {
+                    "type": "move",
+                    "slide": "@target.attributes.movement.walk",
+                    "angle": 315,
+                    "to": "target",
+                    "if": "choices['direction'] === 'ne'"
+                  },
+                  {
+                    "type": "move",
+                    "slide": "@target.attributes.movement.walk",
+                    "angle": 0,
+                    "to": "target",
+                    "if": "choices['direction'] === 'e'"
+                  },
+                  {
+                    "type": "move",
+                    "slide": "@target.attributes.movement.walk",
+                    "angle": 45,
+                    "to": "target",
+                    "if": "choices['direction'] === 'se'"
+                  },
+                  {
+                    "type": "move",
+                    "slide": "@target.attributes.movement.walk",
+                    "angle": 90,
+                    "to": "target",
+                    "if": "choices['direction'] === 's'"
+                  },
+                  {
+                    "type": "move",
+                    "slide": "@target.attributes.movement.walk",
+                    "angle": 135,
+                    "to": "target",
+                    "if": "choices['direction'] === 'sw'"
+                  },
+                  {
+                    "type": "move",
+                    "slide": "@target.attributes.movement.walk",
+                    "angle": 180,
+                    "to": "target",
+                    "if": "choices['direction'] === 'w'"
+                  },
+                  {
+                    "type": "move",
+                    "slide": "@target.attributes.movement.walk",
+                    "angle": 225,
+                    "to": "target",
+                    "if": "choices['direction'] === 'nw'"
+                  },
+                  {
+                    "type": "save",
+                    "ability": [
+                      "wis"
+                    ],
+                    "dc": "@self.attributes.spell.dc",
+                    "to": "target",
+                    "label": "Compulsion",
+                    "ifSaved": [
+                      {
+                        "type": "effect",
+                        "mode": "remove",
+                        "what": "VMGUJweP1J6ZQUsG",
+                        "to": "target"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "identifier": "compulsion"
+  },
+  "_id": "phbsplCompulsion",
+  "type": "spell",
+  "img": "icons/skills/wounds/anatomy-organ-brain-pink-red.webp",
+  "effects": [
+    {
+      "name": "Charmed",
+      "origin": "Compendium.dnd5e.spells24.Item.phbsplCompulsion",
+      "duration": {
+        "value": 60,
+        "units": "seconds",
+        "expiry": "turnStart",
+        "expired": false
+      },
+      "disabled": false,
+      "flags": {},
+      "img": "systems/dnd5e/icons/svg/statuses/charmed.svg",
+      "_id": "VMGUJweP1J6ZQUsG",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "magical": true
+      },
+      "description": "<p>You can take a Bonus Action to designate a direction that is horizontal to you. Each &amp;Reference[Charmed apply=false] target must use as much of its movement as possible to move in that direction on its next turn, taking the safest route. After moving in this way, a target repeats the [[/save ability=wis]] save, ending the spell on itself on a success.</p>",
+      "tint": "#ffffff",
+      "transfer": false,
+      "statuses": [
+        "charmed"
+      ],
+      "sort": 0,
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "coreVersion": "14.364",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.0",
+        "createdTime": 1783543974431,
+        "modifiedTime": 1783543974431,
+        "lastModifiedBy": "dnd5ebuilder0000",
+        "exportSource": null
+      },
+      "showIcon": 2,
+      "start": null,
+      "folder": null,
+      "_key": "!items.effects!phbsplCompulsion.VMGUJweP1J6ZQUsG"
+    }
+  ],
+  "folder": "srdFolderLevel04",
+  "sort": 3300000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "dnd5e": {
+      "riders": {
+        "activity": [],
+        "effect": []
+      }
+    },
+    "cat": {
+      "automation": {
+        "version": "14.20.0"
+      }
+    },
+    "midi-qol-content": {
+      "stamp": "b2dbf53285ee"
+    }
+  },
+  "_stats": {
+    "duplicateSource": null,
+    "coreVersion": "14.364",
+    "systemId": "dnd5e",
+    "systemVersion": "4.4.0",
+    "createdTime": 1724425946062,
+    "modifiedTime": 1783543974431,
+    "lastModifiedBy": "dnd5ebuilder0000",
+    "exportSource": null,
+    "compendiumSource": "Compendium.dnd5e.spells24.Item.phbsplCompulsion"
+  },
+  "_key": "!items!phbsplCompulsion"
+}

@@ -1842,6 +1842,380 @@ export function register218SrdSpellTests() {
           await wait(500);
           assert.isFalse(canvas!.scene!.regions.some((r: any) => !again.has(r.id)), "no glyph left behind");
         });
+
+        // 4th level
+        const meleeFeat = { name: "218 Melee", type: "feat", img: "icons/svg/sword.svg", system: { activities: { t218melee0000000: {
+          _id: "t218melee0000000", type: "attack", activation: { type: "action" }, range: { value: "5", units: "ft" }, target: { affects: { type: "creature" } },
+          attack: { ability: "str", type: { value: "melee", classification: "weapon" } }, damage: { parts: [{ custom: { enabled: true, formula: "1" }, types: ["bludgeoning"] }] } } } } };
+        /** An actor's data changed for the test, put back after */
+        async function changed(actor: any, path: string, value: unknown) {
+          const old = foundry.utils.getProperty(actor._source, path);
+          await actor.update({ [path]: value });
+          cleanup.push(() => actor.update({ [path]: old }));
+        }
+
+        it("218.84 Blight: a Plant fails the save whatever it rolls; another creature can save", async function () {
+          await testMessage("218.84", "Blight");
+          this.timeout(60000);
+          rolls(true);
+          const blight = await spell("phbsplBlight0000");
+          const other = await use(blight, undefined, [orc1()]);
+          assert.equal(other?.failedSaves?.size, 0, "an Orc saves on a high roll");
+          await changed(orc2().actor, "system.details.type.value", "plant");
+          const plant = await use(blight, undefined, [orc2()]);
+          assert.equal(plant?.failedSaves?.size, 1, "a Plant fails on the same roll");
+        });
+
+        it("218.85 Charm Monster: Charmed on a failure; the caster's damage ends it", async function () {
+          await testMessage("218.85", "Charm Monster");
+          this.timeout(60000);
+          rolls(false);
+          const charm = await spell("phbsplCharmMonst");
+          const [hurt] = await made(caster(), [damageFeat("1", "bludgeoning")]);
+          await use(charm, undefined, [orc2()]);
+          assert.ok(orc2().actor.statuses.has("charmed"), "Charmed on a failed save");
+          await use(hurt, DAMAGE, [orc2()]);
+          assert.isTrue(await waitFor(() => !orc2().actor.statuses.has("charmed"), 5000), "the caster's damage ends it");
+        });
+
+        it("218.86 Dominate Beast: damage brings a save, which ends it on a success", async function () {
+          await testMessage("218.86", "Dominate Beast");
+          this.timeout(60000);
+          rolls(false);
+          const dominate = await spell("phbsplDominateBe");
+          const [hurt] = await made(caster(), [damageFeat("1", "bludgeoning")]);
+          await use(dominate, undefined, [orc2()]);
+          assert.ok(effectNamed(orc2(), "Dominated"), "Dominated");
+          await use(hurt, DAMAGE, [orc2()]);
+          await wait(1500);
+          assert.ok(effectNamed(orc2(), "Dominated"), "a failed save keeps it");
+          rolls(true);
+          await use(hurt, DAMAGE, [orc2()]);
+          assert.isTrue(await waitFor(() => !effectNamed(orc2(), "Dominated"), 8000), "the save ends it");
+        });
+
+        it("218.87 Confusion: no Bonus Action or Reaction, the behavior table rolled at the turn's start, a save at its end that ends it", async function () {
+          await testMessage("218.87", "Confusion");
+          this.timeout(60000);
+          rolls(false);
+          const confusion = await spell("phbsplConfusion0");
+          placeAt(orc1());
+          await use(confusion, undefined, [orc1()]);
+          assert.isTrue(await waitFor(() => !!effectNamed(orc1(), "Confused"), 5000), "Confused");
+          const limits = orc1().actor.flags?.["midi-qol"]?.actions ?? {};
+          assert.deepEqual([Number(limits.reactionsMax), Number(limits.bonusActionsMax)], [0, 0], "no Reaction and no Bonus Action");
+          const drawn = () => game.messages!.contents.slice(-6).some((m: any) => m.flags?.core?.RollTable === "phbsplConfusionB" || /Behavior for the Turn/i.test(`${m.flavor} ${m.content}`));
+          assert.isFalse(drawn(), "nothing drawn before its turn");
+          const combat = await combatOf(casterToken(), orc1());
+          await combat.nextTurn();
+          assert.isTrue(await waitFor(drawn, 8000), `the behavior table is drawn at its turn's start: ${JSON.stringify(game.messages!.contents.slice(-3).map((m: any) => [m.flavor, m.flags?.core, String(m.content).slice(0, 80)]))}`);
+          rolls(true);
+          await combat.nextTurn();
+          assert.isTrue(await waitFor(() => !effectNamed(orc1(), "Confused"), 8000), "the save at its turn's end ends it");
+        });
+
+        it("218.88 Phantasmal Killer: Disadvantage on attacks and checks; the damage again at each turn end until a save ends it; a first save ends the concentration", async function () {
+          await testMessage("218.88", "Phantasmal Killer");
+          this.timeout(90000);
+          rolls(false);
+          const killer = await spell("phbsplPhantasmal");
+          assert.deepEqual([...caster().items.get(killer.id).system.activities.get("dnd5eactivity000").save.ability], ["wis"], "a Wisdom save");
+          await use(killer, undefined, [orc2()]);
+          assert.ok(effectNamed(orc2(), "Fears Manifested"), "Fears Manifested");
+          const modes = orc2().actor.system.rolls;
+          assert.deepEqual([modes?.attack?.mode, modes?.ability?.check?.mode], [-1, -1], "Disadvantage on attack rolls and ability checks");
+          let before = hp(orc2());
+          const combat = await combatOf(casterToken(), orc2());
+          await combat.nextTurn();
+          await combat.nextTurn();
+          assert.isTrue(await waitFor(() => hp(orc2()) < before, 8000), "a failed save at its turn end: the damage again");
+          assert.ok(effectNamed(orc2(), "Fears Manifested"), "and the spell goes on");
+          before = hp(orc2());
+          rolls(true);
+          await combat.nextTurn();
+          await combat.nextTurn();
+          assert.isTrue(await waitFor(() => !effectNamed(orc2(), "Fears Manifested"), 8000), "a save ends it");
+          assert.equal(hp(orc2()), before, "with no damage");
+          await use(killer, undefined, [orc1()]);
+          assert.isTrue(await waitFor(() => !caster().statuses.has("concentrating"), 5000), "a save on the first roll ends the concentration");
+        });
+
+        it("218.89 Vitriolic Sphere: a creature that fails takes 5d4 Acid at the end of its next turn, once", async function () {
+          await testMessage("218.89", "Vitriolic Sphere");
+          this.timeout(60000);
+          rolls(false);
+          const sphere = await spell("phbsplVitriolicS");
+          placeAt(orc1());
+          await use(sphere, undefined, [orc1()]);
+          assert.isTrue(await waitFor(() => !!effectNamed(orc1(), "Lingering Acid"), 5000), "Lingering Acid");
+          const before = hp(orc1());
+          await targetTurnEnds(orc1());
+          assert.isTrue(await waitFor(() => !effectNamed(orc1(), "Lingering Acid"), 8000), "it ends at the turn's end");
+          const lost = before - hp(orc1());
+          assert.isTrue(lost >= 5 && lost <= 20, `5d4 Acid: ${lost}`);
+        });
+
+        it("218.90 Death Ward: damage that would drop the target to 0 leaves it at 1 and ends the spell; smaller damage doesn't", async function () {
+          await testMessage("218.90", "Death Ward");
+          this.timeout(60000);
+          const ward = await spell("phbsplDeathWard0");
+          const [small, great] = await made(caster(), [damageFeat("5", "bludgeoning", "218 Small"), damageFeat("5000", "bludgeoning", "218 Great")]);
+          await use(ward, undefined, [orc2()]);
+          assert.ok(effectNamed(orc2(), "Protection from Death"), "warded");
+          const full = hp(orc2());
+          await use(small, DAMAGE, [orc2()]);
+          assert.equal(hp(orc2()), full - 5, "ordinary damage is taken");
+          assert.ok(effectNamed(orc2(), "Protection from Death"), "and the ward stays");
+          await use(great, DAMAGE, [orc2()]);
+          assert.isTrue(await waitFor(() => hp(orc2()) === 1, 5000), `left at 1 Hit Point: ${hp(orc2())}`);
+          assert.isTrue(await waitFor(() => !effectNamed(orc2(), "Protection from Death"), 5000), "the spell ends");
+          cleanup.push(async () => { for (const s of ["dead", "unconscious", "prone"]) if (orc2().actor.statuses.has(s)) await orc2().actor.toggleStatusEffect(s, { active: false }); });
+          await use(great, DAMAGE, [orc2()]);
+          assert.isTrue(await waitFor(() => hp(orc2()) === 0, 5000), "the next such damage drops it");
+        });
+
+        it("218.91 Fire Shield: only the chosen shield; a creature within 5 feet that hits with a melee attack takes 2d8 of its type, a ranged attacker none", async function () {
+          await testMessage("218.91", "Fire Shield");
+          this.timeout(60000);
+          const shield = await spell("phbsplFireShield");
+          pickEffect("Warm Shield");
+          await use(shield, "dnd5eactivity000", []);
+          assert.isTrue(await waitFor(() => !!effectNamed(casterToken(), "Warm Shield"), 5000), "the warm shield");
+          assert.notOk(effectNamed(casterToken(), "Chill Shield"), "not the chill shield");
+          const [melee] = await made(orc2().actor, [meleeFeat]);
+          const [ranged] = await made(orc1().actor, [strikeFeat]);
+          rolls(true);
+          const before = [hp(orc2()), hp(orc1())];
+          await use(melee, "t218melee0000000", [casterToken()]);
+          const burned = before[0] - hp(orc2());
+          assert.isTrue(burned >= 2 && burned <= 16, `2d8 Fire to the melee attacker: ${burned}`);
+          await use(ranged, STRIKE, [casterToken()]);
+          assert.equal(hp(orc1()), before[1], "a ranged attacker 20 feet away takes none");
+        });
+
+        it("218.92 Black Tentacles: Difficult Terrain; a creature that fails takes 3d6 and is Restrained, and saves again ending its turn there; one that saves takes nothing", async function () {
+          await testMessage("218.92", "Black Tentacles");
+          this.timeout(90000);
+          rolls(false);
+          const tentacles = await spell("phbsplEvardsBlac");
+          const terrain = difficultTerrainOnPlacing();
+          placeAt(orc1());
+          const full = hp(orc1());
+          await use(tentacles, undefined, [orc1()]);
+          terrain(orc1());
+          assert.isTrue(await waitFor(() => orc1().actor.statuses.has("restrained"), 5000), "Restrained");
+          const first = full - hp(orc1());
+          assert.isTrue(first >= 3 && first <= 18, `3d6 as it appears, once: ${first}`);
+          await targetTurnEnds(orc1());
+          assert.isTrue(await waitFor(() => full - hp(orc1()) > first, 8000), "the save again as it ends its turn in the area");
+          const escape = effectNamed(orc1(), "Restrained")?.flags?.["midi-qol"]?.entries?.find((e: any) => e.on === "action");
+          assert.equal(escape?.do?.[0]?.type, "check", "the Restrained effect's action to break free");
+        });
+
+        it("218.93 Wind Wall: a Small flying creature and a creature in Gaseous Form can't move into the wall; a Medium flyer and a walker can", async function () {
+          await testMessage("218.93", "Wind Wall barred");
+          this.timeout(60000);
+          const wind = await spell("phbsplWindWall00");
+          const o = orc1().document, size = canvas!.grid!.size, start = { x: o.x, y: o.y }, into = { x: o.x, y: o.y - 2 * size };
+          keepPlace(orc1());
+          // The wall's area with midi's area behaviour, as the cast makes it (a wall template has its own placement): a strip
+          // across the square two squares north of Orc1
+          const placing = caster().items.get(wind.id).system.activities.get("dnd5eactivity000");
+          const [wall]: any[] = await canvas!.scene!.createEmbeddedDocuments("Region", [{ name: "218 Wind Wall", shapes: [{ type: "rectangle", x: into.x, y: into.y + 40, width: size, height: 20 }],
+            flags: { dnd5e: { activity: placing.uuid } }, behaviors: [{ type: "midi-qol.regionActivity", system: { sourceItemUuid: wind.uuid, sourceActorUuid: caster().uuid, engine: true,
+              activityUuid: placing.uuid, dispositionFilter: 0, excludeSource: false } }] }] as any);
+          cleanup.push(() => wall.delete());
+          await wait(400);
+          const tries = async (label: string) => {
+            await o.update(start, { animate: false, teleport: true });
+            await wait(300);
+            await o.move([into], { animate: false });
+            await wait(800);
+            return `${label}: ${o.y === into.y ? "in" : "stopped"}`;
+          };
+          assert.equal(await tries("walking"), "walking: in");
+          cleanup.push(() => o.update({ movementAction: "walk" }));
+          await o.update({ movementAction: "fly" });
+          assert.equal(await tries("a Medium flyer"), "a Medium flyer: in");
+          await changed(orc1().actor, "system.traits.size", "sm");
+          assert.equal(await tries("a Small flyer"), "a Small flyer: stopped");
+          await o.update({ movementAction: "walk" });
+          assert.equal(await tries("Small, walking"), "Small, walking: in");
+          await orc1().actor.update({ "system.traits.size": "med" });
+          const gas = await spell("phbsplGaseousFor");
+          await use(gas, undefined, [orc1()]);
+          assert.isTrue(await waitFor(() => !!effectNamed(orc1(), "Gaseous Form"), 5000), "in Gaseous Form");
+          assert.equal(await tries("in Gaseous Form"), "in Gaseous Form: stopped");
+        });
+
+        it("218.94 Conjure Woodland Beings: casting deals nothing; a creature the Emanation comes over saves against Force damage; Disengage is midi's action", async function () {
+          await testMessage("218.94", "Conjure Woodland Beings");
+          this.timeout(90000);
+          rolls(false);
+          const beings = await spell("phbsplConjureWoo");
+          const before = [hp(orc2()), hp(orc1())];
+          keepPlace(casterToken());
+          await use(beings, "dnd5eactivity000", []);
+          await wait(1500);
+          assert.deepEqual([hp(orc2()), hp(orc1())], before, "the cast harms nobody (Orc2 is 5 feet away)");
+          // The caster steps a square and back: the Emanation comes over Orc2 again
+          const c = casterToken().document, here = { x: c.x, y: c.y };
+          await c.move([{ x: c.x + canvas!.grid!.size, y: c.y - canvas!.grid!.size * 3 }], { animate: false });
+          await wait(1000);
+          await c.move([here], { animate: false });
+          assert.isTrue(await waitFor(() => hp(orc2()) < before[0], 10000), `Orc2 saves as the Emanation comes over it: ${before[0] - hp(orc2())}`);
+          const lost = before[0] - hp(orc2());
+          assert.isTrue(lost >= 5 && lost <= 40, `5d8 Force: ${lost}`);
+          assert.equal(hp(orc1()), before[1], "Orc1, 20 feet away, is untouched");
+          const combat = await combatOf(casterToken(), orc2());
+          await use(beings, "GAQKUmYcWR3SjxiV", []);
+          assert.isTrue(await waitFor(() => caster().statuses.has("disengaged"), 5000), "Disengaged");
+          cleanup.push(async () => { if (caster().statuses.has("disengaged")) await caster().toggleStatusEffect("disengaged", { active: false }); });
+          void combat;
+        });
+
+        it("218.95 Conjure Minor Elementals: an attack that hits a creature within 15 feet deals 2d8 more of the chosen type; one 20 feet away none; Difficult Terrain for enemies", async function () {
+          await testMessage("218.95", "Conjure Minor Elementals");
+          this.timeout(90000);
+          const elementals = await spell("phbsplConjureMin");
+          const [strike] = await made(caster(), [strikeFeat]);
+          const terrain = difficultTerrainOnPlacing();
+          await use(elementals, "VSwMJFQoi3KU3Ais", []);
+          assert.isTrue(await waitFor(() => !!effectNamed(casterToken(), "Elemental Spirits"), 5000), "Elemental Spirits on the caster");
+          const region = terrain(orc2());
+          assert.deepEqual(region.behaviors.find((b: any) => b.type === "dnd5e.difficultTerrain").system._getTerrainEffects(casterToken().document, {}), [], "no difficult terrain for the caster");
+          rolls(true);
+          pickChoice("cold");
+          let before = hp(orc2());
+          const near = await use(strike, STRIKE, [orc2()]);
+          const lost = before - hp(orc2());
+          assert.isTrue(lost >= 3 && lost <= 34, `1 and 2d8 (doubled on a critical) to a creature 5 feet away: ${lost}`);
+          const types = [...(near?.bonusDamageRolls ?? []), ...(near?.damageRolls ?? [])].map((r: any) => r.options?.type);
+          assert.include(types, "cold", `the chosen type: ${types}`);
+          before = hp(orc1());
+          await use(strike, STRIKE, [orc1()]);
+          assert.isTrue(before - hp(orc1()) <= 2, `only the strike's own damage 20 feet away: ${before - hp(orc1())}`);
+        });
+
+        it("218.96 Aura of Life: casting heals nobody; the caster and an ally in the aura resist Necrotic, an enemy doesn't; an ally at 0 Hit Points regains 1 at its turn's start", async function () {
+          await testMessage("218.96", "Aura of Life");
+          this.timeout(90000);
+          const aura = await spell("phbsplAuraofLife");
+          const ally = getToken(actor2Name) as any;
+          await ally.actor.update({ "system.attributes.hp.value": 0 });
+          await use(aura, undefined, []);
+          assert.isTrue(await waitFor(() => !!effectNamed(casterToken(), "Aura of Life") && !!effectNamed(ally, "Aura of Life"), 8000), "the caster and the ally 10 feet away have the aura's effect");
+          assert.equal(hp(ally), 0, "the cast heals nobody");
+          assert.isTrue(ally.actor.system.traits.dr.value.has("necrotic"), "Resistance to Necrotic");
+          assert.notOk(effectNamed(orc2(), "Aura of Life"), "not an enemy inside it");
+          const combat = await combatOf(casterToken(), ally);
+          await combat.nextTurn();
+          assert.isTrue(await waitFor(() => hp(ally) === 1, 8000), `1 Hit Point at its turn's start: ${hp(ally)}`);
+        });
+
+        it("218.97 Ice Storm: the damage as cast, and the area stays as Difficult Terrain", async function () {
+          await testMessage("218.97", "Ice Storm");
+          this.timeout(60000);
+          rolls(false);
+          const storm = await spell("phbsplIceStorm00");
+          const terrain = difficultTerrainOnPlacing();
+          placeAt(orc1());
+          const before = hp(orc1());
+          await use(storm, undefined, [orc1()]);
+          assert.isTrue(hp(orc1()) < before, "Orc1 takes the hail");
+          await wait(1500);
+          terrain(orc1());
+        });
+
+        it("218.98 Banishment: a banished creature's token is hidden while the spell lasts and shown again when it ends", async function () {
+          await testMessage("218.98", "Banishment");
+          this.timeout(60000);
+          rolls(false);
+          const banish = await spell("phbsplBanishment");
+          cleanup.push(() => orc2().document.update({ hidden: false }));
+          await use(banish, undefined, [orc2()]);
+          assert.isTrue(await waitFor(() => !!effectNamed(orc2(), "Banished") && orc2().document.hidden, 5000), "Banished and hidden");
+          await effectNamed(orc2(), "Banished").delete();
+          assert.isTrue(await waitFor(() => !orc2().document.hidden, 5000), "shown again as the spell ends");
+        });
+
+        it("218.99 Resilient Sphere: an enclosed creature takes no damage from outside and deals none outside", async function () {
+          await testMessage("218.99", "Resilient Sphere");
+          this.timeout(60000);
+          rolls(false);
+          const sphere = await spell("phbsplOtilukesRe");
+          const [hurt] = await made(caster(), [damageFeat("7", "fire")]);
+          const [orcHurt] = await made(orc2().actor, [damageFeat("7", "fire")]);
+          await use(sphere, undefined, [orc2()]);
+          assert.ok(effectNamed(orc2(), "Enclosed in Sphere"), "enclosed");
+          const before = [hp(orc2()), hp(casterToken())];
+          await use(hurt, DAMAGE, [orc2()]);
+          assert.equal(hp(orc2()), before[0], "nothing gets in");
+          await use(orcHurt, DAMAGE, [casterToken()]);
+          assert.equal(hp(casterToken()), before[1], "nothing gets out");
+          await effectNamed(orc2(), "Enclosed in Sphere").delete();
+          await wait(500);
+          await use(hurt, DAMAGE, [orc2()]);
+          assert.equal(hp(orc2()), before[0] - 7, "the damage is taken once the sphere is gone");
+        });
+
+        it("218.100 Compulsion: Designate Direction moves a Charmed creature its Speed that way, then it saves; a success ends the spell on it", async function () {
+          await testMessage("218.100", "Compulsion");
+          this.timeout(90000);
+          rolls(false);
+          const compulsion = await spell("phbsplCompulsion");
+          keepPlace(orc1());
+          await use(compulsion, "dnd5eactivity000", [orc1()]);
+          assert.ok(orc1().actor.statuses.has("charmed"), "Charmed");
+          const at = { x: orc1().document.x, y: orc1().document.y };
+          const speed = orc1().actor.system.attributes.movement.walk ?? orc1().actor.system.attributes.movement.speeds?.walk;
+          await use(compulsion, "mqsCompelDirectn", [orc1()], { choices: { direction: "w" } });
+          await wait(1000);
+          assert.deepEqual({ x: orc1().document.x, y: orc1().document.y }, { x: at.x - speed / canvas!.grid!.distance * canvas!.grid!.size, y: at.y }, `its Speed (${speed} feet) west`);
+          assert.ok(orc1().actor.statuses.has("charmed"), "a failed save keeps it Charmed");
+          rolls(true);
+          await use(compulsion, "mqsCompelDirectn", [orc1()], { choices: { direction: "e" } });
+          assert.isTrue(await waitFor(() => !orc1().actor.statuses.has("charmed"), 5000), "a success ends it");
+          assert.equal(orc1().document.x, at.x, "after moving back east");
+        });
+
+        it("218.101 Guardian of Faith: an enemy that starts its turn within 10 feet of the guardian takes 20 Radiant on a failed save; the damage comes off the feature's 60, and at 60 the summoning ends and the guardian is removed", async function () {
+          await testMessage("218.101", "Guardian of Faith");
+          this.timeout(90000);
+          rolls(false);
+          const guardianSpell = await spell("phbsplGuardianof");
+          const fresh: any = await fromUuid(guardianSpell.uuid);
+          const summon = fresh.system.activities.find((a: any) => a.type === "summon");
+          const before = new Set(canvas!.scene!.tokens.map((t: any) => t.id));
+          // The Large guardian placed west of Orc2, adjacent to it
+          await midi().completeActivityUse(summon, { consume: { spellSlot: false }, create: { summons: true },
+            summons: { placements: [{ x: orc2().document.x - 200, y: orc2().document.y - 100, elevation: 0 }] },
+            midiOptions: { workflowOptions: { targetConfirmation: "none" } } }, { configure: false }, {});
+          assert.isTrue(await waitFor(() => canvas!.scene!.tokens.some((t: any) => !before.has(t.id)), 8000), "the guardian appears");
+          const guardian: any = canvas!.scene!.tokens.find((t: any) => !before.has(t.id));
+          cleanup.push(async () => { const a = guardian.actor; await canvas!.scene!.deleteEmbeddedDocuments("Token", [guardian.id]).catch(() => 0); if (a && !a.isToken) await a.delete().catch(() => 0); });
+          await wait(1500);
+          const hpBefore = hp(orc2());
+          const combat = await combatOf(casterToken(), orc2());
+          await combat.nextTurn();
+          assert.isTrue(await waitFor(() => hp(orc2()) === hpBefore - 20, 10000), `Orc2 takes 20 at its turn's start: ${hpBefore} -> ${hp(orc2())}`);
+          const pool = () => guardian.actor.items.find((i: any) => i.system.identifier === "guarded-area");
+          assert.isTrue(await waitFor(() => pool().system.uses.spent === 20, 5000), `the damage dealt is taken from the feature's 60: ${pool().system.uses.spent}`);
+          assert.isTrue(canvas!.scene!.tokens.has(guardian.id), "the guardian stays while it has damage left to deal");
+          assert.ok(caster().effects.find((e: any) => e.origin === guardianSpell.uuid), "the summoner has midi's effect for the spell (Auto remove summoned creatures is on)");
+          await pool().update({ "system.uses.spent": 40 });
+          await combat.nextTurn();
+          await combat.nextTurn();
+          const second = await waitFor(() => hp(orc2()) === hpBefore - 40 && pool().system.uses.spent === 60, 10000);
+          assert.isTrue(second, `20 more the next round, 60 in all: ${hpBefore - hp(orc2())}, ${pool().system.uses.spent}, round ${combat.round} turn ${combat.turn}`);
+          assert.isTrue(await waitFor(() => !canvas!.scene!.tokens.has(guardian.id), 8000), "the guardian is removed once it has dealt 60");
+          assert.notOk(caster().effects.find((e: any) => e.origin === guardianSpell.uuid), "with the summoner's effect for the spell");
+          await combat.nextTurn();
+          await combat.nextTurn();
+          await wait(1500);
+          assert.equal(hp(orc2()), hpBefore - 40, "and Orc2 is harmed no more");
+          assert.equal(hp(casterToken()), caster().system.attributes.hp.max, "its summoner, beside it all along, was never asked to save");
+        });
       });
     },
     { displayName: "218. SRD Spell Tests" }

@@ -26,7 +26,7 @@ The compendiums, in the folder *Midi Samples*:
 
 - **MidiQOL Sample Items**: whole automated items. Those marked as automations are offered through CAT's medkit when
   CAT is installed.
-- **MidiQOL SRD Items**: a proof of concept, not a supported item set. SRD spells (so far cantrips to level 3)
+- **MidiQOL SRD Items**: a proof of concept, not a supported item set. SRD spells (so far cantrips to level 4)
   automated with midi's rules only, no macros, to show what rules can do and how; look at them, copy what is useful.
   Spells midi's overlays already automate are dnd5e's as shipped; some spells are only partly automated. Its Class
   Features are dnd5e's 2024 features with this module's class feature overlays made part of them (whole items; the
