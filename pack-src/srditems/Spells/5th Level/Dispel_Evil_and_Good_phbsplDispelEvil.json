@@ -2,7 +2,7 @@
   "name": "Dispel Evil and Good",
   "system": {
     "description": {
-      "value": "<p>For the duration, Celestials, Elementals, Fey, Fiends, and Undead have Disadvantage on attack rolls against you. You can end the spell early by using either of the following special functions.</p><p><strong>Break Enchantment.</strong> As a Magic action, you touch a creature that is possessed by or has the &amp;Reference[Charmed] or &amp;Reference[Frightened] condition from one or more creatures of the types above. The target is no longer possessed, Charmed, or Frightened by such creatures.</p><p><strong>Dismissal.</strong> As a Magic action, you target one creature you can see within 5 feet of you that has one of the creature types above. The target must succeed on a Charisma saving throw or be sent back to its home plane if it isn't there already. If they aren't on their home plane, Undead are sent to the Shadowfell, and Fey are sent to the Feywild.</p>",
+      "value": "<p>For the duration, Celestials, Elementals, Fey, Fiends, and Undead have Disadvantage on attack rolls against you. You can end the spell early by using either of the following special functions.</p><p><strong>Break Enchantment.</strong> As a Magic action, you touch a creature that is possessed by or has the &amp;Reference[Charmed] or &amp;Reference[Frightened] condition from one or more creatures of the types above. The target is no longer possessed, Charmed, or Frightened by such creatures.</p><p><strong>Dismissal.</strong> As a Magic action, you target one creature you can see within 5 feet of you that has one of the creature types above. The target must succeed on a Charisma saving throw or be sent back to its home plane if it isn't there already. If they aren't on their home plane, Undead are sent to the Shadowfell, and Fey are sent to the Feywild.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: while the spell lasts Celestials, Elementals, Fey, Fiends and Undead have Disadvantage on attack rolls against you (dnd5e's effect lasted 1 round; it lasts the minute here). Break Enchantment ends the target's Charmed and Frightened conditions from those creatures, and the spell ends. Possession, and Dismissal's return to a home plane, are the GM's.</p></div>",
       "chat": ""
     },
     "source": {
@@ -259,13 +259,33 @@
       "name": "Dispelling Evil and Good",
       "origin": "Compendium.dnd5e.spells24.Item.phbsplDispelEvil",
       "duration": {
-        "value": 1,
-        "units": "rounds",
+        "value": 60,
+        "units": "seconds",
         "expiry": "turnStart",
         "expired": false
       },
       "disabled": false,
-      "flags": {},
+      "flags": {
+        "midi-qol": {
+          "entries": [
+            {
+              "id": "warded",
+              "on": "targeted",
+              "label": "Dispel Evil and Good",
+              "if": "!!tags.use.attack && isA(source, ['celestial', 'elemental', 'fey', 'fiend', 'undead'])",
+              "do": [
+                {
+                  "type": "modifier",
+                  "mode": "disadvantage",
+                  "rolls": "attack",
+                  "label": "Dispel Evil and Good",
+                  "to": "source"
+                }
+              ]
+            }
+          ]
+        }
+      },
       "img": "icons/magic/light/orb-hands-humanoid-yellow.webp",
       "_id": "RMeb9TUrFdhXMTzz",
       "type": "base",
@@ -306,6 +326,58 @@
         "activity": [],
         "effect": []
       }
+    },
+    "midi-qol": {
+      "entries": [
+        {
+          "id": "break",
+          "on": "use.target.each",
+          "if": "use.activity?.id === 'eBbyE0du7mEJWDbZ'",
+          "label": "Break Enchantment",
+          "do": [
+            {
+              "type": "effect",
+              "mode": "remove",
+              "what": {
+                "statuses": [
+                  "charmed",
+                  "frightened"
+                ],
+                "fromTypes": [
+                  "celestial",
+                  "elemental",
+                  "fey",
+                  "fiend",
+                  "undead"
+                ]
+              },
+              "to": "target"
+            }
+          ]
+        },
+        {
+          "id": "break-ends",
+          "on": "use.end",
+          "if": "use.activity?.id === 'eBbyE0du7mEJWDbZ'",
+          "label": "The spell ends",
+          "do": [
+            {
+              "type": "effect",
+              "mode": "remove",
+              "what": "concentrating",
+              "to": "self"
+            }
+          ]
+        }
+      ]
+    },
+    "cat": {
+      "automation": {
+        "version": "14.20.0"
+      }
+    },
+    "midi-qol-content": {
+      "stamp": "593f6eb59cb7"
     }
   },
   "_stats": {

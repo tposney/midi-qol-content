@@ -2,7 +2,7 @@
   "name": "Dream",
   "system": {
     "description": {
-      "value": "<p>You target a creature you know on the same plane of existence. You or a willing creature you touch enters a trance state to act as a dream messenger. While in the trance, the messenger is &amp;Reference[Incapacitated apply=false] and has a Speed of 0.</p><p>If the target is asleep, the messenger appears in the target's dreams and can converse with the target as long as it remains asleep, through the spell's duration. The messenger can also shape the dream's environment, creating landscapes, objects, and other images. The messenger can emerge from the trance at any time, ending the spell. The target recalls the dream perfectly upon waking.</p><p>If the target is awake when you cast the spell, the messenger knows it and can either end the trance (and the spell) or wait for the target to sleep, at which point the messenger enters its dreams.</p><p>You can make the messenger terrifying to the target. If you do so, the messenger can deliver a message of no more than ten words, and then the target makes a Wisdom saving throw. On a failed save, the target gains no benefit from its rest, and it takes 3d6 Psychic damage when it wakes up.</p>",
+      "value": "<p>You target a creature you know on the same plane of existence. You or a willing creature you touch enters a trance state to act as a dream messenger. While in the trance, the messenger is &amp;Reference[Incapacitated apply=false] and has a Speed of 0.</p><p>If the target is asleep, the messenger appears in the target's dreams and can converse with the target as long as it remains asleep, through the spell's duration. The messenger can also shape the dream's environment, creating landscapes, objects, and other images. The messenger can emerge from the trance at any time, ending the spell. The target recalls the dream perfectly upon waking.</p><p>If the target is awake when you cast the spell, the messenger knows it and can either end the trance (and the spell) or wait for the target to sleep, at which point the messenger enters its dreams.</p><p>You can make the messenger terrifying to the target. If you do so, the messenger can deliver a message of no more than ten words, and then the target makes a Wisdom saving throw. On a failed save, the target gains no benefit from its rest, and it takes 3d6 Psychic damage when it wakes up.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: Enter Trance casts the spell and puts the messenger (you or a willing creature) in the trance. Terrifying Message is the dreamer's save: a target that fails gets the Terrifying Dream effect and takes nothing yet; Wakes up on that effect deals the 3d6 Psychic damage and ends it. (dnd5e's data put the trance on the dreamer that failed and dealt half damage on a success.) Losing the rest's benefit is the GM's.</p></div>",
       "chat": ""
     },
     "source": {
@@ -69,7 +69,7 @@
             "allowed": false,
             "max": ""
           },
-          "spellSlot": true
+          "spellSlot": false
         },
         "description": {
           "chatFlavor": "",
@@ -82,50 +82,31 @@
         },
         "effects": [
           {
-            "_id": "x52Ga7U45IJOPFxK",
-            "onSave": false,
-            "uuid": null,
-            "level": {}
+            "_id": "mqsDreamTerror00",
+            "onSave": false
           }
         ],
         "range": {
-          "override": false,
-          "units": "self"
+          "override": true,
+          "units": "any"
         },
         "target": {
-          "prompt": true,
           "template": {
             "contiguous": false,
             "units": "ft",
             "stationary": false
           },
           "affects": {
+            "type": "creature",
+            "count": "1",
             "choice": false
           },
-          "override": false
+          "override": true,
+          "prompt": false
         },
         "damage": {
-          "onSave": "half",
-          "parts": [
-            {
-              "number": 3,
-              "denomination": 6,
-              "bonus": "",
-              "types": [
-                "psychic"
-              ],
-              "custom": {
-                "enabled": false,
-                "formula": ""
-              },
-              "scaling": {
-                "mode": "",
-                "number": null,
-                "formula": ""
-              },
-              "modifiers": []
-            }
-          ]
+          "onSave": "none",
+          "parts": []
         },
         "save": {
           "ability": [
@@ -141,6 +122,70 @@
           "spent": 0,
           "recovery": []
         },
+        "sort": 1,
+        "img": null,
+        "behaviors": [],
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "name": "Terrifying Message"
+      },
+      "mqsDreamTrance00": {
+        "_id": "mqsDreamTrance00",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": null,
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "description": {
+          "chatFlavor": "",
+          "value": ""
+        },
+        "duration": {
+          "units": "inst",
+          "override": false,
+          "concentration": false
+        },
+        "effects": [
+          {
+            "_id": "x52Ga7U45IJOPFxK"
+          }
+        ],
+        "range": {
+          "override": false,
+          "units": "self"
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "stationary": false
+          },
+          "affects": {
+            "type": "willing",
+            "count": "1",
+            "choice": false
+          },
+          "override": true,
+          "prompt": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
         "sort": 0,
         "img": null,
         "behaviors": [],
@@ -150,6 +195,13 @@
           "requireAttunement": false,
           "requireIdentification": false,
           "requireMagic": false
+        },
+        "name": "Enter Trance",
+        "roll": {
+          "formula": "",
+          "name": "",
+          "prompt": false,
+          "visible": false
         }
       }
     },
@@ -219,6 +271,51 @@
       "start": null,
       "folder": null,
       "_key": "!items.effects!phbsplDream00000.x52Ga7U45IJOPFxK"
+    },
+    {
+      "_id": "mqsDreamTerror00",
+      "name": "Terrifying Dream",
+      "img": "icons/magic/control/sleep-bubble-purple.webp",
+      "type": "base",
+      "disabled": false,
+      "transfer": false,
+      "duration": {
+        "value": 28800,
+        "units": "seconds"
+      },
+      "description": "<p>The target gains no benefit from its rest, and it takes 3d6 Psychic damage when it wakes up.</p>",
+      "system": {
+        "changes": []
+      },
+      "flags": {
+        "midi-qol": {
+          "entries": [
+            {
+              "id": "wakes",
+              "on": "action",
+              "who": [
+                {
+                  "is": "self"
+                }
+              ],
+              "label": "Wakes up (3d6 Psychic)",
+              "do": [
+                {
+                  "type": "damage",
+                  "formula": "3d6",
+                  "damageType": "psychic",
+                  "to": "self",
+                  "label": "Dream"
+                },
+                {
+                  "type": "end"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "_key": "!items.effects!phbsplDream00000.mqsDreamTerror00"
     }
   ],
   "folder": "srdFolderLevel05",
@@ -226,7 +323,16 @@
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "cat": {
+      "automation": {
+        "version": "14.20.0"
+      }
+    },
+    "midi-qol-content": {
+      "stamp": "3878e3ebde96"
+    }
+  },
   "_stats": {
     "duplicateSource": null,
     "coreVersion": "14.365",

@@ -1,0 +1,114 @@
+{
+  "name": "Air Element (overlay)",
+  "type": "feat",
+  "img": "icons/magic/air/wind-tornado-cyclone-white.webp",
+  "_id": "mqeOvElemAir0000",
+  "_key": "!items!mqeOvElemAir0000",
+  "folder": "mslkQGQxMppPl3jK",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p><em>Overlay (midi-qol):</em> Conjure Elemental's spirit (dnd5e's summoned creature). An enemy of its summoner that starts its turn within 5 feet of the spirit makes the Initial Save while the spirit has no creature Restrained (kept as the feature's one use). The Restrained creature repeats the save at the start of each of its turns: a failure deals the lesser damage, a success ends the condition and frees the spirit to take another. Not covered: a creature entering the spirit's space, the summoner's choice not to force the save, and a Restrained creature freed some other way (reset the feature's use).</p>",
+      "chatFlavor": ""
+    },
+    "identifier": "guarded-area",
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {
+      "overlay": {
+        "identifier": "air-element",
+        "rules": "2024",
+        "version": "1",
+        "itemIds": [
+          "1sm4KQqflaDX7MEu"
+        ],
+        "changes": [
+          {
+            "key": "system.uses.max",
+            "value": "1",
+            "type": "override"
+          }
+        ]
+      },
+      "entries": [
+        {
+          "id": "engulf",
+          "on": "turnStart",
+          "who": {
+            "is": "near",
+            "within": 5,
+            "of": "self"
+          },
+          "label": "Conjure Elemental: starts its turn within 5 feet of the spirit",
+          "if": "self.identifiedItems['air-element']?.uses?.value > 0 && (near.token?.disposition ?? 0) * (sustainer?.token?.disposition ?? 1) < 0 && !hasEffect(near, { effect: 'NGnrAr3HdReYoTjS' })",
+          "do": [
+            {
+              "type": "use",
+              "activity": "dnd5eactivity000",
+              "to": "target"
+            }
+          ]
+        },
+        {
+          "id": "holds",
+          "on": "use.target.saveFailed",
+          "label": "Conjure Elemental: the spirit has a creature Restrained",
+          "if": "use.activity?.id === 'dnd5eactivity000'",
+          "do": [
+            {
+              "type": "update",
+              "document": "item",
+              "field": "system.uses.spent",
+              "value": "1"
+            }
+          ]
+        },
+        {
+          "id": "struggle",
+          "on": "turnStart",
+          "who": {
+            "is": "near",
+            "within": 5,
+            "of": "self"
+          },
+          "label": "Conjure Elemental: the Restrained creature repeats the save",
+          "if": "hasEffect(near, { effect: 'NGnrAr3HdReYoTjS' })",
+          "do": [
+            {
+              "type": "use",
+              "activity": "OeBjTLqhK4uDBBuD",
+              "to": "target"
+            }
+          ]
+        },
+        {
+          "id": "freed",
+          "on": "use.target.saveSucceeded",
+          "label": "Conjure Elemental: no longer Restrained by the spirit",
+          "if": "use.activity?.id === 'OeBjTLqhK4uDBBuD'",
+          "do": [
+            {
+              "type": "effect",
+              "mode": "remove",
+              "what": "NGnrAr3HdReYoTjS",
+              "to": "target"
+            },
+            {
+              "type": "update",
+              "document": "item",
+              "field": "system.uses.spent",
+              "value": "0"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

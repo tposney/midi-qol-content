@@ -2,7 +2,7 @@
   "name": "Tree Stride",
   "system": {
     "description": {
-      "value": "<p>You gain the ability to enter a tree and move from inside it to inside another tree of the same kind within 500 feet. Both trees must be living and at least the same size as you. You must use 5 feet of movement to enter a tree. You instantly know the location of all other trees of the same kind within 500 feet and, as part of the move used to enter the tree, can either pass into one of those trees or step out of the tree you're in. You appear in a spot of your choice within 5 feet of the destination tree, using another 5 feet of movement. If you have no movement left, you appear within 5 feet of the tree you entered.</p><p>You can use this transportation ability only once on each of your turns. You must end each turn outside a tree.</p>",
+      "value": "<p>You gain the ability to enter a tree and move from inside it to inside another tree of the same kind within 500 feet. Both trees must be living and at least the same size as you. You must use 5 feet of movement to enter a tree. You instantly know the location of all other trees of the same kind within 500 feet and, as part of the move used to enter the tree, can either pass into one of those trees or step out of the tree you're in. You appear in a spot of your choice within 5 feet of the destination tree, using another 5 feet of movement. If you have no movement left, you appear within 5 feet of the tree you entered.</p><p>You can use this transportation ability only once on each of your turns. You must end each turn outside a tree.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: Cast gives you the Tree Stride effect, which offers Stride to another tree once on each of your turns: a teleport of up to 500 feet. The trees, and the 5 feet of movement each way, are yours.</p></div>",
       "chat": ""
     },
     "source": {
@@ -60,19 +60,19 @@
     "activities": {
       "vcosPna67heYEKpl": {
         "type": "teleport",
-        "name": "",
+        "name": "Stride",
         "_id": "vcosPna67heYEKpl",
-        "sort": 0,
+        "sort": 1,
         "activation": {
-          "type": "action",
+          "type": "",
           "value": null,
-          "override": false
+          "override": true
         },
         "consumption": {
           "scaling": {
             "allowed": false
           },
-          "spellSlot": true,
+          "spellSlot": false,
           "targets": []
         },
         "description": {
@@ -82,7 +82,7 @@
         "duration": {
           "units": "inst",
           "concentration": false,
-          "override": false
+          "override": true
         },
         "effects": [],
         "range": {
@@ -122,6 +122,80 @@
           "override": true,
           "value": "500",
           "units": "ft"
+        },
+        "midiProperties": {
+          "automationOnly": true
+        }
+      },
+      "mqsTreeStrideCst": {
+        "type": "utility",
+        "name": "Cast",
+        "_id": "mqsTreeStrideCst",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": null,
+          "override": false
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": true,
+          "targets": []
+        },
+        "description": {
+          "chatFlavor": "",
+          "value": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [
+          {
+            "_id": "mqsTreeStride000"
+          }
+        ],
+        "range": {
+          "override": false,
+          "units": "self"
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "affects": {
+            "type": "self",
+            "choice": false
+          },
+          "override": true,
+          "prompt": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "img": "",
+        "behaviors": [],
+        "flags": {},
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "roll": {
+          "formula": "",
+          "name": "",
+          "prompt": false,
+          "visible": false
         }
       }
     },
@@ -132,13 +206,65 @@
   "_id": "phbsplTreeStride",
   "type": "spell",
   "img": "icons/magic/nature/tree-spirit-blue.webp",
-  "effects": [],
+  "effects": [
+    {
+      "_id": "mqsTreeStride000",
+      "name": "Tree Stride",
+      "img": "icons/magic/nature/tree-spirit-blue.webp",
+      "type": "base",
+      "disabled": false,
+      "transfer": false,
+      "duration": {
+        "value": 60,
+        "units": "seconds"
+      },
+      "description": "<p>You can enter a tree and move from inside it to inside another tree of the same kind within 500 feet, once on each of your turns.</p>",
+      "system": {
+        "changes": []
+      },
+      "flags": {
+        "midi-qol": {
+          "entries": [
+            {
+              "id": "stride",
+              "on": "action",
+              "who": [
+                {
+                  "is": "self"
+                }
+              ],
+              "label": "Stride to another tree",
+              "limit": {
+                "per": "turn"
+              },
+              "do": [
+                {
+                  "type": "use",
+                  "activity": "vcosPna67heYEKpl"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "_key": "!items.effects!phbsplTreeStride.mqsTreeStride000"
+    }
+  ],
   "folder": "srdFolderLevel05",
   "sort": 100782,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "cat": {
+      "automation": {
+        "version": "14.20.0"
+      }
+    },
+    "midi-qol-content": {
+      "stamp": "98482651c126"
+    }
+  },
   "_stats": {
     "duplicateSource": null,
     "coreVersion": "14.365",

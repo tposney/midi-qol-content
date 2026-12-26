@@ -2,7 +2,7 @@
   "name": "Conjure Elemental",
   "system": {
     "description": {
-      "value": "<p>You conjure a Large, intangible spirit from the Elemental Planes that appears in an unoccupied space within range. Choose the spirit's element, which determines its damage type: @UUID[Compendium.dnd5e.actors24.Actor.phbsplConjuredEl]{air (Lightning)}, @UUID[Compendium.dnd5e.actors24.Actor.phbConjuredEarth]{earth (Thunder)}, @UUID[Compendium.dnd5e.actors24.Actor.phbConjuredFireE]{fire (Fire)}, or @UUID[Compendium.dnd5e.actors24.Actor.phbConjuredWater]{water (Cold)}. The spirit lasts for the duration.</p><p>Whenever a creature you can see enters the spirit's space or starts its turn within 5 feet of the spirit, you can force that creature to make a Dexterity saving throw if the spirit has no creature Restrained. On failed save, the target takes 8d8 damage of the spirit's type, and the target has the &amp;Reference[Restrained apply=false] condition until the spell ends. At the start of each of its turns, the Restrained target repeats the save. On a failed save, the target takes 4d8 damage of the spirit's type. On a successful save, the target isn't Restrained by the spirit.</p><p><strong>Using a Higher-Level Spell Slot.</strong> The damage increases by 1d8 for each spell slot level above 5.</p>",
+      "value": "<p>You conjure a Large, intangible spirit from the Elemental Planes that appears in an unoccupied space within range. Choose the spirit's element, which determines its damage type: @UUID[Compendium.dnd5e.actors24.Actor.phbsplConjuredEl]{air (Lightning)}, @UUID[Compendium.dnd5e.actors24.Actor.phbConjuredEarth]{earth (Thunder)}, @UUID[Compendium.dnd5e.actors24.Actor.phbConjuredFireE]{fire (Fire)}, or @UUID[Compendium.dnd5e.actors24.Actor.phbConjuredWater]{water (Cold)}. The spirit lasts for the duration.</p><p>Whenever a creature you can see enters the spirit's space or starts its turn within 5 feet of the spirit, you can force that creature to make a Dexterity saving throw if the spirit has no creature Restrained. On failed save, the target takes 8d8 damage of the spirit's type, and the target has the &amp;Reference[Restrained apply=false] condition until the spell ends. At the start of each of its turns, the Restrained target repeats the save. On a failed save, the target takes 4d8 damage of the spirit's type. On a successful save, the target isn't Restrained by the spirit.</p><p><strong>Using a Higher-Level Spell Slot.</strong> The damage increases by 1d8 for each spell slot level above 5.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: the spirit's saves are made by its overlay (the Air, Earth, Fire and Water Element overlays): an enemy starting its turn within 5 feet of it makes the Initial Save while the spirit has no creature Restrained, and the Restrained creature repeats the save at the start of each of its turns. The damage is 8d8 and 4d8 at level 5, one more d8 for each level above (dnd5e's data added a d8 at level 5).</p></div>",
       "chat": ""
     },
     "source": {
@@ -104,7 +104,7 @@
           "hd": "",
           "hp": "",
           "attackDamage": "",
-          "saveDamage": "(@scaling)d8",
+          "saveDamage": "(@scaling.increase)d8",
           "healing": ""
         },
         "creatureSizes": [],
@@ -190,6 +190,14 @@
         "activity": [],
         "effect": []
       }
+    },
+    "cat": {
+      "automation": {
+        "version": "14.20.0"
+      }
+    },
+    "midi-qol-content": {
+      "stamp": "c0c3db8df6dc"
     }
   },
   "_stats": {

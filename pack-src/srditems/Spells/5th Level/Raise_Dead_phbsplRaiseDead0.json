@@ -2,7 +2,7 @@
   "name": "Raise Dead",
   "system": {
     "description": {
-      "value": "<p>With a touch, you revive a dead creature if it has been dead no longer than 10 days and it wasn't Undead when it died.</p><p>The creature returns to life with 1 Hit Point. This spell also neutralizes any poisons that affected the creature at the time of death.</p><p>This spell closes all mortal wounds, but it doesn't restore missing body parts. If the creature is lacking body parts or organs integral for its survival—its head, for instance—the spell automatically fails.</p><p>Coming back from the dead is an ordeal. The target takes a −4 penalty to D20 Tests. Every time the target finishes a Long Rest, the penalty is reduced by 1 until it becomes 0.</p>",
+      "value": "<p>With a touch, you revive a dead creature if it has been dead no longer than 10 days and it wasn't Undead when it died.</p><p>The creature returns to life with 1 Hit Point. This spell also neutralizes any poisons that affected the creature at the time of death.</p><p>This spell closes all mortal wounds, but it doesn't restore missing body parts. If the creature is lacking body parts or organs integral for its survival—its head, for instance—the spell automatically fails.</p><p>Coming back from the dead is an ordeal. The target takes a −4 penalty to D20 Tests. Every time the target finishes a Long Rest, the penalty is reduced by 1 until it becomes 0.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: the target's Poisoned effects end and it gets a -4 penalty to D20 Tests, which becomes -3, -2, -1 and then nothing as it finishes Long Rests (dnd5e's four -1 effects, which never ended, are one effect of each size here, on dnd5e 6's bonus fields). That the creature is dead, how long, and what it is missing are the GM's.</p></div>",
       "chat": ""
     },
     "source": {
@@ -85,15 +85,6 @@
         "effects": [
           {
             "_id": "etY0sDrXe6DcFEzc"
-          },
-          {
-            "_id": "QUWVMgg2HidYsUxy"
-          },
-          {
-            "_id": "0EAyGy8YaKbvgvkm"
-          },
-          {
-            "_id": "vyf4vVVoGkZPyAqa"
           }
         ],
         "range": {
@@ -130,6 +121,29 @@
             "number": 1
           },
           "bonus": "1"
+        },
+        "flags": {
+          "midi-qol": {
+            "entries": [
+              {
+                "id": "purged",
+                "on": "use.target.each",
+                "label": "Raise Dead: poisons neutralized",
+                "do": [
+                  {
+                    "type": "effect",
+                    "mode": "remove",
+                    "what": {
+                      "statuses": [
+                        "poisoned"
+                      ]
+                    },
+                    "to": "target"
+                  }
+                ]
+              }
+            ]
+          }
         }
       }
     },
@@ -140,63 +154,63 @@
   "img": "icons/magic/death/skull-fire-white-yellow.webp",
   "effects": [
     {
-      "name": "Resurrection Sickness (Day 1)",
+      "name": "Resurrection Sickness (-4)",
       "img": "icons/svg/stoned.svg",
       "_id": "etY0sDrXe6DcFEzc",
       "type": "base",
       "system": {
         "changes": [
           {
-            "key": "system.bonuses.abilities.check",
-            "value": -1,
+            "key": "system.rolls.ability.check.bonus",
+            "value": -4,
             "priority": null,
             "type": "add",
             "phase": "initial",
             "_id": "PZoH9PRKyDySjPHk"
           },
           {
-            "key": "system.bonuses.abilities.save",
-            "value": -1,
+            "key": "system.rolls.ability.save.bonus",
+            "value": -4,
             "priority": null,
             "type": "add",
             "phase": "initial",
             "_id": "iuReuFXfV5tJ1UJk"
           },
           {
-            "key": "system.attributes.init.bonus",
-            "value": -1,
+            "key": "system.attributes.init.roll.bonus",
+            "value": -4,
             "priority": null,
             "type": "add",
             "phase": "initial",
             "_id": "31t0oiNGJHgphPPJ"
           },
           {
-            "key": "system.bonuses.mwak.attack",
-            "value": -1,
+            "key": "system.rolls.attack.mwak.bonus",
+            "value": -4,
             "priority": null,
             "type": "add",
             "phase": "initial",
             "_id": "uTb8mUDKkFUcoq1s"
           },
           {
-            "key": "system.bonuses.msak.attack",
-            "value": -1,
+            "key": "system.rolls.attack.msak.bonus",
+            "value": -4,
             "priority": null,
             "type": "add",
             "phase": "initial",
             "_id": "NpmOTgFVhVcl5HvV"
           },
           {
-            "key": "system.bonuses.rsak.attack",
-            "value": -1,
+            "key": "system.rolls.attack.rsak.bonus",
+            "value": -4,
             "priority": null,
             "type": "add",
             "phase": "initial",
             "_id": "i0H1Dce8QJKTZUIX"
           },
           {
-            "key": "system.bonuses.rwak.attack",
-            "value": -1,
+            "key": "system.rolls.attack.rwak.bonus",
+            "value": -4,
             "priority": null,
             "type": "add",
             "phase": "initial",
@@ -218,7 +232,32 @@
       "transfer": false,
       "statuses": [],
       "sort": 0,
-      "flags": {},
+      "flags": {
+        "midi-qol": {
+          "entries": [
+            {
+              "id": "eases",
+              "on": "fact:creature.rested",
+              "who": {
+                "is": "self"
+              },
+              "label": "Raise Dead: the penalty eases after a Long Rest",
+              "if": "event.rest === 'long'",
+              "do": [
+                {
+                  "type": "effect",
+                  "mode": "apply",
+                  "what": "QUWVMgg2HidYsUxy",
+                  "to": "self"
+                },
+                {
+                  "type": "end"
+                }
+              ]
+            }
+          ]
+        }
+      },
       "_stats": {
         "compendiumSource": null,
         "duplicateSource": null,
@@ -236,62 +275,62 @@
       "_key": "!items.effects!phbsplRaiseDead0.etY0sDrXe6DcFEzc"
     },
     {
-      "name": "Resurrection Sickness (Day 2)",
+      "name": "Resurrection Sickness (-3)",
       "img": "icons/svg/stoned.svg",
       "type": "base",
       "system": {
         "changes": [
           {
-            "key": "system.bonuses.abilities.check",
-            "value": -1,
+            "key": "system.rolls.ability.check.bonus",
+            "value": -3,
             "priority": null,
             "type": "add",
             "phase": "initial",
             "_id": "0s9GMGpHq2vRNi7l"
           },
           {
-            "key": "system.bonuses.abilities.save",
-            "value": -1,
+            "key": "system.rolls.ability.save.bonus",
+            "value": -3,
             "priority": null,
             "type": "add",
             "phase": "initial",
             "_id": "l6KzS4MUlcfIMmE9"
           },
           {
-            "key": "system.attributes.init.bonus",
-            "value": -1,
+            "key": "system.attributes.init.roll.bonus",
+            "value": -3,
             "priority": null,
             "type": "add",
             "phase": "initial",
             "_id": "GdbVIck3qMn4ct2g"
           },
           {
-            "key": "system.bonuses.mwak.attack",
-            "value": -1,
+            "key": "system.rolls.attack.mwak.bonus",
+            "value": -3,
             "priority": null,
             "type": "add",
             "phase": "initial",
             "_id": "3bQQz9PbteaSEzwh"
           },
           {
-            "key": "system.bonuses.msak.attack",
-            "value": -1,
+            "key": "system.rolls.attack.msak.bonus",
+            "value": -3,
             "priority": null,
             "type": "add",
             "phase": "initial",
             "_id": "xkQpNNOrCnaxBEQs"
           },
           {
-            "key": "system.bonuses.rsak.attack",
-            "value": -1,
+            "key": "system.rolls.attack.rsak.bonus",
+            "value": -3,
             "priority": null,
             "type": "add",
             "phase": "initial",
             "_id": "N98C97hzLy6XHozZ"
           },
           {
-            "key": "system.bonuses.rwak.attack",
-            "value": -1,
+            "key": "system.rolls.attack.rwak.bonus",
+            "value": -3,
             "priority": null,
             "type": "add",
             "phase": "initial",
@@ -313,7 +352,32 @@
       "transfer": false,
       "statuses": [],
       "sort": 0,
-      "flags": {},
+      "flags": {
+        "midi-qol": {
+          "entries": [
+            {
+              "id": "eases",
+              "on": "fact:creature.rested",
+              "who": {
+                "is": "self"
+              },
+              "label": "Raise Dead: the penalty eases after a Long Rest",
+              "if": "event.rest === 'long'",
+              "do": [
+                {
+                  "type": "effect",
+                  "mode": "apply",
+                  "what": "0EAyGy8YaKbvgvkm",
+                  "to": "self"
+                },
+                {
+                  "type": "end"
+                }
+              ]
+            }
+          ]
+        }
+      },
       "_stats": {
         "compendiumSource": "Compendium.dnd5e.spells24.Item.phbsplRaiseDead0.ActiveEffect.etY0sDrXe6DcFEzc",
         "duplicateSource": null,
@@ -332,13 +396,13 @@
       "_key": "!items.effects!phbsplRaiseDead0.QUWVMgg2HidYsUxy"
     },
     {
-      "name": "Resurrection Sickness (Day 4)",
+      "name": "Resurrection Sickness (-1)",
       "img": "icons/svg/stoned.svg",
       "type": "base",
       "system": {
         "changes": [
           {
-            "key": "system.bonuses.abilities.check",
+            "key": "system.rolls.ability.check.bonus",
             "value": -1,
             "priority": null,
             "type": "add",
@@ -346,7 +410,7 @@
             "_id": "re1em74s8c5pYhN4"
           },
           {
-            "key": "system.bonuses.abilities.save",
+            "key": "system.rolls.ability.save.bonus",
             "value": -1,
             "priority": null,
             "type": "add",
@@ -354,7 +418,7 @@
             "_id": "ckYklrHoWh0UjRXr"
           },
           {
-            "key": "system.attributes.init.bonus",
+            "key": "system.attributes.init.roll.bonus",
             "value": -1,
             "priority": null,
             "type": "add",
@@ -362,7 +426,7 @@
             "_id": "jHZuNj7yr73i6gwb"
           },
           {
-            "key": "system.bonuses.mwak.attack",
+            "key": "system.rolls.attack.mwak.bonus",
             "value": -1,
             "priority": null,
             "type": "add",
@@ -370,7 +434,7 @@
             "_id": "R8Yo2Bw8GwjgWXnQ"
           },
           {
-            "key": "system.bonuses.msak.attack",
+            "key": "system.rolls.attack.msak.bonus",
             "value": -1,
             "priority": null,
             "type": "add",
@@ -378,7 +442,7 @@
             "_id": "7J5wMgYDHrKXePcT"
           },
           {
-            "key": "system.bonuses.rsak.attack",
+            "key": "system.rolls.attack.rsak.bonus",
             "value": -1,
             "priority": null,
             "type": "add",
@@ -386,7 +450,7 @@
             "_id": "Ye40JcilAqLQQSCi"
           },
           {
-            "key": "system.bonuses.rwak.attack",
+            "key": "system.rolls.attack.rwak.bonus",
             "value": -1,
             "priority": null,
             "type": "add",
@@ -409,7 +473,26 @@
       "transfer": false,
       "statuses": [],
       "sort": 0,
-      "flags": {},
+      "flags": {
+        "midi-qol": {
+          "entries": [
+            {
+              "id": "eases",
+              "on": "fact:creature.rested",
+              "who": {
+                "is": "self"
+              },
+              "label": "Raise Dead: the penalty eases after a Long Rest",
+              "if": "event.rest === 'long'",
+              "do": [
+                {
+                  "type": "end"
+                }
+              ]
+            }
+          ]
+        }
+      },
       "_stats": {
         "compendiumSource": "Compendium.dnd5e.spells24.Item.phbsplRaiseDead0.ActiveEffect.etY0sDrXe6DcFEzc",
         "duplicateSource": null,
@@ -428,62 +511,62 @@
       "_key": "!items.effects!phbsplRaiseDead0.vyf4vVVoGkZPyAqa"
     },
     {
-      "name": "Resurrection Sickness (Day 3)",
+      "name": "Resurrection Sickness (-2)",
       "img": "icons/svg/stoned.svg",
       "type": "base",
       "system": {
         "changes": [
           {
-            "key": "system.bonuses.abilities.check",
-            "value": -1,
+            "key": "system.rolls.ability.check.bonus",
+            "value": -2,
             "priority": null,
             "type": "add",
             "phase": "initial",
             "_id": "zVpqreFgj9MttoGB"
           },
           {
-            "key": "system.bonuses.abilities.save",
-            "value": -1,
+            "key": "system.rolls.ability.save.bonus",
+            "value": -2,
             "priority": null,
             "type": "add",
             "phase": "initial",
             "_id": "Rpr2XoiqioqCyH0H"
           },
           {
-            "key": "system.attributes.init.bonus",
-            "value": -1,
+            "key": "system.attributes.init.roll.bonus",
+            "value": -2,
             "priority": null,
             "type": "add",
             "phase": "initial",
             "_id": "bTXFpLPNpbXMQxQe"
           },
           {
-            "key": "system.bonuses.mwak.attack",
-            "value": -1,
+            "key": "system.rolls.attack.mwak.bonus",
+            "value": -2,
             "priority": null,
             "type": "add",
             "phase": "initial",
             "_id": "VzbrbY0rHB8cwIE3"
           },
           {
-            "key": "system.bonuses.msak.attack",
-            "value": -1,
+            "key": "system.rolls.attack.msak.bonus",
+            "value": -2,
             "priority": null,
             "type": "add",
             "phase": "initial",
             "_id": "8SiYpvy7FKaBGsU5"
           },
           {
-            "key": "system.bonuses.rsak.attack",
-            "value": -1,
+            "key": "system.rolls.attack.rsak.bonus",
+            "value": -2,
             "priority": null,
             "type": "add",
             "phase": "initial",
             "_id": "fimvqTRPShzjLeBj"
           },
           {
-            "key": "system.bonuses.rwak.attack",
-            "value": -1,
+            "key": "system.rolls.attack.rwak.bonus",
+            "value": -2,
             "priority": null,
             "type": "add",
             "phase": "initial",
@@ -505,7 +588,32 @@
       "transfer": false,
       "statuses": [],
       "sort": 0,
-      "flags": {},
+      "flags": {
+        "midi-qol": {
+          "entries": [
+            {
+              "id": "eases",
+              "on": "fact:creature.rested",
+              "who": {
+                "is": "self"
+              },
+              "label": "Raise Dead: the penalty eases after a Long Rest",
+              "if": "event.rest === 'long'",
+              "do": [
+                {
+                  "type": "effect",
+                  "mode": "apply",
+                  "what": "vyf4vVVoGkZPyAqa",
+                  "to": "self"
+                },
+                {
+                  "type": "end"
+                }
+              ]
+            }
+          ]
+        }
+      },
       "_stats": {
         "compendiumSource": "Compendium.dnd5e.spells24.Item.phbsplRaiseDead0.ActiveEffect.etY0sDrXe6DcFEzc",
         "duplicateSource": null,
@@ -535,6 +643,14 @@
         "activity": [],
         "effect": []
       }
+    },
+    "cat": {
+      "automation": {
+        "version": "14.20.0.1"
+      }
+    },
+    "midi-qol-content": {
+      "stamp": "92afab1efec0"
     }
   },
   "_stats": {

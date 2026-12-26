@@ -2,7 +2,7 @@
   "name": "Commune",
   "system": {
     "description": {
-      "value": "<p>You contact a deity or a divine proxy and ask up to three questions that can be answered with yes or no. You must ask your questions before the spell ends. You receive a correct answer for each question.</p><p>Divine beings aren't necessarily omniscient, so you might receive \"unclear\" as an answer if a question pertains to information that lies beyond the deity's knowledge. In a case where a one-word answer could be misleading or contrary to the deity's interests, the DM might offer a short phrase as an answer instead.</p><p>If you cast the spell more than once before finishing a Long Rest, there is a cumulative 25 percent chance for each casting after the first that you get no answer.</p>",
+      "value": "<p>You contact a deity or a divine proxy and ask up to three questions that can be answered with yes or no. You must ask your questions before the spell ends. You receive a correct answer for each question.</p><p>Divine beings aren't necessarily omniscient, so you might receive \"unclear\" as an answer if a question pertains to information that lies beyond the deity's knowledge. In a case where a one-word answer could be misleading or contrary to the deity's interests, the DM might offer a short phrase as an answer instead.</p><p>If you cast the spell more than once before finishing a Long Rest, there is a cumulative 25 percent chance for each casting after the first that you get no answer.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: casting gives you the Communed effect until a Long Rest. Each later casting before then rolls the cumulative 25 percent chance of no answer and says which it is.</p></div>",
       "chat": ""
     },
     "source": {
@@ -107,7 +107,27 @@
           "spent": 0,
           "recovery": []
         },
-        "sort": 0
+        "sort": 0,
+        "flags": {
+          "midi-qol": {
+            "entries": [
+              {
+                "id": "communed",
+                "on": "use.end",
+                "label": "Commune: cast before a Long Rest",
+                "if": "!hasEffect(self, { effect: 'mqsCommuned00000' })",
+                "do": [
+                  {
+                    "type": "effect",
+                    "mode": "apply",
+                    "what": "mqsCommuned00000",
+                    "to": "self"
+                  }
+                ]
+              }
+            ]
+          }
+        }
       }
     },
     "identifier": "commune"
@@ -115,7 +135,74 @@
   "_id": "phbsplCommune000",
   "type": "spell",
   "img": "icons/tools/laboratory/bowl-liquid-orange.webp",
-  "effects": [],
+  "effects": [
+    {
+      "_id": "mqsCommuned00000",
+      "name": "Communed",
+      "img": "icons/tools/laboratory/bowl-liquid-orange.webp",
+      "type": "base",
+      "disabled": false,
+      "transfer": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Each casting of Commune after the first before a Long Rest has a cumulative 25 percent chance of getting no answer.</p>",
+      "system": {
+        "changes": []
+      },
+      "flags": {
+        "dae": {
+          "specialDuration": [
+            "longRest"
+          ]
+        },
+        "midi-qol": {
+          "entries": [
+            {
+              "id": "again",
+              "on": "use.end",
+              "who": {
+                "is": "self"
+              },
+              "label": "Commune: cast again before a Long Rest",
+              "if": "use.item?.system?.identifier === 'commune'",
+              "do": [
+                {
+                  "type": "counter",
+                  "name": "casts"
+                },
+                {
+                  "type": "table",
+                  "id": "answer",
+                  "formula": "1d100 - 25 * @counts.casts",
+                  "rows": [
+                    {
+                      "range": [
+                        -1000,
+                        0
+                      ],
+                      "label": "Commune: no answer"
+                    },
+                    {
+                      "range": [
+                        1,
+                        100
+                      ],
+                      "label": "Commune: the deity answers"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "_key": "!items.effects!phbsplCommune000.mqsCommuned00000"
+    }
+  ],
   "folder": "srdFolderLevel05",
   "sort": 3200000,
   "ownership": {
@@ -127,6 +214,14 @@
         "activity": [],
         "effect": []
       }
+    },
+    "cat": {
+      "automation": {
+        "version": "14.20.0"
+      }
+    },
+    "midi-qol-content": {
+      "stamp": "0415d4d4f752"
     }
   },
   "_stats": {

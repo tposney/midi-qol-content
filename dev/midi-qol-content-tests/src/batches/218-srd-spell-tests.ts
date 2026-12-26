@@ -2527,6 +2527,249 @@ export function register218SrdSpellTests() {
           await use(restoration, undefined, [orc2()], { choices: { restore: "charmed" } });
           assert.isTrue(await waitFor(() => !actor.statuses.has("charmed"), 5000), "Charmed removed");
         });
+
+        it("218.116 Geas: casting deals nothing; acting against the command deals 5d10 Psychic, once a day", async function () {
+          await testMessage("218.116", "Geas");
+          this.timeout(60000);
+          rolls(false);
+          const geas = await spell("phbsplGeas000000");
+          const full = hp(orc2());
+          await use(geas, undefined, [orc2()]);
+          assert.isTrue(await waitFor(() => !!effectNamed(orc2(), "Under Orders"), 5000), "Charmed by the command");
+          assert.equal(hp(orc2()), full, "the casting deals no damage");
+          assert.isTrue(await midi().entries.takeAction(effectNamed(orc2(), "Under Orders"), "defies", orc2().actor), "it acts against the command");
+          assert.isTrue(await waitFor(() => full - hp(orc2()) === 5, 8000), `5d10 Psychic: ${full - hp(orc2())}`);
+          await midi().entries.takeAction(effectNamed(orc2(), "Under Orders"), "defies", orc2().actor);
+          await wait(1500);
+          assert.equal(full - hp(orc2()), 5, "no more than once a day");
+          assert.ok(effectNamed(orc2(), "Under Orders"), "still under orders");
+        });
+
+        it("218.117 Dream: the trance is the messenger's; a dreamer that fails takes the 3d6 Psychic only when it wakes, one that saves nothing", async function () {
+          await testMessage("218.117", "Dream");
+          this.timeout(60000);
+          const dream = await spell("phbsplDream00000");
+          await use(dream, "mqsDreamTrance00", [casterToken()]);
+          assert.isTrue(await waitFor(() => !!effectNamed(casterToken(), "Trance State"), 5000), "the messenger is in the trance");
+          cleanup.push(() => effectNamed(casterToken(), "Trance State")?.delete());
+          assert.notOk(effectNamed(orc2(), "Trance State"), "not the dreamer");
+          // The messenger is Incapacitated: the message's save is rolled for it here
+          await effectNamed(casterToken(), "Trance State").delete();
+          const full = hp(orc2());
+          rolls(true);
+          await use(dream, "dnd5eactivity000", [orc2()]);
+          await wait(1000);
+          assert.notOk(effectNamed(orc2(), "Terrifying Dream"), "a dreamer that saves is unaffected");
+          assert.equal(hp(orc2()), full, "and takes nothing");
+          rolls(false);
+          await use(dream, "dnd5eactivity000", [orc2()]);
+          assert.isTrue(await waitFor(() => !!effectNamed(orc2(), "Terrifying Dream"), 5000), "a dreamer that fails has the Terrifying Dream");
+          assert.equal(hp(orc2()), full, "and takes nothing while it sleeps");
+          assert.isTrue(await midi().entries.takeAction(effectNamed(orc2(), "Terrifying Dream"), "wakes", orc2().actor), "it wakes");
+          assert.isTrue(await waitFor(() => full - hp(orc2()) === 3, 8000), `3d6 Psychic on waking: ${full - hp(orc2())}`);
+          assert.isTrue(await waitFor(() => !effectNamed(orc2(), "Terrifying Dream"), 5000), "and the effect ends");
+        });
+
+        it("218.118 Animate Objects: an object at 0 Hit Points is removed alone; the spell ends with the last", async function () {
+          await testMessage("218.118", "Animate Objects");
+          this.timeout(60000);
+          const animate = await spell("phbsplAnimateObj");
+          const summon = ((await fromUuid(animate.uuid)) as any).system.activities.find((a: any) => a.type === "summon");
+          const scene: any = canvas!.scene;
+          const before = new Set(scene.tokens.map((t: any) => t.id));
+          const made2 = () => scene.tokens.filter((t: any) => !before.has(t.id));
+          cleanup.push(async () => { for (const t of made2()) await t.delete().catch(() => 0); });
+          const { x, y } = casterToken().document;
+          const medium = summon.profiles.find((pr: any) => pr.uuid.endsWith("phbmaoAnimatedOb"));
+          await midi().completeActivityUse(summon, { consume: { spellSlot: false }, create: { summons: true },
+            summons: { profile: medium._id, placements: [{ x: x + 200, y: y - 300, elevation: 0 }, { x: x + 300, y: y - 300, elevation: 0 }] },
+            midiOptions: { workflowOptions: { targetConfirmation: "none" } } }, { configure: false }, {});
+          assert.isTrue(await waitFor(() => made2().length === 2 && made2().every((t: any) => t.flags?.dnd5e?.dependentOn), 8000), `two animated objects: ${made2().length}`);
+          const [first, second] = made2();
+          const concentrating = () => caster().effects.some((e: any) => e.statuses.has("concentrating"));
+          await first.actor.update({ "system.attributes.hp.value": 0 });
+          assert.isTrue(await waitFor(() => !scene.tokens.has(first.id), 8000), "the object at 0 Hit Points is removed");
+          await wait(1500);
+          assert.isTrue(scene.tokens.has(second.id) && concentrating(), "the other stays and the spell holds");
+          await second.actor.update({ "system.attributes.hp.value": 0 });
+          assert.isTrue(await waitFor(() => !scene.tokens.has(second.id) && !concentrating(), 8000), "the last goes and the spell ends");
+        });
+
+        it("218.119 Awaken: Intelligence 10 and Charmed, until the awakener's side damages it", async function () {
+          await testMessage("218.119", "Awaken");
+          this.timeout(60000);
+          rolls(true);
+          const awaken = await spell("phbsplAwaken0000");
+          const [mine] = await made(caster(), [damageFeat("1", "bludgeoning")]);
+          const [theirs] = await made(orc1().actor, [damageFeat("1", "bludgeoning", "218 Orc Damage")]);
+          await changed(orc2().actor, "system.abilities.int.value", 3);
+          await use(awaken, undefined, [orc2()]);
+          assert.isTrue(await waitFor(() => !!effectNamed(orc2(), "Awakened"), 5000), "Awakened");
+          assert.isTrue(orc2().actor.statuses.has("charmed"), "Charmed");
+          assert.equal(orc2().actor.system.abilities.int.value, 10, "an Intelligence of 10");
+          await use(theirs, DAMAGE, [orc2()]);
+          await wait(1500);
+          assert.ok(effectNamed(orc2(), "Awakened"), "damage from another side leaves it Charmed");
+          await use(mine, DAMAGE, [orc2()]);
+          assert.isTrue(await waitFor(() => !effectNamed(orc2(), "Awakened"), 8000), "damage from its awakener ends it");
+        });
+
+        it("218.120 Commune: a second casting before a Long Rest rolls the 25 percent chance of no answer, a third 50", async function () {
+          await testMessage("218.120", "Commune");
+          this.timeout(60000);
+          const commune = await spell("phbsplCommune000");
+          cleanup.push(() => effectNamed(casterToken(), "Communed")?.delete());
+          // The roll's note is a midi note card: read as rendered
+          const said = async (from: number) => (await Promise.all(game.messages!.contents.slice(from).map(async (m: any) => m.type === "midi-qol.note" ? (await m.renderHTML()).innerText : ""))).join(" | ");
+          const says = async (from: number, text: string) => { for (let i = 0; i < 20; i++) { if ((await said(from)).includes(text)) return true; await wait(250); } return false; };
+          let from = game.messages!.size;
+          await use(commune, undefined, []);
+          assert.isTrue(await waitFor(() => !!effectNamed(casterToken(), "Communed"), 5000), "Communed until a Long Rest");
+          assert.equal((await said(from)).trim(), "", "the first casting rolls nothing");
+          assert.deepEqual(effectNamed(casterToken(), "Communed").flags?.dae?.specialDuration, ["longRest"]);
+          // d100 high (100 - 25): answered
+          rolls(true);
+          from = game.messages!.size;
+          await use(commune, undefined, []);
+          assert.isTrue(await says(from, "the deity answers"), `the second, rolling high: ${(await said(from)).slice(0, 300)}`);
+          // d100 low (1 - 50): no answer
+          rolls(false);
+          from = game.messages!.size;
+          await use(commune, undefined, []);
+          assert.isTrue(await says(from, "no answer"), `the third, rolling low: ${(await said(from)).slice(0, 300)}`);
+        });
+
+        it("218.121 Dispel Evil and Good: an Undead attacks the caster with Disadvantage, a Humanoid without", async function () {
+          await testMessage("218.121", "Dispel Evil and Good");
+          this.timeout(60000);
+          rolls();
+          const dispel = await spell("phbsplDispelEvil");
+          await use(dispel, "0vS3We98acymzUXC", [casterToken()]);
+          assert.isTrue(await waitFor(() => !!effectNamed(casterToken(), "Dispelling Evil and Good"), 5000), "the spell's effect");
+          const [orcStrike] = await made(orc2().actor, [strikeFeat]);
+          const plain = await use(orcStrike, STRIKE, [casterToken()]);
+          assert.isFalse(!!plain?.disadvantage, "an Orc: no Disadvantage");
+          const [strike] = await made(skeleton().actor, [strikeFeat]);
+          const w = await use(strike, STRIKE, [casterToken()]);
+          assert.isTrue(!!w?.disadvantage, "the Skeleton's attack has Disadvantage");
+        });
+
+        it("218.122 Mislead: the caster is Invisible as the double appears, until it deals damage", async function () {
+          await testMessage("218.122", "Mislead");
+          this.timeout(60000);
+          rolls(true);
+          const mislead = await spell("phbsplMislead000");
+          const [hurt] = await made(caster(), [damageFeat("1", "bludgeoning")]);
+          const summon = ((await fromUuid(mislead.uuid)) as any).system.activities.find((a: any) => a.type === "summon");
+          const before = new Set(canvas!.scene!.tokens.map((t: any) => t.id));
+          cleanup.push(async () => { for (const t of canvas!.scene!.tokens.filter((t: any) => !before.has(t.id))) await t.delete().catch(() => 0); });
+          await midi().completeActivityUse(summon, { consume: { spellSlot: false }, create: { summons: true },
+            summons: { profile: summon.profiles[0]._id, placements: [{ x: casterToken().document.x + 200, y: casterToken().document.y - 300, elevation: 0 }] },
+            midiOptions: { workflowOptions: { targetConfirmation: "none" } } }, { configure: false }, {});
+          assert.isTrue(await waitFor(() => canvas!.scene!.tokens.some((t: any) => !before.has(t.id)), 8000), "the double appears");
+          assert.isTrue(await waitFor(() => caster().statuses.has("invisible"), 5000), "the caster is Invisible");
+          const double: any = canvas!.scene!.tokens.find((t: any) => !before.has(t.id));
+          assert.isFalse(!!double.actor?.statuses.has("invisible"), "the double is not");
+          await use(hurt, DAMAGE, [orc2()]);
+          assert.isTrue(await waitFor(() => !caster().statuses.has("invisible"), 8000), "dealing damage ends the invisibility");
+          assert.isTrue(canvas!.scene!.tokens.has(double.id), "the double stays");
+        });
+
+        it("218.123 Modify Memory: damage ends the spell", async function () {
+          await testMessage("218.123", "Modify Memory");
+          this.timeout(60000);
+          rolls(false);
+          const modify = await spell("phbsplModifyMemo");
+          const [hurt] = await made(caster(), [damageFeat("1", "bludgeoning")]);
+          await use(modify, undefined, [orc2()]);
+          assert.isTrue(await waitFor(() => !!effectNamed(orc2(), "Memory Modification"), 5000), "Charmed and Incapacitated");
+          const concentrating = () => caster().effects.some((e: any) => e.statuses.has("concentrating"));
+          assert.isTrue(concentrating(), "the caster concentrates");
+          rolls(true);
+          await use(hurt, DAMAGE, [orc2()]);
+          assert.isTrue(await waitFor(() => !effectNamed(orc2(), "Memory Modification") && !concentrating(), 8000), "damage ends the spell");
+        });
+
+        it("218.124 Raise Dead: poisons end; the -4 penalty eases by 1 with each Long Rest", async function () {
+          await testMessage("218.124", "Raise Dead");
+          this.timeout(90000);
+          const raise = await spell("phbsplRaiseDead0");
+          const actor = orc2().actor;
+          await actor.toggleStatusEffect("poisoned", { active: true });
+          cleanup.push(async () => { await actor.toggleStatusEffect("poisoned", { active: false }); for (const e of actor.effects.filter((e: any) => e.name.startsWith("Resurrection Sickness"))) await e.delete(); });
+          await use(raise, undefined, [orc2()]);
+          const sickness = () => actor.effects.filter((e: any) => e.name.startsWith("Resurrection Sickness")).map((e: any) => e.name).join(", ");
+          assert.isTrue(await waitFor(() => sickness() === "Resurrection Sickness (-4)", 5000), `the -4 penalty alone: ${sickness()}`);
+          assert.isTrue(await waitFor(() => !actor.statuses.has("poisoned"), 5000), "no longer Poisoned");
+          assert.equal(Number(actor.system.rolls.ability.check.bonus), -4, "-4 to ability checks");
+          for (const next of ["Resurrection Sickness (-3)", "Resurrection Sickness (-2)", "Resurrection Sickness (-1)", ""]) {
+            await actor.longRest({ dialog: false, chat: false, advanceTime: false });
+            assert.isTrue(await waitFor(() => sickness() === next, 8000), `after a Long Rest: "${next}", has "${sickness()}"`);
+          }
+        });
+
+        it("218.125 Telekinesis: a creature that fails is moved 30 feet the chosen way and Restrained", async function () {
+          await testMessage("218.125", "Telekinesis");
+          this.timeout(60000);
+          rolls(false);
+          const telekinesis = await spell("phbsplTelekinesi");
+          const o = orc1().document, startX = o.x;
+          keepPlace(orc1());
+          await use(telekinesis, undefined, [orc1()], { choices: { direction: "w" } });
+          assert.isTrue(await waitFor(() => o.x === startX - 6 * canvas!.grid!.size, 8000), `moved 30 feet west: ${(startX - o.x) / canvas!.grid!.size * 5} feet`);
+          assert.isTrue(await waitFor(() => orc1().actor.statuses.has("restrained"), 5000), "Restrained");
+          assert.equal(effectNamed(orc1(), "Telekinetic Grip")?._source?.duration?.expiry ?? effectNamed(orc1(), "Telekinetic Grip")?.duration?.expiry, "sourceEnd", "until the end of the caster's turn");
+        });
+
+        it("218.126 Tree Stride: Cast gives the effect that offers the stride once a turn, a teleport that takes no spell slot", async function () {
+          await testMessage("218.126", "Tree Stride");
+          this.timeout(60000);
+          const stride = await spell("phbsplTreeStride");
+          await use(stride, "mqsTreeStrideCst", []);
+          assert.isTrue(await waitFor(() => !!effectNamed(casterToken(), "Tree Stride"), 5000), "the Tree Stride effect on the caster");
+          // The stride itself asks for a place on the canvas, so it is not used here: its rule and activity are checked
+          const rule = effectNamed(casterToken(), "Tree Stride").flags?.["midi-qol"]?.entries?.find((e: any) => e.on === "action");
+          assert.deepEqual(rule?.limit, { per: "turn" }, "once on each turn");
+          const teleport = ((await fromUuid(stride.uuid)) as any).system.activities.get(rule?.do?.[0]?.activity);
+          assert.equal(teleport?.type, "teleport", "the action uses the teleport");
+          assert.isFalse(!!teleport.consumption.spellSlot, "which takes no spell slot");
+        });
+
+        it("218.127 Conjure Elemental: an enemy starting its turn beside the spirit saves against 8d8 and is Restrained; it repeats the save each turn (4d8), and a success frees it", async function () {
+          await testMessage("218.127", "Conjure Elemental");
+          this.timeout(120000);
+          rolls(false);
+          const conjure = await spell("phbsplConjureEle");
+          const summon = ((await fromUuid(conjure.uuid)) as any).system.activities.find((a: any) => a.type === "summon");
+          const before = new Set(canvas!.scene!.tokens.map((t: any) => t.id));
+          cleanup.push(async () => { for (const t of canvas!.scene!.tokens.filter((t: any) => !before.has(t.id))) await t.delete().catch(() => 0); });
+          // The Large air spirit west of Orc2, adjacent to it
+          const air = summon.profiles.find((pr: any) => pr.uuid.endsWith("phbsplConjuredEl"));
+          await midi().completeActivityUse(summon, { consume: { spellSlot: false }, create: { summons: true },
+            summons: { profile: air._id, placements: [{ x: orc2().document.x - 200, y: orc2().document.y - 100, elevation: 0 }] },
+            midiOptions: { workflowOptions: { targetConfirmation: "none" } } }, { configure: false }, {});
+          assert.isTrue(await waitFor(() => canvas!.scene!.tokens.some((t: any) => !before.has(t.id)), 8000), "the spirit appears");
+          const spirit: any = canvas!.scene!.tokens.find((t: any) => !before.has(t.id));
+          const element = () => spirit.actor.items.find((i: any) => i.system.identifier === "air-element");
+          // The overlay is put on the summoned creature's feature a moment after it appears
+          assert.isTrue(await waitFor(() => element()?.system.uses.max === 1, 10000), "the overlay gives the feature its one use: free to take a creature");
+          const full = hp(orc2()), casterFull = hp(casterToken());
+          const combat = await combatOf(casterToken(), orc2());
+          const orcTurn = async () => { await combat.nextTurn(); if (combat.combatant?.tokenId !== orc2().id) await combat.nextTurn(); await wait(3000); };
+          await orcTurn();
+          assert.isTrue(await waitFor(() => full - hp(orc2()) === 8, 10000), `8d8 on the failed Initial Save: ${full - hp(orc2())}`);
+          assert.isTrue(await waitFor(() => orc2().actor.statuses.has("restrained"), 5000), "Restrained");
+          assert.isTrue(await waitFor(() => element().system.uses.spent === 1, 5000), "the spirit has its creature");
+          await orcTurn();
+          assert.isTrue(await waitFor(() => full - hp(orc2()) === 12, 10000), `4d8 more on the failed repeat: ${full - hp(orc2())}`);
+          assert.isTrue(orc2().actor.statuses.has("restrained"), "still Restrained");
+          rolls(true);
+          await orcTurn();
+          assert.isTrue(await waitFor(() => !orc2().actor.statuses.has("restrained"), 10000), "a successful repeat ends the condition");
+          assert.equal(full - hp(orc2()), 12, "with no more damage");
+          assert.isTrue(await waitFor(() => element().system.uses.spent === 0, 5000), "and the spirit is free to take another");
+          assert.equal(hp(casterToken()), casterFull, "its summoner, beside it all along, was never asked to save");
+        });
       });
     },
     { displayName: "218. SRD Spell Tests" }

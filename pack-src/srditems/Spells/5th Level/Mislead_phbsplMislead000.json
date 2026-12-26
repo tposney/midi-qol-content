@@ -2,7 +2,7 @@
   "name": "Mislead",
   "system": {
     "description": {
-      "value": "<p>You gain the &amp;Reference[Invisible apply=false] condition at the same time that an illusory double of you appears where you are standing. The double lasts for the duration, but the invisibility ends immediately after you make an attack roll, deal damage, or cast a spell.</p><p>As a Magic action, you can move the illusory double up to twice your Speed and make it gesture, speak, and behave in whatever way you choose. It is intangible and invulnerable.</p><p>You can see through its eyes and hear through its ears as if you were located where it is.</p>",
+      "value": "<p>You gain the &amp;Reference[Invisible apply=false] condition at the same time that an illusory double of you appears where you are standing. The double lasts for the duration, but the invisibility ends immediately after you make an attack roll, deal damage, or cast a spell.</p><p>As a Magic action, you can move the illusory double up to twice your Speed and make it gesture, speak, and behave in whatever way you choose. It is intangible and invulnerable.</p><p>You can see through its eyes and hear through its ears as if you were located where it is.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: you become Invisible as the double appears, and the invisibility ends after you make an attack roll, deal damage or cast a spell. Moving the double and sensing through it are yours.</p></div>",
       "chat": ""
     },
     "source": {
@@ -131,7 +131,26 @@
           "spent": 0,
           "recovery": []
         },
-        "sort": 0
+        "sort": 0,
+        "flags": {
+          "midi-qol": {
+            "entries": [
+              {
+                "id": "unseen",
+                "on": "use.end",
+                "label": "Mislead: Invisible",
+                "do": [
+                  {
+                    "type": "effect",
+                    "mode": "apply",
+                    "what": "3mTWrCYjgS8jIDRU",
+                    "to": "self"
+                  }
+                ]
+              }
+            ]
+          }
+        }
       }
     },
     "identifier": "mislead"
@@ -150,7 +169,15 @@
         "expired": false
       },
       "disabled": false,
-      "flags": {},
+      "flags": {
+        "dae": {
+          "specialDuration": [
+            "1Attack",
+            "1Spell",
+            "DamageDealt"
+          ]
+        }
+      },
       "img": "systems/dnd5e/icons/svg/statuses/invisible.svg",
       "_id": "3mTWrCYjgS8jIDRU",
       "type": "base",
@@ -193,6 +220,14 @@
         "activity": [],
         "effect": []
       }
+    },
+    "cat": {
+      "automation": {
+        "version": "14.20.0"
+      }
+    },
+    "midi-qol-content": {
+      "stamp": "c14d1378d120"
     }
   },
   "_stats": {

@@ -19,11 +19,17 @@ came from. Engine pieces these need are on midi-qol's `TODO.md`.
   Left: Compulsion's move on the target's own turn, Fire
   Shield's light, Dominate Beast's Beast check, Aura of Life's Hit Point maximums; Ice Storm's area ending at the end
   of the caster's next turn is not tested. Dimension Door and Wall of Fire are the overlays.
-- [ ] Level 5 (added 2026-12-26: all 38; Hold Monster, Dominate Person, Cloudkill, Insect Plague, Contact Other Plane,
-  Contagion, Summon Dragon, Arcane Hand, Antilife Shell, Greater Restoration automated; tests 218.106-218.115; Dispel Evil
-  and Good, Wall of Force and Wall of Stone are the overlays). Left: Conjure Elemental (the spirit's saves are used by hand
-  from its sheet), Animate Objects (as dnd5e ships it), Telekinesis, Cloudkill's movement, Antilife Shell ending when moved
-  onto a creature, Contagion's save to keep Poisoned, Greater Restoration ending Contact Other Plane's effect.
+- [ ] Level 5 (added 2026-12-26: all 38, each read against its rules text). Automated with rules: Hold Monster, Dominate
+  Person, Cloudkill, Insect Plague, Contact Other Plane, Contagion, Summon Dragon, Arcane Hand, Antilife Shell, Greater
+  Restoration, Geas, Dream, Animate Objects, Awaken, Commune, Dispel Evil and Good (now the item, not only the overlay),
+  Mislead, Modify Memory, Raise Dead, Telekinesis, Tree Stride, and Conjure Elemental (the four Element overlays on the
+  spirit's feature); tests 218.106-218.127. dnd5e data corrected in our copies: Contact Other Plane, Contagion, Geas, Dream,
+  Dispel Evil and Good's effect duration, Raise Dead's penalties, Conjure Elemental's extra d8. Complete as dnd5e ships
+  them: Cone of Cold, Flame Strike, Mass Cure Wounds, Planar Binding, Reincarnate, Scrying, Seeming, Telepathic Bond,
+  Teleportation Circle and the descriptive ones. Overlays: Wall of Force, Wall of Stone. Open: Hallow (to look at
+  separately); Cloudkill's drift, Antilife Shell ending when moved onto a creature, Contagion's save to keep Poisoned,
+  Greater Restoration ending Contact Other Plane's effect, Wall of Stone's save and panel Hit Points, Telekinesis lifting
+  and objects. With CAT and CPR active, CPR's own Contagion dialog also opens on our Contagion (seen 2026-12-26, :30005).
 - [ ] Not automated: Light, Dancing Lights; Alarm, Expeditious Retreat, Feather Fall, Goodberry; Tiny Hut, Conjure
   Animals (an overlay on the pack's feature, as Flaming Sphere's). Done 2026-12-17: Call Lightning, Plant Growth
   (Overgrowth), Magic Circle (teleport save and the reversed circle's ward not automated), Glyph of Warding's Spell Glyph

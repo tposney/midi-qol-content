@@ -2,7 +2,7 @@
   "name": "Awaken",
   "system": {
     "description": {
-      "value": "<p>You spend the casting time tracing magical pathways within a precious gemstone, and then touch the target. The target must be either a Beast or Plant creature with an Intelligence of 3 or less or a natural plant that isn't a creature. The target gains an Intelligence of 10 and the ability to speak one language you know. If the target is a natural plant, it becomes a Plant creature and gains the ability to move its limbs, roots, vines, creepers, and so forth, and it gains senses similar to a human's. The DM chooses statistics appropriate for the awakened Plant, such as the statistics for the <strong>@UUID[Compendium.dnd5e.monsters.Actor.gaSTr7DFZJLmgI2J]{Awakened Shrub}</strong> or <strong>@UUID[Compendium.dnd5e.monsters.Actor.UR2gWLFHmFwG7ReH]{Awakened Tree}</strong> in the <em>Monster Manual</em>.</p><p>The awakened target has the &amp;Reference[Charmed] condition for 30 days or until you or your allies deal damage to it. When that condition ends, the awakened creature chooses its attitude toward you.</p>",
+      "value": "<p>You spend the casting time tracing magical pathways within a precious gemstone, and then touch the target. The target must be either a Beast or Plant creature with an Intelligence of 3 or less or a natural plant that isn't a creature. The target gains an Intelligence of 10 and the ability to speak one language you know. If the target is a natural plant, it becomes a Plant creature and gains the ability to move its limbs, roots, vines, creepers, and so forth, and it gains senses similar to a human's. The DM chooses statistics appropriate for the awakened Plant, such as the statistics for the <strong>@UUID[Compendium.dnd5e.monsters.Actor.gaSTr7DFZJLmgI2J]{Awakened Shrub}</strong> or <strong>@UUID[Compendium.dnd5e.monsters.Actor.UR2gWLFHmFwG7ReH]{Awakened Tree}</strong> in the <em>Monster Manual</em>.</p><p>The awakened target has the &amp;Reference[Charmed] condition for 30 days or until you or your allies deal damage to it. When that condition ends, the awakened creature chooses its attitude toward you.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: the target gets the Awakened effect: an Intelligence of 10 and the Charmed condition for 30 days, which ends when the caster or a creature on the caster's side damages it. The language, and a plant's new statistics, are the GM's.</p></div>",
       "chat": ""
     },
     "source": {
@@ -79,7 +79,11 @@
           "units": "inst",
           "override": false
         },
-        "effects": [],
+        "effects": [
+          {
+            "_id": "mqsAwakened00000"
+          }
+        ],
         "range": {
           "override": false
         },
@@ -112,7 +116,53 @@
   "_id": "phbsplAwaken0000",
   "type": "spell",
   "img": "icons/magic/nature/root-vines-face-glow-green.webp",
-  "effects": [],
+  "effects": [
+    {
+      "_id": "mqsAwakened00000",
+      "name": "Awakened",
+      "img": "icons/magic/nature/root-vines-face-glow-green.webp",
+      "type": "base",
+      "disabled": false,
+      "transfer": false,
+      "duration": {
+        "value": 2592000,
+        "units": "seconds"
+      },
+      "description": "<p>Charmed for 30 days or until the caster or the caster's allies deal damage to it.</p>",
+      "system": {
+        "changes": [
+          {
+            "key": "system.abilities.int.value",
+            "value": "10",
+            "priority": null,
+            "type": "upgrade",
+            "phase": "initial"
+          }
+        ]
+      },
+      "flags": {
+        "midi-qol": {
+          "entries": [
+            {
+              "id": "betrayed",
+              "on": "damaged",
+              "label": "Awaken: damaged by its awakener's side",
+              "if": "!!source && !!origin && (source.uuid === origin.uuid || (source.token?.disposition ?? 0) * (origin.token?.disposition ?? 0) > 0)",
+              "do": [
+                {
+                  "type": "end"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "_key": "!items.effects!phbsplAwaken0000.mqsAwakened00000",
+      "statuses": [
+        "charmed"
+      ]
+    }
+  ],
   "folder": "srdFolderLevel05",
   "sort": 3700000,
   "ownership": {
@@ -124,6 +174,14 @@
         "activity": [],
         "effect": []
       }
+    },
+    "cat": {
+      "automation": {
+        "version": "14.20.0"
+      }
+    },
+    "midi-qol-content": {
+      "stamp": "7e06bbf5ebc7"
     }
   },
   "_stats": {
