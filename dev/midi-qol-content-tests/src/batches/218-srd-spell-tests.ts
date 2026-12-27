@@ -201,7 +201,12 @@ export function register218SrdSpellTests() {
           for (const actor of testActors()) {
             const had = effectsBefore.get(actor.uuid) ?? new Set();
             // Not dnd5e's turn marker: its combat's deletion removes it (deleting it too races that)
-            const ids = actor.effects.filter((e: any) => e.id !== "dnd5eturn0000000" && (!had.has(e.id) || (!e.transfer && (e.origin?.includes(".Item.") || e.statuses.has("invisible"))))).map((e: any) => e.id);
+            // The Reaction and Bonus Action markers are removed by midi's own queued removal: dnd5e removes them too as a
+            // creature leaves a combat, and a second delete of the same fixed id fails on the server
+            await midi().removeReactionUsed?.(actor, true);
+            await midi().removeBonusActionUsed?.(actor, true);
+            const markers = ["dnd5eturn0000000", "dnd5ereaction000", "dnd5ebonusaction"];
+            const ids = actor.effects.filter((e: any) => !markers.includes(e.id) && (!had.has(e.id) || (!e.transfer && (e.origin?.includes(".Item.") || e.statuses.has("invisible"))))).map((e: any) => e.id);
             if (ids.length) await actor.deleteEmbeddedDocuments("ActiveEffect", ids).catch(() => undefined);
             await actor.update({ "system.attributes.hp.value": actor.system.attributes.hp.max, "system.attributes.death.success": 0, "system.attributes.death.failure": 0 });
           }
@@ -1851,7 +1856,8 @@ export function register218SrdSpellTests() {
         async function changed(actor: any, path: string, value: unknown) {
           const old = foundry.utils.getProperty(actor._source, path);
           await actor.update({ [path]: value });
-          cleanup.push(() => actor.update({ [path]: old }));
+          // diff: false, or an unlinked token's change back to its base actor's value is dropped as no change
+          cleanup.push(() => actor.update({ [path]: old }, { diff: false }));
         }
 
         it("218.84 Blight: a Plant fails the save whatever it rolls; another creature can save", async function () {
@@ -2457,6 +2463,22 @@ export function register218SrdSpellTests() {
           assert.deepEqual(effectNamed(casterToken(), "Broken Mind")?.flags?.dae?.specialDuration, ["longRest"], "until a Long Rest");
         });
 
+        it("218.130 Contagion: a target immune to the Poisoned condition takes the damage and no Infected effect", async function () {
+          await testMessage("218.130", "Contagion, immune to Poisoned");
+          this.timeout(60000);
+          const contagion = await spell("phbsplContagion0");
+          // By an effect: a changed trait on an unlinked token isn't put back by an update to the base actor's value
+          const [immunity] = await orc2().actor.createEmbeddedDocuments("ActiveEffect", [{ name: "zz immune to Poisoned", system: { changes: [{ key: "system.traits.ci.value", type: "add", value: "poisoned", phase: "initial" }] } }]);
+          cleanup.push(() => immunity.delete().catch(() => undefined));
+          assert.isTrue(orc2().actor.system.traits.ci.value.has("poisoned"), "immune to Poisoned");
+          const full = hp(orc2());
+          rolls(false); pickEffect("Infected (Wisdom)");
+          await use(contagion, undefined, [orc2()]);
+          assert.isTrue(await waitFor(() => full - hp(orc2()) === 11, 5000), `11d8 Necrotic on the failure: ${full - hp(orc2())}`);
+          assert.isTrue(await waitFor(() => !effectNamed(orc2(), "Infected (Wisdom)"), 8000), "the Infected effect does not stay");
+          assert.equal(orc2().actor.system.abilities.wis.save.roll.mode, 0, "no Disadvantage on Wisdom saves");
+        });
+
         it("218.111 Contagion: the chosen ability's saves at Disadvantage; three successes at turn ends end it, three failures stop the saves", async function () {
           await testMessage("218.111", "Contagion");
           this.timeout(180000);
@@ -2568,6 +2590,173 @@ export function register218SrdSpellTests() {
           // 10 feet east: the barrier leaves Orc1 behind
           await me.move([{ x: me.x + 2 * size, y: me.y }], { animate: false });
           assert.isTrue(await waitFor(() => !up(), 8000), "the caster moved the barrier across a creature: the spell ends");
+        });
+
+        it("218.131 Wall of Stone: ten panels as walls that block movement and sight, gone when the spell ends", async function () {
+          await testMessage("218.131", "Wall of Stone");
+          this.timeout(90000);
+          const stone = await spell("phbsplWallofSton");
+          const regions: any = canvas!.regions, scene: any = canvas!.scene, size = canvas!.grid!.size;
+          const before = new Set(scene.regions.map((r: any) => r.id)), wallsBefore = scene.walls.size;
+          // Ten 10-foot panels end to end, running east, 30 feet north of the caster
+          regions.placeRegions = async (data: any[], options: any = {}) => {
+            delete regions.placeRegions;
+            data.forEach((entry, i) => {
+              const proposed = entry.shapes[0];
+              const shape = { ...proposed, x: casterToken().document.x - 5 * 2 * size + i * 2 * size, y: casterToken().document.y - 6 * size, rotation: 0 };
+              options.preConfirm?.({ document: { toObject: () => ({ shapes: [shape], attachment: {} }) } });
+            });
+            return [];
+          };
+          cleanup.push(async () => {
+            delete regions.placeRegions;
+            const made = scene.regions.filter((r: any) => !before.has(r.id)).map((r: any) => r.id);
+            if (made.length) await scene.deleteEmbeddedDocuments("Region", made);
+          });
+          await use(stone, "8GZK7DivdBjael8n", []);
+          const panels = () => scene.regions.filter((r: any) => !before.has(r.id));
+          const walls = () => scene.walls.filter((w: any) => w.flags?.["midi-qol"]?.barrier);
+          // One area holding the ten panels as its shapes
+          const shapes = () => panels().reduce((n: number, r: any) => n + r.shapes.length, 0);
+          assert.isTrue(await waitFor(() => shapes() === 10, 10000), `ten panels: ${shapes()} in ${panels().length} area(s)`);
+          assert.isTrue(await waitFor(() => walls().length >= 1, 10000), "the panels are walls");
+          // End to end they span 100 feet
+          const xs = walls().flatMap((w: any) => [w.c[0], w.c[2]]);
+          assert.closeTo(Math.max(...xs) - Math.min(...xs), 20 * size, 2, `the walls span the ten panels: ${walls().length} wall(s)`);
+          for (const wall of walls()) {
+            assert.equal(wall.move, CONST.WALL_MOVEMENT_TYPES.NORMAL, "blocks movement");
+            assert.equal(wall.sight, CONST.WALL_SENSE_TYPES.NORMAL, "blocks sight");
+          }
+          // Each panel an object Midi QOL World can attack: the spell's settings (AC 15, 180 Hit Points for a square panel)
+          for (const wall of walls()) assert.deepEqual(wall.flags?.["midi-qol-world"]?.interactable?.object, { ac: 15, hp: { value: 180, max: 180 }, onZero: "destroy" }, "a panel's object record");
+          const world: any = game.modules.get("midi-qol-world");
+          if (world?.active) assert.include(world.api.objects.profile(walls()[0]), { ac: 15, onZero: "destroy" }, "Midi QOL World reads it");
+          const concentration = casterToken().actor.effects.find((e: any) => e.name.includes(stone.name));
+          assert.ok(concentration, "the caster concentrates on it");
+          await concentration.delete();
+          assert.isTrue(await waitFor(() => panels().length === 0 && scene.walls.size === wallsBefore, 10000), `the wall goes with the spell: ${panels().length} panels, ${scene.walls.size - wallsBefore} walls left`);
+        });
+
+        /** The next placement puts each of the use's panels where `at` says (x, y, rotation) */
+        function placePanels(at: (i: number) => { x: number, y: number, rotation: number }) {
+          const regions: any = canvas!.regions, scene: any = canvas!.scene;
+          const before = new Set(scene.regions.map((r: any) => r.id)), wallsBefore = new Set(scene.walls.map((w: any) => w.id));
+          regions.placeRegions = async (data: any[], options: any = {}) => {
+            delete regions.placeRegions;
+            data.forEach((entry, i) => options.preConfirm?.({ document: { toObject: () => ({ shapes: [{ ...entry.shapes[0], ...at(i) }], attachment: {} }) } }));
+            return [];
+          };
+          cleanup.push(async () => {
+            delete regions.placeRegions;
+            const made = scene.regions.filter((r: any) => !before.has(r.id)).map((r: any) => r.id);
+            if (made.length) await scene.deleteEmbeddedDocuments("Region", made);
+            await wait(500);
+            const walls = scene.walls.filter((w: any) => !wallsBefore.has(w.id)).map((w: any) => w.id);
+            if (walls.length) await scene.deleteEmbeddedDocuments("Wall", walls);
+          });
+          return { newWalls: () => scene.walls.filter((w: any) => !wallsBefore.has(w.id)) as any[] };
+        }
+
+        it("218.132 Wall of Stone: a creature inside a closed loop of panels makes the Enclosed save; a success spends its Reaction (the Enclosed activity's macro)", async function () {
+          await testMessage("218.132", "Wall of Stone, enclosed");
+          this.timeout(90000);
+          const stone = await spell("phbsplWallofSton");
+          await combatOf(casterToken(), orc1());
+          const size = canvas!.grid!.size, o = orc1().document;
+          // A 30 by 20 foot loop of the ten panels around Orc1 alone: three along the top, two down, three back, two up
+          const left = o.x - 2 * size + size / 2, top = o.y - 2 * size + size / 2;
+          const corners = [[0, 0, 0], [1, 0, 0], [2, 0, 0], [3, 0, 90], [3, 1, 90], [3, 2, 180], [2, 2, 180], [1, 2, 180], [0, 2, 270], [0, 1, 270]];
+          const { newWalls } = placePanels(i => ({ x: left + corners[i][0] * 2 * size, y: top + corners[i][1] * 2 * size, rotation: corners[i][2] }));
+          rolls(true);
+          await use(stone, "8GZK7DivdBjael8n", []);
+          assert.isTrue(await waitFor(() => midi().hasUsedReaction(orc1().actor), 10000), "Orc1, enclosed, saved and its Reaction is spent");
+          await wait(1500);
+          assert.equal(newWalls().filter(w => w.flags?.["midi-qol"]?.barrier).length, 10, "the wall stands after the Enclosed save (the save is no new casting)");
+          assert.ok(casterToken().actor.effects.find((e: any) => e.name.includes(stone.name)), "the caster still concentrates on it");
+          assert.isFalse(midi().hasUsedReaction(orc2().actor), "Orc2, outside the loop, is not asked");
+        });
+
+        it("218.133 Wall of Stone: held for its full 10 minutes the panels become permanent walls (the Enclosed activity's macro)", async function () {
+          await testMessage("218.133", "Wall of Stone, permanent");
+          this.timeout(90000);
+          const stone = await spell("phbsplWallofSton");
+          const size = canvas!.grid!.size, me = casterToken().document;
+          const { newWalls } = placePanels(i => ({ x: me.x - 10 * size + i * 2 * size, y: me.y - 6 * size, rotation: 0 }));
+          await use(stone, "8GZK7DivdBjael8n", []);
+          const barrier = () => newWalls().filter(w => w.flags?.["midi-qol"]?.barrier);
+          assert.isTrue(await waitFor(() => barrier().length === 10, 10000), `the ten panels: ${barrier().length}`);
+          cleanup.push(() => game.time.advance(-600));
+          await game.time.advance(600);
+          assert.isTrue(await waitFor(() => !casterToken().actor.effects.some((e: any) => e.name.includes(stone.name)), 10000), "the spell has run out");
+          assert.isTrue(await waitFor(() => barrier().length === 0 && newWalls().length === 10, 10000), `ten ordinary walls stay: ${newWalls().length} walls, ${barrier().length} still the spell's`);
+          for (const wall of newWalls()) {
+            assert.equal(wall.move, CONST.WALL_MOVEMENT_TYPES.NORMAL, "still blocks movement");
+            assert.equal(wall.flags?.["midi-qol-world"]?.interactable?.object?.hp?.max, 180, "still an object with its Hit Points");
+          }
+        });
+
+        it("218.134 Wall of Stone, dnd5e's own copy through the overlay: Hit Points from the overlay's settings, the Enclosed save and permanent walls", async function () {
+          await testMessage("218.134", "Wall of Stone overlay");
+          this.timeout(120000);
+          const source = (await game.packs.get("dnd5e.spells24")!.getDocuments() as any[]).find(d => d.name === "Wall of Stone");
+          const [stone] = await casterToken().actor.createEmbeddedDocuments("Item", [source.toObject()]) as any[];
+          cleanup.push(() => casterToken().actor.items.get(stone.id)?.delete());
+          const fresh = () => casterToken().actor.items.get(stone.id) as any;
+          assert.isTrue(await waitFor(() => !!fresh().system.activities.get("mqsEnclosedSv000") && fresh().system.activities.get("8GZK7DivdBjael8n")?.regionBarrier?.enabled, 10000), "the overlay adds the Enclosed activity and the barrier");
+          const combat = await combatOf(casterToken(), orc1());
+          const size = canvas!.grid!.size, o = orc1().document;
+          const left = o.x - 2 * size + size / 2, top = o.y - 2 * size + size / 2;
+          const corners = [[0, 0, 0], [1, 0, 0], [2, 0, 0], [3, 0, 90], [3, 1, 90], [3, 2, 180], [2, 2, 180], [1, 2, 180], [0, 2, 270], [0, 1, 270]];
+          const { newWalls } = placePanels(i => ({ x: left + corners[i][0] * 2 * size, y: top + corners[i][1] * 2 * size, rotation: corners[i][2] }));
+          rolls(true);
+          await use(fresh(), "8GZK7DivdBjael8n", []);
+          const barrier = () => newWalls().filter(w => w.flags?.["midi-qol"]?.barrier);
+          assert.isTrue(await waitFor(() => barrier().length === 10, 10000), `the ten panels: ${barrier().length}`);
+          assert.deepEqual(barrier()[0].flags?.["midi-qol-world"]?.interactable?.object, { ac: 15, hp: { value: 180, max: 180 }, onZero: "destroy" }, "the overlay's settings give the panels' AC and Hit Points");
+          assert.isTrue(await waitFor(() => midi().hasUsedReaction(orc1().actor), 10000), "Orc1, enclosed, saved and its Reaction is spent");
+          // Out of combat the spell's time runs by the clock
+          await combat.delete();
+          await wait(500);
+          cleanup.push(() => game.time.advance(-600));
+          await game.time.advance(600);
+          assert.isTrue(await waitFor(() => barrier().length === 0 && newWalls().length === 10, 15000), `ten ordinary walls stay: ${newWalls().length} walls, ${barrier().length} still the spell's`);
+        });
+
+        it("218.135 The SRD spells that had relied on an overlay carry its automation themselves: no overlay acts on them", async function () {
+          await testMessage("218.135", "SRD spells with their overlay merged");
+          this.timeout(120000);
+          const merged = ["phbsplRemoveCurs", "phbsplHaste00000", "phbsplDispelMagi", "phbsplSpiritGuar", "phbsplCounterspe", "phbsplMoonbeam00", "phbsplMistyStep0",
+            "phbsplLesserRest", "phbsplWallofForc", "phbsplWallofFire", "phbsplDimensionD"];
+          const items: any[] = [];
+          for (const id of merged) items.push(await spell(id));
+          // Time for an overlay's part to be added, were one to act
+          await wait(4000);
+          for (const item of items) {
+            const fresh: any = casterToken().actor.items.get(item.id);
+            assert.equal(fresh.flags?.["midi-qol"]?.overlayMode, "disable", `${fresh.name}: overlays are off for it`);
+            assert.isFalse(fresh.effects.some((e: any) => typeof e.flags?.["midi-qol"]?.overlayPart === "object"), `${fresh.name}: no overlay marker`);
+            assert.ok(fresh.flags?.cat?.automation?.version, `${fresh.name}: an automation`);
+          }
+          const barrier = (id: string) => (casterToken().actor.items.find((i: any) => i._stats?.compendiumSource?.endsWith(id)) as any).system.activities.contents.some((a: any) => a.regionBarrier?.enabled);
+          assert.isTrue(barrier("phbsplWallofForc"), "Wall of Force: its barrier is its own");
+          assert.isTrue(barrier("phbsplWallofFire"), "Wall of Fire: its barrier is its own");
+          const moonbeam: any = casterToken().actor.items.find((i: any) => i._stats?.compendiumSource?.endsWith("phbsplMoonbeam00"));
+          assert.ok(moonbeam.system.activities.get("mqeMoonbeamMove0"), "Moonbeam: Move the Beam is its own activity");
+        });
+
+        it("218.136 Lesser Restoration and Remove Curse (SRD items): the condition and the curse end with overlays off for them", async function () {
+          await testMessage("218.136", "Lesser Restoration, Remove Curse");
+          this.timeout(60000);
+          const restoration = await spell("phbsplLesserRest"), uncurse = await spell("phbsplRemoveCurs");
+          const actor = orc2().actor;
+          await actor.toggleStatusEffect("poisoned", { active: true });
+          cleanup.push(() => actor.toggleStatusEffect("poisoned", { active: false }));
+          await use(restoration, undefined, [orc2()], { choices: { restore: ["poisoned"] } });
+          assert.isTrue(await waitFor(() => !actor.statuses.has("poisoned"), 8000), "Lesser Restoration ends Poisoned");
+          const [curse] = await actor.createEmbeddedDocuments("ActiveEffect", [{ name: "zz curse", statuses: ["cursed"] }]);
+          cleanup.push(() => curse.delete().catch(() => undefined));
+          await use(uncurse, undefined, [orc2()]);
+          assert.isTrue(await waitFor(() => !actor.effects.get(curse.id), 8000), "Remove Curse ends the curse");
         });
 
         it("218.115 Greater Restoration: the chosen one of an Exhaustion level, Charmed, Petrified or a curse is removed", async function () {

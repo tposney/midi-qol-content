@@ -229,7 +229,6 @@
             {
               "type": "bonus",
               "kind": "activity",
-              "chooseSlot": true,
               "rolls": "damage"
             }
           ]
@@ -238,11 +237,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.3"
+        "version": "14.20.0.4"
       }
     },
     "midi-qol-content": {
-      "stamp": "53040f7d592b"
+      "stamp": "de364e57facf"
     }
   },
   "_id": "phbsplShiningSmi",

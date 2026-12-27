@@ -2,7 +2,7 @@
   "name": "Counterspell",
   "system": {
     "description": {
-      "value": "<p>You attempt to interrupt a creature in the process of casting a spell. The creature makes a Constitution saving throw. On a failed save, the spell dissipates with no effect, and the action, Bonus Action, or Reaction used to cast it is wasted. If that spell was cast with a spell slot, the slot isn't expended.</p>",
+      "value": "<p>You attempt to interrupt a creature in the process of casting a spell. The creature makes a Constitution saving throw. On a failed save, the spell dissipates with no effect, and the action, Bonus Action, or Reaction used to cast it is wasted. If that spell was cast with a spell slot, the slot isn't expended.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: offered as your reaction when a creature you can see within 60 feet casts a spell (its activity reacts for creatures within its reach) (midi's reaction trigger <em>a creature within its range casts a spell</em>, after the spell's slot is spent and before anything is rolled). The caster makes the Constitution save; on a failure its spell fails: no attack, save, damage or effects, and the spell slot it used isn't expended. Only the casting of a spell (midi raises this trigger for a cast, never for a Chromatic Orb leap, a chain's arc or a lingering area's turn) with Verbal, Somatic or Material components (its reaction condition reads the spell being cast).</p></div>",
       "chat": ""
     },
     "source": {
@@ -108,7 +108,11 @@
           "spent": 0,
           "recovery": []
         },
-        "sort": 0
+        "sort": 0,
+        "useConditionText": "reaction === \"isCast\" && !source.isSelf && source.isSeen && [...(item.properties ?? [])].some(p => [\"vocal\", \"somatic\", \"material\"].includes(p))",
+        "midiProperties": {
+          "reactsFor": "reach"
+        }
       }
     },
     "identifier": "counterspell"
@@ -128,6 +132,30 @@
         "activity": [],
         "effect": []
       }
+    },
+    "midi-qol": {
+      "entries": [
+        {
+          "id": "counter",
+          "on": "use.target.saveFailed",
+          "label": "Counterspell",
+          "do": [
+            {
+              "type": "fails",
+              "which": "triggering"
+            }
+          ]
+        }
+      ],
+      "overlayMode": "disable"
+    },
+    "cat": {
+      "automation": {
+        "version": "14.20.0.1"
+      }
+    },
+    "midi-qol-content": {
+      "stamp": "e42fd1697d8f"
     }
   },
   "_stats": {

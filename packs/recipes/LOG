@@ -1,5 +1,5 @@
-2026/12/27-12:24:17.387924 7fd360ffe6c0 Delete type=3 #1
-2026/12/27-12:24:17.388463 7fd312ffd6c0 Level-0 table #5: started
-2026/12/27-12:24:17.389309 7fd312ffd6c0 Level-0 table #5: 29262 bytes OK
-2026/12/27-12:24:17.390235 7fd312ffd6c0 Delete type=0 #3
-2026/12/27-12:24:17.390265 7fd312ffd6c0 Manual compaction at level-0 from '!folders!mqrFAreas0000000' @ 72057594037927935 : 1 .. '!items.effects!mqrUntilNextTurn.mqrUntilNextEff0' @ 0 : 0; will stop at (end)
+2026/12/27-14:49:01.442649 7b49463fc6c0 Delete type=3 #1
+2026/12/27-14:49:01.443162 7b4945bfb6c0 Level-0 table #5: started
+2026/12/27-14:49:01.444008 7b4945bfb6c0 Level-0 table #5: 29251 bytes OK
+2026/12/27-14:49:01.444728 7b4945bfb6c0 Delete type=0 #3
+2026/12/27-14:49:01.444792 7b4945bfb6c0 Manual compaction at level-0 from '!folders!mqrFAreas0000000' @ 72057594037927935 : 1 .. '!items.effects!mqrUntilNextTurn.mqrUntilNextEff0' @ 0 : 0; will stop at (end)

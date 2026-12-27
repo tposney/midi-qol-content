@@ -10,14 +10,106 @@
   },
   "system": {
     "description": {
-      "value": "<p><em>Overlay (midi-qol):</em> the area placed is a barrier: the panels stop creatures, sight and light. Walls are made for it by the GM's client, and removed when the spell ends. It changes no item: midi applies it to any item with the identifier <code>wall-of-stone</code> (2024 rules) that nothing else automates.</p>",
+      "value": "<p><em>Overlay (midi-qol):</em> the area placed is a barrier: the panels stop creatures, sight and light. Walls are made for it by the GM's client, and removed when the spell ends. With Midi QOL World each panel can be attacked (the overlay's settings). An Enclosed save activity is added, whose macro makes creatures inside a closed loop of panels save as the wall is cast and keeps the panels as permanent walls when the spell runs its full 10 minutes. It changes no item: midi applies it to any item with the identifier <code>wall-of-stone</code> (2024 rules) that nothing else automates.</p>",
       "chatFlavor": ""
     },
     "identifier": "wall-of-stone-overlay",
     "source": {
       "rules": "2024"
     },
-    "activities": {}
+    "activities": {
+      "mqsEnclosedSv000": {
+        "_id": "mqsEnclosedSv000",
+        "type": "save",
+        "activation": {
+          "type": "",
+          "value": null,
+          "override": true
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          }
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": true
+        },
+        "effects": [],
+        "range": {
+          "override": false
+        },
+        "target": {
+          "template": {
+            "type": "",
+            "size": "",
+            "units": "ft"
+          },
+          "affects": {
+            "type": "creature",
+            "count": ""
+          },
+          "override": true,
+          "prompt": false
+        },
+        "damage": {
+          "onSave": "none",
+          "parts": []
+        },
+        "save": {
+          "ability": "dex",
+          "dc": {
+            "calculation": "spellcasting",
+            "formula": ""
+          }
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "sort": 3,
+        "name": "Enclosed",
+        "midiProperties": {
+          "automationOnly": true
+        },
+        "regionBehavior": {
+          "enabled": false
+        },
+        "flags": {
+          "midi-qol": {
+            "entries": [
+              {
+                "id": "escapes",
+                "on": "use.target.saveSucceeded",
+                "label": "Wall of Stone: an enclosed creature that saves can use its Reaction to move out",
+                "do": [
+                  {
+                    "type": "spend",
+                    "kind": "reaction",
+                    "to": "target"
+                  },
+                  {
+                    "type": "tell",
+                    "to": "all",
+                    "text": "Saved: can use its Reaction to move up to its Speed so that it is no longer enclosed (the GM moves it)."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "macroData": {
+          "name": "Wall of Stone",
+          "command": "// Wall of Stone's macro, kept on its Enclosed activity: the two things its rules cannot say. Called by the item's two rules.\n//  - As a panel activity is used: creatures inside a closed loop of panels make the Enclosed save.\n//  - As the wall's area ends after the full 10 minutes: the panels still standing become ordinary, permanent walls.\nconst SAVE = \"mqsEnclosedSv000\", KEY = \"wallOfStone\", FULL = 600;\nconst fromUse = typeof args !== \"undefined\" && !!args?.[0]?.macroPass;\nconst spell = fromUse ? macroItem : item;\nif (!spell) return;\n\nif (fromUse) {\n  if (rolledActivity?.id === SAVE) return;\n  const area = canvas.scene?.regions.filter(r => r.flags?.dnd5e?.item === spell.uuid).at(-1);\n  if (!area) return;\n  // Each panel's axis, as the barrier draws its wall\n  const axes = area.shapes.filter(s => s.type === \"line\").map(s => {\n    const r = Math.toRadians(s.rotation ?? 0);\n    return [s.x, s.y, s.x + Math.cos(r) * s.length, s.y + Math.sin(r) * s.length].map(Math.round);\n  });\n  // Kept for the day the wall ends: when it was cast, and where its panels stood\n  await spell.setFlag(\"world\", KEY, { ...(spell.getFlag(\"world\", KEY) ?? {}), [area.id]: { cast: game.time.worldTime, axes } });\n\n  // A closed loop: every end of a panel meets another panel's end\n  const near = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= canvas.grid.size / 2;\n  const ends = axes.flatMap(([x0, y0, x1, y1]) => [[x0, y0], [x1, y1]]);\n  if (axes.length < 3 || !ends.every((p, i) => ends.some((q, j) => j !== i && near(p, q)))) return;\n  // Walked end to end, the panels are the loop's outline\n  const left = axes.map(([x0, y0, x1, y1]) => [[x0, y0], [x1, y1]]);\n  const outline = left.shift();\n  while (left.length) {\n    const at = outline.at(-1);\n    const next = left.findIndex(([a, b]) => near(a, at) || near(b, at));\n    if (next < 0) break;\n    const [a, b] = left.splice(next, 1)[0];\n    outline.push(near(a, at) ? b : a);\n  }\n  const loop = new PIXI.Polygon(outline.flat());\n  const caster = workflow.token?.document ?? workflow.token;\n  const enclosed = canvas.scene.tokens.filter(t => t.actor && t !== caster && loop.contains(t.x + t.width * canvas.grid.size / 2, t.y + t.height * canvas.grid.size / 2));\n  if (!enclosed.length) return;\n  const save = (await fromUuid(spell.uuid)).system.activities.get(SAVE);\n  await MidiQOL.completeActivityUse(save, { consume: { spellSlot: false }, midiOptions: { targetUuids: enclosed.map(t => t.uuid) } }, { configure: false }, {});\n  return;\n}\n\nif (entryEvent !== \"area.ended\" || typeof event?.region !== \"string\") return;\nconst [, sceneId, , areaId] = event.region.split(\".\");\nconst scene = game.scenes.get(sceneId);\n// At once: the barrier's walls go just after its area\nconst standing = scene?.walls.filter(w => w.flags?.[\"midi-qol\"]?.barrier === event.region).map(w => w.toObject()) ?? [];\nconst record = spell.getFlag(\"world\", KEY)?.[areaId];\nif (!scene || !record) return;\nawait spell.unsetFlag(\"world\", `${KEY}.${areaId}`);\nif (game.time.worldTime - record.cast < FULL) return;\n// The panels still standing, with what Midi QOL World knows of them (their Hit Points); already gone: where they were cast\nconst walls = standing.length ? standing.map(({ _id, flags, ...wall }) => ({ ...wall, flags: { \"midi-qol-world\": flags?.[\"midi-qol-world\"] ?? {} } }))\n  : record.axes.map(c => ({ c, move: CONST.WALL_MOVEMENT_TYPES.NORMAL, sight: CONST.WALL_SENSE_TYPES.NORMAL, light: CONST.WALL_SENSE_TYPES.NORMAL }));\nawait scene.createEmbeddedDocuments(\"Wall\", walls);\nawait ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<p>${spell.name}: held for its full duration, the wall is permanent.</p>` });\n"
+        }
+      }
+    }
   },
   "effects": [],
   "flags": {
@@ -25,7 +117,7 @@
       "overlay": {
         "identifier": "wall-of-stone",
         "rules": "2024",
-        "version": "1",
+        "version": "3",
         "changes": [
           {
             "key": "system.activities.8GZK7DivdBjael8n.regionBarrier.enabled",
@@ -56,9 +148,76 @@
             "key": "system.activities.44JI57djAchqMJrU.regionBarrier.sight",
             "value": "normal",
             "type": "override"
+          },
+          {
+            "key": "system.activities.8GZK7DivdBjael8n.regionBarrier.objectAC",
+            "value": "@config.panelAC",
+            "type": "override"
+          },
+          {
+            "key": "system.activities.8GZK7DivdBjael8n.regionBarrier.objectHP",
+            "value": "@config.squareHP",
+            "type": "override"
+          },
+          {
+            "key": "system.activities.44JI57djAchqMJrU.regionBarrier.objectAC",
+            "value": "@config.panelAC",
+            "type": "override"
+          },
+          {
+            "key": "system.activities.44JI57djAchqMJrU.regionBarrier.objectHP",
+            "value": "@config.longHP",
+            "type": "override"
           }
         ]
-      }
+      },
+      "configSpec": [
+        {
+          "key": "panelAC",
+          "label": "Panel Armor Class",
+          "hint": "Each panel's Armor Class when it is attacked (needs Midi QOL World)",
+          "type": "number",
+          "default": 15
+        },
+        {
+          "key": "squareHP",
+          "label": "Square panel Hit Points",
+          "hint": "A 6-inch panel: 30 Hit Points per inch",
+          "type": "number",
+          "default": 180
+        },
+        {
+          "key": "longHP",
+          "label": "Long panel Hit Points",
+          "hint": "A 3-inch panel: 30 Hit Points per inch",
+          "type": "number",
+          "default": 90
+        }
+      ],
+      "entries": [
+        {
+          "id": "enclosed",
+          "on": "use.end",
+          "label": "Wall of Stone: creatures enclosed by the panels save (the Enclosed activity's macro)",
+          "do": [
+            {
+              "type": "macro",
+              "name": "ActivityMacro.mqsEnclosedSv000"
+            }
+          ]
+        },
+        {
+          "id": "permanent",
+          "on": "area.ended",
+          "label": "Wall of Stone: permanent when held its full duration (the Enclosed activity's macro)",
+          "do": [
+            {
+              "type": "macro",
+              "name": "ActivityMacro.mqsEnclosedSv000"
+            }
+          ]
+        }
+      ]
     }
   },
   "_stats": {

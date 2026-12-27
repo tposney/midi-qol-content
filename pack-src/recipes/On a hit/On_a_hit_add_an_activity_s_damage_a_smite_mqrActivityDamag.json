@@ -65,7 +65,6 @@
             {
               "type": "bonus",
               "kind": "activity",
-              "chooseSlot": true,
               "rolls": "damage"
             }
           ]

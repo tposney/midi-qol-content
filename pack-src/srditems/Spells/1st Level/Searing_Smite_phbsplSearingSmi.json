@@ -324,7 +324,6 @@
             {
               "type": "bonus",
               "kind": "activity",
-              "chooseSlot": true,
               "rolls": "damage"
             }
           ]
@@ -333,11 +332,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.5"
+        "version": "14.20.0.6"
       }
     },
     "midi-qol-content": {
-      "stamp": "4984d1e16915"
+      "stamp": "894247627780"
     }
   },
   "_stats": {

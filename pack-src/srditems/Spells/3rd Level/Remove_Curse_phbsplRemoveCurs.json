@@ -2,7 +2,7 @@
   "name": "Remove Curse",
   "system": {
     "description": {
-      "value": "<p>At your touch, all curses affecting one creature or object end. If the object is a cursed magic item, its curse remains, but the spell breaks its owner's Attunement to the object so it can be removed or discarded.</p>",
+      "value": "<p>At your touch, all curses affecting one creature or object end. If the object is a cursed magic item, its curse remains, but the spell breaks its owner's Attunement to the object so it can be removed or discarded.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: every curse on the target ends: an effect with dnd5e's Cursed status (Bestow Curse, Hex). Not covered: breaking Attunement to a cursed item.</p></div>",
       "chat": ""
     },
     "source": {
@@ -130,6 +130,36 @@
         "activity": [],
         "effect": []
       }
+    },
+    "midi-qol": {
+      "entries": [
+        {
+          "id": "uncurse",
+          "on": "use.target.each",
+          "label": "Remove Curse",
+          "do": [
+            {
+              "type": "effect",
+              "mode": "remove",
+              "what": {
+                "statuses": [
+                  "cursed"
+                ]
+              },
+              "to": "target"
+            }
+          ]
+        }
+      ],
+      "overlayMode": "disable"
+    },
+    "cat": {
+      "automation": {
+        "version": "14.20.0.1"
+      }
+    },
+    "midi-qol-content": {
+      "stamp": "2597ba23947a"
     }
   },
   "_stats": {

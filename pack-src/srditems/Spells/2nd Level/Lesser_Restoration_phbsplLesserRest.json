@@ -2,7 +2,7 @@
   "name": "Lesser Restoration",
   "system": {
     "description": {
-      "value": "<p>You touch a creature and end one condition on it: &amp;Reference[blinded], &amp;Reference[deafened], &amp;Reference[paralyzed], or &amp;Reference[poisoned].</p>",
+      "value": "<p>You touch a creature and end one condition on it: &amp;Reference[blinded], &amp;Reference[deafened], &amp;Reference[paralyzed], or &amp;Reference[poisoned].</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: the caster picks one of Blinded, Deafened, Paralyzed or Poisoned that the target has, and it ends; nothing is asked when the target has none of them.</p></div>",
       "chat": ""
     },
     "source": {
@@ -123,6 +123,43 @@
         "activity": [],
         "effect": []
       }
+    },
+    "midi-qol": {
+      "entries": [
+        {
+          "id": "restore",
+          "on": "use.end",
+          "label": "Lesser Restoration",
+          "choose": {
+            "kind": "conditions",
+            "from": [
+              "blinded",
+              "deafened",
+              "paralyzed",
+              "poisoned"
+            ],
+            "max": 1,
+            "label": "End one condition"
+          },
+          "do": [
+            {
+              "type": "effect",
+              "mode": "remove",
+              "what": "@choices.restore",
+              "to": "targets"
+            }
+          ]
+        }
+      ],
+      "overlayMode": "disable"
+    },
+    "cat": {
+      "automation": {
+        "version": "14.20.0.1"
+      }
+    },
+    "midi-qol-content": {
+      "stamp": "8920f3151bb2"
     }
   },
   "_stats": {

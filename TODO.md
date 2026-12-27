@@ -6,6 +6,7 @@ came from. Engine pieces these need are on midi-qol's `TODO.md`.
 ## SRD Items (proof of concept)
 
 - [ ] Level 5 spells onward.
+- [ ] When the SRD pass is finished (user, 2026-12-27): an SRD overlays compendium, every automated SRD item as an overlay, generated in a running world with midi's `writeOverlayFrom` against dnd5e's item. Checked over the 140 automated spells: nothing it could not carry; Magic Circle, Spike Growth and True Strike come back with one activity too many. Meanwhile: no item macros (an activity's macro, called as `ActivityMacro.<id>`), dnd5e's ids and `compendiumSource` kept.
 - [ ] Level 4 (added 2026-12-26: all 34; Blight, Charm Monster, Dominate Beast, Confusion, Phantasmal Killer, Vitriolic
   Sphere, Death Ward, Fire Shield, Black Tentacles, Conjure Woodland Beings, Conjure Minor Elementals, Aura of Life, Ice
   Storm (duration 1 round so its difficult terrain lasts), Banishment (token hidden), Resilient Sphere (no damage in or
@@ -26,9 +27,9 @@ came from. Engine pieces these need are on midi-qol's `TODO.md`.
   spirit's feature); tests 218.106-218.128 (Cloudkill's drift is the area's own move setting, 218.128). Cloudkill's fog heavily obscures (the area's setting); Insect Plague's swarm gives a Lightly Obscured reminder effect (the GM rules at a Search's confirmation). dnd5e data corrected in our copies: Contact Other Plane, Contagion, Geas, Dream,
   Dispel Evil and Good's effect duration, Raise Dead's penalties, Conjure Elemental's extra d8. Complete as dnd5e ships
   them: Cone of Cold, Flame Strike, Mass Cure Wounds, Planar Binding, Reincarnate, Scrying, Seeming, Telepathic Bond,
-  Teleportation Circle and the descriptive ones. Overlays: Wall of Force, Wall of Stone. Open: Hallow (to look at
-  separately); Contagion's save to keep Poisoned,
-  Greater Restoration ending Contact Other Plane's effect, Wall of Stone's save and panel Hit Points, Telekinesis lifting
+  Teleportation Circle and the descriptive ones. Overlays: Wall of Force, Wall of Stone. Wall of Stone (SRD item and overlay alike, 218.131-218.134): the barrier, panels attackable with Midi QOL World from the spell's settings, and the Enclosed activity's macro (creatures in a closed loop of panels save; panels standing after the full 10 minutes become permanent walls). Open: Hallow (to look at
+  separately); Contagion's save to keep Poisoned (needs a "would be removed" event a rule can refuse; sized 2026-12-27, not built),
+  Greater Restoration ending Contact Other Plane's effect, Wall of Stone's push to one side and a loop closed against other walls, Telekinesis lifting
   and objects. With CAT and CPR active, CPR's own Contagion dialog also opens on our Contagion (seen 2026-12-26, :30005).
 - [ ] Not automated: Light, Dancing Lights; Alarm, Expeditious Retreat, Feather Fall, Goodberry; Tiny Hut, Conjure
   Animals (an overlay on the pack's feature, as Flaming Sphere's). Done 2026-12-17: Call Lightning, Plant Growth

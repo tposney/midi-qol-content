@@ -2,7 +2,7 @@
   "name": "Dimension Door",
   "system": {
     "description": {
-      "value": "<p>You teleport to a location within range. You arrive at exactly the spot desired. It can be a place you can see, one you can visualize, or one you can describe by stating distance and direction, such as \"200 feet straight downward\" or \"300 feet upward to the northwest at a 45-degree angle.\"</p><p>You can also teleport one willing creature. The creature must be within 5 feet of you when you teleport, and it teleports to a space within 5 feet of your destination space.</p><p>If you, the other creature, or both would arrive in a space occupied by a creature or completely filled by one or more objects, you and any creature traveling with you each take 4d6 Force damage, and the teleportation fails.</p>",
+      "value": "<p>You teleport to a location within range. You arrive at exactly the spot desired. It can be a place you can see, one you can visualize, or one you can describe by stating distance and direction, such as \"200 feet straight downward\" or \"300 feet upward to the northwest at a 45-degree angle.\"</p><p>You can also teleport one willing creature. The creature must be within 5 feet of you when you teleport, and it teleports to a space within 5 feet of your destination space.</p><p>If you, the other creature, or both would arrive in a space occupied by a creature or completely filled by one or more objects, you and any creature traveling with you each take 4d6 Force damage, and the teleportation fails.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: dnd5e's Teleport activity, with midi's teleport settings: you plan your own move (up to 500 feet), and one willing creature you target goes to a space within 5 feet of your destination. If you or it would arrive in an occupied space, the spell fails: neither of you moves and the item's Damage activity deals each of you 4d6 Force damage (that activity is hidden from the spell's activity choice: midi uses it). Works for a spell scroll of dnd5e's Dimension Door too (its spell is added to the spellbook when used).</p></div>",
       "chat": ""
     },
     "source": {
@@ -142,6 +142,9 @@
           "requireAttunement": false,
           "requireIdentification": false,
           "requireMagic": false
+        },
+        "midiProperties": {
+          "automationOnly": true
         }
       },
       "hCOnUZIondeOKxE5": {
@@ -186,7 +189,8 @@
             "units": "ft"
           },
           "affects": {
-            "choice": false
+            "choice": false,
+            "count": 1
           },
           "override": false,
           "prompt": true
@@ -209,6 +213,10 @@
           "override": true,
           "units": "ft",
           "value": "500"
+        },
+        "midiTeleport": {
+          "movers": "casterAndTargets",
+          "blocked": "fail"
         }
       }
     },
@@ -225,7 +233,19 @@
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "midi-qol": {
+      "overlayMode": "disable"
+    },
+    "cat": {
+      "automation": {
+        "version": "14.20.0.1"
+      }
+    },
+    "midi-qol-content": {
+      "stamp": "859551f9b3a1"
+    }
+  },
   "_stats": {
     "duplicateSource": null,
     "coreVersion": "14.365",

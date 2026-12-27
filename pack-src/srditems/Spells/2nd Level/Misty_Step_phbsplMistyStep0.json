@@ -2,7 +2,7 @@
   "name": "Misty Step",
   "system": {
     "description": {
-      "value": "<p>Briefly surrounded by silvery mist, you teleport up to 30 feet to an unoccupied space you can see.</p>",
+      "value": "<p>Briefly surrounded by silvery mist, you teleport up to 30 feet to an unoccupied space you can see.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: the teleport moves the caster as soon as the spell is cast (the destination asked then, not from the card's button), to a space the caster can see.</p></div>",
       "chat": ""
     },
     "source": {
@@ -140,7 +140,19 @@
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "midi-qol": {
+      "overlayMode": "disable"
+    },
+    "cat": {
+      "automation": {
+        "version": "14.20.0.1"
+      }
+    },
+    "midi-qol-content": {
+      "stamp": "40520ab69b4f"
+    }
+  },
   "_stats": {
     "duplicateSource": null,
     "coreVersion": "14.365",
