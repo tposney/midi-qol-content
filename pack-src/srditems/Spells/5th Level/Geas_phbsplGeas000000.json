@@ -153,9 +153,6 @@
                 }
               ],
               "label": "Acts against the command (5d10 Psychic)",
-              "limit": {
-                "per": "day"
-              },
               "do": [
                 {
                   "type": "damage",
@@ -163,8 +160,15 @@
                   "damageType": "psychic",
                   "to": "self",
                   "label": "Geas"
+                },
+                {
+                  "type": "effect",
+                  "mode": "apply",
+                  "what": "mqGeasPunished00",
+                  "to": "self"
                 }
-              ]
+              ],
+              "if": "!hasEffect(self, { effect: 'mqGeasPunished00' })"
             }
           ]
         }
@@ -198,6 +202,49 @@
       "start": null,
       "folder": null,
       "_key": "!items.effects!phbsplGeas000000.TXwfzpj9bERo0X1r"
+    },
+    {
+      "name": "Geas: Punished Today",
+      "origin": "Compendium.dnd5e.spells24.Item.phbsplGeas000000",
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": "newDay",
+        "expired": false
+      },
+      "disabled": false,
+      "flags": {
+        "dae": {
+          "expiryMode": "delete"
+        }
+      },
+      "img": "icons/skills/wounds/anatomy-organ-brain-pink-red.webp",
+      "_id": "mqGeasPunished00",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "magical": true
+      },
+      "description": "<p>The creature has taken the spell's damage today.</p>",
+      "tint": "#ffffff",
+      "transfer": false,
+      "statuses": [],
+      "sort": 0,
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "coreVersion": "14.364",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.0",
+        "createdTime": 1783543975296,
+        "modifiedTime": 1783543975296,
+        "lastModifiedBy": "dnd5ebuilder0000",
+        "exportSource": null
+      },
+      "showIcon": 2,
+      "start": null,
+      "folder": null,
+      "_key": "!items.effects!phbsplGeas000000.mqGeasPunished00"
     }
   ],
   "folder": "srdFolderLevel05",
@@ -214,11 +261,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.2"
       }
     },
     "midi-qol-content": {
-      "stamp": "f2f8ebf4f554"
+      "stamp": "465d3f150cbb"
     }
   },
   "_stats": {
