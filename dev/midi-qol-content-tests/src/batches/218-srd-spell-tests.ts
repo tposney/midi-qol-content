@@ -2759,6 +2759,26 @@ export function register218SrdSpellTests() {
           assert.isTrue(await waitFor(() => !actor.effects.get(curse.id), 8000), "Remove Curse ends the curse");
         });
 
+        it("218.137 Contagion: Lesser Restoration ends its Poisoned only if the target makes the Constitution save; a success ends the spell on it", async function () {
+          await testMessage("218.137", "Contagion resists a cure");
+          this.timeout(90000);
+          const contagion = await spell("phbsplContagion0"), restoration = await spell("phbsplLesserRest");
+          const infected = () => effectNamed(orc2(), "Infected (Wisdom)");
+          rolls(false); pickEffect("Infected (Wisdom)");
+          await use(contagion, undefined, [orc2()]);
+          assert.isTrue(await waitFor(() => !!infected(), 5000), "infected");
+          const cure = () => use(restoration, undefined, [orc2()], { choices: { restore: ["poisoned"] } });
+          await cure();
+          await wait(2000);
+          assert.ok(infected(), "the save fails: the Infected effect stays");
+          assert.isTrue(orc2().actor.statuses.has("poisoned"), "and the target is still Poisoned");
+          rolls(true);
+          await cure();
+          assert.isTrue(await waitFor(() => !infected(), 8000), "the save succeeds: the spell ends on the target");
+          assert.isFalse(orc2().actor.statuses.has("poisoned"), "no longer Poisoned");
+          assert.equal(orc2().actor.system.abilities.wis.save.roll.mode, 0, "and no Disadvantage left behind");
+        });
+
         it("218.115 Greater Restoration: the chosen one of an Exhaustion level, Charmed, Petrified or a curse is removed", async function () {
           await testMessage("218.115", "Greater Restoration");
           this.timeout(60000);

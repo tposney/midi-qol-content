@@ -2,7 +2,7 @@
   "name": "Contagion",
   "system": {
     "description": {
-      "value": "<p>Your touch inflicts a magical contagion. The target must succeed on a Constitution saving throw or take 11d8 Necrotic damage and have the &amp;Reference[Poisoned apply=false] condition. Also, choose one ability when you cast the spell. While Poisoned, the target has Disadvantage on saving throws made with the chosen ability.</p><p>The target must repeat the saving throw at the end of each of its turns until it gets three successes or failures. If the target succeeds on three of these saves, the spell ends on the target. If the target fails three of the saves, the spell lasts for 7 days on it.</p><p>Whenever the Poisoned target receives an effect that would end the Poisoned condition, the target must succeed on a [[/save ability=con dc=@attributes.spell.dc format=long]], or the Poisoned condition doesn't end on it.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: you choose the ability as you cast (its Infected effect). A target that fails takes 11d8 Necrotic damage (none on a success), is Poisoned and has Disadvantage on saves with that ability. It repeats the save at the end of each of its turns: the third success ends the spell on it, and after the third failure it saves no more and the effect lasts its 7 days. A target immune to the Poisoned condition takes the damage only. The save to keep the Poisoned condition when something would end it is the GM's.</p></div>",
+      "value": "<p>Your touch inflicts a magical contagion. The target must succeed on a Constitution saving throw or take 11d8 Necrotic damage and have the &amp;Reference[Poisoned apply=false] condition. Also, choose one ability when you cast the spell. While Poisoned, the target has Disadvantage on saving throws made with the chosen ability.</p><p>The target must repeat the saving throw at the end of each of its turns until it gets three successes or failures. If the target succeeds on three of these saves, the spell ends on the target. If the target fails three of the saves, the spell lasts for 7 days on it.</p><p>Whenever the Poisoned target receives an effect that would end the Poisoned condition, the target must succeed on a [[/save ability=con dc=@attributes.spell.dc format=long]], or the Poisoned condition doesn't end on it.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: you choose the ability as you cast (its Infected effect). A target that fails takes 11d8 Necrotic damage (none on a success), is Poisoned and has Disadvantage on saves with that ability. It repeats the save at the end of each of its turns: the third success ends the spell on it, and after the third failure it saves no more and the effect lasts its 7 days. A target immune to the Poisoned condition takes the damage only. When a rule would end its Poisoned condition (Lesser Restoration), the target makes the Constitution save: on a failure the condition stays, on a success the spell ends on it. A cure applied by hand is the GM's.</p></div>",
       "chat": ""
     },
     "source": {
@@ -223,6 +223,38 @@
                   ]
                 }
               ]
+            },
+            {
+              "id": "resists",
+              "on": "losingCondition",
+              "label": "Contagion: save or the Poisoned condition doesn't end",
+              "if": "event.status === 'poisoned'",
+              "do": [
+                {
+                  "type": "save",
+                  "ability": [
+                    "con"
+                  ],
+                  "dc": "@origin.dc",
+                  "label": "Contagion",
+                  "ifFailed": [
+                    {
+                      "type": "tell",
+                      "to": "all",
+                      "text": "Fails the save: the Poisoned condition doesn't end."
+                    },
+                    {
+                      "type": "abort"
+                    }
+                  ],
+                  "ifSaved": [
+                    {
+                      "type": "end"
+                    }
+                  ],
+                  "by": "target"
+                }
+              ]
             }
           ]
         }
@@ -319,6 +351,38 @@
                       "name": "failed"
                     }
                   ]
+                }
+              ]
+            },
+            {
+              "id": "resists",
+              "on": "losingCondition",
+              "label": "Contagion: save or the Poisoned condition doesn't end",
+              "if": "event.status === 'poisoned'",
+              "do": [
+                {
+                  "type": "save",
+                  "ability": [
+                    "con"
+                  ],
+                  "dc": "@origin.dc",
+                  "label": "Contagion",
+                  "ifFailed": [
+                    {
+                      "type": "tell",
+                      "to": "all",
+                      "text": "Fails the save: the Poisoned condition doesn't end."
+                    },
+                    {
+                      "type": "abort"
+                    }
+                  ],
+                  "ifSaved": [
+                    {
+                      "type": "end"
+                    }
+                  ],
+                  "by": "target"
                 }
               ]
             }
@@ -419,6 +483,38 @@
                   ]
                 }
               ]
+            },
+            {
+              "id": "resists",
+              "on": "losingCondition",
+              "label": "Contagion: save or the Poisoned condition doesn't end",
+              "if": "event.status === 'poisoned'",
+              "do": [
+                {
+                  "type": "save",
+                  "ability": [
+                    "con"
+                  ],
+                  "dc": "@origin.dc",
+                  "label": "Contagion",
+                  "ifFailed": [
+                    {
+                      "type": "tell",
+                      "to": "all",
+                      "text": "Fails the save: the Poisoned condition doesn't end."
+                    },
+                    {
+                      "type": "abort"
+                    }
+                  ],
+                  "ifSaved": [
+                    {
+                      "type": "end"
+                    }
+                  ],
+                  "by": "target"
+                }
+              ]
             }
           ]
         }
@@ -515,6 +611,38 @@
                       "name": "failed"
                     }
                   ]
+                }
+              ]
+            },
+            {
+              "id": "resists",
+              "on": "losingCondition",
+              "label": "Contagion: save or the Poisoned condition doesn't end",
+              "if": "event.status === 'poisoned'",
+              "do": [
+                {
+                  "type": "save",
+                  "ability": [
+                    "con"
+                  ],
+                  "dc": "@origin.dc",
+                  "label": "Contagion",
+                  "ifFailed": [
+                    {
+                      "type": "tell",
+                      "to": "all",
+                      "text": "Fails the save: the Poisoned condition doesn't end."
+                    },
+                    {
+                      "type": "abort"
+                    }
+                  ],
+                  "ifSaved": [
+                    {
+                      "type": "end"
+                    }
+                  ],
+                  "by": "target"
                 }
               ]
             }
@@ -615,6 +743,38 @@
                   ]
                 }
               ]
+            },
+            {
+              "id": "resists",
+              "on": "losingCondition",
+              "label": "Contagion: save or the Poisoned condition doesn't end",
+              "if": "event.status === 'poisoned'",
+              "do": [
+                {
+                  "type": "save",
+                  "ability": [
+                    "con"
+                  ],
+                  "dc": "@origin.dc",
+                  "label": "Contagion",
+                  "ifFailed": [
+                    {
+                      "type": "tell",
+                      "to": "all",
+                      "text": "Fails the save: the Poisoned condition doesn't end."
+                    },
+                    {
+                      "type": "abort"
+                    }
+                  ],
+                  "ifSaved": [
+                    {
+                      "type": "end"
+                    }
+                  ],
+                  "by": "target"
+                }
+              ]
             }
           ]
         }
@@ -713,6 +873,38 @@
                   ]
                 }
               ]
+            },
+            {
+              "id": "resists",
+              "on": "losingCondition",
+              "label": "Contagion: save or the Poisoned condition doesn't end",
+              "if": "event.status === 'poisoned'",
+              "do": [
+                {
+                  "type": "save",
+                  "ability": [
+                    "con"
+                  ],
+                  "dc": "@origin.dc",
+                  "label": "Contagion",
+                  "ifFailed": [
+                    {
+                      "type": "tell",
+                      "to": "all",
+                      "text": "Fails the save: the Poisoned condition doesn't end."
+                    },
+                    {
+                      "type": "abort"
+                    }
+                  ],
+                  "ifSaved": [
+                    {
+                      "type": "end"
+                    }
+                  ],
+                  "by": "target"
+                }
+              ]
             }
           ]
         }
@@ -770,11 +962,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.2"
+        "version": "14.20.0.4"
       }
     },
     "midi-qol-content": {
-      "stamp": "a09c527f533b"
+      "stamp": "a618eef133d9"
     }
   },
   "_stats": {
