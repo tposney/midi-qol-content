@@ -2779,6 +2779,25 @@ export function register218SrdSpellTests() {
           assert.equal(orc2().actor.system.abilities.wis.save.roll.mode, 0, "and no Disadvantage left behind");
         });
 
+        it("218.138 Contact Other Plane: a Greater Restoration cast on the victim ends Broken Mind, whatever it was asked to remove", async function () {
+          await testMessage("218.138", "Broken Mind ends with Greater Restoration");
+          this.timeout(60000);
+          const contact = await spell("phbsplContactOth"), restoration = await spell("phbsplGreaterRes");
+          const actor = orc2().actor;
+          // The effect as the spell applies it, on another creature (its own caster is Incapacitated by it)
+          const data = contact.effects.get("mqsContactBroken").toObject();
+          const [broken] = await actor.createEmbeddedDocuments("ActiveEffect", [{ ...data, origin: contact.uuid }]);
+          cleanup.push(() => actor.effects.get(broken.id)?.delete().catch(() => undefined));
+          assert.isTrue(await waitFor(() => actor.statuses.has("incapacitated"), 5000), "Broken Mind: Incapacitated");
+          // Another spell cast on it changes nothing
+          await use(await spell("phbsplLesserRest"), undefined, [orc2()]);
+          await wait(1000);
+          assert.ok(actor.effects.get(broken.id), "another spell leaves it");
+          await use(restoration, undefined, [orc2()], { choices: { restore: "other" } });
+          assert.isTrue(await waitFor(() => !actor.effects.get(broken.id), 8000), "Greater Restoration ends it");
+          assert.isFalse(actor.statuses.has("incapacitated"), "no longer Incapacitated");
+        });
+
         it("218.115 Greater Restoration: the chosen one of an Exhaustion level, Charmed, Petrified or a curse is removed", async function () {
           await testMessage("218.115", "Greater Restoration");
           this.timeout(60000);

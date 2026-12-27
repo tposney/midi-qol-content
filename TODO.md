@@ -29,7 +29,7 @@ came from. Engine pieces these need are on midi-qol's `TODO.md`.
   them: Cone of Cold, Flame Strike, Mass Cure Wounds, Planar Binding, Reincarnate, Scrying, Seeming, Telepathic Bond,
   Teleportation Circle and the descriptive ones. Overlays: Wall of Force, Wall of Stone. Wall of Stone (SRD item and overlay alike, 218.131-218.134): the barrier, panels attackable with Midi QOL World from the spell's settings, and the Enclosed activity's macro (creatures in a closed loop of panels save; panels standing after the full 10 minutes become permanent walls). Open: Hallow (to look at
   separately); 
-  Greater Restoration ending Contact Other Plane's effect, Wall of Stone's push to one side and a loop closed against other walls, Telekinesis lifting
+  Wall of Stone's push to one side and a loop closed against other walls, Telekinesis lifting
   and objects. The "Contagion" dialog seen on :30005 (2026-12-26) is Convenient Effects' Contagion chooser, not CPR's: midi applies a same-named Convenient Effect to a rule's save (its tick use is named for the rule's label) when the world's Convenient Effects setting is on, and the tick waits on that dialog (traced and fixed in midi 2026-12-27: the tick's `forceCEOff` flag was set and never read).
 - [ ] Not automated: Light, Dancing Lights; Alarm, Expeditious Retreat, Feather Fall, Goodberry; Tiny Hut, Conjure
   Animals (an overlay on the pack's feature, as Flaming Sphere's). Done 2026-12-17: Call Lightning, Plant Growth

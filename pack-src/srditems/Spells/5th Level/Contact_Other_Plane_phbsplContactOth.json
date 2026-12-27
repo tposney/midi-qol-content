@@ -2,7 +2,7 @@
   "name": "Contact Other Plane",
   "system": {
     "description": {
-      "value": "<p>You mentally contact a demigod, the spirit of a long-dead sage, or some other knowledgeable entity from another plane. Contacting this otherworldly intelligence can break your mind. When you cast this spell, make a DC 15 Intelligence saving throw. On a successful save, you can ask the entity up to five questions. You must ask your questions before the spell ends. The DM answers each question with one word, such as \"yes,\" \"no,\" \"maybe,\" \"never,\" \"irrelevant,\" or \"unclear\" (if the entity doesn't know the answer to the question). If a one-word answer would be misleading, the DM might instead offer a short phrase as an answer.</p><p>On a failed save, you take 6d6 Psychic damage and have the &amp;Reference[Incapacitated] condition until you finish a Long Rest. A <em>@UUID[Compendium.dnd5e.spells24.Item.phbsplGreaterRes]{Greater Restoration}</em> spell cast on you ends this effect.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: you make the DC 15 Intelligence save yourself: on a failure you take 6d6 Psychic damage (none on a success) and are Incapacitated until you finish a Long Rest.</p></div>",
+      "value": "<p>You mentally contact a demigod, the spirit of a long-dead sage, or some other knowledgeable entity from another plane. Contacting this otherworldly intelligence can break your mind. When you cast this spell, make a DC 15 Intelligence saving throw. On a successful save, you can ask the entity up to five questions. You must ask your questions before the spell ends. The DM answers each question with one word, such as \"yes,\" \"no,\" \"maybe,\" \"never,\" \"irrelevant,\" or \"unclear\" (if the entity doesn't know the answer to the question). If a one-word answer would be misleading, the DM might instead offer a short phrase as an answer.</p><p>On a failed save, you take 6d6 Psychic damage and have the &amp;Reference[Incapacitated] condition until you finish a Long Rest. A <em>@UUID[Compendium.dnd5e.spells24.Item.phbsplGreaterRes]{Greater Restoration}</em> spell cast on you ends this effect.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: you make the DC 15 Intelligence save yourself: on a failure you take 6d6 Psychic damage (none on a success) and are Incapacitated until you finish a Long Rest, or until a Greater Restoration is cast on you (whatever it is asked to remove).</p></div>",
       "chat": ""
     },
     "source": {
@@ -172,6 +172,21 @@
           "specialDuration": [
             "longRest"
           ]
+        },
+        "midi-qol": {
+          "entries": [
+            {
+              "id": "restored",
+              "on": "targeted",
+              "label": "Contact Other Plane: a Greater Restoration cast on you ends this",
+              "if": "use.item?.system?.identifier === 'greater-restoration'",
+              "do": [
+                {
+                  "type": "end"
+                }
+              ]
+            }
+          ]
         }
       },
       "_key": "!items.effects!phbsplContactOth.mqsContactBroken",
@@ -188,11 +203,11 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.2"
       }
     },
     "midi-qol-content": {
-      "stamp": "ebd1e012812f"
+      "stamp": "91bef87bccc1"
     }
   },
   "_stats": {
