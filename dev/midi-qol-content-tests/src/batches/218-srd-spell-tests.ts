@@ -2367,7 +2367,7 @@ export function register218SrdSpellTests() {
         });
 
         /** A level 5 cloud: the save as it appears, at a turn's end in it and on entering it, once a turn; `each` the damage of one failed save with the dice low */
-        async function cloudSaves(id: string, each: number) {
+        async function cloudSaves(id: string, each: number, appeared?: () => Promise<void>) {
           rolls(false);
           const cloud = await spell(id);
           const o = orc1().document, size = canvas!.grid!.size;
@@ -2380,6 +2380,7 @@ export function register218SrdSpellTests() {
           placeAt(orc1());
           await use(cloud, "dnd5eactivity000", [orc1()]);
           assert.isTrue(await waitFor(() => full - hp(orc1()) === each, 8000), `the save as it appears: ${full - hp(orc1())}`);
+          await appeared?.();
           await targetTurnEnds(orc1());
           assert.isTrue(await waitFor(() => full - hp(orc1()) === 2 * each, 8000), `the save ending its turn there: ${full - hp(orc1())}`);
           const goes = async (to: { x: number, y: number }) => { await o.move([to], { animate: false }); await wait(1500); };
@@ -2398,11 +2399,43 @@ export function register218SrdSpellTests() {
           await cloudSaves("phbsplCloudkill0", 5);
         });
 
+        it("218.128 Cloudkill: the fog moves 10 feet away from its caster at the start of the caster's turn; a creature it moves onto saves", async function () {
+          await testMessage("218.128", "Cloudkill drifts");
+          this.timeout(120000);
+          rolls(false);
+          const cloud = await spell("phbsplCloudkill0");
+          const o = orc1().document, other = orc2().document, size = canvas!.grid!.size;
+          keepPlace(orc1()); keepPlace(orc2());
+          await o.update({ x: o.x - 4 * size }, { animate: false, teleport: true });
+          // 25 feet west of the fog's centre: outside its 20 feet, inside once it has moved 10 feet west
+          await other.update({ x: o.x - 5 * size, y: o.y }, { animate: false, teleport: true });
+          await wait(400);
+          const full = hp(orc1()), otherFull = hp(orc2());
+          placeAt(orc1());
+          await use(cloud, "dnd5eactivity000", [orc1()]);
+          assert.isTrue(await waitFor(() => full - hp(orc1()) === 5, 8000), `the save as it appears: ${full - hp(orc1())}`);
+          assert.equal(hp(orc2()), otherFull, "Orc2 starts outside the fog");
+          const area = () => canvas!.scene!.regions.contents.find((r: any) => r.flags?.dnd5e?.item === cloud.uuid) as any;
+          const centre = () => area().bounds.center;
+          assert.sameMembers(area().flags?.["midi-qol"]?.obscures?.seeThrough ?? [], ["blindsight", "feelTremor"], "the fog heavily obscures");
+          assert.isFalse(midi().canSee(casterToken(), orc1(), { forceVision: true }), "the caster cannot see a creature in the fog");
+          const from = casterToken().document.getCenterPoint ? casterToken().document.getCenterPoint() : casterToken().center;
+          const before = { ...centre() };
+          await targetTurnEnds(orc1());
+          const far = (p: { x: number, y: number }) => Math.hypot(p.x - from.x, p.y - from.y);
+          assert.isTrue(await waitFor(() => Math.abs(far(centre()) - far(before) - 2 * size) < 2, 8000), `moved ${far(centre()) - far(before)} px away, expected ${2 * size}`);
+          assert.isTrue(await waitFor(() => otherFull - hp(orc2()) === 5, 8000), `the creature the fog moved onto saves: ${otherFull - hp(orc2())}`);
+          await wait(1500);
+          assert.equal(full - hp(orc1()), 10, "Orc1, still in the fog, saved only as it appeared and ending its turn");
+        });
+
         it("218.109 Insect Plague: 4d10 Piercing as the swarm appears, ending a turn in it and entering it, once a turn; Difficult Terrain", async function () {
           await testMessage("218.109", "Insect Plague");
           this.timeout(120000);
           const terrain = difficultTerrainOnPlacing();
-          await cloudSaves("phbsplInsectPlag", 4);
+          const obscured = () => orc1().actor.statuses.has("lightlyObscured");
+          await cloudSaves("phbsplInsectPlag", 4, async () => assert.isTrue(await waitFor(obscured, 5000), "Lightly Obscured in the swarm"));
+          assert.isTrue(obscured(), "Lightly Obscured again once back in the swarm");
           terrain(orc1());
         });
 
@@ -2506,6 +2539,35 @@ export function register218SrdSpellTests() {
           assert.isTrue(await tries() > 10, `an Orc is stopped outside the 10-foot barrier: ${feet(orc1(), casterToken())} feet away`);
           await changed(orc1().actor, "system.details.type.value", "undead");
           assert.equal(await tries(), 5, "an Undead walks through it");
+        });
+
+        it("218.129 Antilife Shell: a creature inside as it is cast stays and can't walk out; a push is stopped, a teleport is not; the caster moving the barrier across a creature ends the spell", async function () {
+          await testMessage("218.129", "Antilife Shell ends");
+          this.timeout(60000);
+          const shell = await spell("phbsplAntilifeSh");
+          const size = canvas!.grid!.size, me = casterToken().document, o = orc2().document;
+          keepPlace(casterToken()); keepPlace(orc2());
+          const up = () => casterToken().actor.effects.some((e: any) => e.name.includes(shell.name)) && canvas!.scene!.regions.some((r: any) => r.flags?.dnd5e?.item === shell.uuid);
+          await use(shell, undefined, []);
+          await wait(1500);
+          assert.isTrue(up(), "cast with Orc2 5 feet away: the spell stands");
+          await o.move([{ x: o.x, y: o.y + 6 * size }], { animate: false });
+          await wait(1500);
+          assert.isAtMost(feet(orc2(), casterToken()), 10, "Orc2 can't walk out through the barrier");
+          assert.isTrue(up(), "and the spell still stands");
+          // Orc1, 20 feet away, is pushed to the square beside the caster, then teleports there
+          const other = orc1().document, beside = { x: me.x - size, y: me.y };
+          keepPlace(orc1());
+          await other.move([{ ...beside, action: "forced" }], { animate: false });
+          await wait(1500);
+          assert.isAbove(feet(orc1(), casterToken()), 10, "a pushed creature is stopped at the barrier");
+          await other.move([{ ...beside, action: "blink" }], { animate: false });
+          await wait(1500);
+          assert.equal(feet(orc1(), casterToken()), 5, "a teleport gets through");
+          assert.isTrue(up(), "and the spell still stands");
+          // 10 feet east: the barrier leaves Orc1 behind
+          await me.move([{ x: me.x + 2 * size, y: me.y }], { animate: false });
+          assert.isTrue(await waitFor(() => !up(), 8000), "the caster moved the barrier across a creature: the spell ends");
         });
 
         it("218.115 Greater Restoration: the chosen one of an Exhaustion level, Charmed, Petrified or a curse is removed", async function () {

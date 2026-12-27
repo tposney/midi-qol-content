@@ -23,11 +23,11 @@ came from. Engine pieces these need are on midi-qol's `TODO.md`.
   Person, Cloudkill, Insect Plague, Contact Other Plane, Contagion, Summon Dragon, Arcane Hand, Antilife Shell, Greater
   Restoration, Geas, Dream, Animate Objects, Awaken, Commune, Dispel Evil and Good (now the item, not only the overlay),
   Mislead, Modify Memory, Raise Dead, Telekinesis, Tree Stride, and Conjure Elemental (the four Element overlays on the
-  spirit's feature); tests 218.106-218.127. dnd5e data corrected in our copies: Contact Other Plane, Contagion, Geas, Dream,
+  spirit's feature); tests 218.106-218.128 (Cloudkill's drift is the area's own move setting, 218.128). Cloudkill's fog heavily obscures (the area's setting); Insect Plague's swarm gives a Lightly Obscured reminder effect (the GM rules at a Search's confirmation). dnd5e data corrected in our copies: Contact Other Plane, Contagion, Geas, Dream,
   Dispel Evil and Good's effect duration, Raise Dead's penalties, Conjure Elemental's extra d8. Complete as dnd5e ships
   them: Cone of Cold, Flame Strike, Mass Cure Wounds, Planar Binding, Reincarnate, Scrying, Seeming, Telepathic Bond,
   Teleportation Circle and the descriptive ones. Overlays: Wall of Force, Wall of Stone. Open: Hallow (to look at
-  separately); Cloudkill's drift, Antilife Shell ending when moved onto a creature, Contagion's save to keep Poisoned,
+  separately); Contagion's save to keep Poisoned,
   Greater Restoration ending Contact Other Plane's effect, Wall of Stone's save and panel Hit Points, Telekinesis lifting
   and objects. With CAT and CPR active, CPR's own Contagion dialog also opens on our Contagion (seen 2026-12-26, :30005).
 - [ ] Not automated: Light, Dancing Lights; Alarm, Expeditious Retreat, Feather Fall, Goodberry; Tiny Hut, Conjure

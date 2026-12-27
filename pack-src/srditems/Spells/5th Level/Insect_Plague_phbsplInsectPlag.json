@@ -2,7 +2,7 @@
   "name": "Insect Plague",
   "system": {
     "description": {
-      "value": "<p>Swarming locusts fill a 20-foot-radius Sphere centered on a point you choose within range. The Sphere remains for the duration, and its area is &amp;Reference[LightlyObscured] and &amp;Reference[DifficultTerrain].</p><p>When the swarm appears, each creature in it makes a Constitution saving throw, taking 4d10 Piercing damage on a failed save or half as much damage on a successful one. A creature also makes this save when it enters the spell's area for the first time on a turn or ends its turn there. A creature makes this save only once per turn.</p><p><strong>Using a Higher-Level Spell Slot.</strong>The damage increases by 1d10 for each spell slot level above 5.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: the creatures in the swarm as it appears save, and a creature that enters it or ends its turn there saves, once a turn; the area is Difficult Terrain. Its Lightly Obscured area is the GM's.</p></div>",
+      "value": "<p>Swarming locusts fill a 20-foot-radius Sphere centered on a point you choose within range. The Sphere remains for the duration, and its area is &amp;Reference[LightlyObscured] and &amp;Reference[DifficultTerrain].</p><p>When the swarm appears, each creature in it makes a Constitution saving throw, taking 4d10 Piercing damage on a failed save or half as much damage on a successful one. A creature also makes this save when it enters the spell's area for the first time on a turn or ends its turn there. A creature makes this save only once per turn.</p><p><strong>Using a Higher-Level Spell Slot.</strong>The damage increases by 1d10 for each spell slot level above 5.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: the creatures in the swarm as it appears save, and a creature that enters it or ends its turn there saves, once a turn; the area is Difficult Terrain. A creature in the swarm has the Lightly Obscured effect, a reminder: Midi's Search tells the GM when a find is Lightly Obscured, and the GM rules.</p></div>",
       "chat": ""
     },
     "source": {
@@ -172,6 +172,19 @@
                     "activity": "mqsInsectPlagSv0"
                   }
                 ]
+              },
+              {
+                "id": "obscured",
+                "on": "area.entered",
+                "label": "Insect Plague: Lightly Obscured in the swarm",
+                "do": [
+                  {
+                    "type": "effect",
+                    "mode": "apply",
+                    "what": "mqsLightlyObsc00",
+                    "to": "target"
+                  }
+                ]
               }
             ]
           }
@@ -293,7 +306,40 @@
   "_id": "phbsplInsectPlag",
   "type": "spell",
   "img": "icons/creatures/invertebrates/wasp-swarm-attack.webp",
-  "effects": [],
+  "effects": [
+    {
+      "name": "Lightly Obscured",
+      "_id": "mqsLightlyObsc00",
+      "img": "icons/creatures/invertebrates/wasp-swarm-attack.webp",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "magical": true,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "start": null,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Wisdom (Perception) checks made to see this creature have Disadvantage. A reminder: the GM is told when a Search finds it, and rules.</p>",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": false,
+      "statuses": [
+        "lightlyObscured"
+      ],
+      "showIcon": 1,
+      "sort": 0,
+      "flags": {},
+      "_key": "!items.effects!phbsplInsectPlag.mqsLightlyObsc00"
+    }
+  ],
   "folder": "srdFolderLevel05",
   "sort": 1500000,
   "ownership": {
@@ -302,11 +348,11 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.2"
       }
     },
     "midi-qol-content": {
-      "stamp": "3196f9fe5037"
+      "stamp": "88789086ae02"
     }
   },
   "_stats": {

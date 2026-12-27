@@ -2,7 +2,7 @@
   "name": "Cloudkill",
   "system": {
     "description": {
-      "value": "<p>You create a 20-foot-radius Sphere of yellow-green fog centered on a point within range. The fog lasts for the duration or until strong wind (such as the one created by <em>Gust of Wind</em>) disperses it, ending the spell. Its area is Heavily Obscured.</p><p>Each creature in the Sphere makes a Constitution saving throw, taking 5d8 Poison damage on a failed save or half as much damage on a successful one. A creature must also make this save when the Sphere moves into its space and when it enters the Sphere or ends its turn there. A creature makes this save only once per turn.</p><p>The Sphere moves 10 feet away from you at the start of each of your turns.</p><p><strong>Using a Higher-Level Spell Slot.</strong> The damage increases by 1d8 for each spell slot level above 5.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: the creatures in the fog as it appears save, and a creature that enters it or ends its turn there saves, once a turn. Moving the fog 10 feet away from you each turn (move its area; a creature it moves over is not asked to save), its Heavily Obscured area and wind dispersing it are the GM's.</p></div>",
+      "value": "<p>You create a 20-foot-radius Sphere of yellow-green fog centered on a point within range. The fog lasts for the duration or until strong wind (such as the one created by <em>Gust of Wind</em>) disperses it, ending the spell. Its area is Heavily Obscured.</p><p>Each creature in the Sphere makes a Constitution saving throw, taking 5d8 Poison damage on a failed save or half as much damage on a successful one. A creature must also make this save when the Sphere moves into its space and when it enters the Sphere or ends its turn there. A creature makes this save only once per turn.</p><p>The Sphere moves 10 feet away from you at the start of each of your turns.</p><p><strong>Using a Higher-Level Spell Slot.</strong> The damage increases by 1d8 for each spell slot level above 5.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: the creatures in the fog as it appears save, and a creature that enters it or ends its turn there saves, once a turn. In combat the fog moves 10 feet away from you at the start of each of your turns, and a creature it moves onto saves. Its area is Heavily Obscured: only Blindsight and Tremorsense see into, out of or through it. Wind dispersing it is the GM's.</p></div>",
       "chat": ""
     },
     "source": {
@@ -133,7 +133,10 @@
           "enabled": true,
           "dispositionFilter": 0,
           "excludeSource": false,
-          "oncePerTurn": true
+          "oncePerTurn": true,
+          "moveDistance": 10,
+          "moveDirection": "away",
+          "moveTiming": "start"
         },
         "flags": {
           "midi-qol": {
@@ -144,8 +147,7 @@
                   "area.entered",
                   "area.turnEnd"
                 ],
-                "label": "Cloudkill: enters the area or ends its turn there",
-                "if": "event.moved !== false",
+                "label": "Cloudkill: enters the area, the area moves onto it, or ends its turn there",
                 "do": [
                   {
                     "type": "use",
@@ -155,6 +157,13 @@
               }
             ]
           }
+        },
+        "regionObscures": {
+          "enabled": true,
+          "seeThrough": [
+            "blindsight",
+            "feelTremor"
+          ]
         }
       },
       "mqsCloudkillSv00": {
@@ -259,11 +268,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.3"
       }
     },
     "midi-qol-content": {
-      "stamp": "cec61bed9f6f"
+      "stamp": "0b2a067c835a"
     }
   },
   "_stats": {
