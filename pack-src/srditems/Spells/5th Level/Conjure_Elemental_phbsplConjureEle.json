@@ -2,7 +2,7 @@
   "name": "Conjure Elemental",
   "system": {
     "description": {
-      "value": "<p>You conjure a Large, intangible spirit from the Elemental Planes that appears in an unoccupied space within range. Choose the spirit's element, which determines its damage type: @UUID[Compendium.dnd5e.actors24.Actor.phbsplConjuredEl]{air (Lightning)}, @UUID[Compendium.dnd5e.actors24.Actor.phbConjuredEarth]{earth (Thunder)}, @UUID[Compendium.dnd5e.actors24.Actor.phbConjuredFireE]{fire (Fire)}, or @UUID[Compendium.dnd5e.actors24.Actor.phbConjuredWater]{water (Cold)}. The spirit lasts for the duration.</p><p>Whenever a creature you can see enters the spirit's space or starts its turn within 5 feet of the spirit, you can force that creature to make a Dexterity saving throw if the spirit has no creature Restrained. On failed save, the target takes 8d8 damage of the spirit's type, and the target has the &amp;Reference[Restrained apply=false] condition until the spell ends. At the start of each of its turns, the Restrained target repeats the save. On a failed save, the target takes 4d8 damage of the spirit's type. On a successful save, the target isn't Restrained by the spirit.</p><p><strong>Using a Higher-Level Spell Slot.</strong> The damage increases by 1d8 for each spell slot level above 5.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: the spirit's saves are made by its overlay (the Air, Earth, Fire and Water Element overlays): an enemy starting its turn within 5 feet of it makes the Initial Save while the spirit has no creature Restrained, and the Restrained creature repeats the save at the start of each of its turns. The damage is 8d8 and 4d8 at level 5, one more d8 for each level above (dnd5e's data added a d8 at level 5).</p></div>",
+      "value": "<p>You conjure a Large, intangible spirit from the Elemental Planes that appears in an unoccupied space within range. Choose the spirit's element, which determines its damage type: @UUID[Compendium.dnd5e.actors24.Actor.phbsplConjuredEl]{air (Lightning)}, @UUID[Compendium.dnd5e.actors24.Actor.phbConjuredEarth]{earth (Thunder)}, @UUID[Compendium.dnd5e.actors24.Actor.phbConjuredFireE]{fire (Fire)}, or @UUID[Compendium.dnd5e.actors24.Actor.phbConjuredWater]{water (Cold)}. The spirit lasts for the duration.</p><p>Whenever a creature you can see enters the spirit's space or starts its turn within 5 feet of the spirit, you can force that creature to make a Dexterity saving throw if the spirit has no creature Restrained. On failed save, the target takes 8d8 damage of the spirit's type, and the target has the &amp;Reference[Restrained apply=false] condition until the spell ends. At the start of each of its turns, the Restrained target repeats the save. On a failed save, the target takes 4d8 damage of the spirit's type. On a successful save, the target isn't Restrained by the spirit.</p><p><strong>Using a Higher-Level Spell Slot.</strong> The damage increases by 1d8 for each spell slot level above 5.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: built without a summoned creature. You choose the element as you cast and place the spirit's space; the 5 feet around it is a second, lighter area. While the spirit holds no one, a creature you can see that enters its space or starts its turn within 5 feet can be made to save (you are asked; the spell's setting makes every enemy save without asking): on a failure it takes 8d8 of the element's type (one more d8 for each level above 5) and is Restrained until the spell ends. The Restrained creature repeats the save at the start of each of its turns: 4d8 on a failure, freed on a success.</p></div>",
       "chat": ""
     },
     "source": {
@@ -64,8 +64,6 @@
     },
     "activities": {
       "dnd5eactivity000": {
-        "_id": "dnd5eactivity000",
-        "type": "summon",
         "activation": {
           "type": "action",
           "value": null,
@@ -81,86 +79,8 @@
         "description": {
           "chatFlavor": ""
         },
-        "duration": {
-          "units": "inst",
-          "override": false
-        },
         "range": {
           "override": false
-        },
-        "target": {
-          "prompt": true,
-          "template": {
-            "contiguous": false,
-            "units": "ft"
-          },
-          "affects": {
-            "choice": false
-          },
-          "override": false
-        },
-        "bonuses": {
-          "ac": "",
-          "hd": "",
-          "hp": "",
-          "attackDamage": "",
-          "saveDamage": "(@scaling.increase)d8",
-          "healing": ""
-        },
-        "creatureSizes": [],
-        "creatureTypes": [],
-        "match": {
-          "saves": true,
-          "attacks": false,
-          "proficiency": false,
-          "ability": ""
-        },
-        "profiles": [
-          {
-            "count": "",
-            "name": "",
-            "_id": "xvb2BTZQi942QVyI",
-            "uuid": "Compendium.dnd5e.actors24.Actor.phbsplConjuredEl",
-            "level": {
-              "min": null,
-              "max": null
-            }
-          },
-          {
-            "count": "",
-            "name": "",
-            "_id": "rLsUbfInq7CCYy7G",
-            "uuid": "Compendium.dnd5e.actors24.Actor.phbConjuredEarth",
-            "level": {
-              "min": null,
-              "max": null
-            }
-          },
-          {
-            "count": "",
-            "name": "",
-            "_id": "TDLfZ4CncKEEYZaq",
-            "uuid": "Compendium.dnd5e.actors24.Actor.phbConjuredFireE",
-            "level": {
-              "min": null,
-              "max": null
-            }
-          },
-          {
-            "count": "",
-            "name": "",
-            "_id": "40IDS6d0353u3Dv4",
-            "uuid": "Compendium.dnd5e.actors24.Actor.phbConjuredWater",
-            "level": {
-              "min": null,
-              "max": null
-            }
-          }
-        ],
-        "summon": {
-          "identifier": "",
-          "mode": "",
-          "prompt": true
         },
         "uses": {
           "spent": 0,
@@ -168,9 +88,254 @@
           "max": ""
         },
         "sort": 0,
-        "name": "Conjure",
         "img": "",
-        "appliedEffects": []
+        "_id": "dnd5eactivity000",
+        "type": "utility",
+        "name": "Conjure",
+        "duration": {
+          "units": "inst",
+          "override": false
+        },
+        "target": {
+          "prompt": true,
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "square",
+            "size": "10",
+            "count": ""
+          },
+          "affects": {
+            "choice": false,
+            "type": "",
+            "count": ""
+          },
+          "override": true
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "effects": [],
+        "midiProperties": {
+          "autoTargetAction": "none"
+        },
+        "regionBehavior": {
+          "enabled": true,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": false
+        },
+        "flags": {
+          "midi-qol": {
+            "entries": [
+              {
+                "id": "reach",
+                "on": "use.end",
+                "label": "Conjure Elemental: the 5 feet around the spirit",
+                "do": [
+                  {
+                    "type": "use",
+                    "activity": "mqsElemReach0000",
+                    "consume": false,
+                    "configure": false
+                  }
+                ]
+              },
+              {
+                "id": "enters",
+                "on": "area.entered",
+                "label": "Conjure Elemental: an enemy enters the spirit's space",
+                "if": "!applied('Restrained by the Spirit') && canSee(source.actor, target.token)",
+                "do": [
+                  {
+                    "type": "use",
+                    "activity": "mqsElemGrasp0000"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "mqsElemReach0000": {
+        "_id": "mqsElemReach0000",
+        "type": "utility",
+        "name": "Within 5 feet of the spirit",
+        "activation": {
+          "type": "",
+          "value": null,
+          "override": true
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          }
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "minute",
+          "value": "10",
+          "concentration": false,
+          "override": true
+        },
+        "range": {
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "sort": 1,
+        "target": {
+          "prompt": false,
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "square",
+            "size": "20",
+            "count": ""
+          },
+          "affects": {
+            "choice": false,
+            "type": "",
+            "count": ""
+          },
+          "override": true
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "effects": [],
+        "midiProperties": {
+          "automationOnly": true,
+          "autoTargetAction": "none",
+          "templatePlacement": "area"
+        },
+        "regionBehavior": {
+          "enabled": true,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": false
+        },
+        "flags": {
+          "midi-qol": {
+            "entries": [
+              {
+                "id": "starts",
+                "on": "area.turnStart",
+                "label": "Conjure Elemental: an enemy starts its turn within 5 feet of the spirit",
+                "if": "!applied('Restrained by the Spirit') && canSee(source.actor, target.token)",
+                "do": [
+                  {
+                    "type": "use",
+                    "activity": "mqsElemGrasp0000"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "mqsElemGrasp0000": {
+        "_id": "mqsElemGrasp0000",
+        "type": "save",
+        "activation": {
+          "type": "",
+          "value": null,
+          "override": true,
+          "condition": ""
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "override": true
+        },
+        "effects": [
+          {
+            "_id": "mqsElemHeld00000",
+            "onSave": false
+          }
+        ],
+        "range": {
+          "override": false
+        },
+        "target": {
+          "prompt": false,
+          "template": {
+            "type": "",
+            "size": "",
+            "units": "ft"
+          },
+          "affects": {
+            "choice": false,
+            "count": "",
+            "type": "creature",
+            "special": ""
+          },
+          "override": true
+        },
+        "damage": {
+          "onSave": "none",
+          "parts": [
+            {
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "number": 8,
+              "denomination": 8,
+              "bonus": "",
+              "types": [
+                "lightning",
+                "thunder",
+                "fire",
+                "cold"
+              ],
+              "scaling": {
+                "mode": "whole",
+                "number": 1,
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "save": {
+          "ability": "dex",
+          "dc": {
+            "calculation": "spellcasting",
+            "formula": ""
+          }
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "sort": 300000,
+        "name": "The Spirit's Grasp",
+        "img": "",
+        "appliedEffects": [],
+        "midiProperties": {
+          "automationOnly": true,
+          "otherActivityId": "none",
+          "otherActivityCompatible": false
+        }
       }
     },
     "identifier": "conjure-elemental"
@@ -178,7 +343,68 @@
   "_id": "phbsplConjureEle",
   "type": "spell",
   "img": "icons/creatures/magical/spirit-mischief-fire-ice-blue.webp",
-  "effects": [],
+  "effects": [
+    {
+      "name": "Restrained by the Spirit",
+      "_id": "mqsElemHeld00000",
+      "img": "icons/creatures/magical/spirit-mischief-fire-ice-blue.webp",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "magical": true,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "start": null,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Restrained by the spirit until the spell ends. At the start of each of its turns the creature repeats the Dexterity save: damage of the spirit's type on a failure, free on a success.</p>",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": false,
+      "statuses": [
+        "restrained"
+      ],
+      "showIcon": 1,
+      "sort": 0,
+      "flags": {
+        "midi-qol": {
+          "entries": [
+            {
+              "id": "struggle",
+              "on": "turnStart",
+              "label": "Conjure Elemental: the Restrained creature repeats the save",
+              "do": [
+                {
+                  "type": "save",
+                  "ability": [
+                    "dex"
+                  ],
+                  "dc": "@origin.dc",
+                  "damage": "(@origin.spellLevel - 1)d8",
+                  "damageType": "@choices.damageType",
+                  "onSave": "none",
+                  "label": "Conjure Elemental",
+                  "ifSaved": [
+                    {
+                      "type": "end"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "_key": "!items.effects!phbsplConjureEle.mqsElemHeld00000"
+    }
+  ],
   "folder": "srdFolderLevel05",
   "sort": 2900000,
   "ownership": {
@@ -193,16 +419,16 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.19"
       }
     },
     "midi-qol-content": {
-      "stamp": "c0c3db8df6dc"
+      "stamp": "71d207a3e39a"
     }
   },
   "_stats": {
     "duplicateSource": null,
-    "coreVersion": "13.344",
+    "coreVersion": "14.371",
     "systemId": "dnd5e",
     "systemVersion": "4.4.2",
     "createdTime": 1724425946689,

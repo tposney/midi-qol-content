@@ -1,0 +1,765 @@
+{
+  "name": "Conjure Elemental (overlay)",
+  "type": "spell",
+  "img": "icons/creatures/magical/spirit-mischief-fire-ice-blue.webp",
+  "_id": "mqeOvConjureElem",
+  "_key": "!items!mqeOvConjureElem",
+  "folder": "SpellFldr5thLevl",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "description": {
+      "value": "<p><em>Overlay (midi-qol):</em> the spell without a summoned creature. dnd5e's summon activity is removed. You place the spirit's 10-foot space and choose its damage type; a second area covers the 5 feet around it. While the spirit holds no one, an enemy you can see that enters its space or starts its turn within 5 feet is made to save, without asking: 8d8 of the element's type and Restrained on a failure, a repeat save at the start of each of its turns (4d8 on a failure, freed on a success). It changes no item: midi applies it to any item with the identifier <code>conjure-elemental</code> (2024 rules) that nothing else automates.</p>",
+      "chatFlavor": ""
+    },
+    "identifier": "conjure-elemental-overlay",
+    "source": {
+      "rules": "2024"
+    },
+    "activities": {
+      "imOzwwjwWX8NmAe2": {
+        "activation": {
+          "type": "action",
+          "value": null,
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "description": {
+          "chatFlavor": "",
+          "value": ""
+        },
+        "range": {
+          "override": false,
+          "units": "self"
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "sort": 0,
+        "img": "",
+        "_id": "imOzwwjwWX8NmAe2",
+        "type": "utility",
+        "name": "Conjure",
+        "duration": {
+          "units": "inst",
+          "override": false,
+          "expiry": null,
+          "concentration": false
+        },
+        "target": {
+          "prompt": true,
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "square",
+            "size": "10",
+            "count": "",
+            "stationary": false
+          },
+          "affects": {
+            "choice": false,
+            "type": "",
+            "count": ""
+          },
+          "override": true
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "effects": [],
+        "midiProperties": {
+          "autoTargetAction": "none",
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "triggeredActivityNearWithin": 30,
+          "triggeredActivityNearMax": "1",
+          "triggeredActivityNearDisposition": "any",
+          "triggeredActivityChainLimit": "",
+          "followUp": false,
+          "followUpTargets": "default",
+          "followUpCondition": "",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "default",
+          "reactsFor": "self",
+          "autoTargetType": "any",
+          "targetCondition": "",
+          "templatePlacement": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "",
+          "enchantItem": "",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "targetMustBeSeen": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "statuses": []
+        },
+        "regionBehavior": {
+          "enabled": true,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": false,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "moveDistance": 0,
+          "moveDirection": "away",
+          "moveTiming": "start",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "flags": {
+          "midi-qol": {
+            "entries": [
+              {
+                "id": "reach",
+                "on": "use.end",
+                "label": "Conjure Elemental: the 5 feet around the spirit",
+                "do": [
+                  {
+                    "type": "use",
+                    "activity": "mqsElemReach0000",
+                    "consume": false,
+                    "configure": false
+                  }
+                ]
+              },
+              {
+                "id": "enters",
+                "on": "area.entered",
+                "label": "Conjure Elemental: an enemy enters the spirit's space",
+                "if": "!applied('Restrained by the Spirit') && canSee(source.actor, target.token)",
+                "do": [
+                  {
+                    "type": "use",
+                    "activity": "mqsElemGrasp0000"
+                  }
+                ]
+              }
+            ],
+            "overlayReplaces": "dnd5eactivity000"
+          }
+        },
+        "behaviors": [],
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "otherActivityId": null,
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "regionBarrier": {
+          "enabled": false,
+          "move": true,
+          "sight": "none",
+          "sound": "none",
+          "direction": "both",
+          "trace": "auto",
+          "sideDepth": 0,
+          "sideActivity": "",
+          "uses": "none",
+          "usesDirection": "both",
+          "objectAC": "",
+          "objectHP": ""
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5,
+          "negative": false
+        },
+        "regionObscures": {
+          "enabled": false,
+          "seeThrough": [
+            "blindsight",
+            "feelTremor"
+          ]
+        }
+      },
+      "mqsElemReach0000": {
+        "_id": "mqsElemReach0000",
+        "type": "utility",
+        "name": "Within 5 feet of the spirit",
+        "activation": {
+          "type": "",
+          "value": null,
+          "override": true
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "description": {
+          "chatFlavor": "",
+          "value": ""
+        },
+        "duration": {
+          "units": "minute",
+          "value": "10",
+          "concentration": false,
+          "override": true,
+          "expiry": null
+        },
+        "range": {
+          "override": false,
+          "units": "self"
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "sort": 1,
+        "target": {
+          "prompt": false,
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "square",
+            "size": "20",
+            "count": "",
+            "stationary": false
+          },
+          "affects": {
+            "choice": false,
+            "type": "",
+            "count": ""
+          },
+          "override": true
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "effects": [],
+        "midiProperties": {
+          "automationOnly": true,
+          "autoTargetAction": "none",
+          "templatePlacement": "area",
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "triggeredActivityNearWithin": 30,
+          "triggeredActivityNearMax": "1",
+          "triggeredActivityNearDisposition": "any",
+          "triggeredActivityChainLimit": "",
+          "followUp": false,
+          "followUpTargets": "default",
+          "followUpCondition": "",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "default",
+          "reactsFor": "self",
+          "autoTargetType": "any",
+          "targetCondition": "",
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "",
+          "enchantItem": "",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "targetMustBeSeen": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "statuses": []
+        },
+        "regionBehavior": {
+          "enabled": true,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": false,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "moveDistance": 0,
+          "moveDirection": "away",
+          "moveTiming": "start",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "flags": {
+          "midi-qol": {
+            "entries": [
+              {
+                "id": "starts",
+                "on": "area.turnStart",
+                "label": "Conjure Elemental: an enemy starts its turn within 5 feet of the spirit",
+                "if": "!applied('Restrained by the Spirit') && canSee(source.actor, target.token)",
+                "do": [
+                  {
+                    "type": "use",
+                    "activity": "mqsElemGrasp0000"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "img": null,
+        "behaviors": [],
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "otherActivityId": null,
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "regionBarrier": {
+          "enabled": false,
+          "move": true,
+          "sight": "none",
+          "sound": "none",
+          "direction": "both",
+          "trace": "auto",
+          "sideDepth": 0,
+          "sideActivity": "",
+          "uses": "none",
+          "usesDirection": "both",
+          "objectAC": "",
+          "objectHP": ""
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5,
+          "negative": false
+        },
+        "regionObscures": {
+          "enabled": false,
+          "seeThrough": [
+            "blindsight",
+            "feelTremor"
+          ]
+        }
+      },
+      "mqsElemGrasp0000": {
+        "_id": "mqsElemGrasp0000",
+        "type": "save",
+        "activation": {
+          "type": "",
+          "value": null,
+          "override": true,
+          "condition": ""
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false
+        },
+        "description": {
+          "chatFlavor": "",
+          "value": ""
+        },
+        "duration": {
+          "units": "inst",
+          "override": true,
+          "expiry": null,
+          "concentration": false
+        },
+        "effects": [
+          {
+            "_id": "mqsElemHeld00000",
+            "onSave": false,
+            "uuid": null,
+            "level": {}
+          }
+        ],
+        "range": {
+          "override": false,
+          "units": "self"
+        },
+        "target": {
+          "prompt": false,
+          "template": {
+            "type": "",
+            "size": "",
+            "units": "ft",
+            "contiguous": false,
+            "stationary": false
+          },
+          "affects": {
+            "choice": false,
+            "count": "",
+            "type": "creature",
+            "special": ""
+          },
+          "override": true
+        },
+        "damage": {
+          "onSave": "none",
+          "parts": [
+            {
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "number": 8,
+              "denomination": 8,
+              "bonus": "",
+              "types": [
+                "lightning",
+                "thunder",
+                "fire",
+                "cold"
+              ],
+              "scaling": {
+                "mode": "whole",
+                "number": 1,
+                "formula": ""
+              },
+              "modifiers": []
+            }
+          ],
+          "critical": {
+            "allow": false
+          }
+        },
+        "save": {
+          "ability": [
+            "dex"
+          ],
+          "dc": {
+            "calculation": "spellcasting",
+            "formula": ""
+          },
+          "visible": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "sort": 300000,
+        "name": "The Spirit's Grasp",
+        "img": "",
+        "midiProperties": {
+          "automationOnly": true,
+          "otherActivityCompatible": false,
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "triggeredActivityNearWithin": 30,
+          "triggeredActivityNearMax": "1",
+          "triggeredActivityNearDisposition": "any",
+          "triggeredActivityChainLimit": "",
+          "followUp": false,
+          "followUpTargets": "default",
+          "followUpCondition": "",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "default",
+          "reactsFor": "self",
+          "autoTargetType": "any",
+          "targetCondition": "",
+          "autoTargetAction": "default",
+          "templatePlacement": "default",
+          "otherActivityAsParentType": true,
+          "identifier": "",
+          "enchantItem": "",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "targetMustBeSeen": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "statuses": []
+        },
+        "behaviors": [],
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "otherActivityId": null,
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "moveDistance": 0,
+          "moveDirection": "away",
+          "moveTiming": "start",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionBarrier": {
+          "enabled": false,
+          "move": true,
+          "sight": "none",
+          "sound": "none",
+          "direction": "both",
+          "trace": "auto",
+          "sideDepth": 0,
+          "sideActivity": "",
+          "uses": "none",
+          "usesDirection": "both",
+          "objectAC": "",
+          "objectHP": ""
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5,
+          "negative": false
+        },
+        "regionObscures": {
+          "enabled": false,
+          "seeThrough": [
+            "blindsight",
+            "feelTremor"
+          ]
+        },
+        "otherActivityAsParentType": true,
+        "friendlySave": "default"
+      }
+    }
+  },
+  "effects": [
+    {
+      "name": "Restrained by the Spirit",
+      "_id": "mqsElemHeld00000",
+      "img": "icons/creatures/magical/spirit-mischief-fire-ice-blue.webp",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "magical": true,
+        "rider": {
+          "statuses": []
+        },
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}"
+      },
+      "disabled": false,
+      "start": null,
+      "duration": {
+        "value": null,
+        "units": "rounds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Restrained by the spirit until the spell ends. At the start of each of its turns the creature repeats the Dexterity save: damage of the spirit's type on a failure, free on a success.</p>",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": false,
+      "statuses": [
+        "restrained"
+      ],
+      "showIcon": 1,
+      "sort": 0,
+      "flags": {
+        "midi-qol": {
+          "entries": [
+            {
+              "id": "struggle",
+              "on": "turnStart",
+              "label": "Conjure Elemental: the Restrained creature repeats the save",
+              "do": [
+                {
+                  "type": "save",
+                  "ability": [
+                    "dex"
+                  ],
+                  "dc": "@origin.dc",
+                  "damage": "(@origin.spellLevel - 1)d8",
+                  "damageType": "@choices.damageType",
+                  "onSave": "none",
+                  "label": "Conjure Elemental",
+                  "ifSaved": [
+                    {
+                      "type": "end"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "statuscounter": {
+          "value": 1,
+          "config": {
+            "hideDuration": false,
+            "modifyDuration": false
+          },
+          "visible": false
+        }
+      },
+      "folder": null,
+      "_key": "!items.effects!mqeOvConjureElem.mqsElemHeld00000"
+    }
+  ],
+  "flags": {
+    "midi-qol": {
+      "overlay": {
+        "identifier": "conjure-elemental",
+        "rules": "2024",
+        "version": "1",
+        "removes": [
+          {
+            "kind": "activity",
+            "name": "Conjure",
+            "id": "dnd5eactivity000",
+            "type": "summon"
+          }
+        ]
+      }
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "coreVersion": "14.360",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.0"
+  }
+}

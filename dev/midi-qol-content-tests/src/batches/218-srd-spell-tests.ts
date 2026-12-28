@@ -189,6 +189,9 @@ export function register218SrdSpellTests() {
         const testActors = () => [caster(), getActor(actor2Name) as any, orc1().actor, orc2().actor, skeleton().actor];
         let effectsBefore = new Map<string, Set<string>>();
         beforeEach(function () {
+          // No token left selected by an earlier test: a GM with a token selected sees through it, and what it can't
+          // see is not offered (Eldritch Blast's beams left) nor auto-targeted
+          canvas.tokens?.releaseAll();
           effectsBefore = new Map(testActors().map((a: any) => [a.uuid, new Set(a.effects.map((e: any) => e.id))]));
         });
         afterEach(async function () {
@@ -473,6 +476,33 @@ export function register218SrdSpellTests() {
           await use(blast, undefined, [orc1()]);
           assert.isTrue(await waitFor(() => names.length >= 3, 10000), `three beams: ${names.join(", ")}`);
           assert.deepEqual(names, [target1Name, target2Name, target2Name], "Orc2, not targeted, took the two beams left");
+        });
+
+        it("218.142 Eldritch Blast: the beams left are offered by what the attacker sees, not by what a token the GM has selected sees", async function () {
+          await testMessage("218.142", "leftover beams follow the attacker's sight");
+          this.timeout(60000);
+          rolls();
+          const scene: any = canvas!.scene;
+          const watcher = (canvas!.tokens!.placeables as any[]).find(t => t.name === "actor3");
+          if (!watcher?.document.sight.enabled) return this.skip();
+          // A wall between the selected token and Orc2 that is not between the caster and Orc2
+          const [wall] = await scene.createEmbeddedDocuments("Wall", [{ c: [watcher.document.x - 400, watcher.document.y - 50, watcher.document.x + 500, watcher.document.y - 50] }]);
+          cleanup.push(async () => { canvas!.tokens!.releaseAll(); if (scene.walls.has(wall.id)) await wall.delete(); });
+          watcher.control({ releaseOthers: true });
+          await wait(600);
+          assert.isFalse(orc2().visible, "the precondition: with that token selected, the GM's view does not show Orc2");
+          const blast = await threeBeams();
+          await orc1().actor.update({ "system.attributes.hp.value": 1 });
+          let offered: string[] = [];
+          sharing(rows => {
+            offered = Object.keys(rows);
+            for (const [name, input] of Object.entries(rows)) input.value = name === target2Name ? "2" : "0";
+          });
+          const names = struck();
+          await use(blast, undefined, [orc1()]);
+          assert.isTrue(await waitFor(() => names.length >= 3, 10000), `three beams: ${names.join(", ")} (offered: ${offered.join(", ")})`);
+          assert.include(offered, target2Name, "Orc2, which the caster sees, is offered");
+          assert.deepEqual(names, [target1Name, target2Name, target2Name], "and takes the two beams left");
         });
 
         it("218.14 Charm Person: Advantage in combat; Charmed ends when the caster damages it", async function () {
@@ -2182,7 +2212,8 @@ export function register218SrdSpellTests() {
           rolls(true);
           await use(compulsion, "mqsCompelDirectn", [orc1()], { choices: { direction: "e" } });
           assert.isTrue(await waitFor(() => !orc1().actor.statuses.has("charmed"), 5000), "a success ends it");
-          assert.equal(orc1().document.x, at.x, "after moving back east");
+          // The token's prepared position follows its animation: read once the move has landed
+          assert.isTrue(await waitFor(() => orc1().document.x === at.x, 5000), `after moving back east (${orc1().document.x})`);
         });
 
         it("218.101 Guardian of Faith: an enemy that starts its turn within 10 feet of the guardian takes 20 Radiant on a failed save; the damage comes off the feature's 60, and at 60 the summoning ends and the guardian is removed", async function () {
@@ -2833,6 +2864,12 @@ export function register218SrdSpellTests() {
           await wait(1500);
           assert.equal(full - hp(orc2()), 5, "no more than once a day");
           assert.ok(effectNamed(orc2(), "Under Orders"), "still under orders");
+          // A new day ends the mark: it can be punished again
+          assert.equal(effectNamed(orc2(), "Geas: Punished Today")?.duration.expiry, "newDay", "marked until the next new day");
+          await (globalThis as any).DAE.expireEffect(effectNamed(orc2(), "Geas: Punished Today"));
+          assert.isTrue(await waitFor(() => !effectNamed(orc2(), "Geas: Punished Today"), 5000), "expired, the mark is deleted");
+          await midi().entries.takeAction(effectNamed(orc2(), "Under Orders"), "defies", orc2().actor);
+          assert.isTrue(await waitFor(() => full - hp(orc2()) === 10, 8000), `a new day: 5d10 again: ${full - hp(orc2())}`);
         });
 
         it("218.117 Dream: the trance is the messenger's; a dreamer that fails takes the 3d6 Psychic only when it wakes, one that saves nothing", async function () {
@@ -3025,40 +3062,148 @@ export function register218SrdSpellTests() {
           assert.isFalse(!!teleport.consumption.spellSlot, "which takes no spell slot");
         });
 
-        it("218.127 Conjure Elemental: an enemy starting its turn beside the spirit saves against 8d8 and is Restrained; it repeats the save each turn (4d8), and a success frees it", async function () {
-          await testMessage("218.127", "Conjure Elemental");
-          this.timeout(120000);
-          rolls(false);
+        /** The spell's next template is placed centred on a point */
+        function placeCentred(cx: number, cy: number) {
+          const regions: any = canvas!.regions, scene: any = canvas!.scene;
+          const before = new Set(scene.regions.map((r: any) => r.id));
+          regions.placeRegions = async (data: any[], options: any = {}) => {
+            delete regions.placeRegions;
+            const proposed = data[0].shapes[0];
+            const shape = proposed.type === "rectangle" ? { ...proposed, x: cx - proposed.width / 2, y: cy - proposed.height / 2 } : { ...proposed, x: cx, y: cy };
+            options.preConfirm?.({ document: { toObject: () => ({ shapes: [shape], attachment: {} }) } });
+            return [];
+          };
+          cleanup.push(async () => {
+            delete regions.placeRegions;
+            const made = scene.regions.filter((r: any) => !before.has(r.id)).map((r: any) => r.id);
+            if (made.length) await scene.deleteEmbeddedDocuments("Region", made);
+          });
+          return () => scene.regions.filter((r: any) => !before.has(r.id)) as any[];
+        }
+        const held = (token: any) => effectNamed(token, "Restrained by the Spirit");
+        /** Conjure Elemental cast with the spirit's space west of Orc2: Orc2, the caster and actor2 within 5 feet of it, Orc1 outside */
+        async function conjureSpirit(type: string | undefined = "lightning") {
           const conjure = await spell("phbsplConjureEle");
-          const summon = ((await fromUuid(conjure.uuid)) as any).system.activities.find((a: any) => a.type === "summon");
-          const before = new Set(canvas!.scene!.tokens.map((t: any) => t.id));
-          cleanup.push(async () => { for (const t of canvas!.scene!.tokens.filter((t: any) => !before.has(t.id))) await t.delete().catch(() => 0); });
-          // The Large air spirit west of Orc2, adjacent to it
-          const air = summon.profiles.find((pr: any) => pr.uuid.endsWith("phbsplConjuredEl"));
-          await midi().completeActivityUse(summon, { consume: { spellSlot: false }, create: { summons: true },
-            summons: { profile: air._id, placements: [{ x: orc2().document.x - 200, y: orc2().document.y - 100, elevation: 0 }] },
-            midiOptions: { workflowOptions: { targetConfirmation: "none" } } }, { configure: false }, {});
-          assert.isTrue(await waitFor(() => canvas!.scene!.tokens.some((t: any) => !before.has(t.id)), 8000), "the spirit appears");
-          const spirit: any = canvas!.scene!.tokens.find((t: any) => !before.has(t.id));
-          const element = () => spirit.actor.items.find((i: any) => i.system.identifier === "air-element");
-          // The overlay is put on the summoned creature's feature a moment after it appears
-          assert.isTrue(await waitFor(() => element()?.system.uses.max === 1, 10000), "the overlay gives the feature its one use: free to take a creature");
-          const full = hp(orc2()), casterFull = hp(casterToken());
+          const size = canvas!.grid!.size, o = orc2().document;
+          const areas = placeCentred(o.x - size, o.y + size / 2);
+          await use(conjure, "dnd5eactivity000", [], type ? { damageTypeChoice: type } : {});
+          assert.isTrue(await waitFor(() => areas().length === 2, 10000), `the spirit's space and the 5 feet around it: ${areas().length} area(s)`);
+          return { conjure, areas, space: { x: o.x - 2 * size, y: o.y } };
+        }
+
+        it("218.127 Conjure Elemental (built without a summoned creature): entering the spirit's space or starting a turn within 5 feet brings the save; 8d8 and Restrained, 4d8 on each failed repeat, freed on a success; the spirit holds one creature", async function () {
+          await testMessage("218.127", "Conjure Elemental");
+          this.timeout(180000);
+          rolls(false);
+          const { conjure, areas, space } = await conjureSpirit();
+          const sizes = areas().map((r: any) => r.shapes[0].width).sort((a: number, b: number) => a - b);
+          assert.deepEqual(sizes, [2 * canvas!.grid!.size, 4 * canvas!.grid!.size], "a 10-foot space inside a 20-foot area");
+          const [inner, outer] = areas().sort((x: any, y: any) => x.shapes[0].width - y.shapes[0].width);
+          assert.equal(outer.shapes[0].x + outer.shapes[0].width / 2, inner.shapes[0].x + inner.shapes[0].width / 2, "the second area is centred on the first");
+          assert.equal(outer.shapes[0].y + outer.shapes[0].height / 2, inner.shapes[0].y + inner.shapes[0].height / 2, "in both directions");
+          for (const area of [inner, outer]) assert.equal(area.behaviors.find((b: any) => String(b.type).endsWith("regionActivity"))?.system.damageType, "lightning", "each area knows the damage type chosen");
+          const full = hp(orc2()), full1 = hp(orc1());
           const combat = await combatOf(casterToken(), orc2());
           const orcTurn = async () => { await combat.nextTurn(); if (combat.combatant?.tokenId !== orc2().id) await combat.nextTurn(); await wait(3000); };
           await orcTurn();
-          assert.isTrue(await waitFor(() => full - hp(orc2()) === 8, 10000), `8d8 on the failed Initial Save: ${full - hp(orc2())}`);
-          assert.isTrue(await waitFor(() => orc2().actor.statuses.has("restrained"), 5000), "Restrained");
-          assert.isTrue(await waitFor(() => element().system.uses.spent === 1, 5000), "the spirit has its creature");
+          assert.isTrue(await waitFor(() => full - hp(orc2()) === 8, 10000), `starting its turn within 5 feet: 8d8 on the failed save: ${full - hp(orc2())}`);
+          assert.isTrue(await waitFor(() => !!held(orc2()) && orc2().actor.statuses.has("restrained"), 5000), "Restrained by the spirit");
+          assert.equal(held(orc2()).flags?.["midi-qol"]?.choices?.damageType, "lightning", "the Restrained effect carries the damage type for its repeat save");
+          // The spirit holds Orc2: Orc1 walking into its space is not made to save
+          keepPlace(orc1());
+          await orc1().document.move([space], { animate: false });
+          await wait(2500);
+          assert.equal(hp(orc1()), full1, "the spirit holds a creature: another entering its space is left alone");
           await orcTurn();
           assert.isTrue(await waitFor(() => full - hp(orc2()) === 12, 10000), `4d8 more on the failed repeat: ${full - hp(orc2())}`);
-          assert.isTrue(orc2().actor.statuses.has("restrained"), "still Restrained");
           rolls(true);
+          let seized = 0;
+          const counting = Hooks.on("createActiveEffect", (effect: any) => { if (effect.name === "Restrained by the Spirit" && effect.parent === orc2().actor) seized++; });
+          cleanup.push(() => Hooks.off("createActiveEffect", counting));
           await orcTurn();
-          assert.isTrue(await waitFor(() => !orc2().actor.statuses.has("restrained"), 10000), "a successful repeat ends the condition");
+          assert.isTrue(await waitFor(() => !held(orc2()), 10000), "a successful repeat frees it");
           assert.equal(full - hp(orc2()), 12, "with no more damage");
-          assert.isTrue(await waitFor(() => element().system.uses.spent === 0, 5000), "and the spirit is free to take another");
-          assert.equal(hp(casterToken()), casterFull, "its summoner, beside it all along, was never asked to save");
+          await wait(2000);
+          assert.equal(seized, 0, "freed at the start of its turn, it is not seized again in that same turn start");
+          // Free again: a creature entering its space is made to save
+          rolls(false);
+          await orc1().document.move([{ x: space.x - 3 * canvas!.grid!.size, y: space.y }], { animate: false });
+          await wait(800);
+          await orc1().document.move([space], { animate: false });
+          assert.isTrue(await waitFor(() => full1 - hp(orc1()) === 8, 10000), `entering the spirit's space: 8d8 on the failed save: ${full1 - hp(orc1())}`);
+          assert.isTrue(await waitFor(() => !!held(orc1()), 5000), "and Restrained");
+          const concentration = casterToken().actor.effects.find((e: any) => e.name.includes(conjure.name));
+          assert.ok(concentration, "the caster concentrates on it");
+          await concentration.delete();
+          assert.isTrue(await waitFor(() => areas().length === 0 && !held(orc1()), 10000), `the spell ends: ${areas().length} area(s) left, Orc1 ${held(orc1()) ? "still" : "no longer"} Restrained`);
+        });
+
+        it("218.140 Conjure Elemental, dnd5e's own copy through the overlay: its summon activity is gone and the spirit's two areas and save work", async function () {
+          await testMessage("218.140", "Conjure Elemental overlay");
+          this.timeout(120000);
+          rolls(false);
+          const source = (await game.packs.get("dnd5e.spells24")!.getDocuments() as any[]).find(d => d.name === "Conjure Elemental");
+          const [conjure] = await casterToken().actor.createEmbeddedDocuments("Item", [source.toObject()]) as any[];
+          cleanup.push(() => casterToken().actor.items.get(conjure.id)?.delete());
+          const fresh = () => casterToken().actor.items.get(conjure.id) as any;
+          // What an overlay removes is taken away while it acts (deleted only by "Make it mine"): the item keeps it, unused
+          const summon = fresh().system.activities.find((a: any) => a.type === "summon");
+          const removed = () => (globalThis as any).MidiQOL.internals.overlayRemovedParts(fresh()).activities as Set<string>;
+          assert.isTrue(await waitFor(() => removed().has(summon.id) && fresh().system.activities.filter((a: any) => a.type === "utility").length === 2, 10000),
+            `the overlay takes away dnd5e's summon activity and adds its two: removed ${[...removed()].join(",")}`);
+          const cast = fresh().system.activities.find((a: any) => a.type === "utility" && a.name === "Conjure");
+          const size = canvas!.grid!.size, o = orc2().document;
+          const areas = placeCentred(o.x - size, o.y + size / 2);
+          await use(fresh(), cast.id, [], { damageTypeChoice: "fire" });
+          assert.isTrue(await waitFor(() => areas().length === 2, 10000), `the spirit's space and the 5 feet around it: ${areas().length} area(s)`);
+          const full = hp(orc2());
+          const combat = await combatOf(casterToken(), orc2());
+          await combat.nextTurn(); if (combat.combatant?.tokenId !== orc2().id) await combat.nextTurn();
+          assert.isTrue(await waitFor(() => full - hp(orc2()) === 8, 10000), `starting its turn within 5 feet: 8d8 on the failed save: ${full - hp(orc2())}`);
+          assert.isTrue(await waitFor(() => !!held(orc2()), 5000), "Restrained by the spirit");
+        });
+
+        it("218.139 Conjure Elemental: nobody is asked; an enemy is made to save at once, the caster starting its own turn within 5 feet is not", async function () {
+          await testMessage("218.139", "Conjure Elemental never asks");
+          this.timeout(120000);
+          const seen: string[] = [];
+          answering(app => {
+            if (app instanceof foundry.applications.api.DialogV2 && /conjure elemental/i.test(app.title ?? "")) seen.push(app.title);
+            return false;
+          });
+          await conjureSpirit();
+          const full = hp(orc2()), casterFull = hp(casterToken());
+          const combat = await combatOf(casterToken(), orc2());
+          const turnOf = async (token: any) => { await combat.nextTurn(); if (combat.combatant?.tokenId !== token.id) await combat.nextTurn(); await wait(3000); };
+          // Orc2 saves, so the spirit holds no one when the caster's turn starts
+          rolls(true);
+          await turnOf(orc2());
+          assert.equal(hp(orc2()), full, "the enemy saved: no damage");
+          assert.isFalse(!!held(orc2()), "and the spirit holds no one");
+          rolls(false);
+          await turnOf(casterToken());
+          assert.equal(hp(casterToken()), casterFull, "the caster, within 5 feet at the start of its turn, is not made to save");
+          await turnOf(orc2());
+          assert.isTrue(await waitFor(() => full - hp(orc2()) === 8, 10000), `the enemy's next turn: the save, 8d8 on a failure: ${full - hp(orc2())}`);
+          assert.deepEqual(seen, [], `no prompt was shown: ${seen.join(" | ")}`);
+        });
+
+        it("218.141 Conjure Elemental cast by hand: the damage type is asked once, as the spirit's space is placed, and both areas have the answer", async function () {
+          await testMessage("218.141", "Conjure Elemental's damage type asked once");
+          this.timeout(60000);
+          let asked = 0;
+          answering(app => {
+            const select = app instanceof foundry.applications.api.DialogV2 && /damage type/i.test(app.title ?? "") ? app.element?.querySelector('select[name="damageType"]') as HTMLSelectElement | null : null;
+            if (!select) return false;
+            asked++;
+            select.value = "fire";
+            (app.element.querySelector('button[data-action="ok"]') as HTMLButtonElement | null)?.click();
+            return true;
+          });
+          const { areas } = await conjureSpirit("");
+          const types = areas().map((r: any) => r.behaviors.find((b: any) => String(b.type).endsWith("regionActivity"))?.system.damageType);
+          assert.deepEqual(types, ["fire", "fire"], "both areas roll the type chosen");
+          assert.equal(asked, 1, "asked once");
         });
       });
     },
