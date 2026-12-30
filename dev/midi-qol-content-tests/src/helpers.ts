@@ -238,7 +238,7 @@ export async function applySettings(settingName: string, force: boolean = false)
     const settings: any = foundry.utils.deepClone(game.settings.get("midi-qol", "ConfigSettings"));
 
     if (settings && settingName === "FullAuto") {
-      settings.autoRollAttack = "always";
+      settings.autoRollAttack = true;
       settings.autoRollDamage = "always";
       settings.autoFastForward = ["attack", "damage"];
       settings.autoCheckHit = "all";
@@ -544,3 +544,29 @@ export function showEveryOffer(context: any) {
   });
 }
 
+
+/**
+ * Runs `use` with the `level` notifications matching `pattern` caught, not shown: the message a test causes on purpose
+ * (a full run records every error shown as a fault). Others are still shown. At least `min` are expected, waited for up
+ * to `timeout` ms after `use`. Returns `use`'s result and the messages caught.
+ */
+export async function expectNotification<T>(level: "error" | "warn", pattern: RegExp, use: () => Promise<T>, { min = 1, timeout = 2000 } = {}): Promise<{ result: T, caught: string[] }> {
+  const notifications: any = ui.notifications;
+  const own = Object.hasOwn(notifications, level);
+  const shown = notifications[level];
+  const caught: string[] = [];
+  notifications[level] = (message: any, ...rest: any[]) => {
+    const text = String(message?.message ?? message);
+    if (pattern.test(text)) { caught.push(text); return undefined; }
+    return shown.call(notifications, message, ...rest);
+  };
+  try {
+    const result = await use();
+    await waitFor(() => caught.length >= min, timeout);
+    chai.assert.isAtLeast(caught.length, min, `the ${level} ${pattern} shown`);
+    return { result, caught };
+  } finally {
+    if (own) notifications[level] = shown;
+    else delete notifications[level];
+  }
+}

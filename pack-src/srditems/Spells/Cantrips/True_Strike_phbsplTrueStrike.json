@@ -143,7 +143,9 @@
                     "item": "@choices.weapon",
                     "to": "targets",
                     "ability": "spellcasting",
-                    "consume": false,
+                    "consume": {
+                      "action": false
+                    },
                     "configure": false,
                     "activity": "attack"
                   }
@@ -253,11 +255,11 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "14.20.0.4"
+        "version": "14.20.0.5"
       }
     },
     "midi-qol-content": {
-      "stamp": "3a1638823b59"
+      "stamp": "e73370504d33"
     },
     "midi-qol": {
       "entries": [

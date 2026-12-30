@@ -7,7 +7,7 @@
  * up to 700 hit points among its targets, each healed by its share). Also dnd5e's own items with overlays: Dimension
  * Door (from a spell scroll, through the spell copy dnd5e adds), Cloak of Displacement and Stunning Strike.
  */
-import { resetActors, getActor, getToken, testMessage, waitFor, actor1Name, actor2Name, actor3Name, target1Name, target2Name, dropOrphanTokens } from '../helpers.js';
+import { resetActors, getActor, getToken, testMessage, waitFor, actor1Name, actor2Name, actor3Name, target1Name, target2Name, dropOrphanTokens, expectNotification } from '../helpers.js';
 
 const SAVE = "t216save00000000";
 const STRIKE = "t216strike000000";
@@ -454,7 +454,7 @@ export function register216SpellOverlayRulesTests() {
           assert.isTrue(await waitFor(() => !sight(), 8000), "ends with the concentration");
           assert.isTrue(await waitFor(() => priority() === 0, 5000), "ordinary sight again");
           await monk.items.get(focus.id).update({ "system.uses.spent": 4 });
-          await cast();
+          await expectNotification("error", /No uses on 216 Darkness available/, cast);
           assert.isFalse(monk.effects.some((e: any) => e.statuses.has("concentrating")), "no Focus Points: dnd5e refuses the cast");
           assert.isUndefined(sight(), "and no sight");
         });
