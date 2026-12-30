@@ -221,7 +221,8 @@ export function register76SampleAutomationTests() {
           assert.isTrue(await healed, "the vampire regains hit points");
           await waitFor(() => (hp(orc).tempmax ?? 0) < 0, 3000);
           assert.isBelow(hp(orc).tempmax ?? 0, 0, "the target's maximum drops");
-          assert.equal(hp(actor).value - before, -hp(orc).tempmax, "the vampire regains what the target's maximum lost");
+          // Healing stops at the vampire's maximum (the 3d8 can drain more than the 20 it is missing)
+          assert.equal(hp(actor).value - before, Math.min(-hp(orc).tempmax, hp(actor).max - before), "the vampire regains what the target's maximum lost");
         });
 
         it("76.7 a Mephit's Death Burst runs when it gains the Dead status", async function () {

@@ -683,6 +683,11 @@ export function register218SrdSpellTests() {
           rolls(false);
           keepPlace(orc1());
           keepPlace(orc2());
+          // A Reaction is tracked only in a started combat
+          const [combat] = await Combat.createDocuments([{ scene: canvas!.scene!.id, active: true }] as any) as any[];
+          cleanup.push(() => combat.delete());
+          await combat.createEmbeddedDocuments("Combatant", [casterToken(), orc1(), orc2()].map((t: any, i: number) => ({ tokenId: t.id, sceneId: canvas!.scene!.id, actorId: t.document.actorId, initiative: 20 - i })));
+          await combat.startCombat();
           const whispers = await spell("phbsplDissonantW");
           const before = feet(casterToken(), orc2());
           await use(whispers, undefined, [orc2()]);
