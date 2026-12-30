@@ -5,7 +5,7 @@
  * the spell says. Cantrips: Chill Touch, Eldritch Blast, Guidance, Resistance, Produce Flame, Shocking Grasp, Starry
  * Wisp, True Strike, Vicious Mockery, Spare the Dying. Eldritch Blast's beams are strikes (218.11–218.13). 1st level: 218.14–218.29. 2nd level: 218.30–218.40. 3rd level: 218.41–218.49. Darkness (2nd level): 218.50. Silence (2nd level): 218.59. Entangle (1st level): 218.60. Web (2nd level): 218.61. Spike Growth (2nd level): 218.62. Fog Cloud (1st level): 218.63. Pass without Trace (2nd level): 218.64. Hunter's Mark finding its quarry (1st level): 218.65. Protection from Evil and Good against charms (1st level): 218.66. Hideous Laughter's Prone (1st level): 218.67. Detect Evil and Good (1st level): 218.68. Wind Wall (3rd level): 218.69. Glyph of Warding (3rd level): 218.70. True Strike's normal type, and the weapon afterwards: 218.82. (Sacred Flame and Shillelagh are the sample items' rules: 77.)
  */
-import { resetActors, getActor, getToken, testMessage, waitFor, actor1Name, actor2Name, target1Name, target2Name, target3Name, TEST_SCENE_ID, dropOrphanTokens } from '../helpers.js';
+import { resetActors, getActor, getToken, testMessage, waitFor, actor1Name, actor2Name, target1Name, target2Name, target3Name, TEST_SCENE_ID, dropOrphanTokens, updateUserTargets } from '../helpers.js';
 
 const PACK = "Compendium.midi-qol-content.midiqol-srd-items.Item";
 const DAMAGE = "t218damage000000";
@@ -503,6 +503,121 @@ export function register218SrdSpellTests() {
           assert.isTrue(await waitFor(() => names.length >= 3, 10000), `three beams: ${names.join(", ")} (offered: ${offered.join(", ")})`);
           assert.include(offered, target2Name, "Orc2, which the caster sees, is offered");
           assert.deepEqual(names, [target1Name, target2Name, target2Name], "and takes the two beams left");
+        });
+
+        it("218.143 Mass Cure Wounds: the caster chooses up to six creatures in the sphere; only those are healed", async function () {
+          await testMessage("218.143", "Mass Cure Wounds");
+          this.timeout(60000);
+          const ally = getToken(actor2Name) as any;
+          for (const token of [ally, orc2()]) {
+            const { max } = token.actor.system.attributes.hp;
+            await token.actor.update({ "system.attributes.hp.value": max - 30 });
+            cleanup.push(() => token.actor.update({ "system.attributes.hp.value": max }));
+          }
+          const cure = await spell("phbsplMassCureWo");
+          let seen: { start: string[] } | undefined;
+          const hook = Hooks.on("renderTargetConfirmationDialog" as any, async (app: any) => {
+            if (seen) return;
+            seen = { start: [...game.user!.targets].map((t: any) => t.name) };
+            await wait(200);
+            // The caster keeps its ally, not the Orc
+            for (const token of [...game.user!.targets]) token.setTarget(false, { releaseOthers: false });
+            ally.setTarget(true, { releaseOthers: false });
+            await wait(200);
+            (app.element.querySelector('button[data-action="roll"]') as HTMLButtonElement)?.click();
+          });
+          cleanup.push(() => Hooks.off("renderTargetConfirmationDialog" as any, hook));
+          placeAt(orc2());
+          // As a player casts it: no targets given, the sphere's creatures confirmed
+          updateUserTargets([]);
+          const activity = ((await fromUuid(cure.uuid)) as any).system.activities.contents[0];
+          const workflow = await midi().completeActivityUse(activity, { consume: { spellSlot: false }, midiOptions: { workflowOptions: { autoRollDamage: "always", fastForwardDamage: true } } }, { configure: false }, {});
+          await wait(800);
+          assert.ok(seen, "asked which creatures in the sphere, after it is placed");
+          assert.include(seen!.start, target2Name, "the creatures in it to start with");
+          assert.deepEqual(workflow.targets.documents.map((t: any) => t.name), [actor2Name], "the creatures chosen");
+          assert.isAbove(hp(ally), ally.actor.system.attributes.hp.max - 30, "the ally is healed");
+          assert.equal(hp(orc2()), orc2().actor.system.attributes.hp.max - 30, "the Orc left out is not");
+        });
+
+        /** The spell's activity used at a slot level on these targets */
+        async function castAt(item: any, level: number, targets: any[], activityId?: string): Promise<any> {
+          const fresh: any = await fromUuid(item.uuid);
+          const activity = activityId ? fresh.system.activities.get(activityId) : fresh.system.activities.contents[0];
+          const workflow = await midi().completeActivityUse(activity, { consume: { spellSlot: false }, midiOptions: { spellLevel: level, targetUuids: targets.map(t => t.document.uuid),
+            workflowOptions: { targetConfirmation: "none", autoRollDamage: "always", fastForwardDamage: true } } }, { configure: false }, {});
+          await wait(800);
+          return workflow;
+        }
+
+        it("218.144 Darkvision: the creature touched has Darkvision 150 feet", async function () {
+          await testMessage("218.144", "Darkvision");
+          this.timeout(30000);
+          const ally = getToken(actor2Name) as any;
+          await castAt(await spell("phbsplDarkvision"), 2, [ally]);
+          assert.isTrue(await waitFor(() => !!effectNamed(ally, "Darkvision"), 5000), "the effect");
+          assert.equal(ally.actor.system.attributes.senses.ranges.darkvision, 150);
+        });
+
+        it("218.145 Jump: one more creature for each slot level above 1", async function () {
+          await testMessage("218.145", "Jump");
+          this.timeout(30000);
+          const ally = getToken(actor2Name) as any;
+          const workflow = await castAt(await spell("phbsplJump000000"), 2, [casterToken(), ally]);
+          assert.sameMembers(workflow.targets.documents.map((t: any) => t.name), [actor1Name, actor2Name], "two creatures at level 2");
+          assert.isTrue(await waitFor(() => !!effectNamed(casterToken(), "Jump") && !!effectNamed(ally, "Jump"), 5000), "each has the effect");
+        });
+
+        it("218.146 Animal Messenger: the message is carried for the spell's duration at the slot used (72 hours at level 3)", async function () {
+          await testMessage("218.146", "Animal Messenger");
+          this.timeout(30000);
+          rolls(false);
+          await castAt(await spell("phbsplAnimalMess"), 3, [orc2()]);
+          assert.isTrue(await waitFor(() => !!effectNamed(orc2(), "Carrying Message"), 5000), "a failed save: the effect");
+          const { value, units } = effectNamed(orc2(), "Carrying Message")._source.duration;
+          const seconds = Number(value) * ({ seconds: 1, minutes: 60, hours: 3600, days: 86400 } as Record<string, number>)[units];
+          assert.equal(seconds, 72 * 3600, `${value} ${units}`);
+        });
+
+        it("218.147 Zone of Truth: a creature in the zone as it is made, or entering it, saves; a failure lasts while it stays in the zone", async function () {
+          await testMessage("218.147", "Zone of Truth");
+          this.timeout(60000);
+          rolls(false);
+          keepPlace(orc2());
+          const zone = await spell("phbsplZoneofTrut");
+          placeAt(orc1());
+          keepPlace(orc1());
+          await use(zone, "mqsZoneTruthArea", []);
+          assert.isTrue(await waitFor(() => !!effectNamed(orc1(), "Cannot Lie"), 8000), "Orc1, inside as it is made, fails and can't lie");
+          assert.notOk(effectNamed(orc2(), "Cannot Lie"), "Orc2, outside, makes no save");
+          // Orc1 walks out: the zone no longer holds it
+          const grid = canvas!.grid!.size;
+          await orc1().document.update({ x: orc1().document.x - 5 * grid }, { animate: false });
+          assert.isTrue(await waitFor(() => !effectNamed(orc1(), "Cannot Lie"), 8000), "leaving the zone ends it");
+          // Orc2 walks in
+          const centre = { x: orc1().document.x + 5 * grid, y: orc1().document.y };
+          await orc2().document.update(centre, { animate: false });
+          assert.isTrue(await waitFor(() => !!effectNamed(orc2(), "Cannot Lie"), 8000), "entering, Orc2 saves and fails");
+        });
+
+        it("218.148 Prayer of Healing: heals, and a creature it healed can't be healed by it again until a Long Rest", async function () {
+          await testMessage("218.148", "Prayer of Healing");
+          this.timeout(60000);
+          const ally = getToken(actor2Name) as any;
+          const { max } = ally.actor.system.attributes.hp;
+          await ally.actor.update({ "system.attributes.hp.value": max - 30 });
+          cleanup.push(() => ally.actor.update({ "system.attributes.hp.value": max }));
+          const prayer = await spell("phbsplPrayerofHe");
+          await castAt(prayer, 2, [ally]);
+          const healed = hp(ally);
+          assert.isAbove(healed, max - 30, "healed");
+          assert.isTrue(await waitFor(() => !!effectNamed(ally, "Healed by Prayer"), 5000), "marked");
+          await ally.actor.update({ "system.attributes.hp.value": max - 30 });
+          const again = await castAt(prayer, 2, [ally]);
+          assert.notInclude(again?.targets?.documents?.map((t: any) => t.name) ?? [], actor2Name, "not a target again");
+          assert.equal(hp(ally), max - 30, "so not healed again");
+          await ally.actor.longRest({ dialog: false, chat: false, newDay: false });
+          assert.isTrue(await waitFor(() => !effectNamed(ally, "Healed by Prayer"), 5000), "a Long Rest ends the mark");
         });
 
         it("218.14 Charm Person: Advantage in combat; Charmed ends when the caster damages it", async function () {

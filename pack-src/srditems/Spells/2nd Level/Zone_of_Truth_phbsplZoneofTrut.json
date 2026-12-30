@@ -86,18 +86,23 @@
           }
         ],
         "range": {
-          "override": false
+          "override": true,
+          "units": "any"
         },
         "target": {
-          "prompt": true,
+          "prompt": false,
+          "override": true,
           "template": {
             "contiguous": false,
-            "units": "ft"
+            "units": "ft",
+            "type": ""
           },
           "affects": {
-            "choice": false
-          },
-          "override": false
+            "choice": false,
+            "type": "creature",
+            "count": "1",
+            "special": ""
+          }
         },
         "damage": {
           "onSave": "half",
@@ -114,7 +119,99 @@
           "spent": 0,
           "recovery": []
         },
-        "sort": 0
+        "sort": 0,
+        "name": "Zone of Truth Save",
+        "midiProperties": {
+          "automationOnly": true
+        }
+      },
+      "mqsZoneTruthArea": {
+        "_id": "mqsZoneTruthArea",
+        "type": "utility",
+        "name": "Create Zone",
+        "sort": -1,
+        "activation": {
+          "type": "action",
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          }
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "override": false
+        },
+        "target": {
+          "prompt": true,
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "affects": {
+            "choice": false
+          },
+          "override": false
+        },
+        "midiProperties": {
+          "autoTargetAction": "none"
+        },
+        "regionBehavior": {
+          "enabled": true,
+          "dispositionFilter": 0,
+          "excludeSource": false,
+          "oncePerTurn": true,
+          "rules": []
+        },
+        "flags": {
+          "midi-qol": {
+            "entries": [
+              {
+                "id": "truth",
+                "on": [
+                  "area.entered",
+                  "area.turnStart"
+                ],
+                "label": "Zone of Truth: enters, or starts its turn in, the zone",
+                "do": [
+                  {
+                    "type": "use",
+                    "activity": "dnd5eactivity000"
+                  }
+                ]
+              },
+              {
+                "id": "truth-left",
+                "on": "area.left",
+                "label": "Zone of Truth: leaves the zone",
+                "do": [
+                  {
+                    "type": "effect",
+                    "mode": "remove",
+                    "what": {
+                      "origin": "this item"
+                    },
+                    "to": "target"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        }
       }
     },
     "identifier": "zone-of-truth"
@@ -174,6 +271,14 @@
         "activity": [],
         "effect": []
       }
+    },
+    "cat": {
+      "automation": {
+        "version": "14.20.0.1"
+      }
+    },
+    "midi-qol-content": {
+      "stamp": "f80a2ebff4d3"
     }
   },
   "_stats": {

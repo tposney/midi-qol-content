@@ -118,7 +118,10 @@
           "spent": 0,
           "recovery": []
         },
-        "sort": 0
+        "sort": 0,
+        "midiProperties": {
+          "targetCondition": "!target.effects.some(e => e.name === 'Healed by Prayer')"
+        }
       }
     },
     "identifier": "prayer-of-healing"
@@ -137,7 +140,13 @@
         "expired": false
       },
       "disabled": false,
-      "flags": {},
+      "flags": {
+        "dae": {
+          "specialDuration": [
+            "longRest"
+          ]
+        }
+      },
       "img": "icons/magic/holy/prayer-hands-glowing-yellow.webp",
       "_id": "BrBVse9ezicC6IVW",
       "type": "base",
@@ -178,6 +187,14 @@
         "activity": [],
         "effect": []
       }
+    },
+    "cat": {
+      "automation": {
+        "version": "14.20.0.1"
+      }
+    },
+    "midi-qol-content": {
+      "stamp": "36d59dd1dc1c"
     }
   },
   "_stats": {

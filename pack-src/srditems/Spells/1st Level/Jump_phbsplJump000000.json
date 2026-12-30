@@ -23,7 +23,7 @@
     "target": {
       "affects": {
         "type": "willing",
-        "count": "1",
+        "count": "@item.level",
         "choice": false,
         "special": ""
       },
@@ -171,6 +171,14 @@
         "activity": [],
         "effect": []
       }
+    },
+    "cat": {
+      "automation": {
+        "version": "14.20.0"
+      }
+    },
+    "midi-qol-content": {
+      "stamp": "cb850e672722"
     }
   },
   "_stats": {

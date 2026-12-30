@@ -24,12 +24,20 @@ came from. Engine pieces these need are on midi-qol's `TODO.md`.
   Person, Cloudkill, Insect Plague, Contact Other Plane, Contagion, Summon Dragon, Arcane Hand, Antilife Shell, Greater
   Restoration, Geas, Dream, Animate Objects, Awaken, Commune, Dispel Evil and Good (now the item, not only the overlay),
   Mislead, Modify Memory, Raise Dead, Telekinesis, Tree Stride, and Conjure Elemental (built without a summoned creature: two areas placed at the cast; its one overlay removes dnd5e's summon activity); tests 218.106-218.128 (Cloudkill's drift is the area's own move setting, 218.128) and 218.139-218.142 (Conjure Elemental: enemies only, never asked; the overlay on dnd5e's copy; the damage type asked once; and Eldritch Blast's leftover beams by the attacker's sight). Cloudkill's fog heavily obscures (the area's setting); Insect Plague's swarm gives a Lightly Obscured reminder effect (the GM rules at a Search's confirmation). dnd5e data corrected in our copies: Contact Other Plane, Contagion, Geas, Dream,
-  Dispel Evil and Good's effect duration, Raise Dead's penalties, Conjure Elemental's extra d8. Complete as dnd5e ships
-  them: Cone of Cold, Flame Strike, Mass Cure Wounds, Planar Binding, Reincarnate, Scrying, Seeming, Telepathic Bond,
-  Teleportation Circle and the descriptive ones. Overlays: Wall of Force, Wall of Stone. Wall of Stone (SRD item and overlay alike, 218.131-218.134): the barrier, panels attackable with Midi QOL World from the spell's settings, and the Enclosed activity's macro (creatures in a closed loop of panels save; panels standing after the full 10 minutes become permanent walls). Open: Hallow (to look at
-  separately); 
+  Dispel Evil and Good's effect duration, Raise Dead's penalties, Conjure Elemental's extra d8, Mass Cure Wounds (up to six
+  creatures chosen in the sphere, 218.143; midi's confirmation now starts from an area's creatures). Complete as dnd5e ships
+  them: Cone of Cold, Flame Strike, Planar Binding (its target types not checked), Reincarnate, Scrying, Seeming, Telepathic
+  Bond, Teleportation Circle and the descriptive ones. Wall of Force and Wall of Stone are automated SRD items and overlays. Wall of Stone (SRD item and overlay alike, 218.131-218.134): the barrier, panels attackable with Midi QOL World from the spell's settings, and the Enclosed activity's macro (creatures in a closed loop of panels save; panels standing after the full 10 minutes become permanent walls). Open: Hallow (to look at
+  separately; plan 2026-12-30: one cast, its choices the ward's types, the extra effect, its types and a damage type;
+  the ward as Magic Circle's entry rule, its Charmed/Frightened as immunity while inside; Daylight/Darkness, Silence, Fear,
+  Courage, Resistance, Vulnerability and Extradimensional Interference as area rules or effects given on entering; 60 feet,
+  resized by hand afterwards; the overlap with another Hallow left to the GM);
   Wall of Stone's push to one side and a loop closed against other walls, Telekinesis lifting
   and objects. The "Contagion" dialog seen on :30005 (2026-12-26) is Convenient Effects' Contagion chooser, not CPR's: midi applies a same-named Convenient Effect to a rule's save (its tick use is named for the rule's label) when the world's Convenient Effects setting is on, and the tick waits on that dialog (traced and fixed in midi 2026-12-27: the tick's `forceCEOff` flag was set and never read).
+- [x] The spells shipped as dnd5e has them, reviewed 2026-12-30 (115): Darkvision 150 feet (218.144), Jump's count by slot
+  (218.145), Animal Messenger's duration by slot (218.146), Zone of Truth's save on entering or starting a turn in the zone,
+  ending on leaving it (218.147), Prayer of Healing once per creature until a Long Rest (218.148; its Short Rest benefits not
+  given). Flame Strike's 40-foot height not set.
 - [ ] Not automated: Light, Dancing Lights; Alarm, Expeditious Retreat, Feather Fall, Goodberry; Tiny Hut, Conjure
   Animals (an overlay on the pack's feature, as Flaming Sphere's). Done 2026-12-17: Call Lightning, Plant Growth
   (Overgrowth), Magic Circle (teleport save and the reversed circle's ward not automated), Glyph of Warding's Spell Glyph

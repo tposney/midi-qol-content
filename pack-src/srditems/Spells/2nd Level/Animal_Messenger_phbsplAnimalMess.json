@@ -129,9 +129,9 @@
       "name": "Carrying Message",
       "origin": "Compendium.dnd5e.spells24.Item.phbsplAnimalMess",
       "duration": {
-        "value": 86400,
+        "value": null,
         "units": "seconds",
-        "expiry": "turnStart",
+        "expiry": null,
         "expired": false
       },
       "disabled": false,
@@ -176,6 +176,14 @@
         "activity": [],
         "effect": []
       }
+    },
+    "cat": {
+      "automation": {
+        "version": "14.20.0"
+      }
+    },
+    "midi-qol-content": {
+      "stamp": "d5d85738f753"
     }
   },
   "_stats": {

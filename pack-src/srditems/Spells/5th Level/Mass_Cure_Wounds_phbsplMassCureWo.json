@@ -22,7 +22,9 @@
     },
     "target": {
       "affects": {
-        "choice": false
+        "choice": true,
+        "type": "creature",
+        "count": "6"
       },
       "template": {
         "units": "ft",
@@ -135,6 +137,14 @@
         "activity": [],
         "effect": []
       }
+    },
+    "cat": {
+      "automation": {
+        "version": "14.20.0"
+      }
+    },
+    "midi-qol-content": {
+      "stamp": "a3baef2c3498"
     }
   },
   "_stats": {
