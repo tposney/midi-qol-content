@@ -74,7 +74,7 @@
           "spellSlot": true
         },
         "description": {
-          "value": "<p>The ward and one extra effect. Daylight and Darkness are their own casts, for their light. Peaceful Rest and Tongues are for the GM. Hold Alt and turn the mouse wheel while placing to make the area smaller.</p>",
+          "value": "<p>The ward and one extra effect. Daylight and Darkness are their own casts, for their light. Peaceful Rest and Tongues are for the GM. Hold Ctrl and Alt and turn the mouse wheel while placing to make the area smaller.</p>",
           "chatFlavor": ""
         },
         "duration": {
@@ -802,11 +802,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "00fa75e84661"
+      "stamp": "7ffe7f64d671"
     }
   },
   "_stats": {

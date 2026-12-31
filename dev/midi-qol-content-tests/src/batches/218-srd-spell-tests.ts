@@ -621,13 +621,15 @@ export function register218SrdSpellTests() {
         });
 
         /** Hallow's tests: a 10-foot Hallow three squares east of Skeleton1 (resized by hand from 60 feet) */
-        async function hallowAt(activityId: string, choices: object): Promise<{ x0: number, y0: number, size: number, region: any }> {
+        async function hallowAt(activityId: string, choices: object, { orc2Inside = false } = {}): Promise<{ x0: number, y0: number, size: number, region: any }> {
           const hallow = await spell("phbsplHallow0000");
           keepPlace(skeleton());
           keepPlace(orc2());
           const size = canvas!.grid!.size;
           const { x: x0, y: y0 } = skeleton().document;
           const before = new Set(canvas!.scene!.regions.map((r: any) => r.id));
+          // Orc2 already where the area will be: its first entry comes as the area appears
+          if (orc2Inside) await orc2().document.update({ x: x0 + 3 * size, y: y0 + size }, { animate: false, teleport: true });
           placeAt({ document: { x: x0 + 3 * size, y: y0 } }, 2);
           await use(hallow, activityId, [], { choices });
           await wait(1000);
@@ -635,7 +637,7 @@ export function register218SrdSpellTests() {
           assert.ok(region, "the Hallow is placed");
           assert.equal(region.shapes[0].radius, 2 * size, "at the size it was placed at");
           // Orc2 waits beside Skeleton1, outside
-          await orc2().document.update({ x: x0, y: y0 + size }, { animate: false, teleport: true });
+          if (!orc2Inside) await orc2().document.update({ x: x0, y: y0 + size }, { animate: false, teleport: true });
           await wait(300);
           return { x0, y0, size, region };
         }
@@ -685,6 +687,14 @@ export function register218SrdSpellTests() {
           assert.notOk(effectNamed(skeleton(), "Hallow: Resistance"), "an Undead doesn't resist");
           await walk(orc2(), x0, y0 + size);
           assert.isTrue(await waitFor(() => !orc2().actor.system.traits.dr.value.has("fire"), 5000), "outside, no Resistance");
+        });
+
+        it("218.152 Hallow on creatures already inside: the extra effect follows the cast's choices as the area appears", async function () {
+          await testMessage("218.152", "Hallow already inside");
+          this.timeout(60000);
+          await hallowAt("dnd5eactivity000", { ward: [], extra: "resistance", affects: ["humanoid"], damageType: "fire" }, { orc2Inside: true });
+          assert.isTrue(await waitFor(() => !!effectNamed(orc2(), "Hallowed Ground"), 5000), "Orc2, inside as it appears, is on hallowed ground");
+          assert.isTrue(await waitFor(() => orc2().actor.system.traits.dr.value.has("fire"), 5000), "and, a Humanoid, resists fire");
         });
 
         it("218.151 Hallow (Daylight) and (Darkness): a light, or a darkness source, that stops at the area's edge", async function () {
