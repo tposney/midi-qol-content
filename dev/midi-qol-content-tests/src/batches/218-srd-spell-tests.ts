@@ -119,12 +119,12 @@ export function register218SrdSpellTests() {
         const { x, y } = token.document;
         cleanup.push(() => token.document.update({ x, y, elevation: 0 }, { animate: false, teleport: true, isUndo: true }));
       }
-      // The next template placement is confirmed centred on `at` (what a player's click does)
-      function placeAt(token: any) {
+      // The next template placement is confirmed centred on `at` (what a player's click does); `squares`: a radius resized to that many grid squares
+      function placeAt(token: any, squares?: number) {
         const regions: any = canvas!.regions;
         regions.placeRegions = async (data: any[], options: any = {}) => {
           delete regions.placeRegions;
-          const proposed = data[0].shapes[0];
+          const proposed = squares && "radius" in data[0].shapes[0] ? { ...data[0].shapes[0], radius: squares * canvas!.grid!.size } : data[0].shapes[0];
           const [cx, cy] = [token.document.x + 50, token.document.y + 50];
           // A rectangle is placed by its corner, a circle by its centre
           const shape = proposed.type === "rectangle" ? { ...proposed, x: cx - proposed.width / 2, y: cy - proposed.height / 2 } : { ...proposed, x: cx, y: cy };
@@ -618,6 +618,92 @@ export function register218SrdSpellTests() {
           assert.equal(hp(ally), max - 30, "so not healed again");
           await ally.actor.longRest({ dialog: false, chat: false, newDay: false });
           assert.isTrue(await waitFor(() => !effectNamed(ally, "Healed by Prayer"), 5000), "a Long Rest ends the mark");
+        });
+
+        /** Hallow's tests: a 10-foot Hallow three squares east of Skeleton1 (resized by hand from 60 feet) */
+        async function hallowAt(activityId: string, choices: object): Promise<{ x0: number, y0: number, size: number, region: any }> {
+          const hallow = await spell("phbsplHallow0000");
+          keepPlace(skeleton());
+          keepPlace(orc2());
+          const size = canvas!.grid!.size;
+          const { x: x0, y: y0 } = skeleton().document;
+          const before = new Set(canvas!.scene!.regions.map((r: any) => r.id));
+          placeAt({ document: { x: x0 + 3 * size, y: y0 } }, 2);
+          await use(hallow, activityId, [], { choices });
+          await wait(1000);
+          const region: any = canvas!.scene!.regions.find((r: any) => !before.has(r.id));
+          assert.ok(region, "the Hallow is placed");
+          assert.equal(region.shapes[0].radius, 2 * size, "at the size it was placed at");
+          // Orc2 waits beside Skeleton1, outside
+          await orc2().document.update({ x: x0, y: y0 + size }, { animate: false, teleport: true });
+          await wait(300);
+          return { x0, y0, size, region };
+        }
+        const walk = async (token: any, x: number, y: number) => { await token.document.move([{ x, y }], { animate: false }); await wait(1200); };
+        async function givenBy(token: any, by: any, name: string, status: string): Promise<any> {
+          const [source] = await made(by, [{ name: `${name} source`, type: "feat", img: "icons/svg/aura.svg" }]);
+          const [effect] = await token.actor.createEmbeddedDocuments("ActiveEffect", [{ name, img: "icons/svg/aura.svg", statuses: [status], origin: source.uuid }]);
+          cleanup.push(() => token.actor.effects.get(effect.id)?.delete());
+          return effect;
+        }
+
+        it("218.149 Hallow's ward: a creature of a chosen type can't walk in; inside, Charmed or Frightened by one isn't, by anyone else is; leaving, the conditions come back", async function () {
+          await testMessage("218.149", "Hallow ward");
+          this.timeout(60000);
+          const { x0, y0, size } = await hallowAt("dnd5eactivity000", { ward: ["undead"], extra: "peacefulRest", affects: [], damageType: "" });
+          await walk(skeleton(), x0 + 2 * size, y0);
+          assert.equal(skeleton().document.x, x0, "Skeleton1, Undead, turned back at the edge");
+          const human = await givenBy(orc2(), caster(), "218 Charmed by a Human", "charmed");
+          await walk(orc2(), x0 + 3 * size, y0 + size);
+          assert.equal(orc2().document.x, x0 + 3 * size, "Orc2 walks in");
+          assert.isTrue(await waitFor(() => !!effectNamed(orc2(), "Hallowed Ground"), 5000), "on hallowed ground");
+          assert.isTrue(orc2().actor.statuses.has("charmed"), "Charmed by a Human: still Charmed");
+          assert.notOk(effectNamed(orc2(), "Hallowed Ward"), "no ward against a Human");
+          // Frightened by the Undead while inside
+          await givenBy(orc2(), skeleton().actor, "218 Frightened by the Undead", "frightened");
+          assert.isTrue(await waitFor(() => !!effectNamed(orc2(), "Hallowed Ward"), 5000), "warded");
+          assert.isTrue(await waitFor(() => !orc2().actor.statuses.has("frightened"), 5000), "not Frightened by the Undead inside");
+          await walk(orc2(), x0, y0 + size);
+          assert.isTrue(await waitFor(() => !effectNamed(orc2(), "Hallowed Ward") && !effectNamed(orc2(), "Hallowed Ground"), 5000), "leaving ends what the Hallow gave");
+          assert.isTrue(orc2().actor.statuses.has("frightened"), "Frightened again outside");
+          // Already Frightened by the Undead as it walks in
+          await human.delete();
+          await walk(orc2(), x0 + 3 * size, y0 + size);
+          assert.isTrue(await waitFor(() => !!effectNamed(orc2(), "Hallowed Ward"), 5000), "warded on entering");
+          assert.isFalse(orc2().actor.statuses.has("frightened"), "not Frightened inside");
+          assert.ok(effectNamed(orc2(), "218 Frightened by the Undead"), "the condition is kept, for leaving");
+        });
+
+        it("218.150 Hallow's Resistance: the chosen types have Resistance to the chosen damage type while inside", async function () {
+          await testMessage("218.150", "Hallow Resistance");
+          this.timeout(60000);
+          const { x0, y0, size } = await hallowAt("dnd5eactivity000", { ward: [], extra: "resistance", affects: ["humanoid"], damageType: "fire" });
+          await walk(orc2(), x0 + 3 * size, y0 + size);
+          assert.isTrue(await waitFor(() => orc2().actor.system.traits.dr.value.has("fire"), 5000), "Orc2, a Humanoid, resists fire inside");
+          await walk(skeleton(), x0 + 2 * size, y0);
+          assert.isTrue(await waitFor(() => !!effectNamed(skeleton(), "Hallowed Ground"), 5000), "Skeleton1 walks in");
+          assert.notOk(effectNamed(skeleton(), "Hallow: Resistance"), "an Undead doesn't resist");
+          await walk(orc2(), x0, y0 + size);
+          assert.isTrue(await waitFor(() => !orc2().actor.system.traits.dr.value.has("fire"), 5000), "outside, no Resistance");
+        });
+
+        it("218.151 Hallow (Daylight) and (Darkness): a light, or a darkness source, that stops at the area's edge", async function () {
+          await testMessage("218.151", "Hallow light");
+          this.timeout(60000);
+          for (const [activityId, negative] of [["mqsHallowDaylght", false], ["mqsHallowDarknss", true]] as const) {
+            const { x0, y0, size, region } = await hallowAt(activityId, { ward: ["undead"] });
+            assert.isTrue(await waitFor(() => !!canvas!.scene!.lights.find((l: any) => l.flags?.["midi-qol"]?.regionLight === region.uuid), 5000), `${activityId}: its light`);
+            const light: any = canvas!.scene!.lights.find((l: any) => l.flags?.["midi-qol"]?.regionLight === region.uuid);
+            assert.equal(!!light.config.negative, negative, `${activityId}: ${negative ? "darkness" : "light"}`);
+            assert.isAtLeast(light.config.bright, 60, "60 feet of it");
+            await waitFor(() => !!light.object?.lightSource?.shape?.points?.length, 3000);
+            const points: number[] = light.object.lightSource.shape.points;
+            const [cx, cy] = [x0 + 3 * size + 50, y0 + 50];
+            let far = 0;
+            for (let i = 0; i < points.length; i += 2) far = Math.max(far, Math.hypot(points[i] - cx, points[i + 1] - cy));
+            assert.isAtMost(far, 2 * size + 2, `${activityId}: it stops at the 10-foot edge (${Math.round(far)} px from the centre)`);
+            await region.delete();
+          }
         });
 
         it("218.14 Charm Person: Advantage in combat; Charmed ends when the caster damages it", async function () {

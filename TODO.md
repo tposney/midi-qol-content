@@ -27,12 +27,11 @@ came from. Engine pieces these need are on midi-qol's `TODO.md`.
   Dispel Evil and Good's effect duration, Raise Dead's penalties, Conjure Elemental's extra d8, Mass Cure Wounds (up to six
   creatures chosen in the sphere, 218.143; midi's confirmation now starts from an area's creatures). Complete as dnd5e ships
   them: Cone of Cold, Flame Strike, Planar Binding (its target types not checked), Reincarnate, Scrying, Seeming, Telepathic
-  Bond, Teleportation Circle and the descriptive ones. Wall of Force and Wall of Stone are automated SRD items and overlays. Wall of Stone (SRD item and overlay alike, 218.131-218.134): the barrier, panels attackable with Midi QOL World from the spell's settings, and the Enclosed activity's macro (creatures in a closed loop of panels save; panels standing after the full 10 minutes become permanent walls). Open: Hallow (to look at
-  separately; plan 2026-12-30: one cast, its choices the ward's types, the extra effect, its types and a damage type;
-  the ward as Magic Circle's entry rule, its Charmed/Frightened as immunity while inside; Daylight/Darkness, Silence, Fear,
-  Courage, Resistance, Vulnerability and Extradimensional Interference as area rules or effects given on entering; 60 feet,
-  resized by hand afterwards; the overlap with another Hallow left to the GM);
-  Wall of Stone's push to one side and a loop closed against other walls, Telekinesis lifting
+  Bond, Teleportation Circle and the descriptive ones. Wall of Force and Wall of Stone are automated SRD items and overlays. Wall of Stone (SRD item and overlay alike, 218.131-218.134): the barrier, panels attackable with Midi QOL World from the spell's settings, and the Enclosed activity's macro (creatures in a closed loop of panels save; panels standing after the full 10 minutes become permanent walls). Hallow automated 2026-12-30 (218.149-218.151): one cast with the ward and an extra effect, and Hallow (Daylight) /
+  Hallow (Darkness) casts for their light (an activity's light can't follow a choice); the area resizable while placed
+  (Area up to its size); the ward's Charmed/Frightened as immunity while inside, for a creature that has the condition
+  from a ward type (which also hides one from anyone else while it lasts); Silence as Deafened and inaudible; Peaceful
+  Rest and Tongues for the GM; possession and the overlap with another Hallow not automated. Open: Wall of Stone's push to one side and a loop closed against other walls, Telekinesis lifting
   and objects. The "Contagion" dialog seen on :30005 (2026-12-26) is Convenient Effects' Contagion chooser, not CPR's: midi applies a same-named Convenient Effect to a rule's save (its tick use is named for the rule's label) when the world's Convenient Effects setting is on, and the tick waits on that dialog (traced and fixed in midi 2026-12-27: the tick's `forceCEOff` flag was set and never read).
 - [x] The spells shipped as dnd5e has them, reviewed 2026-12-30 (115): Darkvision 150 feet (218.144), Jump's count by slot
   (218.145), Animal Messenger's duration by slot (218.146), Zone of Truth's save on entering or starting a turn in the zone,

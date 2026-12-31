@@ -26,7 +26,7 @@
       },
       "template": {
         "units": "ft",
-        "type": "radius",
+        "type": "sphere",
         "size": "60",
         "contiguous": false
       }
@@ -70,9 +70,11 @@
           "scaling": {
             "allowed": false,
             "max": ""
-          }
+          },
+          "spellSlot": true
         },
         "description": {
+          "value": "<p>The ward and one extra effect. Daylight and Darkness are their own casts, for their light. Peaceful Rest and Tongues are for the GM. Hold Alt and turn the mouse wheel while placing to make the area smaller.</p>",
           "chatFlavor": ""
         },
         "duration": {
@@ -104,7 +106,488 @@
           "spent": 0,
           "recovery": []
         },
-        "sort": 0
+        "sort": 0,
+        "name": "Hallow",
+        "midiProperties": {
+          "areaUpTo": true
+        },
+        "regionBehavior": {
+          "enabled": true,
+          "dispositionFilter": 0,
+          "excludeSource": false
+        },
+        "midiChoices": [
+          {
+            "id": "ward",
+            "kind": "creatureType",
+            "multi": true,
+            "label": "Hallowed Ward: creature types",
+            "options": [
+              "aberration",
+              "celestial",
+              "elemental",
+              "fey",
+              "fiend",
+              "undead"
+            ]
+          },
+          {
+            "id": "extra",
+            "kind": "option",
+            "radio": true,
+            "label": "Extra effect",
+            "options": [
+              {
+                "value": "courage",
+                "label": "Courage"
+              },
+              {
+                "value": "interference",
+                "label": "Extradimensional Interference"
+              },
+              {
+                "value": "fear",
+                "label": "Fear"
+              },
+              {
+                "value": "peacefulRest",
+                "label": "Peaceful Rest"
+              },
+              {
+                "value": "resistance",
+                "label": "Resistance"
+              },
+              {
+                "value": "silence",
+                "label": "Silence"
+              },
+              {
+                "value": "tongues",
+                "label": "Tongues"
+              },
+              {
+                "value": "vulnerability",
+                "label": "Vulnerability"
+              }
+            ]
+          },
+          {
+            "id": "affects",
+            "kind": "creatureType",
+            "multi": true,
+            "label": "Extra effect: creature types (Courage, Extradimensional Interference, Fear, Resistance, Tongues, Vulnerability)"
+          },
+          {
+            "id": "damageType",
+            "kind": "damageType",
+            "label": "Extra effect: damage type (Resistance, Vulnerability)"
+          }
+        ],
+        "flags": {
+          "midi-qol": {
+            "entries": [
+              {
+                "id": "barred",
+                "on": "area.entered",
+                "label": "Hallow: can't enter",
+                "if": "event.moved && !event.forced && isA(target, choices.ward ?? [])",
+                "do": [
+                  {
+                    "type": "abort"
+                  }
+                ]
+              },
+              {
+                "id": "ground",
+                "on": "area.entered",
+                "label": "Hallow: hallowed ground",
+                "do": [
+                  {
+                    "type": "effect",
+                    "mode": "apply",
+                    "what": "mqsHallowGround0",
+                    "to": "target"
+                  }
+                ]
+              },
+              {
+                "id": "warded",
+                "on": "area.entered",
+                "label": "Hallow: not Charmed or Frightened by them",
+                "if": "!!choices.ward?.length && hasEffect(target, { statuses: ['charmed', 'frightened'], fromTypes: choices.ward })",
+                "do": [
+                  {
+                    "type": "effect",
+                    "mode": "apply",
+                    "what": "mqsHallowWard000",
+                    "to": "target"
+                  }
+                ]
+              },
+              {
+                "id": "interference-in",
+                "on": "area.entered",
+                "label": "Hallow: no teleporting in",
+                "if": "choices.extra === 'interference' && event.teleported && isA(target, choices.affects ?? [])",
+                "do": [
+                  {
+                    "type": "abort"
+                  }
+                ]
+              },
+              {
+                "id": "interference-out",
+                "on": "area.left",
+                "label": "Hallow: no teleporting out",
+                "if": "choices.extra === 'interference' && event.teleported && isA(target, choices.affects ?? [])",
+                "do": [
+                  {
+                    "type": "abort"
+                  }
+                ]
+              },
+              {
+                "id": "extra",
+                "on": "area.entered",
+                "label": "Hallow: extra effect",
+                "do": [
+                  {
+                    "type": "effect",
+                    "mode": "apply",
+                    "what": "mqsHallowCourag0",
+                    "to": "target",
+                    "if": "choices.extra === 'courage' && isA(target, choices.affects ?? [])"
+                  },
+                  {
+                    "type": "effect",
+                    "mode": "apply",
+                    "what": "mqsHallowFear000",
+                    "to": "target",
+                    "if": "choices.extra === 'fear' && isA(target, choices.affects ?? [])"
+                  },
+                  {
+                    "type": "effect",
+                    "mode": "apply",
+                    "what": "mqsHallowResist0",
+                    "to": "target",
+                    "if": "choices.extra === 'resistance' && isA(target, choices.affects ?? [])"
+                  },
+                  {
+                    "type": "effect",
+                    "mode": "apply",
+                    "what": "mqsHallowVulner0",
+                    "to": "target",
+                    "if": "choices.extra === 'vulnerability' && isA(target, choices.affects ?? [])"
+                  },
+                  {
+                    "type": "effect",
+                    "mode": "apply",
+                    "what": "mqsHallowSilenc0",
+                    "to": "target",
+                    "if": "choices.extra === 'silence'"
+                  }
+                ]
+              },
+              {
+                "id": "left",
+                "on": "area.left",
+                "label": "Hallow: what the area gave ends",
+                "if": "!(choices.extra === 'interference' && event.teleported && isA(target, choices.affects ?? []))",
+                "do": [
+                  {
+                    "type": "effect",
+                    "mode": "remove",
+                    "what": {
+                      "origin": "this item"
+                    },
+                    "to": "target"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "mqsHallowDaylght": {
+        "_id": "mqsHallowDaylght",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": null,
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "description": {
+          "value": "<p>The ward, with Daylight as its extra effect: bright light fills the area.</p>",
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "override": false
+        },
+        "target": {
+          "prompt": true,
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "affects": {
+            "choice": false
+          },
+          "override": false
+        },
+        "roll": {
+          "formula": "",
+          "name": "",
+          "prompt": false,
+          "visible": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "sort": 100000,
+        "name": "Hallow (Daylight)",
+        "midiProperties": {
+          "areaUpTo": true
+        },
+        "regionBehavior": {
+          "enabled": true,
+          "dispositionFilter": 0,
+          "excludeSource": false
+        },
+        "regionLight": {
+          "enabled": true,
+          "bright": 60,
+          "dim": 60
+        },
+        "midiChoices": [
+          {
+            "id": "ward",
+            "kind": "creatureType",
+            "multi": true,
+            "label": "Hallowed Ward: creature types",
+            "options": [
+              "aberration",
+              "celestial",
+              "elemental",
+              "fey",
+              "fiend",
+              "undead"
+            ]
+          }
+        ],
+        "flags": {
+          "midi-qol": {
+            "entries": [
+              {
+                "id": "barred",
+                "on": "area.entered",
+                "label": "Hallow: can't enter",
+                "if": "event.moved && !event.forced && isA(target, choices.ward ?? [])",
+                "do": [
+                  {
+                    "type": "abort"
+                  }
+                ]
+              },
+              {
+                "id": "ground",
+                "on": "area.entered",
+                "label": "Hallow: hallowed ground",
+                "do": [
+                  {
+                    "type": "effect",
+                    "mode": "apply",
+                    "what": "mqsHallowGround0",
+                    "to": "target"
+                  }
+                ]
+              },
+              {
+                "id": "warded",
+                "on": "area.entered",
+                "label": "Hallow: not Charmed or Frightened by them",
+                "if": "!!choices.ward?.length && hasEffect(target, { statuses: ['charmed', 'frightened'], fromTypes: choices.ward })",
+                "do": [
+                  {
+                    "type": "effect",
+                    "mode": "apply",
+                    "what": "mqsHallowWard000",
+                    "to": "target"
+                  }
+                ]
+              },
+              {
+                "id": "left",
+                "on": "area.left",
+                "label": "Hallow: what the area gave ends",
+                "do": [
+                  {
+                    "type": "effect",
+                    "mode": "remove",
+                    "what": {
+                      "origin": "this item"
+                    },
+                    "to": "target"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "mqsHallowDarknss": {
+        "_id": "mqsHallowDarknss",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": null,
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "description": {
+          "value": "<p>The ward, with Darkness as its extra effect: darkness fills the area.</p>",
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "override": false
+        },
+        "target": {
+          "prompt": true,
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "affects": {
+            "choice": false
+          },
+          "override": false
+        },
+        "roll": {
+          "formula": "",
+          "name": "",
+          "prompt": false,
+          "visible": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "sort": 200000,
+        "name": "Hallow (Darkness)",
+        "midiProperties": {
+          "areaUpTo": true
+        },
+        "regionBehavior": {
+          "enabled": true,
+          "dispositionFilter": 0,
+          "excludeSource": false
+        },
+        "regionLight": {
+          "enabled": true,
+          "negative": true,
+          "bright": 60,
+          "dim": 60
+        },
+        "midiChoices": [
+          {
+            "id": "ward",
+            "kind": "creatureType",
+            "multi": true,
+            "label": "Hallowed Ward: creature types",
+            "options": [
+              "aberration",
+              "celestial",
+              "elemental",
+              "fey",
+              "fiend",
+              "undead"
+            ]
+          }
+        ],
+        "flags": {
+          "midi-qol": {
+            "entries": [
+              {
+                "id": "barred",
+                "on": "area.entered",
+                "label": "Hallow: can't enter",
+                "if": "event.moved && !event.forced && isA(target, choices.ward ?? [])",
+                "do": [
+                  {
+                    "type": "abort"
+                  }
+                ]
+              },
+              {
+                "id": "ground",
+                "on": "area.entered",
+                "label": "Hallow: hallowed ground",
+                "do": [
+                  {
+                    "type": "effect",
+                    "mode": "apply",
+                    "what": "mqsHallowGround0",
+                    "to": "target"
+                  }
+                ]
+              },
+              {
+                "id": "warded",
+                "on": "area.entered",
+                "label": "Hallow: not Charmed or Frightened by them",
+                "if": "!!choices.ward?.length && hasEffect(target, { statuses: ['charmed', 'frightened'], fromTypes: choices.ward })",
+                "do": [
+                  {
+                    "type": "effect",
+                    "mode": "apply",
+                    "what": "mqsHallowWard000",
+                    "to": "target"
+                  }
+                ]
+              },
+              {
+                "id": "left",
+                "on": "area.left",
+                "label": "Hallow: what the area gave ends",
+                "do": [
+                  {
+                    "type": "effect",
+                    "mode": "remove",
+                    "what": {
+                      "origin": "this item"
+                    },
+                    "to": "target"
+                  }
+                ]
+              }
+            ]
+          }
+        }
       }
     },
     "identifier": "hallow"
@@ -112,7 +595,199 @@
   "_id": "phbsplHallow0000",
   "type": "spell",
   "img": "icons/magic/symbols/star-inverted-yellow.webp",
-  "effects": [],
+  "effects": [
+    {
+      "_id": "mqsHallowGround0",
+      "name": "Hallowed Ground",
+      "img": "icons/magic/symbols/star-inverted-yellow.webp",
+      "type": "base",
+      "disabled": false,
+      "transfer": false,
+      "duration": {
+        "value": null,
+        "units": "seconds"
+      },
+      "description": "<p>Inside a Hallow: Charmed or Frightened by the creature types of its ward, you aren't while inside.</p>",
+      "system": {
+        "changes": []
+      },
+      "statuses": [],
+      "flags": {
+        "midi-qol": {
+          "entries": [
+            {
+              "id": "ward",
+              "on": "gainsCondition",
+              "label": "Hallow: not Charmed or Frightened by them",
+              "if": "['charmed', 'frightened'].includes(event.status) && isA(source, choices.ward ?? [])",
+              "do": [
+                {
+                  "type": "effect",
+                  "mode": "apply",
+                  "what": "mqsHallowWard000",
+                  "to": "self"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "_key": "!items.effects!phbsplHallow0000.mqsHallowGround0"
+    },
+    {
+      "_id": "mqsHallowWard000",
+      "name": "Hallowed Ward",
+      "img": "icons/magic/defensive/shield-barrier-glowing-triangle-blue.webp",
+      "type": "base",
+      "disabled": false,
+      "transfer": false,
+      "duration": {
+        "value": null,
+        "units": "seconds"
+      },
+      "description": "<p>Charmed or Frightened by a creature of the ward's types, you aren't while inside the Hallow.</p>",
+      "system": {
+        "changes": [
+          {
+            "key": "system.traits.ci.value",
+            "type": "add",
+            "value": "charmed",
+            "phase": "initial"
+          },
+          {
+            "key": "system.traits.ci.value",
+            "type": "add",
+            "value": "frightened",
+            "phase": "initial"
+          }
+        ]
+      },
+      "statuses": [],
+      "flags": {},
+      "_key": "!items.effects!phbsplHallow0000.mqsHallowWard000"
+    },
+    {
+      "_id": "mqsHallowCourag0",
+      "name": "Hallow: Courage",
+      "img": "icons/magic/life/heart-glowing-red.webp",
+      "type": "base",
+      "disabled": false,
+      "transfer": false,
+      "duration": {
+        "value": null,
+        "units": "seconds"
+      },
+      "description": "<p>You can't gain the Frightened condition while inside the Hallow.</p>",
+      "system": {
+        "changes": [
+          {
+            "key": "system.traits.ci.value",
+            "type": "add",
+            "value": "frightened",
+            "phase": "initial"
+          }
+        ]
+      },
+      "statuses": [],
+      "flags": {},
+      "_key": "!items.effects!phbsplHallow0000.mqsHallowCourag0"
+    },
+    {
+      "_id": "mqsHallowFear000",
+      "name": "Hallow: Fear",
+      "img": "icons/magic/control/fear-fright-monster-grin-red-orange.webp",
+      "type": "base",
+      "disabled": false,
+      "transfer": false,
+      "duration": {
+        "value": null,
+        "units": "seconds"
+      },
+      "description": "<p>You have the Frightened condition while inside the Hallow.</p>",
+      "system": {
+        "changes": []
+      },
+      "statuses": [
+        "frightened"
+      ],
+      "flags": {},
+      "_key": "!items.effects!phbsplHallow0000.mqsHallowFear000"
+    },
+    {
+      "_id": "mqsHallowResist0",
+      "name": "Hallow: Resistance",
+      "img": "icons/magic/defensive/shield-barrier-blue.webp",
+      "type": "base",
+      "disabled": false,
+      "transfer": false,
+      "duration": {
+        "value": null,
+        "units": "seconds"
+      },
+      "description": "<p>You have Resistance to the chosen damage type while inside the Hallow.</p>",
+      "system": {
+        "changes": [
+          {
+            "key": "system.traits.dr.value",
+            "type": "add",
+            "value": "@choices.damageType",
+            "phase": "initial"
+          }
+        ]
+      },
+      "statuses": [],
+      "flags": {},
+      "_key": "!items.effects!phbsplHallow0000.mqsHallowResist0"
+    },
+    {
+      "_id": "mqsHallowVulner0",
+      "name": "Hallow: Vulnerability",
+      "img": "icons/magic/defensive/shield-barrier-deflect-teal.webp",
+      "type": "base",
+      "disabled": false,
+      "transfer": false,
+      "duration": {
+        "value": null,
+        "units": "seconds"
+      },
+      "description": "<p>You have Vulnerability to the chosen damage type while inside the Hallow.</p>",
+      "system": {
+        "changes": [
+          {
+            "key": "system.traits.dv.value",
+            "type": "add",
+            "value": "@choices.damageType",
+            "phase": "initial"
+          }
+        ]
+      },
+      "statuses": [],
+      "flags": {},
+      "_key": "!items.effects!phbsplHallow0000.mqsHallowVulner0"
+    },
+    {
+      "_id": "mqsHallowSilenc0",
+      "name": "Hallow: Silence",
+      "img": "icons/magic/control/encase-creature-humanoid-hold.webp",
+      "type": "base",
+      "disabled": false,
+      "transfer": false,
+      "duration": {
+        "value": null,
+        "units": "seconds"
+      },
+      "description": "<p>No sound reaches into or leaves the Hallow: you have the Deafened condition and can't be heard while inside it.</p>",
+      "system": {
+        "changes": []
+      },
+      "statuses": [
+        "deafened",
+        "inaudible"
+      ],
+      "flags": {},
+      "_key": "!items.effects!phbsplHallow0000.mqsHallowSilenc0"
+    }
+  ],
   "folder": "srdFolderLevel05",
   "sort": 1700000,
   "ownership": {
@@ -124,6 +799,14 @@
         "activity": [],
         "effect": []
       }
+    },
+    "cat": {
+      "automation": {
+        "version": "14.20.0"
+      }
+    },
+    "midi-qol-content": {
+      "stamp": "00fa75e84661"
     }
   },
   "_stats": {
