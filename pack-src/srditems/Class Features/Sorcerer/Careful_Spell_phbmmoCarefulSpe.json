@@ -145,14 +145,12 @@
           },
           "groupLimit": "!!self.identifiedItems['sorcery-incarnate'] && hasEffect(self.actor, 'innate-sorcery') ? 2 : 1",
           "on": "use.saves",
-          "if": "tags.use.kind === 'spell' && (use.activity.type === 'save' || !!use.activity.save?.ability?.size)",
+          "if": "tags.use.kind === 'spell' && tags.use.hasSave",
           "choose": {
             "kind": "targets",
             "max": "max(1, @self.abilities.cha.mod)",
             "label": "Careful Spell: protected creatures",
-            "keep": {
-              "per": "turn"
-            }
+            "keep": true
           },
           "do": [
             {
@@ -165,7 +163,7 @@
               "type": "damageChange",
               "stage": "complete",
               "multiplier": 0,
-              "if": "use.activity.damage?.onSave === 'half'",
+              "if": "(workflow.saveActivity ?? use.activity).damage?.onSave === 'half'",
               "to": "choices.careful"
             }
           ]
@@ -175,11 +173,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.3"
+        "version": "14.20.0.4"
       }
     },
     "midi-qol-content": {
-      "stamp": "ff154e5c774c"
+      "stamp": "4c8d0dcfeafe"
     }
   },
   "_stats": {
