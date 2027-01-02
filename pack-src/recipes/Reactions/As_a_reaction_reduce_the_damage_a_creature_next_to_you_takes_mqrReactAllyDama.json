@@ -63,12 +63,12 @@
             "is": "near",
             "within": 5,
             "of": "self",
-            "filter": "near?.actor?.uuid !== self.actor?.uuid"
+            "filter": "!near?.isSelf"
           },
           "offer": "reaction",
           "activity": "@config.reaction",
           "label": "Reduce the damage",
-          "if": "!!tags.use.attack && canSee(self.actor, use.token)",
+          "if": "tags.use.attack && canSee(self.actor, use.token)",
           "do": [
             {
               "type": "damageChange",

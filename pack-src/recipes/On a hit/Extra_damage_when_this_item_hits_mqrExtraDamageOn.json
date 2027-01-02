@@ -47,7 +47,7 @@
           "id": "extra",
           "on": "use.hit",
           "label": "Extra damage",
-          "if": "!!tags.use.attack",
+          "if": "tags.use.attack",
           "do": [
             {
               "type": "damage",

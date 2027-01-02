@@ -558,7 +558,7 @@
             "is": "near",
             "within": 60,
             "of": "self",
-            "filter": "near?.actor?.uuid !== self.actor?.uuid && near.isAlly && canSee(self.actor, near.token)"
+            "filter": "!near?.isSelf && near.isAlly && canSee(self.actor, near.token)"
           },
           "offer": "reaction",
           "activity": "jewel3prayReact0",
@@ -583,7 +583,7 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.2"
+        "version": "14.20.0.3"
       }
     },
     "dae": {
@@ -602,7 +602,7 @@
       }
     },
     "midi-qol-content": {
-      "stamp": "8ce1b46d8688"
+      "stamp": "11e23220328e"
     }
   },
   "_stats": {

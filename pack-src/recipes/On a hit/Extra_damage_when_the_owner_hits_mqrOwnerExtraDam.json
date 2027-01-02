@@ -86,7 +86,7 @@
             "is": "self"
           },
           "label": "Extra damage",
-          "if": "!!tags.use.attack && config.often !== 'turn' && (config.with === 'any' || use.item?.type === config.with)",
+          "if": "tags.use.attack && config.often !== 'turn' && (config.with === 'any' || use.item?.type === config.with)",
           "do": [
             {
               "type": "damage",
@@ -106,7 +106,7 @@
             "per": "turn"
           },
           "label": "Extra damage",
-          "if": "!!tags.use.attack && config.often === 'turn' && (config.with === 'any' || use.item?.type === config.with)",
+          "if": "tags.use.attack && config.often === 'turn' && (config.with === 'any' || use.item?.type === config.with)",
           "do": [
             {
               "type": "damage",

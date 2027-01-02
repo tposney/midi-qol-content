@@ -36,7 +36,7 @@
             "per": "turn"
           },
           "label": "Wild Magic Surge (d20)",
-          "if": "tags.use.kind === 'spell' && !!tags.use.spellSlot && tags.use.class === 'sorcerer'",
+          "if": "tags.use.kind === 'spell' && tags.use.spellSlot && tags.use.class === 'sorcerer'",
           "do": [
             {
               "type": "table",

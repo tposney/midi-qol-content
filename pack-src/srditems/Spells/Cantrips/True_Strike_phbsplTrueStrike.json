@@ -255,11 +255,11 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "14.20.0.5"
+        "version": "14.20.0.6"
       }
     },
     "midi-qol-content": {
-      "stamp": "e73370504d33"
+      "stamp": "8f079f6f7b52"
     },
     "midi-qol": {
       "entries": [
@@ -308,7 +308,7 @@
           },
           "activity": "mqTrueStrikeUpg0",
           "label": "True Strike",
-          "if": "workflow.workflowOptions?.triggeringActivityUuid?.startsWith(entry.self + '.') && event.kind === 'damage' && !!tags.result.hit",
+          "if": "workflow.workflowOptions?.triggeringActivityUuid?.startsWith(entry.self + '.') && event.kind === 'damage' && tags.result.hit",
           "do": [
             {
               "type": "bonus",

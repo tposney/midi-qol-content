@@ -319,7 +319,7 @@
           },
           "offer": "ask",
           "activity": "M4KS57lcf4K6fUMU",
-          "if": "tags.use.attack === 'mwak' && !!tags.result.hit",
+          "if": "tags.use.attack === 'mwak' && tags.result.hit",
           "do": [
             {
               "type": "bonus",
@@ -332,11 +332,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.6"
+        "version": "14.20.0.7"
       }
     },
     "midi-qol-content": {
-      "stamp": "894247627780"
+      "stamp": "992f803c42f4"
     }
   },
   "_stats": {

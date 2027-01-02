@@ -849,65 +849,59 @@ export function register148EntrySampleItemsTests() {
           assert.equal(effect.getFlag("midi-qol", "entries")?.length, 1, "with its entry");
         });
 
-        it("148.35 Careful Spell: the choice holds for the spell's later saves this turn, not asked or paid again; offered again once the turn is over", async function () {
-          await testMessage("148.35", "Careful Spell kept for the turn");
+        it("148.35 Careful Spell: each cast is asked and pays; a cast that declines it protects nobody", async function () {
+          await testMessage("148.35", "Careful Spell per cast");
           this.timeout(60000);
           await restoreHp();
           await sorcerer("mqeCarefulSpell0");
-          cleanup.push(() => a1.unsetFlag("midi-qol", "keptChoices"));
           const blast = await spell("Careful Blast", saveSpell("carefulBlast0000"));
           const font = a1.items.find((i: any) => i.name === "Font of Magic");
-          const pointsBefore = font.system.uses.spent;
+          const spent = () => a1.items.get(font.id).system.uses.spent;
+          const pointsBefore = spent();
           const offered = answerCasting("Careful Spell");
           answerChoice(element => { (element.querySelector('input[name="choice-0-0"]') as HTMLInputElement).checked = true; });
           const first = await use(blast);
           await offered;
           assert.isTrue(first.saves.has(orcToken.document), "protected when chosen");
-          const pointsAfterFirst = a1.items.get(font.id).system.uses.spent;
-          assert.equal(pointsAfterFirst, pointsBefore + 1, "a Sorcery Point spent for the first cast");
-          // The same turn: no offer, Orc2 still protected, nothing spent
-          let asked = false;
-          const hook = Hooks.on("renderDialogV2", (app: any) => { if (app.element?.querySelector(".midi-qol-entry-offers, .midi-qol-use-options")) asked = true; });
-          try {
-            await restoreHp();
-            const second = await use(blast);
-            assert.isFalse(asked, "not offered again this turn");
-            assert.isTrue(second.saves.has(orcToken.document), "still protected");
-            assert.equal(orcDamage(second)?.totalDamage ?? 0, 0, "no damage");
-            assert.equal(a1.items.get(font.id).system.uses.spent, pointsAfterFirst, "no Sorcery Point spent again");
-          } finally { Hooks.off("renderDialogV2", hook); }
-          // The turn is over (time moves on): offered again
-          await game.time.advance(1);
-          const again = answerCasting("");
+          assert.equal(spent(), pointsBefore + 1, "a Sorcery Point spent for the first cast");
+          // A second cast the same turn: offered and paid for again
+          const offeredAgain = answerCasting("Careful Spell");
+          answerChoice(element => { (element.querySelector('input[name="choice-0-0"]') as HTMLInputElement).checked = true; });
           await restoreHp();
-          await use(blast);
-          const labels = await again;
-          assert.include(labels.join("|"), "Careful Spell", "offered again on a later turn");
+          const second = await use(blast);
+          await offeredAgain;
+          assert.isTrue(second.saves.has(orcToken.document), "protected on the second cast");
+          assert.equal(orcDamage(second)?.totalDamage ?? 0, 0, "no damage");
+          assert.equal(spent(), pointsBefore + 2, "a Sorcery Point spent for the second cast");
+          // A third cast that declines it: offered, nothing carried over from the earlier casts
+          const declined = answerCasting("");
+          await restoreHp();
+          const third = await use(blast);
+          assert.include((await declined).join("|"), "Careful Spell", "offered on the third cast");
+          assert.isFalse(third.saves.has(orcToken.document), "not protected when declined");
+          assert.equal(spent(), pointsBefore + 2, "nothing spent when declined");
         });
 
-        it("148.36 Careful Spell in combat: kept for the rest of the turn; offered again on the next turn", async function () {
-          await testMessage("148.36", "Careful Spell kept in combat");
+        it("148.36 Careful Spell in combat: a second cast the same turn is offered again; so is one on the next turn", async function () {
+          await testMessage("148.36", "Careful Spell per cast in combat");
           this.timeout(60000);
           await restoreHp();
           await sorcerer("mqeCarefulSpell0");
-          cleanup.push(() => a1.unsetFlag("midi-qol", "keptChoices"));
           const blast = await spell("Careful Blast", saveSpell("carefulBlast0000"));
           const [combat] = await Combat.createDocuments([{ scene: canvas!.scene!.id, active: true }] as any);
           cleanup.push(() => combat?.delete());
-          await (combat as any).createEmbeddedDocuments("Combatant", [{ tokenId: a1Token.id, sceneId: canvas!.scene!.id, actorId: a1.id }, { tokenId: orcToken.id, sceneId: canvas!.scene!.id, actorId: orc.id }]);
+          await (combat as any).createEmbeddedDocuments("Combatant", [{ tokenId: a1Token.id, sceneId: canvas!.scene!.id, actorId: a1.id }, { tokenId: orcToken.id, sceneId: canvas!.scene!.id, actorId: orc.id }])
           await (combat as any).startCombat();
           const offered = answerCasting("Careful Spell");
           answerChoice(element => { (element.querySelector('input[name="choice-0-0"]') as HTMLInputElement).checked = true; });
-          await use(blast);
+          const first = await use(blast);
           await offered;
-          let asked = false;
-          const hook = Hooks.on("renderDialogV2", (app: any) => { if (app.element?.querySelector(".midi-qol-entry-offers, .midi-qol-use-options")) asked = true; });
-          try {
-            await restoreHp();
-            const second = await use(blast);
-            assert.isFalse(asked, "the same turn: not offered");
-            assert.isTrue(second.saves.has(orcToken.document), "still protected");
-          } finally { Hooks.off("renderDialogV2", hook); }
+          assert.isTrue(first.saves.has(orcToken.document), "protected when chosen");
+          const sameTurn = answerCasting("");
+          await restoreHp();
+          const second = await use(blast);
+          assert.include((await sameTurn).join("|"), "Careful Spell", "the same turn: offered again");
+          assert.isFalse(second.saves.has(orcToken.document), "declined: the first cast's choice is not carried over");
           await (combat as any).nextTurn();
           const again = answerCasting("");
           await restoreHp();

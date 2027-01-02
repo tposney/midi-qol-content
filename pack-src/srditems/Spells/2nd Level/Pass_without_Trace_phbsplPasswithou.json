@@ -135,7 +135,7 @@
               "id": "concealed",
               "on": "roll.preResult",
               "label": "Pass without Trace (+10)",
-              "if": "['skill'].includes(event.kind) && event.skill === 'ste' && (self.actor?.uuid === origin?.actor?.uuid || nearby({ within: 30 }).some(a => a.uuid === origin?.actor?.uuid))",
+              "if": "['skill'].includes(event.kind) && event.skill === 'ste' && (self.isOrigin || nearby({ within: 30 }).some(a => a.uuid === origin?.actor?.uuid))",
               "do": [
                 {
                   "type": "bonus",
@@ -191,11 +191,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.5"
+        "version": "14.20.0.6"
       }
     },
     "midi-qol-content": {
-      "stamp": "00c8097acdd1"
+      "stamp": "302cfd7dd473"
     }
   },
   "_stats": {

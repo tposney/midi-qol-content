@@ -49,7 +49,7 @@
           "id": "extra",
           "on": "hit",
           "label": "Extra damage",
-          "if": "source.actor?.uuid === origin.actor?.uuid",
+          "if": "source.isOrigin",
           "do": [
             {
               "type": "damage",

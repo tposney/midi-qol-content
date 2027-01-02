@@ -147,7 +147,7 @@
               "id": "betrayed",
               "on": "damaged",
               "label": "Awaken: damaged by its awakener's side",
-              "if": "!!source && !!origin && (source.uuid === origin.uuid || (source.token?.disposition ?? 0) * (origin.token?.disposition ?? 0) > 0)",
+              "if": "!!source && !!origin && (source.isOrigin || (source.token?.disposition ?? 0) * (origin.token?.disposition ?? 0) > 0)",
               "do": [
                 {
                   "type": "end"
@@ -177,11 +177,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "7e06bbf5ebc7"
+      "stamp": "91b315892c55"
     }
   },
   "_stats": {

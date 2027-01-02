@@ -155,7 +155,7 @@
               "id": "blurred",
               "on": "targeted",
               "label": "Blur",
-              "if": "!!tags.use.attack && !((source.attributes?.senses?.blindsight ?? 0) > 0 || (source.attributes?.senses?.truesight ?? 0) > 0)",
+              "if": "tags.use.attack && !((source.attributes?.senses?.blindsight ?? 0) > 0 || (source.attributes?.senses?.truesight ?? 0) > 0)",
               "do": [
                 {
                   "type": "modifier",
@@ -200,11 +200,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.1"
+        "version": "14.20.0.2"
       }
     },
     "midi-qol-content": {
-      "stamp": "03647c29adb4"
+      "stamp": "c771cf6f7cae"
     }
   },
   "_stats": {

@@ -57,7 +57,7 @@
             "is": "near",
             "within": 60,
             "of": "self",
-            "filter": "near?.actor?.uuid !== self.actor?.uuid && near.isAlly && canSee(self.actor, near.token)"
+            "filter": "!near?.isSelf && near.isAlly && canSee(self.actor, near.token)"
           },
           "offer": "reaction",
           "activity": "@config.reaction",

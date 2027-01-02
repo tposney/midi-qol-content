@@ -20,7 +20,7 @@
           "who": {
             "is": "self"
           },
-          "if": "!!tags.use.spellSlot && tags.use.healedOthers > 0",
+          "if": "tags.use.spellSlot && tags.use.healedOthers > 0",
           "do": [
             {
               "type": "heal",
@@ -60,11 +60,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "c9614abc5b5c"
+      "stamp": "7d3dc94f284a"
     }
   },
   "system": {

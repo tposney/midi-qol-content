@@ -341,7 +341,7 @@
             {
               "id": "hex.damage",
               "on": "hit",
-              "if": "source.actor?.uuid === origin.actor?.uuid",
+              "if": "source.isOrigin",
               "do": [
                 {
                   "type": "damage",
@@ -415,7 +415,7 @@
             {
               "id": "hex.damage",
               "on": "hit",
-              "if": "source.actor?.uuid === origin.actor?.uuid",
+              "if": "source.isOrigin",
               "do": [
                 {
                   "type": "damage",
@@ -489,7 +489,7 @@
             {
               "id": "hex.damage",
               "on": "hit",
-              "if": "source.actor?.uuid === origin.actor?.uuid",
+              "if": "source.isOrigin",
               "do": [
                 {
                   "type": "damage",
@@ -563,7 +563,7 @@
             {
               "id": "hex.damage",
               "on": "hit",
-              "if": "source.actor?.uuid === origin.actor?.uuid",
+              "if": "source.isOrigin",
               "do": [
                 {
                   "type": "damage",
@@ -637,7 +637,7 @@
             {
               "id": "hex.damage",
               "on": "hit",
-              "if": "source.actor?.uuid === origin.actor?.uuid",
+              "if": "source.isOrigin",
               "do": [
                 {
                   "type": "damage",
@@ -711,7 +711,7 @@
             {
               "id": "hex.damage",
               "on": "hit",
-              "if": "source.actor?.uuid === origin.actor?.uuid",
+              "if": "source.isOrigin",
               "do": [
                 {
                   "type": "damage",
@@ -776,11 +776,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "4dd17d9dc18d"
+      "stamp": "81b749f00156"
     }
   },
   "_id": "phbsplHex0000000",

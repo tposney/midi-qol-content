@@ -163,7 +163,7 @@
               "id": "known",
               "on": "perception",
               "label": "Mind Spike: no benefit from Invisible against you",
-              "if": "source.actor?.uuid === origin.actor?.uuid",
+              "if": "source.isOrigin",
               "do": [
                 {
                   "type": "perception",
@@ -207,11 +207,11 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "326e70745b54"
+      "stamp": "bc2e21b378b1"
     }
   },
   "_stats": {

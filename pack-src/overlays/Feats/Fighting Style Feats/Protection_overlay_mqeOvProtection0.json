@@ -61,7 +61,7 @@
       "overlay": {
         "identifier": "protection",
         "rules": "2024",
-        "version": "3",
+        "version": "4",
         "removes": [
           {
             "kind": "effect",
@@ -78,7 +78,7 @@
             "is": "near",
             "within": 5,
             "of": "self",
-            "filter": "near?.actor?.uuid !== self.actor?.uuid"
+            "filter": "!near?.isSelf"
           },
           "offer": "reaction",
           "activity": "8RRNln3LeSbeDlnn",

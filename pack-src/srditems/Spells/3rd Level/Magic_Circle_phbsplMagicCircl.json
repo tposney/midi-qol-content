@@ -301,7 +301,7 @@
               "id": "warded",
               "on": "targeted",
               "label": "Magic Circle",
-              "if": "!!tags.use.attack && isA(source, choices.types ?? [])",
+              "if": "tags.use.attack && isA(source, choices.types ?? [])",
               "do": [
                 {
                   "type": "modifier",
@@ -345,11 +345,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.5"
+        "version": "14.20.0.6"
       }
     },
     "midi-qol-content": {
-      "stamp": "5b8f2170938a"
+      "stamp": "5be9e9bf0ffb"
     }
   },
   "_stats": {

@@ -54,7 +54,7 @@
           "id": "harmed",
           "on": "damaged",
           "label": "Damage ends it",
-          "if": "config.from === 'any' || (!!source.actor && (source.actor.uuid === origin?.actor?.uuid || (config.from === 'side' && source.token?.disposition === origin?.token?.disposition)))",
+          "if": "config.from === 'any' || (!!source.actor && (source.isOrigin || (config.from === 'side' && source.token?.disposition === origin?.token?.disposition)))",
           "do": [
             {
               "type": "end"

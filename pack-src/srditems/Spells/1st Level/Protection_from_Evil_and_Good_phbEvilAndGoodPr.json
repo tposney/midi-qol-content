@@ -155,7 +155,7 @@
               "id": "warded",
               "on": "targeted",
               "label": "Protection from Evil and Good",
-              "if": "!!tags.use.attack && isA(source, [\"aberration\", \"celestial\", \"elemental\", \"fey\", \"fiend\", \"undead\"])",
+              "if": "tags.use.attack && isA(source, [\"aberration\", \"celestial\", \"elemental\", \"fey\", \"fiend\", \"undead\"])",
               "do": [
                 {
                   "type": "modifier",
@@ -222,11 +222,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.6"
+        "version": "14.20.0.7"
       }
     },
     "midi-qol-content": {
-      "stamp": "46e498993941"
+      "stamp": "ab751dd0301b"
     }
   },
   "_stats": {

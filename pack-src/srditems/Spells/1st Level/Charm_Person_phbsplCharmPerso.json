@@ -164,7 +164,7 @@
               "id": "harmed",
               "on": "damaged",
               "label": "Charmed: harmed by the caster or an ally",
-              "if": "!!source.actor && (source.actor.uuid === origin?.actor?.uuid || source.token?.disposition === origin?.token?.disposition)",
+              "if": "!!source.actor && (source.isOrigin || source.token?.disposition === origin?.token?.disposition)",
               "do": [
                 {
                   "type": "end"
@@ -219,11 +219,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.2"
+        "version": "14.20.0.3"
       }
     },
     "midi-qol-content": {
-      "stamp": "688bc3102a54"
+      "stamp": "f0ce538c4d29"
     }
   },
   "_stats": {

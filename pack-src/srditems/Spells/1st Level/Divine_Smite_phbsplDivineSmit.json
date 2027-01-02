@@ -178,7 +178,7 @@
           },
           "offer": "ask",
           "activity": "dnd5eactivity200",
-          "if": "tags.use.attack === 'mwak' && !!tags.result.hit",
+          "if": "tags.use.attack === 'mwak' && tags.result.hit",
           "do": [
             {
               "type": "bonus",
@@ -191,11 +191,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.6"
+        "version": "14.20.0.7"
       }
     },
     "midi-qol-content": {
-      "stamp": "af7b78139b95"
+      "stamp": "ad0ac48a6cf9"
     }
   },
   "_stats": {

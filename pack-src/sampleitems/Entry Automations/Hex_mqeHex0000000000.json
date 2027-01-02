@@ -342,7 +342,7 @@
             {
               "id": "hex.damage",
               "on": "hit",
-              "if": "source.actor?.uuid === origin.actor?.uuid",
+              "if": "source.isOrigin",
               "do": [
                 {
                   "type": "damage",
@@ -416,7 +416,7 @@
             {
               "id": "hex.damage",
               "on": "hit",
-              "if": "source.actor?.uuid === origin.actor?.uuid",
+              "if": "source.isOrigin",
               "do": [
                 {
                   "type": "damage",
@@ -490,7 +490,7 @@
             {
               "id": "hex.damage",
               "on": "hit",
-              "if": "source.actor?.uuid === origin.actor?.uuid",
+              "if": "source.isOrigin",
               "do": [
                 {
                   "type": "damage",
@@ -564,7 +564,7 @@
             {
               "id": "hex.damage",
               "on": "hit",
-              "if": "source.actor?.uuid === origin.actor?.uuid",
+              "if": "source.isOrigin",
               "do": [
                 {
                   "type": "damage",
@@ -638,7 +638,7 @@
             {
               "id": "hex.damage",
               "on": "hit",
-              "if": "source.actor?.uuid === origin.actor?.uuid",
+              "if": "source.isOrigin",
               "do": [
                 {
                   "type": "damage",
@@ -712,7 +712,7 @@
             {
               "id": "hex.damage",
               "on": "hit",
-              "if": "source.actor?.uuid === origin.actor?.uuid",
+              "if": "source.isOrigin",
               "do": [
                 {
                   "type": "damage",

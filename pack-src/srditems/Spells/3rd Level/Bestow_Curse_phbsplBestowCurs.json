@@ -748,7 +748,7 @@
                 "is": "self"
               },
               "label": "Bestow Curse: attacks against the caster",
-              "if": "!!tags.use.attack && use.targets.some(t => t.actor?.uuid === origin.actor?.uuid)",
+              "if": "tags.use.attack && use.targets.some(t => t.actor?.uuid === origin.actor?.uuid)",
               "do": [
                 {
                   "type": "modifier",
@@ -877,7 +877,7 @@
               "id": "necrotic",
               "on": "damaged",
               "label": "Bestow Curse: 1d8 Necrotic",
-              "if": "!!use && use.actor?.uuid === origin.actor?.uuid && (!!tags.use.attack || tags.use.kind === 'spell')",
+              "if": "!!use && use.actor?.uuid === origin.actor?.uuid && (tags.use.attack || tags.use.kind === 'spell')",
               "do": [
                 {
                   "type": "damage",
@@ -917,11 +917,11 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "14.20.0.2"
+        "version": "14.20.0.3"
       }
     },
     "midi-qol-content": {
-      "stamp": "ce7a09610e46"
+      "stamp": "277aa4086676"
     }
   },
   "_stats": {

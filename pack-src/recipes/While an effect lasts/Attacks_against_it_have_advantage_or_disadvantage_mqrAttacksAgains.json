@@ -50,7 +50,7 @@
           "id": "disadvantage",
           "on": "targeted",
           "label": "Attacks against it: disadvantage",
-          "if": "!!tags.use.attack && config.mode !== 'advantage'",
+          "if": "tags.use.attack && config.mode !== 'advantage'",
           "do": [
             {
               "type": "modifier",
@@ -64,7 +64,7 @@
           "id": "advantage",
           "on": "targeted",
           "label": "Attacks against it: advantage",
-          "if": "!!tags.use.attack && config.mode === 'advantage'",
+          "if": "tags.use.attack && config.mode === 'advantage'",
           "do": [
             {
               "type": "modifier",

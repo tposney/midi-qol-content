@@ -25,7 +25,7 @@
       "overlay": {
         "identifier": "sentinel",
         "rules": "2024",
-        "version": "2"
+        "version": "3"
       },
       "entries": [
         {
@@ -35,7 +35,7 @@
             "is": "near",
             "within": 5,
             "of": "self",
-            "filter": "near?.actor?.uuid !== self.actor?.uuid"
+            "filter": "!near?.isSelf"
           },
           "label": "Sentinel: Opportunity Attack",
           "if": "(workflow?.hitTargets?.documents ?? []).some(t => t.actor?.uuid !== self.actor?.uuid)",
@@ -52,7 +52,7 @@
             "is": "near",
             "within": 5,
             "of": "self",
-            "filter": "near?.actor?.uuid !== self.actor?.uuid"
+            "filter": "!near?.isSelf"
           },
           "label": "Sentinel: Opportunity Attack",
           "if": "event.status === 'disengaged'",

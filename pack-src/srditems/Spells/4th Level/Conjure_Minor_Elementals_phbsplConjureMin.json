@@ -291,7 +291,7 @@
                 "is": "self"
               },
               "label": "Conjure Minor Elementals",
-              "if": "!!tags.use.attack && checkDistance(self.uuid, workflow.hitTargets.first()?.uuid, 15, { wallsBlock: false, includeCover: false })",
+              "if": "tags.use.attack && checkDistance(self.uuid, workflow.hitTargets.first()?.uuid, 15, { wallsBlock: false, includeCover: false })",
               "choose": {
                 "kind": "damageType",
                 "options": [
@@ -325,11 +325,11 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "14.20.0.1"
+        "version": "14.20.0.2"
       }
     },
     "midi-qol-content": {
-      "stamp": "7cf1b210b779"
+      "stamp": "31784564bc36"
     }
   },
   "_stats": {

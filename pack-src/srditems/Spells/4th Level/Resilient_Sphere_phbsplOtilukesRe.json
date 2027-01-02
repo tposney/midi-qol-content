@@ -164,7 +164,7 @@
               "id": "sealed",
               "on": "damaging",
               "label": "Resilient Sphere: nothing gets in",
-              "if": "!(source && source.uuid === self.uuid)",
+              "if": "!(source && source.isSelf)",
               "do": [
                 {
                   "type": "damageChange",
@@ -226,11 +226,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "820116948ef9"
+      "stamp": "fa29c25642ff"
     }
   },
   "_stats": {

@@ -186,7 +186,7 @@
           "offer": "ask",
           "group": "maneuver",
           "activity": "mqeMenaceDamage0",
-          "if": "!!tags.use.attack",
+          "if": "tags.use.attack",
           "label": "Menacing Attack",
           "do": [
             {

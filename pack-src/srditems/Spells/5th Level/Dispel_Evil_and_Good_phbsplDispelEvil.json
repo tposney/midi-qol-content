@@ -272,7 +272,7 @@
               "id": "warded",
               "on": "targeted",
               "label": "Dispel Evil and Good",
-              "if": "!!tags.use.attack && isA(source, ['celestial', 'elemental', 'fey', 'fiend', 'undead'])",
+              "if": "tags.use.attack && isA(source, ['celestial', 'elemental', 'fey', 'fiend', 'undead'])",
               "do": [
                 {
                   "type": "modifier",
@@ -373,11 +373,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "593f6eb59cb7"
+      "stamp": "5fa906febd01"
     }
   },
   "_stats": {

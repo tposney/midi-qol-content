@@ -19,7 +19,7 @@
               "limit": {
                 "per": "turn"
               },
-              "if": "source.actor?.uuid === origin.actor?.uuid && use.activity?.attack?.type?.classification !== 'spell'",
+              "if": "source.isOrigin && use.activity?.attack?.type?.classification !== 'spell'",
               "label": "Slayer's Prey",
               "do": [
                 {
@@ -148,11 +148,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.2"
+        "version": "14.20.0.3"
       }
     },
     "midi-qol-content": {
-      "stamp": "bdcc88edd77f"
+      "stamp": "2c78e3e0d5a2"
     }
   },
   "system": {

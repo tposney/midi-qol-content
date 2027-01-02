@@ -142,7 +142,7 @@
           },
           "on": "use.missed",
           "stacks": true,
-          "if": "tags.use.kind === 'spell' && !!tags.use.attack",
+          "if": "tags.use.kind === 'spell' && tags.use.attack",
           "do": [
             {
               "type": "bonus",
@@ -158,11 +158,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "9a5e4e40feb9"
+      "stamp": "48fb871cf183"
     }
   },
   "_stats": {
