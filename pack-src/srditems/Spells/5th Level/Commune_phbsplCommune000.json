@@ -168,7 +168,7 @@
                 "is": "self"
               },
               "label": "Commune: cast again before a Long Rest",
-              "if": "use.item?.system?.identifier === 'commune'",
+              "if": "tags.use.identifier === 'commune'",
               "do": [
                 {
                   "type": "counter",
@@ -217,11 +217,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "0415d4d4f752"
+      "stamp": "deedbda66ab8"
     }
   },
   "_stats": {

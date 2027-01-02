@@ -33,7 +33,7 @@
           },
           "offer": "ask",
           "label": "Cast as an illusion",
-          "if": "['summon-beast', 'summon-fey'].includes(use.item?.system?.identifier)",
+          "if": "['summon-beast', 'summon-fey'].includes(tags.use.identifier)",
           "do": [
             {
               "type": "change",

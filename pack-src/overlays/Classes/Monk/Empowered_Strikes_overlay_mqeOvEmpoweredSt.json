@@ -26,7 +26,7 @@
       "overlay": {
         "identifier": "empowered-strikes",
         "rules": "2024",
-        "version": "3"
+        "version": "4"
       },
       "entries": [
         {
@@ -36,7 +36,7 @@
             "is": "self"
           },
           "label": "Empowered Strikes: damage type",
-          "if": "workflow.item?.system?.identifier === 'unarmed-strike'",
+          "if": "tags.use.identifier === 'unarmed-strike'",
           "choose": {
             "kind": "damageType",
             "options": [
@@ -57,7 +57,7 @@
             "is": "self"
           },
           "label": "Empowered Strikes: damage type",
-          "if": "workflow.item?.system?.identifier === 'unarmed-strike' && choices['empowered-strikes'] === 'force'",
+          "if": "tags.use.identifier === 'unarmed-strike' && choices['empowered-strikes'] === 'force'",
           "do": [
             {
               "type": "change",

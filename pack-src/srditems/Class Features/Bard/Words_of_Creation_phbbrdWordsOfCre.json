@@ -85,7 +85,7 @@
             "is": "self"
           },
           "label": "Words of Creation",
-          "if": "['power-word-heal', 'power-word-kill'].includes(use.item?.system?.identifier)",
+          "if": "['power-word-heal', 'power-word-kill'].includes(tags.use.identifier)",
           "do": [
             {
               "type": "use",
@@ -107,11 +107,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "9205a0575166"
+      "stamp": "d1a1791c3416"
     }
   },
   "_stats": {

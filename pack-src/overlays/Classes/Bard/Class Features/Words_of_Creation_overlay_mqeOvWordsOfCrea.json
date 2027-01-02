@@ -24,7 +24,7 @@
       "overlay": {
         "identifier": "words-of-creation",
         "rules": "2024",
-        "version": "1"
+        "version": "2"
       },
       "entries": [
         {
@@ -34,7 +34,7 @@
             "is": "self"
           },
           "label": "Words of Creation",
-          "if": "['power-word-heal', 'power-word-kill'].includes(use.item?.system?.identifier)",
+          "if": "['power-word-heal', 'power-word-kill'].includes(tags.use.identifier)",
           "do": [
             {
               "type": "use",

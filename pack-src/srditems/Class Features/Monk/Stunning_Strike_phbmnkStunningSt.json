@@ -365,7 +365,7 @@
             ],
             "label": "Focus Points"
           },
-          "if": "!!outcome?.attack?.hit && (use.item?.system?.identifier === 'unarmed-strike' || use.item?.system?.type?.value === 'simpleM' || (use.item?.system?.type?.value === 'martialM' && tags.use.properties.has('lgt')))",
+          "if": "!!outcome?.attack?.hit && (tags.use.identifier === 'unarmed-strike' || use.item?.system?.type?.value === 'simpleM' || (use.item?.system?.type?.value === 'martialM' && tags.use.properties.has('lgt')))",
           "do": [
             {
               "type": "use",
@@ -381,11 +381,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.3"
+        "version": "14.20.0.4"
       }
     },
     "midi-qol-content": {
-      "stamp": "3fa63891e6f3"
+      "stamp": "45578d879bd0"
     }
   },
   "_stats": {

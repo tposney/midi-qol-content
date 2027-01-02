@@ -52,7 +52,7 @@
       "overlay": {
         "identifier": "shadow-arts",
         "rules": "2024",
-        "version": "3"
+        "version": "4"
       },
       "entries": [
         {
@@ -62,7 +62,7 @@
             "is": "self"
           },
           "label": "Shadow Arts: Darkness",
-          "if": "tags.use.kind === 'spell' && use.item?.system?.identifier === 'darkness'",
+          "if": "tags.use.kind === 'spell' && tags.use.identifier === 'darkness'",
           "do": [
             {
               "type": "effect",

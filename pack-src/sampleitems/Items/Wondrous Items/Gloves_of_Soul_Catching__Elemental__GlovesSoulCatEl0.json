@@ -76,7 +76,7 @@
                 "is": "self"
               },
               "label": "Gloves of Soul Catching",
-              "if": "use.item?.system.identifier === 'unarmed-strike'",
+              "if": "tags.use.identifier === 'unarmed-strike'",
               "choose": {
                 "kind": "option",
                 "label": "Gloves of Soul Catching",
@@ -208,11 +208,11 @@
     "midi-qol": {},
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "cf469bff015f"
+      "stamp": "5f191888da7e"
     }
   },
   "_stats": {

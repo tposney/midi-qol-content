@@ -70,7 +70,7 @@
       "overlay": {
         "identifier": "steps-of-the-fey",
         "rules": "2024",
-        "version": "4",
+        "version": "5",
         "changes": [
           {
             "key": "system.activities.QUbshQXhUDQqlu2s.midiProperties.automationOnly",
@@ -94,7 +94,7 @@
           "offer": "casting",
           "group": "steps-of-the-fey",
           "on": "use.end",
-          "if": "tags.use.casts && use.item?.system?.identifier === 'misty-step'",
+          "if": "tags.use.casts && tags.use.identifier === 'misty-step'",
           "do": [
             {
               "type": "ask",
@@ -133,7 +133,7 @@
           "offer": "casting",
           "group": "steps-of-the-fey",
           "on": "use.configure",
-          "if": "tags.use.casts && use.item?.system?.identifier === 'misty-step'",
+          "if": "tags.use.casts && tags.use.identifier === 'misty-step'",
           "choose": {
             "kind": "creatures",
             "random": "99",

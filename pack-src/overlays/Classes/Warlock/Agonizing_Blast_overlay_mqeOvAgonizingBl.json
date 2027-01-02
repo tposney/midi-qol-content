@@ -24,7 +24,7 @@
    "overlay": {
     "identifier": "agonizing-blast",
     "rules": "2024",
-    "version": "2"
+    "version": "3"
    },
    "configSpec": [
     {
@@ -46,7 +46,7 @@
       "is": "self"
      },
      "label": "Agonizing Blast",
-     "if": "[config.cantrips ?? []].flat().includes(use.item?.system?.identifier)",
+     "if": "[config.cantrips ?? []].flat().includes(tags.use.identifier)",
      "do": [
       {
        "type": "bonus",

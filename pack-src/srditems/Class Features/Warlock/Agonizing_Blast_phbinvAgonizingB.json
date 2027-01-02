@@ -222,7 +222,7 @@
             "is": "self"
           },
           "label": "Agonizing Blast",
-          "if": "[config.cantrips ?? []].flat().includes(use.item?.system?.identifier)",
+          "if": "[config.cantrips ?? []].flat().includes(tags.use.identifier)",
           "do": [
             {
               "type": "bonus",
@@ -237,11 +237,11 @@
     },
     "cat": {
       "automation": {
-        "version": "14.20.0.1"
+        "version": "14.20.0.2"
       }
     },
     "midi-qol-content": {
-      "stamp": "695b929036e6"
+      "stamp": "92a2f44acab8"
     }
   },
   "_stats": {

@@ -179,7 +179,7 @@
               "id": "restored",
               "on": "targeted",
               "label": "Contact Other Plane: a Greater Restoration cast on you ends this",
-              "if": "use.item?.system?.identifier === 'greater-restoration'",
+              "if": "tags.use.identifier === 'greater-restoration'",
               "do": [
                 {
                   "type": "end"
@@ -203,11 +203,11 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "14.20.0.2"
+        "version": "14.20.0.3"
       }
     },
     "midi-qol-content": {
-      "stamp": "91bef87bccc1"
+      "stamp": "cf445b998464"
     }
   },
   "_stats": {

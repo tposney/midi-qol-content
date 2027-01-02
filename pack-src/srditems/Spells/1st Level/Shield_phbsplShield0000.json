@@ -146,7 +146,7 @@
               "id": "magic-missile",
               "on": "damaging",
               "label": "Shield: Magic Missile",
-              "if": "use?.item?.system?.identifier === 'magic-missile'",
+              "if": "tags.use?.identifier === 'magic-missile'",
               "do": [
                 {
                   "type": "damageChange",
@@ -218,11 +218,11 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "14.20.0"
+        "version": "14.20.0.1"
       }
     },
     "midi-qol-content": {
-      "stamp": "53490d439408"
+      "stamp": "3120e7eb2aac"
     }
   },
   "_stats": {

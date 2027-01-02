@@ -99,7 +99,7 @@
       "overlay": {
         "identifier": "stunning-strike",
         "rules": "2024",
-        "version": "2"
+        "version": "3"
       },
       "entries": [
         {
@@ -120,7 +120,7 @@
             ],
             "label": "Focus Points"
           },
-          "if": "!!outcome?.attack?.hit && (use.item?.system?.identifier === 'unarmed-strike' || use.item?.system?.type?.value === 'simpleM' || (use.item?.system?.type?.value === 'martialM' && tags.use.properties.has('lgt')))",
+          "if": "!!outcome?.attack?.hit && (tags.use.identifier === 'unarmed-strike' || use.item?.system?.type?.value === 'simpleM' || (use.item?.system?.type?.value === 'martialM' && tags.use.properties.has('lgt')))",
           "do": [
             {
               "type": "use",
